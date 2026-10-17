@@ -7,17 +7,10 @@ declare interface Environment {
 }
 
 declare module '../vendor/*' {
-	declare const environments: Map<string, Environment>;
+	const environments: Map<string, Environment>;
 	export default environments;
 }
 
 declare module '../bundle/*' {
-	import type {environments, migrateConfig} from '@bhsd/eslint-util';
-	import type {Linter} from 'eslint';
-
-	export const eslint: {
-		environments: typeof environments;
-		Linter: typeof Linter;
-		migrateConfig: typeof migrateConfig;
-	};
+	export const eslint: object;
 }

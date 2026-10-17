@@ -2,6 +2,7 @@
  * @fileoverview Tests for eslint object.
  * @author Nicholas C. Zakas
  */
+/* oxlint-disable no-loop-func, no-new */
 
 "use strict";
 

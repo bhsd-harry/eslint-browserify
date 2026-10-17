@@ -1,4 +1,4 @@
-/* eslint no-underscore-dangle: [2, { "allow": ["_events"] }] */
+/* oxlint-disable no-underscore-dangle */
 module.exports = class {
 	_events = Object.create(null); // eslint-disable-line unicorn/prefer-private-class-fields
 

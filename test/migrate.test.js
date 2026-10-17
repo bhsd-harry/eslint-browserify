@@ -3,7 +3,7 @@
 const fs = require('fs'),
 	path = require('path'),
 	assert = require('assert'),
-	{describe, it} = require('@bhsd/test-util/mocha');
+	{describe, it} = require('@bhsd/test-util/mocha'); // oxlint-disable-line no-redeclare
 globalThis.eslint ??= require('../build/eslint.js').eslint;
 const {migrateConfig} = eslint;
 

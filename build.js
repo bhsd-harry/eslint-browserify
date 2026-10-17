@@ -46,7 +46,7 @@ const /** @type {esbuild.Plugin} */ plugin = {
 	name: 'alias',
 	setup(build) {
 		build.onResolve(
-			// eslint-disable-next-line require-unicode-regexp
+			// oxlint-disable-next-line require-unicode-regexp
 			{filter: new RegExp(String.raw`/(?:${shim.join('|')})(?:\.c?js)?$`)},
 			({path: p, resolveDir}) => {
 				const {name, ext} = path.parse(p),
@@ -62,7 +62,7 @@ const /** @type {esbuild.Plugin} */ plugin = {
 		);
 		build.onLoad(
 			{
-				// eslint-disable-next-line require-unicode-regexp
+				// oxlint-disable-next-line require-unicode-regexp
 				filter: new RegExp(
 					String.raw`/(?:(?:${[
 						'api',

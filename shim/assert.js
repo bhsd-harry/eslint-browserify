@@ -1,4 +1,4 @@
-module.exports = (value, message = 'Assertion failed.') => { // eslint-disable-line n/exports-style
+module.exports = (value, message = 'Assertion failed.') => {
 	if (!value) {
 		throw new Error(message);
 	}

@@ -2,7 +2,7 @@ const curry$ = function(f) {
 	const curry = function(args) {
 		return function() {
 			const params = args ? [...args] : [];
-			// eslint-disable-next-line prefer-spread, prefer-rest-params
+			// oxlint-disable-next-line prefer-spread, prefer-rest-params
 			return params.push.apply(params, arguments) < 2 && arguments.length > 0
 				? curry.call(this, params)
 				: f.apply(this, params);

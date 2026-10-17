@@ -1,6 +1,6 @@
-import {node, extend, browser} from '@bhsd/code-standard';
+import {node, extend, browser, getOxlintConfig} from '@bhsd/code-standard';
 
-const config = extend(
+const config = getOxlintConfig(extend(
 	...node,
 	{
 		ignores: [
@@ -34,6 +34,7 @@ const config = extend(
 			'func-style': 0,
 			'logical-assignment-operators': 0,
 			'no-empty-function': 0,
+			'no-implicit-globals': 0,
 			'no-shadow': 0,
 			'no-template-curly-in-string': 0,
 			'no-underscore-dangle': 0,
@@ -68,6 +69,8 @@ const config = extend(
 			'unicorn/no-for-each': 0,
 			'unicorn/no-immediate-mutation': 0,
 			'unicorn/no-incorrect-template-string-interpolation': 0,
+			'unicorn/no-unnecessary-default-arguments': 0,
+			'unicorn/no-unnecessary-parameters': 0,
 			'unicorn/no-unsafe-string-replacement': 0,
 			'unicorn/no-useless-template-literals': 0,
 			'unicorn/number-literal-case': 0,
@@ -132,6 +135,6 @@ const config = extend(
 			'n/exports-style': 0,
 		},
 	},
-);
+));
 
 export default config;

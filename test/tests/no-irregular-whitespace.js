@@ -56,8 +56,8 @@ ruleTester.run("no-irregular-whitespace", rule, {
 		"'\\u202F';",
 		"'\\u205f';",
 		"'\\u3000';",
-		"'\u000B';",
-		"'\u000C';",
+		"'\v';",
+		"'\f';",
 		"'\u0085';",
 		"'\u00A0';",
 		"'\u180E';",
@@ -79,8 +79,8 @@ ruleTester.run("no-irregular-whitespace", rule, {
 		"'\u202F';",
 		"'\u205f';",
 		"'\u3000';",
-		{ code: "// \u000B", options: [{ skipComments: true }] },
-		{ code: "// \u000C", options: [{ skipComments: true }] },
+		{ code: "// \v", options: [{ skipComments: true }] },
+		{ code: "// \f", options: [{ skipComments: true }] },
 		{ code: "// \u0085", options: [{ skipComments: true }] },
 		{ code: "// \u00A0", options: [{ skipComments: true }] },
 		{ code: "// \u180E", options: [{ skipComments: true }] },
@@ -100,8 +100,8 @@ ruleTester.run("no-irregular-whitespace", rule, {
 		{ code: "// \u202F", options: [{ skipComments: true }] },
 		{ code: "// \u205f", options: [{ skipComments: true }] },
 		{ code: "// \u3000", options: [{ skipComments: true }] },
-		{ code: "/* \u000B */", options: [{ skipComments: true }] },
-		{ code: "/* \u000C */", options: [{ skipComments: true }] },
+		{ code: "/* \v */", options: [{ skipComments: true }] },
+		{ code: "/* \f */", options: [{ skipComments: true }] },
 		{ code: "/* \u0085 */", options: [{ skipComments: true }] },
 		{ code: "/* \u00A0 */", options: [{ skipComments: true }] },
 		{ code: "/* \u180E */", options: [{ skipComments: true }] },
@@ -123,8 +123,8 @@ ruleTester.run("no-irregular-whitespace", rule, {
 		{ code: "/* \u202F */", options: [{ skipComments: true }] },
 		{ code: "/* \u205f */", options: [{ skipComments: true }] },
 		{ code: "/* \u3000 */", options: [{ skipComments: true }] },
-		{ code: "/\u000B/", options: [{ skipRegExps: true }] },
-		{ code: "/\u000C/", options: [{ skipRegExps: true }] },
+		{ code: "/\v/", options: [{ skipRegExps: true }] },
+		{ code: "/\f/", options: [{ skipRegExps: true }] },
 		{ code: "/\u0085/", options: [{ skipRegExps: true }] },
 		{ code: "/\u00A0/", options: [{ skipRegExps: true }] },
 		{ code: "/\u180E/", options: [{ skipRegExps: true }] },
@@ -145,12 +145,12 @@ ruleTester.run("no-irregular-whitespace", rule, {
 		{ code: "/\u205f/", options: [{ skipRegExps: true }] },
 		{ code: "/\u3000/", options: [{ skipRegExps: true }] },
 		{
-			code: "`\u000B`",
+			code: "`\v`",
 			options: [{ skipTemplates: true }],
 			languageOptions: { ecmaVersion: 6 },
 		},
 		{
-			code: "`\u000C`",
+			code: "`\f`",
 			options: [{ skipTemplates: true }],
 			languageOptions: { ecmaVersion: 6 },
 		},
@@ -282,12 +282,12 @@ ruleTester.run("no-irregular-whitespace", rule, {
 		},
 
 		{
-			code: "<div>\u000B</div>;",
+			code: "<div>\v</div>;",
 			options: [{ skipJSXText: true }],
 			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
 		},
 		{
-			code: "<div>\u000C</div>;",
+			code: "<div>\f</div>;",
 			options: [{ skipJSXText: true }],
 			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
 		},
@@ -393,11 +393,11 @@ ruleTester.run("no-irregular-whitespace", rule, {
 
 	invalid: [
 		{
-			code: "var any \u000B = 'thing';",
+			code: "var any \v = 'thing';",
 			errors: expectedErrors,
 		},
 		{
-			code: "var any \u000C = 'thing';",
+			code: "var any \f = 'thing';",
 			errors: expectedErrors,
 		},
 		{
@@ -517,11 +517,11 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "// \u000B",
+			code: "// \v",
 			errors: expectedCommentErrors,
 		},
 		{
-			code: "// \u000C",
+			code: "// \f",
 			errors: expectedCommentErrors,
 		},
 		{
@@ -601,11 +601,11 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			errors: expectedCommentErrors,
 		},
 		{
-			code: "/* \u000B */",
+			code: "/* \v */",
 			errors: expectedCommentErrors,
 		},
 		{
-			code: "/* \u000C */",
+			code: "/* \f */",
 			errors: expectedCommentErrors,
 		},
 		{
@@ -693,7 +693,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			errors: expectedCommentErrors,
 		},
 		{
-			code: "var any = /\u3000/, other = /\u000B/;",
+			code: "var any = /\u3000/, other = /\v/;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -708,7 +708,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var any = '\u3000', other = '\u000B';",
+			code: "var any = '\u3000', other = '\v';",
 			options: [{ skipStrings: false }],
 			errors: [
 				{
@@ -724,7 +724,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var any = `\u3000`, other = `\u000B`;",
+			code: "var any = `\u3000`, other = `\v`;",
 			languageOptions: { ecmaVersion: 6 },
 			errors: [
 				{
@@ -740,7 +740,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var any = `\u3000`, other = `\u000B`;",
+			code: "var any = `\u3000`, other = `\v`;",
 			options: [{ skipTemplates: false }],
 			languageOptions: { ecmaVersion: 6 },
 			errors: [
@@ -879,7 +879,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 
 		// full location tests
 		{
-			code: "var foo = \u000B bar;",
+			code: "var foo = \v bar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -891,7 +891,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo =\u000Bbar;",
+			code: "var foo =\vbar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -903,7 +903,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo = \u000B\u000B bar;",
+			code: "var foo = \v\v bar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -915,7 +915,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo = \u000B\u000C bar;",
+			code: "var foo = \v\f bar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -927,7 +927,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo = \u000B \u000B bar;",
+			code: "var foo = \v \v bar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -946,7 +946,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo = \u000Bbar\u000B;",
+			code: "var foo = \vbar\v;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -965,7 +965,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "\u000B",
+			code: "\v",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -989,7 +989,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo = \u000B\nbar;",
+			code: "var foo = \v\nbar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -1001,7 +1001,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo =\u000B\n\u000Bbar;",
+			code: "var foo =\v\n\vbar;",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -1020,7 +1020,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "var foo = \u000C\u000B\n\u000C\u000B\u000Cbar\n;\u000B\u000C\n",
+			code: "var foo = \f\v\n\f\v\fbar\n;\v\f\n",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -1151,7 +1151,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "foo\u000B\u2028\u000B",
+			code: "foo\v\u2028\v",
 			errors: [
 				{
 					messageId: "noIrregularWhitespace",
@@ -1177,7 +1177,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "<div>\u000B</div>;",
+			code: "<div>\v</div>;",
 			languageOptions: {
 				parserOptions: {
 					ecmaFeatures: {
@@ -1194,7 +1194,7 @@ ruleTester.run("no-irregular-whitespace", rule, {
 			],
 		},
 		{
-			code: "<div>\u000C</div>;",
+			code: "<div>\f</div>;",
 			languageOptions: {
 				parserOptions: {
 					ecmaFeatures: {

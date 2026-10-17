@@ -1,4 +1,5 @@
-/* eslint-disable no-var, no-unused-vars, no-shadow, no-undef */
+/* eslint-disable no-undef */
+/* oxlint-disable no-var, no-unused-vars, no-shadow, no-implicit-globals */
 var require = name => {
 	if (name === 'eslint') {
 		return eslint;

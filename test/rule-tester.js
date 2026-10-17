@@ -14,7 +14,7 @@ eslint.MAX_AUTOFIX_PASSES = 1;
 const linter = new eslint.Linter(),
 	isSkip = process.argv[2] === 'skip',
 	reduce = ({line, column, endLine, endColumn, message, messageId}) =>
-		// eslint-disable-next-line unicorn/prefer-structured-clone
+		// oxlint-disable-next-line unicorn/prefer-structured-clone
 		JSON.parse(JSON.stringify({line, column, endLine, endColumn, message, messageId})),
 	isKnownParser = ({languageOptions: {parser}}) => !parser // default parser
 		|| parser.meta?.name === 'typescript-eslint/parser' // TypeScript ESLint parser
@@ -66,7 +66,7 @@ class RuleTester {
 		if (plugin === 'eslint-plugin-vue') {
 			this.config.plugins ??= {};
 			this.config.plugins.vue = vue;
-			rule = `vue/${rule}`; // eslint-disable-line no-param-reassign
+			rule = `vue/${rule}`; // oxlint-disable-line no-param-reassign
 		}
 		if (this.config.languageOptions?.parser?.meta?.name === 'vue-eslint-parser') {
 			this.config.languageOptions.parser = vue.configs['flat/base'][1].languageOptions.parser;
