@@ -11,4 +11,7 @@ exports.default = {
 	isExhaustiveSwitch() {
 		//
 	},
+	isRefObjectType() {
+		//
+	},
 };

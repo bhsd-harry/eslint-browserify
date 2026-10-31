@@ -57,7 +57,7 @@ export const eslint = {
 		} else if (plugins['vue']?.meta?.name !== 'eslint-plugin-vue') {
 			// @ts-expect-error download the plugin from CDN
 			// eslint-disable-next-line n/no-missing-import
-			plugins['vue'] = (await import('./eslint-plugin-vue.min.js') as {default: ESLint.Plugin}).default;
+			plugins['vue'] = (await import('./eslint-plugin-vue.min.mjs') as {default: ESLint.Plugin}).default;
 		}
 	},
 };

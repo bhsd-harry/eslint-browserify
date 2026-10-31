@@ -17,7 +17,7 @@
 	"files": [
 		"dist/index.d.ts",
 		"bundle/eslint.min.js",
-		"bundle/eslint-plugin-vue.min.js",
+		"bundle/eslint-plugin-vue.min.mjs",
 		"bundle/*.LEGAL.txt"
 	],
 	"main": "./bundle/eslint.min.js",
@@ -36,7 +36,7 @@
 		"build": "npm run bundle && npm run minify && tsc && npm run build:test",
 		"build:test": "tsc -p test/vue/tsconfig.json",
 		"bundle": "node build.js && node build-vue.js",
-		"minify": "esbuild src/iife.ts --charset=utf8 --bundle --minify --target=es2019 --outfile=bundle/eslint.min.js --legal-comments=external",
+		"minify": "esbuild src/iife.ts --charset=utf8 --bundle --minify --target=es2019 --outfile=bundle/eslint.min.js --legal-comments=external --external:./eslint-plugin-vue.min.mjs",
 		"coverage": "testUtil --require=./test/runner.js --test-coverage-include='**/eslint{,-plugin-vue}.js' test/tests/*.js test/vue/dist/*.test.js test/*.test.js && node test/coverage.js",
 		"test": "testUtil --require=./bundle/eslint.min.js --require=./test/runner.js test/tests/*.js test/vue/dist/*.test.js test/*.test.js",
 		"clean": "find test/tests/ -type f -name '*.js' | xargs gsed -i 's|\"../../../lib/rule-tester/rule-tester\"|\"../rule-tester\"| ; s|rule = require(.*)|rule = __filename| ; s|\"../../_utils\"|\"../utils\"| ; s|rule-to-test/||g'; oxlint --fix test/tests/*.js; eslint --fix --report-unused-disable-directives-severity 0 test/tests/*.js",
@@ -46,16 +46,16 @@
 		"@bhsd/code-standard": "^5.1.0",
 		"@bhsd/nodejs": "^1.2.1",
 		"@bhsd/test-util": "^3.3.0",
-		"@typescript-eslint/parser": "^8.72.0",
-		"@oxlint/migrate": "^1.89.0",
+		"@typescript-eslint/parser": "^8.72.1",
+		"@oxlint/migrate": "^1.90.0",
 		"esbuild": "^0.28.2",
 		"escape-string-regexp": "^4.0.0",
 		"eslint": "^10.14.0",
-		"eslint-plugin-vue": "^10.11.1",
+		"eslint-plugin-vue": "^10.12.0",
 		"esprima": "^4.0.1",
 		"globals": "^17.13.0",
 		"sinon": "^22.1.0",
-		"oxlint": "^1.89.0",
+		"oxlint": "^1.90.0",
 		"typescript": "^6.0.3"
 	},
 	"engines": {

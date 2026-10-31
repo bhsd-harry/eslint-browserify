@@ -4,7 +4,7 @@ const assert = require('assert'),
 	{prepare} = require('@bhsd/test-util/mocha');
 let vue;
 if (globalThis.eslint) {
-	vue = require('../bundle/eslint-plugin-vue.min.js').default;
+	vue = require('../bundle/eslint-plugin-vue.min.mjs').default;
 } else {
 	globalThis.eslint = require('../build/eslint.js').eslint;
 	vue = require('../build/eslint-plugin-vue.js').default;

@@ -3,6 +3,7 @@
 /coverage/*
 !/coverage/badge.svg
 /.eslintcache
+/.coderabbit.yaml
 /build
 dist
 /package-lock.json

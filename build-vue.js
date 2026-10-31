@@ -127,13 +127,6 @@ const /** @type {esbuild.Plugin} */ plugin = {
 								'',
 							);
 						break;
-					case 'max-len':
-						contents.replaceAll(
-							/^([ \t]+)const OPTIONS_.*SCHEMA = \{[\s\S]+?^\1.*\};$/gmu,
-							'',
-							2,
-						);
-						break;
 					case 'plugin': {
 						const rules = [
 								'define-emits-declaration',
@@ -239,7 +232,7 @@ const /** @type {esbuild.BuildOptions} */ config = {
 	await esbuild.build({
 		...config,
 		minify: true,
-		outfile: 'bundle/eslint-plugin-vue.min.js',
+		outfile: 'bundle/eslint-plugin-vue.min.mjs',
 	});
 	if (shimSet.size > 0) {
 		console.error(

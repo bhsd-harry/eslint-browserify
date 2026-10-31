@@ -41,28 +41,27 @@ ruleTester.run('no-export-in-script-setup', rule, {
       </script>
       `,
     },
-
-          ({
-            filename: 'test.vue',
-            code: semver.satisfies(typescriptPackageJson.version, '>=4.5.0-0')
-? `
-            <script setup lang="ts">
-            export { type Foo } from "foo"
-            export type Bar = {}
-            export interface Bar {}
-            </script>
-            `
-: `
-            <script setup lang="ts">
-            export type Bar = {}
-            export interface Bar {}
-            </script>
-            `,
-            languageOptions: {
-              parser: vueEslintParser,
-              parserOptions: {},
-            },
-          }),
+    {
+      filename: 'test.vue',
+      code: semver.satisfies(typescriptPackageJson.version, '>=4.5.0-0')
+        ? `
+          <script setup lang="ts">
+          export { type Foo } from "foo"
+          export type Bar = {}
+          export interface Bar {}
+          </script>
+          `
+        : `
+          <script setup lang="ts">
+          export type Bar = {}
+          export interface Bar {}
+          </script>
+          `,
+      languageOptions: {
+        parser: vueEslintParser,
+        parserOptions: {},
+      },
+    },
   ],
 
   invalid: [
