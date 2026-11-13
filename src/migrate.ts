@@ -57,20 +57,27 @@ const createExtends = (configExtends: Linter.LegacyConfig['extends']): Linter.Co
 	return createRuleConfig(ruleRecord);
 };
 
-const createLinterOptions = (config: Linter.LegacyConfig): Linter.LinterOptions | undefined =>
-	config.noInlineConfig || config.reportUnusedDisableDirectives
-		? {
-			...config.noInlineConfig && {noInlineConfig: true},
-			...config.reportUnusedDisableDirectives && {
-				reportUnusedDisableDirectives: config.reportUnusedDisableDirectives,
-			},
-		} satisfies Linter.LinterOptions
-		: undefined;
+const createLinterOptions = ({
+	noInlineConfig,
+	reportUnusedDisableDirectives,
+}: Linter.LegacyConfig): Linter.LinterOptions | undefined => {
+	const noInlineConfigUndefined = noInlineConfig === undefined,
+		reportUnusedDisableDirectivesUndefined = reportUnusedDisableDirectives === undefined;
+	return noInlineConfigUndefined && reportUnusedDisableDirectivesUndefined
+		? undefined
+		: {
+			...!noInlineConfigUndefined && {noInlineConfig},
+			...!reportUnusedDisableDirectivesUndefined && {reportUnusedDisableDirectives},
+		} satisfies Linter.LinterOptions;
+};
 
 const createGlobals = ({globals, env}: Linter.LegacyConfig): Linter.LanguageOptions => {
 	const properties: Linter.Globals = {},
 		options: Linter.LanguageOptions = {};
 	for (const e in env) {
+		if (!env[e]) {
+			continue;
+		}
 		const environment = environments.get(e);
 		if (!environment) {
 			continue;
