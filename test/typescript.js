@@ -15,7 +15,7 @@ function getTypeScriptFixtureTestOptions() {
       ecmaVersion: 2020,
       sourceType: 'module',
       parserOptions: {
-        parser: { ts: tsParser },
+        parser: {ts: tsParser},
         project: [TSCONFIG_PATH],
         extraFileExtensions: ['.vue'],
       },

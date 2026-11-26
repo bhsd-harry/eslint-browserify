@@ -17,9 +17,9 @@ const assert = require("assert"),
 	testParsers = require("../fixtures/parsers/linter-test-parsers");
 
 globalThis.eslint ??= require('../build/eslint.js').eslint;
-const { Linter } = eslint;
-const { FlatConfigArray } = {};
-const { SourceCode } = eslint;
+const {Linter} = eslint;
+const {FlatConfigArray} = {};
+const {SourceCode} = eslint;
 const jslang = {};
 const Traverser = {};
 const LATEST_ECMA_VERSION = 2026;
@@ -85,7 +85,7 @@ describe("Linter with FlatConfigArray", () => {
 
 	beforeEach(() => {
 		warningService = {};
-		linter = new Linter({ configType: "flat" });
+		linter = new Linter({configType: "flat"});
 	});
 
 	describe("Static Members", () => {
@@ -142,13 +142,13 @@ describe("Linter with FlatConfigArray", () => {
 		it("should throw an error if an unknown flag is present", () => {
 			assert.throws(() => {
 				// eslint-disable-next-line no-new -- needed for test
-				new Linter({ configType: "flat", flags: ["x_unknown"] });
+				new Linter({configType: "flat", flags: ["x_unknown"]});
 			}, /Unknown flag 'x_unknown'/u);
 		});
 
 		it("should return false if the flag is not present", () => {
 			assert.strictEqual(
-				new Linter({ configType: "flat" }).hasFlag("x_feature"),
+				new Linter({configType: "flat"}).hasFlag("x_feature"),
 				false,
 			);
 		});
@@ -266,7 +266,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							ecmaVersion: 6,
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify("foo", config, filename);
@@ -299,7 +299,7 @@ describe("Linter with FlatConfigArray", () => {
 								},
 							},
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify("foo", config, filename);
@@ -327,7 +327,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							ecmaVersion: 5,
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify("foo", config, filename);
@@ -355,7 +355,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							ecmaVersion: "latest",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify("foo", config, filename);
@@ -382,7 +382,7 @@ describe("Linter with FlatConfigArray", () => {
 								},
 							},
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify("import foo from 'bar'", config, filename);
@@ -407,7 +407,7 @@ describe("Linter with FlatConfigArray", () => {
 								},
 							},
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(
@@ -727,7 +727,7 @@ describe("Linter with FlatConfigArray", () => {
 						plugins: {
 							test: {
 								rules: {
-									"test-rule": { create: spy },
+									"test-rule": {create: spy},
 								},
 							},
 						},
@@ -748,7 +748,7 @@ describe("Linter with FlatConfigArray", () => {
 
 					it("should have file path passed to it", () => {
 						const code = "/* this is code */";
-						const parseSpy = { parse: sinon.spy(espree.parse) };
+						const parseSpy = {parse: sinon.spy(espree.parse)};
 						const config = {
 							languageOptions: {
 								parser: parseSpy,
@@ -1094,8 +1094,7 @@ describe("Linter with FlatConfigArray", () => {
 
 					it("should pass default languageOptions to the parser", () => {
 						const spy = sinon.spy((code, options) =>
-							espree.parse(code, options),
-						);
+							espree.parse(code, options));
 
 						linter.verify(
 							";",
@@ -1421,7 +1420,7 @@ describe("Linter with FlatConfigArray", () => {
 							code,
 							{
 								languageOptions: {
-									...(ecmaVersion ? { ecmaVersion } : {}),
+									...(ecmaVersion ? {ecmaVersion} : {}),
 									sourceType: "script",
 								},
 							},
@@ -1453,7 +1452,7 @@ describe("Linter with FlatConfigArray", () => {
 							code,
 							{
 								languageOptions: {
-									...(ecmaVersion ? { ecmaVersion } : {}),
+									...(ecmaVersion ? {ecmaVersion} : {}),
 									sourceType: "script",
 								},
 							},
@@ -1478,7 +1477,7 @@ describe("Linter with FlatConfigArray", () => {
 							code,
 							{
 								languageOptions: {
-									...(ecmaVersion ? { ecmaVersion } : {}),
+									...(ecmaVersion ? {ecmaVersion} : {}),
 									sourceType: "script",
 									parserOptions: {
 										allowReserved: true,
@@ -1581,7 +1580,7 @@ describe("Linter with FlatConfigArray", () => {
 
 			it("should be configurable by only setting the integer value", () => {
 				const rule = "no-var",
-					config = { rules: {} };
+					config = {rules: {}};
 
 				config.rules[rule] = 1;
 
@@ -1596,7 +1595,7 @@ describe("Linter with FlatConfigArray", () => {
 
 			it("should be configurable by only setting the string value", () => {
 				const rule = "no-var",
-					config = { rules: {} };
+					config = {rules: {}};
 
 				config.rules[rule] = "warn";
 
@@ -1612,7 +1611,7 @@ describe("Linter with FlatConfigArray", () => {
 
 			it("should be configurable by passing in values as an array", () => {
 				const rule = "no-var",
-					config = { rules: {} };
+					config = {rules: {}};
 
 				config.rules[rule] = [1];
 
@@ -1627,7 +1626,7 @@ describe("Linter with FlatConfigArray", () => {
 
 			it("should be configurable by passing in string value as an array", () => {
 				const rule = "no-var",
-					config = { rules: {} };
+					config = {rules: {}};
 
 				config.rules[rule] = ["warn"];
 
@@ -1643,7 +1642,7 @@ describe("Linter with FlatConfigArray", () => {
 
 			it.skip("should not be configurable by setting other value", () => {
 				const rule = "no-var",
-					config = { rules: {} };
+					config = {rules: {}};
 
 				config.rules[rule] = "1";
 
@@ -1716,7 +1715,7 @@ describe("Linter with FlatConfigArray", () => {
 				create(context) {
 					return {
 						Program(node) {
-							context.report({ node, message: "Bad program." });
+							context.report({node, message: "Bad program."});
 						},
 					};
 				},
@@ -1837,7 +1836,7 @@ describe("Linter with FlatConfigArray", () => {
 				create(context) {
 					return {
 						Program(node) {
-							context.report({ node, message: "Bad program." });
+							context.report({node, message: "Bad program."});
 						},
 					};
 				},
@@ -1962,8 +1961,8 @@ describe("Linter with FlatConfigArray", () => {
 
 		it.skip("should ignore external files with Posix paths", () => {
 			const configs = createFlatConfigArray(
-				{ files: ["**/*.js"] },
-				{ basePath: "/foo" },
+				{files: ["**/*.js"]},
+				{basePath: "/foo"},
 			);
 
 			configs.normalizeSync();
@@ -1980,8 +1979,8 @@ describe("Linter with FlatConfigArray", () => {
 
 		it.skip("should ignore external files with Windows paths", () => {
 			const configs = createFlatConfigArray(
-				{ files: ["**/*.js"] },
-				{ basePath: "C:\\foo" },
+				{files: ["**/*.js"]},
+				{basePath: "C:\\foo"},
 			);
 
 			configs.normalizeSync();
@@ -2004,7 +2003,7 @@ describe("Linter with FlatConfigArray", () => {
 					plugins: {
 						test: {
 							rules: {
-								checker: { create: spy },
+								checker: {create: spy},
 							},
 						},
 					},
@@ -2038,7 +2037,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				throws(() => {
@@ -2059,15 +2058,15 @@ describe("Linter with FlatConfigArray", () => {
 				const plugin = {
 					rules: {
 						"rule-a": {
-							create: () => ({ Program: sharedListener }),
+							create: () => ({Program: sharedListener}),
 						},
 						"rule-b": {
-							create: () => ({ Program: sharedListener }),
+							create: () => ({Program: sharedListener}),
 						},
 					},
 				};
 				const config = {
-					plugins: { test: plugin },
+					plugins: {test: plugin},
 					rules: {
 						"test/rule-a": "error",
 						"test/rule-b": "error",
@@ -2095,7 +2094,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				throws(() => {
@@ -2109,12 +2108,12 @@ describe("Linter with FlatConfigArray", () => {
 						test: {
 							rules: {
 								checker: {
-									create: () => ({ Program: null }),
+									create: () => ({Program: null}),
 								},
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				assert.throws(() => {
@@ -2142,7 +2141,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				throws(() => {
@@ -2164,7 +2163,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				linter.verify("foo", config);
@@ -2221,11 +2220,11 @@ describe("Linter with FlatConfigArray", () => {
 					plugins: {
 						test: {
 							rules: {
-								checker: { create: spy },
+								checker: {create: spy},
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				linter.verify("foo + bar", config);
@@ -2261,7 +2260,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/checker": "error" },
+					rules: {"test/checker": "error"},
 				};
 
 				const messages = linter.verify(code, config, filename);
@@ -2286,7 +2285,7 @@ describe("Linter with FlatConfigArray", () => {
 				function functionStyleRule(context) {
 					return {
 						Program(node) {
-							context.report({ node, message: "bad" });
+							context.report({node, message: "bad"});
 						},
 					};
 				}
@@ -2299,7 +2298,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/function-style-rule": "error" },
+					rules: {"test/function-style-rule": "error"},
 				};
 
 				throws(
@@ -2314,7 +2313,7 @@ describe("Linter with FlatConfigArray", () => {
 					create_(context) {
 						return {
 							Program(node) {
-								context.report({ node, message: "bad" });
+								context.report({node, message: "bad"});
 							},
 						};
 					},
@@ -2328,7 +2327,7 @@ describe("Linter with FlatConfigArray", () => {
 							},
 						},
 					},
-					rules: { "test/object-rule-without-create": "error" },
+					rules: {"test/object-rule-without-create": "error"},
 				};
 
 				throws(
@@ -2357,7 +2356,7 @@ describe("Linter with FlatConfigArray", () => {
 						},
 					},
 					{
-						rules: { "test/rule-with-invalid-schema": "error" },
+						rules: {"test/rule-with-invalid-schema": "error"},
 					},
 				];
 
@@ -2405,14 +2404,14 @@ describe("Linter with FlatConfigArray", () => {
 								"invalid-report": {
 									create: context => ({
 										Program(node) {
-											context.report({ node });
+											context.report({node});
 										},
 									}),
 								},
 							},
 						},
 					},
-					rules: { "test/invalid-report": "error" },
+					rules: {"test/invalid-report": "error"},
 				};
 
 				throws(
@@ -2524,7 +2523,7 @@ describe("Linter with FlatConfigArray", () => {
 
 			describe("context.cwd", () => {
 				const code = "a;\nb;";
-				const baseConfig = { rules: { "test/checker": "error" } };
+				const baseConfig = {rules: {"test/checker": "error"}};
 
 				it("should get cwd correctly in the context", () => {
 					const cwd = "/cwd";
@@ -2545,7 +2544,7 @@ describe("Linter with FlatConfigArray", () => {
 													cwd,
 												);
 											});
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -2559,7 +2558,7 @@ describe("Linter with FlatConfigArray", () => {
 				});
 
 				it("should assign process.cwd() to it if cwd is undefined", () => {
-					const linterWithOption = new Linter({ configType: "flat" });
+					const linterWithOption = new Linter({configType: "flat"});
 					let spy;
 					const config = {
 						plugins: {
@@ -2573,7 +2572,7 @@ describe("Linter with FlatConfigArray", () => {
 													process.cwd(),
 												);
 											});
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -2600,7 +2599,7 @@ describe("Linter with FlatConfigArray", () => {
 													process.cwd(),
 												);
 											});
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -2690,7 +2689,7 @@ describe("Linter with FlatConfigArray", () => {
 			const code = "#!bin/program\n\nvar foo;";
 
 			it("should preserve line numbers", () => {
-				const config = { rules: { "no-var": 1 } };
+				const config = {rules: {"no-var": 1}};
 				const messages = linter.verify(code, config);
 				const suppressedMessages = linter.getSuppressedMessages();
 
@@ -2714,7 +2713,7 @@ describe("Linter with FlatConfigArray", () => {
 					plugins: {
 						test: {
 							rules: {
-								checker: { create: spy },
+								checker: {create: spy},
 							},
 						},
 					},
@@ -2740,7 +2739,7 @@ describe("Linter with FlatConfigArray", () => {
 						plugins: {
 							test: {
 								rules: {
-									checker: { create: filenameChecker },
+									checker: {create: filenameChecker},
 								},
 							},
 						},
@@ -2749,7 +2748,7 @@ describe("Linter with FlatConfigArray", () => {
 						},
 					};
 
-					linter.verify("foo;", config, { filename: "foo.js" });
+					linter.verify("foo;", config, {filename: "foo.js"});
 					assert(filenameChecker.calledOnce);
 				});
 
@@ -2763,7 +2762,7 @@ describe("Linter with FlatConfigArray", () => {
 						plugins: {
 							test: {
 								rules: {
-									checker: { create: filenameChecker },
+									checker: {create: filenameChecker},
 								},
 							},
 						},
@@ -2786,7 +2785,7 @@ describe("Linter with FlatConfigArray", () => {
 						plugins: {
 							test: {
 								rules: {
-									checker: { create: filenameChecker },
+									checker: {create: filenameChecker},
 								},
 							},
 						},
@@ -2809,7 +2808,7 @@ describe("Linter with FlatConfigArray", () => {
 						plugins: {
 							test: {
 								rules: {
-									checker: { create: filenameChecker },
+									checker: {create: filenameChecker},
 								},
 							},
 						},
@@ -2845,7 +2844,7 @@ describe("Linter with FlatConfigArray", () => {
 						},
 					};
 
-					linter.verify("foo;", config, { filename: "foo.js" });
+					linter.verify("foo;", config, {filename: "foo.js"});
 					assert(physicalFilenameChecker.calledOnce);
 				});
 
@@ -2904,11 +2903,11 @@ describe("Linter with FlatConfigArray", () => {
 				it("should not run rules that are filtered out", () => {
 					const code = ['alert("test");'].join("\n");
 					const config = {
-						rules: { "no-alert": 1 },
+						rules: {"no-alert": 1},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ ruleId }) => ruleId !== "no-alert",
+						ruleFilter: ({ruleId}) => ruleId !== "no-alert",
 					});
 
 					assert.strictEqual(messages.length, 0);
@@ -2917,11 +2916,11 @@ describe("Linter with FlatConfigArray", () => {
 				it("should run rules that are not filtered out", () => {
 					const code = ['alert("test");'].join("\n");
 					const config = {
-						rules: { "no-alert": 1 },
+						rules: {"no-alert": 1},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ ruleId }) => ruleId === "no-alert",
+						ruleFilter: ({ruleId}) => ruleId === "no-alert",
 					});
 
 					assert.strictEqual(messages.length, 1);
@@ -2932,11 +2931,11 @@ describe("Linter with FlatConfigArray", () => {
 						"\n",
 					);
 					const config = {
-						rules: { "no-alert": 1, "no-undef": 1 },
+						rules: {"no-alert": 1, "no-undef": 1},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ ruleId }) => ruleId === "no-alert",
+						ruleFilter: ({ruleId}) => ruleId === "no-alert",
 					});
 
 					assert.strictEqual(messages.length, 1);
@@ -2945,11 +2944,11 @@ describe("Linter with FlatConfigArray", () => {
 				it("should filter rules by severity", () => {
 					const code = ['alert("t\\est")'].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-useless-escape": 2 },
+						rules: {"no-alert": 1, "no-useless-escape": 2},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ severity }) => severity === 2,
+						ruleFilter: ({severity}) => severity === 2,
 					});
 
 					assert.strictEqual(messages.length, 1);
@@ -2961,11 +2960,11 @@ describe("Linter with FlatConfigArray", () => {
 						'alert("t\\est")',
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-useless-escape": 2 },
+						rules: {"no-alert": 1, "no-useless-escape": 2},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ severity }) => severity === 2,
+						ruleFilter: ({severity}) => severity === 2,
 						reportUnusedDisableDirectives: "error",
 					});
 
@@ -2978,11 +2977,11 @@ describe("Linter with FlatConfigArray", () => {
 						'notAnAlert("t\\est")',
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-useless-escape": 2 },
+						rules: {"no-alert": 1, "no-useless-escape": 2},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ severity }) => severity === 2,
+						ruleFilter: ({severity}) => severity === 2,
 						reportUnusedDisableDirectives: "error",
 					});
 
@@ -2995,11 +2994,11 @@ describe("Linter with FlatConfigArray", () => {
 						'alert("t\\est")',
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-useless-escape": 2 },
+						rules: {"no-alert": 1, "no-useless-escape": 2},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ severity }) => severity === 2,
+						ruleFilter: ({severity}) => severity === 2,
 						reportUnusedDisableDirectives: "error",
 					});
 
@@ -3012,11 +3011,11 @@ describe("Linter with FlatConfigArray", () => {
 						'alert("test")',
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-useless-escape": 2 },
+						rules: {"no-alert": 1, "no-useless-escape": 2},
 					};
 
 					const messages = linter.verify(code, config, {
-						ruleFilter: ({ severity }) => severity === 2,
+						ruleFilter: ({severity}) => severity === 2,
 						reportUnusedDisableDirectives: "error",
 					});
 
@@ -3072,13 +3071,13 @@ describe("Linter with FlatConfigArray", () => {
 													);
 												});
 
-												return { Program: spy };
+												return {Program: spy};
 											},
 										},
 									},
 								},
 							},
-							rules: { "test/checker": "error" },
+							rules: {"test/checker": "error"},
 						};
 
 						if (languageOptions !== void 0) {
@@ -3215,13 +3214,13 @@ describe("Linter with FlatConfigArray", () => {
 													);
 												});
 
-												return { Program: spy };
+												return {Program: spy};
 											},
 										},
 									},
 								},
 							},
-							rules: { "test/checker": "error" },
+							rules: {"test/checker": "error"},
 							languageOptions: {
 								globals: {
 									Array: "off",
@@ -3239,27 +3238,27 @@ describe("Linter with FlatConfigArray", () => {
 						assertGlobalVariable(
 							"/*global __defineSetter__ */",
 							{},
-							{ name: "__defineSetter__", writeable: false },
+							{name: "__defineSetter__", writeable: false},
 						);
 						assertGlobalVariable(
 							"/*global __defineSetter__ */",
 							void 0,
-							{ name: "__defineSetter__", writeable: false },
+							{name: "__defineSetter__", writeable: false},
 						);
 						assertGlobalVariable(
 							"/*global __defineSetter__ */",
-							{ globals: { __defineSetter__: "off" } },
-							{ name: "__defineSetter__", writeable: false },
+							{globals: {__defineSetter__: "off"}},
+							{name: "__defineSetter__", writeable: false},
 						);
 						assertGlobalVariable(
 							"/*global __defineSetter__ */",
-							{ globals: { __defineSetter__: "writeable" } },
-							{ name: "__defineSetter__", writeable: false },
+							{globals: {__defineSetter__: "writeable"}},
+							{name: "__defineSetter__", writeable: false},
 						);
 						assertGlobalVariable(
 							"/*global __defineSetter__:writeable */",
 							{},
-							{ name: "__defineSetter__", writeable: true },
+							{name: "__defineSetter__", writeable: true},
 						);
 					});
 
@@ -3267,12 +3266,12 @@ describe("Linter with FlatConfigArray", () => {
 						assertGlobalVariable(
 							"/*global __proto__ */",
 							{},
-							{ name: "__proto__", writeable: false },
+							{name: "__proto__", writeable: false},
 						);
 						assertGlobalVariable(
 							"/*global __proto__:writeable */",
 							{},
-							{ name: "__proto__", writeable: true },
+							{name: "__proto__", writeable: true},
 						);
 					});
 				});
@@ -3281,7 +3280,7 @@ describe("Linter with FlatConfigArray", () => {
 					it("should not leak inline globals into later files", () => {
 						const configs = createFlatConfigArray({
 							files: ["**/*.js"],
-							rules: { "no-undef": "error" },
+							rules: {"no-undef": "error"},
 						});
 
 						configs.normalizeSync();
@@ -3301,8 +3300,8 @@ describe("Linter with FlatConfigArray", () => {
 					it("should not let an inline global change a configured global in later files", () => {
 						const configs = createFlatConfigArray({
 							files: ["**/*.js"],
-							languageOptions: { globals: { foo: "writable" } },
-							rules: { "no-global-assign": "error" },
+							languageOptions: {globals: {foo: "writable"}},
+							rules: {"no-global-assign": "error"},
 						});
 
 						configs.normalizeSync();
@@ -3335,9 +3334,9 @@ describe("Linter with FlatConfigArray", () => {
 						const configs = createFlatConfigArray({
 							files: ["**/*.js"],
 							languageOptions: {
-								globals: { foo: "readonly", bar: "off" },
+								globals: {foo: "readonly", bar: "off"},
 							},
-							rules: { "no-undef": "error" },
+							rules: {"no-undef": "error"},
 						});
 
 						configs.normalizeSync();
@@ -3361,11 +3360,11 @@ describe("Linter with FlatConfigArray", () => {
 						const configs = createFlatConfigArray([
 							{
 								files: ["**/*.cjs"],
-								languageOptions: { sourceType: "commonjs" },
+								languageOptions: {sourceType: "commonjs"},
 							},
 							{
 								files: ["**/*.js", "**/*.cjs"],
-								rules: { "no-undef": "error" },
+								rules: {"no-undef": "error"},
 							},
 						]);
 
@@ -3443,13 +3442,13 @@ describe("Linter with FlatConfigArray", () => {
 													);
 												});
 
-												return { Program: spy };
+												return {Program: spy};
 											},
 										},
 									},
 								},
 							},
-							rules: { "test/checker": "error" },
+							rules: {"test/checker": "error"},
 						};
 
 						linter.verify(code, config);
@@ -3481,13 +3480,13 @@ describe("Linter with FlatConfigArray", () => {
 													);
 												});
 
-												return { Program: spy };
+												return {Program: spy};
 											},
 										},
 									},
 								},
 							},
-							rules: { "test/checker": "error" },
+							rules: {"test/checker": "error"},
 						};
 
 						linter.verify(code, config);
@@ -3534,13 +3533,13 @@ describe("Linter with FlatConfigArray", () => {
 													);
 												});
 
-												return { Program: spy };
+												return {Program: spy};
 											},
 										},
 									},
 								},
 							},
-							rules: { "test/checker": "error" },
+							rules: {"test/checker": "error"},
 						};
 
 						linter.verify(code, config);
@@ -3624,7 +3623,7 @@ describe("Linter with FlatConfigArray", () => {
 								},
 							},
 						},
-						rules: { "test/test": "error" },
+						rules: {"test/test": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3634,7 +3633,7 @@ describe("Linter with FlatConfigArray", () => {
 				it("should report a linting error when a global is set to an invalid value", () => {
 					const results = linter.verify(
 						"/* global foo: AAAAA, bar: readonly */\nfoo;\nbar;",
-						{ rules: { "no-undef": "error" } },
+						{rules: {"no-undef": "error"}},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -3669,7 +3668,7 @@ describe("Linter with FlatConfigArray", () => {
 			describe("/*exported*/ Comments", () => {
 				it("we should behave nicely when no matching variable is found", () => {
 					const code = "/* exported horse */";
-					const config = { rules: {} };
+					const config = {rules: {}};
 
 					linter.verify(code, config, filename);
 				});
@@ -3696,7 +3695,7 @@ describe("Linter with FlatConfigArray", () => {
 												assert.ok(horse.eslintUsed);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3705,7 +3704,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3734,7 +3733,7 @@ describe("Linter with FlatConfigArray", () => {
 												assert.ok(!horse.eslintUsed);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3743,7 +3742,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3777,7 +3776,7 @@ describe("Linter with FlatConfigArray", () => {
 												);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3786,7 +3785,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3820,7 +3819,7 @@ describe("Linter with FlatConfigArray", () => {
 												);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3829,7 +3828,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3862,7 +3861,7 @@ describe("Linter with FlatConfigArray", () => {
 												);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3871,7 +3870,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3900,7 +3899,7 @@ describe("Linter with FlatConfigArray", () => {
 												assert.strictEqual(horse, null);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3909,7 +3908,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3942,7 +3941,7 @@ describe("Linter with FlatConfigArray", () => {
 												);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3951,7 +3950,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -3980,7 +3979,7 @@ describe("Linter with FlatConfigArray", () => {
 												assert.strictEqual(horse, null); // there is no global scope at all
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -3990,7 +3989,7 @@ describe("Linter with FlatConfigArray", () => {
 							ecmaVersion: 6,
 							sourceType: "module",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -4019,7 +4018,7 @@ describe("Linter with FlatConfigArray", () => {
 												assert.strictEqual(horse, null); // there is no global scope at all
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -4028,7 +4027,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "commonjs",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -4060,7 +4059,7 @@ describe("Linter with FlatConfigArray", () => {
 												);
 											});
 
-											return { Program: spy };
+											return {Program: spy};
 										},
 									},
 								},
@@ -4069,7 +4068,7 @@ describe("Linter with FlatConfigArray", () => {
 						languageOptions: {
 							sourceType: "script",
 						},
-						rules: { "test/checker": "error" },
+						rules: {"test/checker": "error"},
 					};
 
 					linter.verify(code, config);
@@ -4081,7 +4080,7 @@ describe("Linter with FlatConfigArray", () => {
 				describe("when evaluating code with comments to enable rules", () => {
 					it("should report a violation", () => {
 						const code = "/*eslint no-alert:1*/ alert('test');";
-						const config = { rules: {} };
+						const config = {rules: {}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -4110,7 +4109,7 @@ describe("Linter with FlatConfigArray", () => {
 							languageOptions: {
 								sourceType: "script",
 							},
-							rules: { strict: 2 },
+							rules: {strict: 2},
 						};
 						const codeA =
 							"/*eslint strict: 0*/ function bar() { return 2; }";
@@ -4136,7 +4135,7 @@ describe("Linter with FlatConfigArray", () => {
 							rules: {
 								"no-useless-escape": [
 									2,
-									{ allowRegexCharacters: ["-"] },
+									{allowRegexCharacters: ["-"]},
 								],
 							},
 						};
@@ -4161,7 +4160,7 @@ describe("Linter with FlatConfigArray", () => {
 							rules: {
 								"no-useless-escape": [
 									2,
-									{ allowRegexCharacters: ["-"] },
+									{allowRegexCharacters: ["-"]},
 								],
 							},
 						};
@@ -4186,7 +4185,7 @@ describe("Linter with FlatConfigArray", () => {
 							languageOptions: {
 								sourceType: "script",
 							},
-							rules: { "no-unused-vars": [2, { vars: "all" }] },
+							rules: {"no-unused-vars": [2, {vars: "all"}]},
 						};
 						const codeA =
 							'/*eslint no-unused-vars: [0, {"vars": "local"}]*/ var a = 44;';
@@ -4770,7 +4769,7 @@ describe("Linter with FlatConfigArray", () => {
 
 				describe("when evaluating code with comments to disable rules", () => {
 					it("should not report a violation", () => {
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 						const messages = linter.verify(
 							"/*eslint no-alert:0*/ alert('test');",
 							config,
@@ -4845,7 +4844,7 @@ describe("Linter with FlatConfigArray", () => {
 					it("should not report an error, when disabling a non-existent rule in config", () => {
 						const messages = linter.verify(
 							"",
-							{ rules: { foo: 0 } },
+							{rules: {foo: 0}},
 							filename,
 						);
 						const suppressedMessages =
@@ -4857,11 +4856,11 @@ describe("Linter with FlatConfigArray", () => {
 
 					it.skip("should throw an error when a non-existent rule in config", () => {
 						assert.throws(() => {
-							linter.verify("", { rules: { foo: 1 } }, filename);
+							linter.verify("", {rules: {foo: 1}}, filename);
 						}, /Key "rules": Key "foo":/u);
 
 						assert.throws(() => {
-							linter.verify("", { rules: { foo: 2 } }, filename);
+							linter.verify("", {rules: {foo: 2}}, filename);
 						}, /Key "rules": Key "foo":/u);
 					});
 				});
@@ -4871,7 +4870,7 @@ describe("Linter with FlatConfigArray", () => {
 						"/*eslint no-alert:1 no-console:1*/ alert('test'); console.log('test');";
 
 					it("should report a violation", () => {
-						const config = { rules: {} };
+						const config = {rules: {}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -4895,7 +4894,7 @@ describe("Linter with FlatConfigArray", () => {
 
 					it("should report a violation", () => {
 						const config = {
-							rules: { "no-console": 1, "no-alert": 0 },
+							rules: {"no-console": 1, "no-alert": 0},
 						};
 
 						const messages = linter.verify(code, config, filename);
@@ -4943,7 +4942,7 @@ describe("Linter with FlatConfigArray", () => {
 					});
 
 					it("should not report a violation when inline comment enables plugin rule and there's no violation", () => {
-						const config = { ...baseConfig, rules: {} };
+						const config = {...baseConfig, rules: {}};
 						const code =
 							'/*eslint test-plugin/test-rule: 2*/ var a = "no violation";';
 
@@ -4960,7 +4959,7 @@ describe("Linter with FlatConfigArray", () => {
 							'/*eslint test-plugin/test-rule:0*/ var a = "trigger violation"';
 						const config = {
 							...baseConfig,
-							rules: { "test-plugin/test-rule": 1 },
+							rules: {"test-plugin/test-rule": 1},
 						};
 
 						const messages = linter.verify(code, config, filename);
@@ -4997,7 +4996,7 @@ describe("Linter with FlatConfigArray", () => {
 							rules: {
 								"test/checker": "error",
 							},
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						};
 
 						const problems = linter.verify(code, config);
@@ -5051,14 +5050,14 @@ describe("Linter with FlatConfigArray", () => {
 						);
 						assert.deepStrictEqual(
 							suppressedMessages[0].suppressions,
-							[{ kind: "directive", justification: "" }],
+							[{kind: "directive", justification: ""}],
 						);
 					});
 
 					it("rules should not change initial config", () => {
 						const config = {
 							...baseConfig,
-							rules: { "test-plugin/test-rule": 2 },
+							rules: {"test-plugin/test-rule": 2},
 						};
 						const codeA =
 							'/*eslint test-plugin/test-rule: 0*/ var a = "trigger violation";';
@@ -5200,7 +5199,7 @@ describe("Linter with FlatConfigArray", () => {
 
 						const messages = linter.verify(code, {
 							...baseConfig,
-							rules: { "test-plugin/no-foo": ["error", "bar"] },
+							rules: {"test-plugin/no-foo": ["error", "bar"]},
 						});
 						const suppressedMessages =
 							linter.getSuppressedMessages();
@@ -5280,7 +5279,7 @@ describe("Linter with FlatConfigArray", () => {
 							"/*eslint-enable */",
 							"alert('test');",
 						].join("\n");
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5308,7 +5307,7 @@ describe("Linter with FlatConfigArray", () => {
 							"alert('test');",
 							"alert('test');",
 						].join("\n");
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5325,7 +5324,7 @@ describe("Linter with FlatConfigArray", () => {
 							"                                         alert('test');\n",
 							"/*eslint-enable */alert('test2');",
 						].join("");
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5352,8 +5351,8 @@ describe("Linter with FlatConfigArray", () => {
 						].join("\n");
 
 						const config = {
-							rules: { "no-alert": 1 },
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							rules: {"no-alert": 1},
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						};
 
 						const messages = linter.verify(code, config, filename);
@@ -5371,7 +5370,7 @@ describe("Linter with FlatConfigArray", () => {
 							"/*eslint-enable */;any();",
 						].join("\n");
 
-						const config = { rules: { "no-unused-vars": 1 } };
+						const config = {rules: {"no-unused-vars": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5392,7 +5391,7 @@ describe("Linter with FlatConfigArray", () => {
 							"/*eslint-enable */;any();",
 						].join("\n");
 
-						const config = { rules: { "no-unused-vars": 1 } };
+						const config = {rules: {"no-unused-vars": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5414,7 +5413,7 @@ describe("Linter with FlatConfigArray", () => {
 
 					it("should report a violation", () => {
 						const config = {
-							rules: { "no-console": 1, "no-alert": 0 },
+							rules: {"no-console": 1, "no-alert": 0},
 						};
 
 						const messages = linter.verify(code, config, filename);
@@ -5441,7 +5440,7 @@ describe("Linter with FlatConfigArray", () => {
 							rules: {
 								"no-useless-escape": [
 									2,
-									{ allowRegexCharacters: ["e"] },
+									{allowRegexCharacters: ["e"]},
 								],
 							},
 						};
@@ -5473,7 +5472,7 @@ describe("Linter with FlatConfigArray", () => {
 							rules: {
 								"no-useless-escape": [
 									2,
-									{ allowRegexCharacters: ["e"] },
+									{allowRegexCharacters: ["e"]},
 								],
 							},
 						};
@@ -5500,7 +5499,7 @@ describe("Linter with FlatConfigArray", () => {
 					it("should report a violation", () => {
 						const code = "/*eslint no-alert:'1'*/ alert('test');";
 
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5539,7 +5538,7 @@ describe("Linter with FlatConfigArray", () => {
 					it("should report a violation", () => {
 						const code = "/*eslint no-alert:abc*/ alert('test');";
 
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5579,7 +5578,7 @@ describe("Linter with FlatConfigArray", () => {
 						const code =
 							"\n\n\n    /*eslint no-alert:0 2*/ alert('test');";
 
-						const config = { rules: { "no-alert": 1 } };
+						const config = {rules: {"no-alert": 1}};
 
 						const messages = linter.verify(code, config, filename);
 						const suppressedMessages =
@@ -5650,7 +5649,7 @@ let c; // var a = "test2";
 `;
 
 					it("should validate correctly", () => {
-						const config = { rules: {} };
+						const config = {rules: {}};
 						const messages = linter.verify(code, config, filename);
 						const [message1, message2] = messages;
 						const suppressedMessages =
@@ -5691,7 +5690,7 @@ let c; // var a = "test2";
 						"console.log('test');", // here
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
+						rules: {"no-alert": 1, "no-console": 1},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5714,8 +5713,8 @@ let c; // var a = "test2";
 						"/* eslint-enable no-useless-escape */",
 					].join("\n");
 					const config = {
-						rules: { "no-useless-escape": 2 },
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						rules: {"no-useless-escape": 2},
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5736,7 +5735,7 @@ let c; // var a = "test2";
 						"console.log('test');", // here
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
+						rules: {"no-alert": 1, "no-console": 1},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5770,8 +5769,8 @@ let c; // var a = "test2";
 						"alert('test');",
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						rules: {"no-alert": 1, "no-console": 1},
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5804,7 +5803,7 @@ let c; // var a = "test2";
 						"console.log('test');",
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
+						rules: {"no-alert": 1, "no-console": 1},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5852,8 +5851,8 @@ let c; // var a = "test2";
 						"/*eslint-enable*/",
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						rules: {"no-alert": 1, "no-console": 1},
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5900,8 +5899,8 @@ let c; // var a = "test2";
 						"/*eslint-enable no-console */",
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						rules: {"no-alert": 1, "no-console": 1},
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5951,8 +5950,8 @@ let c; // var a = "test2";
 						"/*eslint-enable no-console */",
 					].join("\n");
 					const config = {
-						rules: { "no-alert": "warn", "no-console": "warn" },
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						rules: {"no-alert": "warn", "no-console": "warn"},
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -5992,8 +5991,8 @@ let c; // var a = "test2";
 						"/* eslint-enable no-unused-vars */", // here
 					].join("\n");
 					const config = {
-						rules: { "no-unused-vars": 2 },
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						rules: {"no-unused-vars": 2},
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -6025,7 +6024,7 @@ let c; // var a = "test2";
 						"console.log('test');",
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
+						rules: {"no-alert": 1, "no-console": 1},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -6058,7 +6057,7 @@ let c; // var a = "test2";
 						"console.log('test');", // here
 					].join("\n");
 					const config = {
-						rules: { "no-alert": 1, "no-console": 1 },
+						rules: {"no-alert": 1, "no-console": 1},
 					};
 
 					const messages = linter.verify(code, config, filename);
@@ -6324,7 +6323,7 @@ let c; // var a = "test2";
 						"var foo4; // eslint-disable-line no-unused-vars",
 						"var foo5; // eslint-disable-line no-unused-vars",
 					].join("\n");
-					const config = { rules: { "no-unused-vars": 2 } };
+					const config = {rules: {"no-unused-vars": 2}};
 
 					const messages = linter.verify(code, config, filename);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -6448,7 +6447,7 @@ let c; // var a = "test2";
 						rules: {
 							"no-alert": 1,
 						},
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 					const messages = linter.verify(code, config, filename);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -6519,7 +6518,7 @@ let c; // var a = "test2";
 							"no-alert": 1,
 							"no-console": 1,
 						},
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 					const messages = linter.verify(code, config, filename);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -6543,7 +6542,7 @@ let c; // var a = "test2";
 							"no-alert": 1,
 							"no-console": 1,
 						},
-						linterOptions: { reportUnusedDisableDirectives: 0 },
+						linterOptions: {reportUnusedDisableDirectives: 0},
 					};
 					const messages = linter.verify(code, config, filename);
 
@@ -6869,8 +6868,8 @@ let c; // var a = "test2";
 						plugins: {
 							test: {
 								rules: {
-									aaa: { create: aaa },
-									bbb: { create: bbb },
+									aaa: {create: aaa},
+									bbb: {create: bbb},
 								},
 							},
 						},
@@ -6906,7 +6905,7 @@ let c; // var a = "test2";
 							languageOptions: {
 								sourceType: "script",
 							},
-							rules: { "no-redeclare": "error" },
+							rules: {"no-redeclare": "error"},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -6940,7 +6939,7 @@ let c; // var a = "test2";
 							languageOptions: {
 								sourceType: "script",
 							},
-							rules: { "no-unused-vars": "error" },
+							rules: {"no-unused-vars": "error"},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -7040,7 +7039,7 @@ let c; // var a = "test2";
 								"no-redeclare": "error",
 								"no-unused-vars": "error",
 							},
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -7071,7 +7070,7 @@ let c; // var a = "test2";
 							ruleId: "no-unused-vars",
 							severity: 2,
 							suppressions: [
-								{ kind: "directive", justification: "" },
+								{kind: "directive", justification: ""},
 							],
 						},
 					]);
@@ -7088,7 +7087,7 @@ let c; // var a = "test2";
 								"no-redeclare": "error",
 								"no-unused-vars": "error",
 							},
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -7139,7 +7138,7 @@ let c; // var a = "test2";
 								"no-redeclare": "error",
 								"no-unused-vars": "error",
 							},
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -7192,7 +7191,7 @@ let c; // var a = "test2";
 								"no-redeclare": "error",
 								"no-unused-vars": "error",
 							},
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -7245,7 +7244,7 @@ let c; // var a = "test2";
 								"no-redeclare": "error",
 								"no-unused-vars": "error",
 							},
-							linterOptions: { reportUnusedDisableDirectives: 0 },
+							linterOptions: {reportUnusedDisableDirectives: 0},
 						},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
@@ -7291,7 +7290,7 @@ let c; // var a = "test2";
 						plugins: {
 							test: {
 								rules: {
-									"a--rule": { create: rule },
+									"a--rule": {create: rule},
 								},
 							},
 						},
@@ -7322,8 +7321,8 @@ let c; // var a = "test2";
 						plugins: {
 							test: {
 								rules: {
-									aaa: { create: aaa },
-									bbb: { create: bbb },
+									aaa: {create: aaa},
+									bbb: {create: bbb},
 								},
 							},
 						},
@@ -7355,8 +7354,8 @@ let c; // var a = "test2";
 						plugins: {
 							test: {
 								rules: {
-									aaa: { create: aaa },
-									bbb: { create: bbb },
+									aaa: {create: aaa},
+									bbb: {create: bbb},
 								},
 							},
 						},
@@ -7600,7 +7599,7 @@ let c; // var a = "test2";
 									noInlineConfig: true,
 								},
 							},
-							{ allowInlineConfig: false },
+							{allowInlineConfig: false},
 						);
 						const suppressedMessages =
 							linter.getSuppressedMessages();
@@ -7809,7 +7808,7 @@ let c; // var a = "test2";
 					const messages = linter.verify(
 						"/* eslint-disable */",
 						{},
-						{ reportUnusedDisableDirectives: true },
+						{reportUnusedDisableDirectives: true},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -7835,7 +7834,7 @@ let c; // var a = "test2";
 					const messages = linter.verify(
 						"/* eslint-disable */",
 						{},
-						{ reportUnusedDisableDirectives: "error" },
+						{reportUnusedDisableDirectives: "error"},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -7861,7 +7860,7 @@ let c; // var a = "test2";
 					const messages = linter.verify(
 						"/* eslint-disable */",
 						{},
-						{ reportUnusedDisableDirectives: "warn" },
+						{reportUnusedDisableDirectives: "warn"},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -8151,7 +8150,7 @@ let c; // var a = "test2";
 					const messages = linter.verify(
 						"/* eslint-enable */",
 						{},
-						{ reportUnusedDisableDirectives: true },
+						{reportUnusedDisableDirectives: true},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -8177,7 +8176,7 @@ let c; // var a = "test2";
 					const messages = linter.verify(
 						"/* eslint-enable no-alert */",
 						{},
-						{ reportUnusedDisableDirectives: true },
+						{reportUnusedDisableDirectives: true},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -8462,7 +8461,7 @@ let c; // var a = "test2";
 					const messages = linter.verify(
 						"/* eslint-disable */",
 						{},
-						{ reportUnusedDisableDirectives: "warn" },
+						{reportUnusedDisableDirectives: "warn"},
 					);
 					const suppressedMessages = linter.getSuppressedMessages();
 
@@ -8561,7 +8560,7 @@ let c; // var a = "test2";
 
 					const ruleCount = 3;
 					const usedRules = Array.from(
-						{ length: ruleCount },
+						{length: ruleCount},
 						(_, index) => `used${index ? `-${index}` : ""}`, // "used", "used-1", "used-2"
 					);
 					const unusedRules = usedRules.map(name => `un${name}`); // "unused", "unused-1", "unused-2"
@@ -9355,7 +9354,7 @@ let c; // var a = "test2";
 						},
 					];
 
-					for (const { code, output } of tests) {
+					for (const {code, output} of tests) {
 						// eslint-disable-next-line no-loop-func -- `linter` is getting updated in beforeEach()
 						it(code, () => {
 							assert.strictEqual(
@@ -9464,7 +9463,7 @@ let c; // var a = "test2";
 											);
 										});
 
-										return { Program: spy };
+										return {Program: spy};
 									},
 								},
 							},
@@ -9511,7 +9510,7 @@ let c; // var a = "test2";
 											);
 										});
 
-										return { Program: spy };
+										return {Program: spy};
 									},
 								},
 							},
@@ -9537,7 +9536,7 @@ let c; // var a = "test2";
 						test: {
 							rules: {
 								"rule-with-suggestions": {
-									meta: { hasSuggestions: true },
+									meta: {hasSuggestions: true},
 									create: context => ({
 										Program(node) {
 											context.report({
@@ -9679,7 +9678,7 @@ let c; // var a = "test2";
 						test: {
 							rules: {
 								"rule-with-suggestions": {
-									meta: { docs: {}, schema: [] },
+									meta: {docs: {}, schema: []},
 									create: context => ({
 										Program(node) {
 											context.report({
@@ -9719,7 +9718,7 @@ let c; // var a = "test2";
 							rules: {
 								"rule-with-meta-docs-suggestion": {
 									meta: {
-										docs: { suggestion: true },
+										docs: {suggestion: true},
 										schema: [],
 									},
 									create: context => ({
@@ -9799,7 +9798,7 @@ let c; // var a = "test2";
 				it.skip("should report the new rule", () => {
 					assert.throws(() => {
 						linter.verify(code, {
-							rules: { "no-comma-dangle": 2 },
+							rules: {"no-comma-dangle": 2},
 						});
 					}, /Key "rules": Key "no-comma-dangle": Rule "no-comma-dangle" was removed and replaced by "comma-dangle"/u);
 				});
@@ -9840,7 +9839,7 @@ let c; // var a = "test2";
 					}),
 				});
 				const messages = linter.verify(sourceCode, {
-					rules: { "no-undef": "error" },
+					rules: {"no-undef": "error"},
 				});
 				const suppressedMessages = linter.getSuppressedMessages();
 
@@ -9865,7 +9864,7 @@ let c; // var a = "test2";
 					hasBOM: true,
 				});
 
-				linter.verify(sourceCode, { rules: { "no-undef": "error" } });
+				linter.verify(sourceCode, {rules: {"no-undef": "error"}});
 				const resultSourceCode = linter.getSourceCode();
 
 				assert.strictEqual(resultSourceCode.text, text);
@@ -9910,7 +9909,7 @@ let c; // var a = "test2";
 			const code =
 				'/* eslint-disable no-alert -- justification */\nalert("test");';
 			const config = {
-				rules: { "no-alert": 1 },
+				rules: {"no-alert": 1},
 			};
 			const messages = linter.verify(code, config);
 			const suppressedMessages = linter.getSuppressedMessages();
@@ -9920,7 +9919,7 @@ let c; // var a = "test2";
 			assert.strictEqual(suppressedMessages.length, 1);
 			assert.strictEqual(suppressedMessages[0].ruleId, "no-alert");
 			assert.deepStrictEqual(suppressedMessages[0].suppressions, [
-				{ kind: "directive", justification: "justification" },
+				{kind: "directive", justification: "justification"},
 			]);
 		});
 
@@ -9932,7 +9931,7 @@ let c; // var a = "test2";
 				'alert("test");',
 			].join("\n");
 			const config = {
-				rules: { "no-alert": 1 },
+				rules: {"no-alert": 1},
 			};
 			const messages = linter.verify(code, config);
 			const suppressedMessages = linter.getSuppressedMessages();
@@ -9942,7 +9941,7 @@ let c; // var a = "test2";
 			assert.strictEqual(suppressedMessages.length, 1);
 			assert.strictEqual(suppressedMessages[0].ruleId, "no-alert");
 			assert.deepStrictEqual(suppressedMessages[0].suppressions, [
-				{ kind: "directive", justification: "j1\n * j2" },
+				{kind: "directive", justification: "j1\n * j2"},
 			]);
 		});
 	});
@@ -9967,7 +9966,7 @@ let c; // var a = "test2";
 						"no-var": 2,
 					},
 				},
-				{ filename: "test.js" },
+				{filename: "test.js"},
 			);
 			const suppressedMessages = linter.getSuppressedMessages();
 
@@ -10025,7 +10024,7 @@ let c; // var a = "test2";
 						"no-var": 2,
 					},
 				},
-				{ fix: false },
+				{fix: false},
 			);
 			const suppressedMessages = linter.getSuppressedMessages();
 
@@ -10093,7 +10092,7 @@ let c; // var a = "test2";
 											node,
 											"hello world",
 											{},
-											() => ({ range: [1, 1], text: "" }),
+											() => ({range: [1, 1], text: ""}),
 										);
 									},
 								}),
@@ -10123,7 +10122,7 @@ let c; // var a = "test2";
 											node,
 											"hello world",
 											{},
-											() => ({ range: [1, 1], text: "" }),
+											() => ({range: [1, 1], text: ""}),
 										);
 									},
 								}),
@@ -10153,7 +10152,7 @@ let c; // var a = "test2";
 											node,
 											"hello world",
 											{},
-											() => ({ range: [1, 1], text: "" }),
+											() => ({range: [1, 1], text: ""}),
 										);
 									},
 								}),
@@ -10643,7 +10642,7 @@ let c; // var a = "test2";
 
 				configs.normalizeSync();
 
-				linter.verify(code, configs, { filename, preprocess });
+				linter.verify(code, configs, {filename, preprocess});
 
 				assert.strictEqual(
 					preprocess.calledOnce,
@@ -10668,7 +10667,7 @@ let c; // var a = "test2";
 								filename: filenameForText,
 							});
 
-							return [{ text: "bar", filename: "0.js" }];
+							return [{text: "bar", filename: "0.js"}];
 						},
 						postprocess() {
 							return [];
@@ -10696,7 +10695,7 @@ let c; // var a = "test2";
 								filename: filenameForText,
 							});
 
-							return [{ text, filename: filenameForText }];
+							return [{text, filename: filenameForText}];
 						},
 						postprocess(messages) {
 							return messages.flat();
@@ -10729,7 +10728,7 @@ let c; // var a = "test2";
 				const code = "foo bar baz";
 				const configs = createFlatConfigArray([
 					extraConfig,
-					{ rules: { "test/report-original-text": "error" } },
+					{rules: {"test/report-original-text": "error"}},
 				]);
 
 				configs.normalizeSync();
@@ -10757,7 +10756,7 @@ let c; // var a = "test2";
 				const code = "foo bar baz";
 				const configs = createFlatConfigArray([
 					extraConfig,
-					{ rules: { "test/report-original-text": "error" } },
+					{rules: {"test/report-original-text": "error"}},
 				]);
 
 				configs.normalizeSync();
@@ -10813,7 +10812,7 @@ let c; // var a = "test2";
 				linter.verify(code, configs);
 				const sourceCode = linter.getSourceCode();
 
-				linter.verify(sourceCode, configs, { filename, preprocess });
+				linter.verify(sourceCode, configs, {filename, preprocess});
 
 				assert.strictEqual(preprocess.calledOnce, true);
 				assert.deepStrictEqual(preprocess.args[0], [code, filename]);
@@ -10829,7 +10828,7 @@ let c; // var a = "test2";
 				linter.verify(code, configs);
 				const sourceCode = linter.getSourceCode();
 
-				linter.verify(sourceCode, configs, { filename, preprocess });
+				linter.verify(sourceCode, configs, {filename, preprocess});
 
 				assert.strictEqual(preprocess.calledOnce, true);
 				assert.deepStrictEqual(preprocess.args[0], [code, filename]);
@@ -10958,7 +10957,7 @@ let c; // var a = "test2";
 				const code = "foo bar baz";
 				const configs = createFlatConfigArray([
 					extraConfig,
-					{ rules: { "test/report-original-text": "error" } },
+					{rules: {"test/report-original-text": "error"}},
 				]);
 
 				configs.normalizeSync();
@@ -10972,8 +10971,7 @@ let c; // var a = "test2";
 					 */
 					postprocess(problemLists) {
 						problemLists.forEach(problemList =>
-							assert.strictEqual(problemList.length, 1),
-						);
+							assert.strictEqual(problemList.length, 1));
 						return problemLists.reduce(
 							(combinedList, problemList, index) =>
 								combinedList.concat(
@@ -10982,8 +10980,7 @@ let c; // var a = "test2";
 											message:
 												problem.message.toUpperCase(),
 											column: problem.column + index * 4,
-										}),
-									),
+										})),
 								),
 							[],
 						);
@@ -11042,7 +11039,7 @@ let c; // var a = "test2";
 							},
 						},
 					},
-					{ rules: { "test2/capitalize-identifiers": "error" } },
+					{rules: {"test2/capitalize-identifiers": "error"}},
 				]);
 
 				configs.normalizeSync();
@@ -11067,8 +11064,7 @@ let c; // var a = "test2";
 														blockIndex * 4,
 												),
 											},
-										}),
-									),
+										})),
 								),
 							[],
 						);
@@ -11182,7 +11178,7 @@ let c; // var a = "test2";
 										create(context) {
 											return {
 												Identifier(node) {
-													const { range } = node;
+													const {range} = node;
 
 													if (node.name === "foo") {
 														context.report({
@@ -11232,7 +11228,7 @@ let c; // var a = "test2";
 				const result = linter.verifyAndFix(
 					"var a = 5;\nvar foo;\nfoo = a;",
 					configs,
-					{ filename: "a.txt" },
+					{filename: "a.txt"},
 				);
 
 				assert.deepStrictEqual(result.messages, [
@@ -11248,12 +11244,12 @@ let c; // var a = "test2";
 						suggestions: [
 							{
 								messageId: "replaceWithBar",
-								fix: { range: [15, 18], text: "bar" },
+								fix: {range: [15, 18], text: "bar"},
 								desc: "Replace with 'bar'",
 							},
 							{
 								messageId: "replaceWithBaz",
-								fix: { range: [15, 18], text: "baz" },
+								fix: {range: [15, 18], text: "baz"},
 								desc: "Replace with 'baz'",
 							},
 						],
@@ -11270,12 +11266,12 @@ let c; // var a = "test2";
 						suggestions: [
 							{
 								messageId: "replaceWithBar",
-								fix: { range: [20, 23], text: "bar" },
+								fix: {range: [20, 23], text: "bar"},
 								desc: "Replace with 'bar'",
 							},
 							{
 								messageId: "replaceWithBaz",
-								fix: { range: [20, 23], text: "baz" },
+								fix: {range: [20, 23], text: "baz"},
 								desc: "Replace with 'baz'",
 							},
 						],
@@ -11337,18 +11333,18 @@ let c; // var a = "test2";
 		// https://github.com/eslint/eslint/issues/9687
 		it("should report an error when invalid languageOptions found", () => {
 			let messages = linter.verify("", {
-				languageOptions: { ecmaVersion: 222 },
+				languageOptions: {ecmaVersion: 222},
 			});
 
 			assert.deepStrictEqual(messages.length, 1);
 			assert.ok(messages[0].message.includes("Invalid ecmaVersion"));
 
 			assert.throws(() => {
-				linter.verify("", { languageOptions: { sourceType: "foo" } });
+				linter.verify("", {languageOptions: {sourceType: "foo"}});
 			}, /Expected "script", "module", or "commonjs"./u);
 
 			messages = linter.verify("", {
-				languageOptions: { ecmaVersion: 5, sourceType: "module" },
+				languageOptions: {ecmaVersion: 5, sourceType: "module"},
 			});
 			const suppressedMessages = linter.getSuppressedMessages();
 
@@ -11368,19 +11364,19 @@ let c; // var a = "test2";
 
 		it("should not crash when let is used inside of switch case", () => {
 			linter.verify("switch(foo) { case 1: let bar=2; }", {
-				languageOptions: { ecmaVersion: 6 },
+				languageOptions: {ecmaVersion: 6},
 			});
 		});
 
 		it("should not crash when parsing destructured assignment", () => {
 			linter.verify("var { a='a' } = {};", {
-				languageOptions: { ecmaVersion: 6 },
+				languageOptions: {ecmaVersion: 6},
 			});
 		});
 
 		it("should report syntax error when a keyword exists in object property shorthand", () => {
 			const messages = linter.verify("let a = {this}", {
-				languageOptions: { ecmaVersion: 6 },
+				languageOptions: {ecmaVersion: 6},
 			});
 			const suppressedMessages = linter.getSuppressedMessages();
 
@@ -11395,7 +11391,7 @@ let c; // var a = "test2";
 				languageOptions: {
 					ecmaVersion: 6,
 					parserOptions: {
-						ecmaFeatures: { jsx: true },
+						ecmaFeatures: {jsx: true},
 					},
 				},
 			};
@@ -11436,18 +11432,18 @@ let c; // var a = "test2";
 				languageOptions: {
 					ecmaVersion: 6,
 					parserOptions: {
-						ecmaFeatures: { jsx: true },
+						ecmaFeatures: {jsx: true},
 					},
 				},
 			};
 
 			linter.verify(
 				"function render() { return <div className='test'>{hello}</div> }",
-				{ ...config, rules: { "test/save-ast1": "error" } },
+				{...config, rules: {"test/save-ast1": "error"}},
 			);
 			linter.verify(linter.getSourceCode(), {
 				...config,
-				rules: { "test/save-ast2": "error" },
+				rules: {"test/save-ast2": "error"},
 			});
 
 			assert(ast1 !== null);
@@ -11472,7 +11468,7 @@ let c; // var a = "test2";
 				plugins: {
 					test: {
 						rules: {
-							"foo-bar-baz": { create: spy },
+							"foo-bar-baz": {create: spy},
 						},
 					},
 				},
@@ -11848,8 +11844,8 @@ let c; // var a = "test2";
 			const config = {
 				plugins: {
 					test: {
-						languages: { js: jslang },
-						rules: { "unsupported-lang": unsupportedLangRule },
+						languages: {js: jslang},
+						rules: {"unsupported-lang": unsupportedLangRule},
 					},
 				},
 				language: "test/js",
