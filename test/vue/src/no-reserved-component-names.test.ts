@@ -5,7 +5,7 @@
 import type { Linter } from 'eslint';
 const rule = 'eslint-plugin-vue';
 import { RuleTester } from '../../rule-tester.js';
-import htmlElementsExport from 'eslint-plugin-vue/dist/utils/html-elements.json.js';
+import htmlElementsExport from 'eslint-plugin-vue/dist/utils/html-elements.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const htmlElements = htmlElementsExport.default;

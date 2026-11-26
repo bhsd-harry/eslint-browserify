@@ -10679,7 +10679,7 @@ let c; // var a = "test2";
 				linter.verify("foo", config, "a.md");
 				assert.strictEqual(
 					logs.length,
-					2,
+					1,
 					"preprocess() should only be called once.",
 				);
 			});
