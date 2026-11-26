@@ -165,9 +165,7 @@
 				"Uint8Array": false,
 				"Uint8ClampedArray": false,
 				"WeakMap": false,
-				"WeakSet": false,
-				"define": false,
-				"require": false
+				"WeakSet": false
 			},
 			"ecmaVersion": 2018,
 			"sourceType": "script"

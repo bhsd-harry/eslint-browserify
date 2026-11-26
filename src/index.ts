@@ -5,7 +5,6 @@ import unsupported = require('eslint/use-at-your-own-risk');
 import utils = require('@eslint-community/eslint-utils');
 import keys = require('eslint-visitor-keys');
 import scope = require('eslint-scope');
-// @ts-expect-error no types available
 import espree = require('espree');
 // @ts-expect-error no types available
 import esquery = require('esquery');

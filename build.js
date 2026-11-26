@@ -168,14 +168,14 @@ const /** @type {esbuild.Plugin} */ plugin = {
 								') { return require("node:path") }',
 							)
 							.replaceAll(
-								/(?<=^([ \t]+)isDirectoryIgnored\().+?^\1\}$|(?<=^function shouldIgnorePath\().+?^\}$/gmsu,
+								/(?<=^([ \t]+)isDirectoryIgnored\().+?^\1\}$|(?<=^function (?:shouldIgnorePath|matchesIgnores)\().+?^\}$/gmsu,
 								') { return false; }',
-								2,
+								3,
 							)
 							.replaceAll(
-								/^([ \t]+)(?:(?:(?:async normalize|is(?:File)?Ignored|getConfigStatus|get (?:files|ignores))\(|if \((?:universalFiles\.length|[ \t\n]+shouldIgnorePath\([\s\S]+?^\1)\) \{$)[\s\S]+?^\1\}|(?:const (?:universalPattern|nonUniversalFiles) = |\w+\.validate\().+;|(?:const universalFiles = |dataCache\.set\()[\s\S]+?^\1\}\);|validate\(\w+\) \{$[\s\S]+?^\1\},)$|^const (?:FILES_AND_IGNORES_SCHEMA = .+|filesAndIgnoresSchema = [\s\S]+?^\}\));$/gmu,
+								/^([ \t]+)(?:(?:(?:async normalize|is(?:File)?Ignored|getConfigStatus|get (?:files|ignores))\(|if \((?:universalFiles\.length|[ \t\n]+shouldIgnorePath\([\s\S]+?^\1)\) \{$)[\s\S]+?^\1\}|\w+\.validate\(.+;|dataCache\.set\([\s\S]+?^\1\}\);|validate\(\w+\) \{$[\s\S]+?^\1\},)$|^const (?:FILES_AND_IGNORES_SCHEMA = .+|filesAndIgnoresSchema = [\s\S]+?^\}\));$/gmu,
 								'',
-								17,
+								13,
 							)
 							.replaceAll(
 								/(?<=^function (?:normalizeConfigPatterns|toRelativePath)\((\w+)(?=[,)])).+?^\}$/gmsu,
