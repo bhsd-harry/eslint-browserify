@@ -2,10 +2,10 @@
  * @fileoverview Enforces that a return statement is present in computed property (return-in-computed-property)
  * @author Armano
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
-import { RuleTester } from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
 
 const languageOptions: Linter.LanguageOptions = {
   ecmaVersion: 6,
@@ -93,7 +93,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      options: [{ treatUndefinedAsUnspecified: false }],
+      options: [{treatUndefinedAsUnspecified: false}],
       languageOptions,
     },
     {
@@ -143,7 +143,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      options: [{ treatUndefinedAsUnspecified: false }],
+      options: [{treatUndefinedAsUnspecified: false}],
       languageOptions,
     },
     // Switch with all cases returning AND a default (ESLint handles this via code path analysis)
@@ -726,7 +726,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Expected to return a value in "foo" computed property.',
@@ -750,7 +750,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Expected to return a value in "foo" computed property.',
@@ -824,7 +824,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      options: [{ treatUndefinedAsUnspecified: false }],
+      options: [{treatUndefinedAsUnspecified: false}],
       languageOptions,
       errors: [
         {
@@ -847,7 +847,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      options: [{ treatUndefinedAsUnspecified: true }],
+      options: [{treatUndefinedAsUnspecified: true}],
       languageOptions,
       errors: [
         {
@@ -962,7 +962,7 @@ ruleTester.run('return-in-computed-property', rule, {
           }
         }
       `,
-      options: [{ treatUndefinedAsUnspecified: false }],
+      options: [{treatUndefinedAsUnspecified: false}],
       languageOptions,
       errors: [
         {

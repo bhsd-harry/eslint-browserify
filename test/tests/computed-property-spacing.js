@@ -22,14 +22,14 @@ ruleTester.run("computed-property-spacing", rule, {
 		// default - never
 		"obj[foo]",
 		"obj['foo']",
-		{ code: "var x = {[b]: a}", languageOptions: { ecmaVersion: 6 } },
+		{code: "var x = {[b]: a}", languageOptions: {ecmaVersion: 6}},
 
 		// always
-		{ code: "obj[ foo ]", options: ["always"] },
-		{ code: "obj[\nfoo\n]", options: ["always"] },
-		{ code: "obj[ 'foo' ]", options: ["always"] },
-		{ code: "obj[ 'foo' + 'bar' ]", options: ["always"] },
-		{ code: "obj[ obj2[ foo ] ]", options: ["always"] },
+		{code: "obj[ foo ]", options: ["always"]},
+		{code: "obj[\nfoo\n]", options: ["always"]},
+		{code: "obj[ 'foo' ]", options: ["always"]},
+		{code: "obj[ 'foo' + 'bar' ]", options: ["always"]},
+		{code: "obj[ obj2[ foo ] ]", options: ["always"]},
 		{
 			code: "obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["always"],
@@ -42,42 +42,42 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "obj[ 'for' + 'Each' ](function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["always"],
 		},
-		{ code: "var foo = obj[ 1 ]", options: ["always"] },
-		{ code: "var foo = obj[ 'foo' ];", options: ["always"] },
-		{ code: "var foo = obj[ [1, 1] ];", options: ["always"] },
+		{code: "var foo = obj[ 1 ]", options: ["always"]},
+		{code: "var foo = obj[ 'foo' ];", options: ["always"]},
+		{code: "var foo = obj[ [1, 1] ];", options: ["always"]},
 
 		// always - objectLiteralComputedProperties
 		{
 			code: 'var x = {[ "a" ]: a}',
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = {[ x ]: a}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'var x = {[ "a" ]() {}}',
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = {[ x ]() {}}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// always - unrelated cases
-		{ code: "var foo = {};", options: ["always"] },
-		{ code: "var foo = [];", options: ["always"] },
+		{code: "var foo = {};", options: ["always"]},
+		{code: "var foo = [];", options: ["always"]},
 
 		// never
-		{ code: "obj[foo]", options: ["never"] },
-		{ code: "obj['foo']", options: ["never"] },
-		{ code: "obj['foo' + 'bar']", options: ["never"] },
-		{ code: "obj['foo'+'bar']", options: ["never"] },
-		{ code: "obj[obj2[foo]]", options: ["never"] },
+		{code: "obj[foo]", options: ["never"]},
+		{code: "obj['foo']", options: ["never"]},
+		{code: "obj['foo' + 'bar']", options: ["never"]},
+		{code: "obj['foo'+'bar']", options: ["never"]},
+		{code: "obj[obj2[foo]]", options: ["never"]},
 		{
 			code: "obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["never"],
@@ -90,37 +90,37 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "obj['for' + 'Each'](function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["never"],
 		},
-		{ code: "obj[\nfoo]", options: ["never"] },
-		{ code: "obj[foo\n]", options: ["never"] },
-		{ code: "var foo = obj[1]", options: ["never"] },
-		{ code: "var foo = obj['foo'];", options: ["never"] },
-		{ code: "var foo = obj[[ 1, 1 ]];", options: ["never"] },
+		{code: "obj[\nfoo]", options: ["never"]},
+		{code: "obj[foo\n]", options: ["never"]},
+		{code: "var foo = obj[1]", options: ["never"]},
+		{code: "var foo = obj['foo'];", options: ["never"]},
+		{code: "var foo = obj[[ 1, 1 ]];", options: ["never"]},
 
 		// never - objectLiteralComputedProperties
 		{
 			code: 'var x = {["a"]: a}',
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = {[x]: a}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'var x = {["a"]() {}}',
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = {[x]() {}}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// never - unrelated cases
-		{ code: "var foo = {};", options: ["never"] },
-		{ code: "var foo = [];", options: ["never"] },
+		{code: "var foo = {};", options: ["never"]},
+		{code: "var foo = [];", options: ["never"]},
 
 		//------------------------------------------------------------------------------
 		// Classes
@@ -129,178 +129,178 @@ ruleTester.run("computed-property-spacing", rule, {
 		// explicitly disabled option
 		{
 			code: "class A { [ a ](){} }",
-			options: ["never", { enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
-			options: ["never", { enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { [a](){} }",
-			options: ["always", { enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [a](){} get [b](){} set [b](foo){} static [c](){} static get [d](){} static set [d](bar){} }",
-			options: ["always", { enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [ a ]; }",
-			options: ["never", { enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["never", {enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { [a]; }",
-			options: ["always", { enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// valid spacing
 		{
 			code: "A = class { [a](){} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [a] ( ) { } }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { [ \n a \n ](){} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [a](){} get [b](){} set [b](foo){} static [c](){} static get [d](){} static set [d](bar){} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [ a ](){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [ a ](){}[ b ](){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { [\na\n](){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { [a]; static [a]; [a] = 0; static [a] = 0; }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "A = class { [ a ]; static [ a ]; [ a ] = 0; static [ a ] = 0; }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// non-computed
 		{
 			code: "class A { a ( ) { } get b(){} set b ( foo ){} static c (){} static get d() {} static set d( bar ) {} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class {a(){}get b(){}set b(foo){}static c(){}static get d(){}static set d(bar){}}",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { foo; #a; static #b; #c = 0; static #d = 0; }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "A = class { foo; #a; static #b; #c = 0; static #d = 0; }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// handling of parens and comments
 		{
 			code: ["const foo = {", "  [ (a) ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [ ( a ) ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [( a )]: 1", "}"].join("\n"),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [ /**/ a /**/ ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [/**/ a /**/]: 1", "}"].join("\n"),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [ a[ b ] ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [a[b]]: 1", "}"].join("\n"),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [ a[ /**/ b ]/**/ ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["const foo = {", "  [/**/a[b /**/] /**/]: 1", "}"].join(
 				"\n",
 			),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Destructuring Assignment
 		{
 			code: "const { [a]: someProp } = obj;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ [a]: someProp } = obj);",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const { [ a ]: someProp } = obj;",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ [ a ]: someProp } = obj);",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -312,7 +312,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -327,7 +327,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -342,7 +342,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -357,7 +357,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -372,7 +372,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -380,7 +380,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -395,7 +395,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 8,
 					endLine: 1,
@@ -410,7 +410,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -425,7 +425,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -433,7 +433,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -450,7 +450,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -465,7 +465,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -473,7 +473,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -488,7 +488,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -496,7 +496,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -511,7 +511,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -519,7 +519,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 6,
 					endLine: 2,
@@ -534,7 +534,7 @@ ruleTester.run("computed-property-spacing", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 5,
 					endLine: 2,
@@ -548,11 +548,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[a]: b}",
 			output: "var x = {[ a ]: b}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -560,7 +560,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -572,11 +572,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[a ]: b}",
 			output: "var x = {[ a ]: b}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -588,11 +588,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[ a]: b}",
 			output: "var x = {[ a ]: b}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -606,11 +606,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[ a ]: b}",
 			output: "var x = {[a]: b}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -618,7 +618,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -630,11 +630,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[a ]: b}",
 			output: "var x = {[a]: b}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -646,11 +646,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[ a]: b}",
 			output: "var x = {[a]: b}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -662,11 +662,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "var x = {[ a\n]: b}",
 			output: "var x = {[a\n]: b}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -679,11 +679,11 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { [ a ](){} }",
 			output: "class A { [a](){} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -691,7 +691,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -703,11 +703,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "class A { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
 			output: "class A { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -715,7 +715,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -723,7 +723,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 26,
 					endLine: 1,
@@ -731,7 +731,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 28,
 					endLine: 1,
@@ -739,7 +739,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 40,
 					endLine: 1,
@@ -747,7 +747,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 42,
 					endLine: 1,
@@ -755,7 +755,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 60,
 					endLine: 1,
@@ -763,7 +763,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 62,
 					endLine: 1,
@@ -771,7 +771,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 81,
 					endLine: 1,
@@ -779,7 +779,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 83,
 					endLine: 1,
@@ -787,7 +787,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 102,
 					endLine: 1,
@@ -795,7 +795,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 104,
 					endLine: 1,
@@ -807,11 +807,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
 			output: "A = class { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }",
 			options: ["never", {}],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -819,7 +819,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -827,7 +827,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 28,
 					endLine: 1,
@@ -835,7 +835,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 30,
 					endLine: 1,
@@ -843,7 +843,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 42,
 					endLine: 1,
@@ -851,7 +851,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -859,7 +859,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 62,
 					endLine: 1,
@@ -867,7 +867,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 64,
 					endLine: 1,
@@ -875,7 +875,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 83,
 					endLine: 1,
@@ -883,7 +883,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 85,
 					endLine: 1,
@@ -891,7 +891,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 104,
 					endLine: 1,
@@ -899,7 +899,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 106,
 					endLine: 1,
@@ -911,11 +911,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "A = class { [a](){} }",
 			output: "A = class { [ a ](){} }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -923,7 +923,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -935,11 +935,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "A = class { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }",
 			output: "A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -947,7 +947,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -955,7 +955,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 25,
 					endLine: 1,
@@ -963,7 +963,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -971,7 +971,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -979,7 +979,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -987,7 +987,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 55,
 					endLine: 1,
@@ -995,7 +995,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 57,
 					endLine: 1,
@@ -1003,7 +1003,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 74,
 					endLine: 1,
@@ -1011,7 +1011,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 76,
 					endLine: 1,
@@ -1019,7 +1019,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 93,
 					endLine: 1,
@@ -1027,7 +1027,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 95,
 					endLine: 1,
@@ -1039,11 +1039,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "class A { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }",
 			output: "class A { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
 			options: ["always", {}],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -1051,7 +1051,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -1059,7 +1059,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -1067,7 +1067,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 25,
 					endLine: 1,
@@ -1075,7 +1075,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 35,
 					endLine: 1,
@@ -1083,7 +1083,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -1091,7 +1091,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 53,
 					endLine: 1,
@@ -1099,7 +1099,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 55,
 					endLine: 1,
@@ -1107,7 +1107,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 72,
 					endLine: 1,
@@ -1115,7 +1115,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 74,
 					endLine: 1,
@@ -1123,7 +1123,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 91,
 					endLine: 1,
@@ -1131,7 +1131,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 93,
 					endLine: 1,
@@ -1144,12 +1144,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { [ a](){} }",
 			output: "class A { [a](){} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -1160,12 +1160,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "A = class { [a](){} b(){} static [c ](){} static [d](){}}",
 			output: "A = class { [a](){} b(){} static [c](){} static [d](){}}",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 36,
 					endLine: 1,
@@ -1176,12 +1176,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { get [a ](){} set [ a](foo){} get b(){} static set b(bar){} static get [ a](){} static set [a ](baz){} }",
 			output: "class A { get [a](){} set [a](foo){} get b(){} static set b(bar){} static get [a](){} static set [a](baz){} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -1189,7 +1189,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -1197,7 +1197,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 82,
 					endLine: 1,
@@ -1205,7 +1205,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 103,
 					endLine: 1,
@@ -1216,12 +1216,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
 			output: "A = class { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1229,7 +1229,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -1237,7 +1237,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 28,
 					endLine: 1,
@@ -1245,7 +1245,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 30,
 					endLine: 1,
@@ -1253,7 +1253,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 42,
 					endLine: 1,
@@ -1261,7 +1261,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -1269,7 +1269,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 62,
 					endLine: 1,
@@ -1277,7 +1277,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 64,
 					endLine: 1,
@@ -1285,7 +1285,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 83,
 					endLine: 1,
@@ -1293,7 +1293,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 85,
 					endLine: 1,
@@ -1301,7 +1301,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 104,
 					endLine: 1,
@@ -1309,7 +1309,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 106,
 					endLine: 1,
@@ -1320,54 +1320,54 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { [ a]; [b ]; [ c ]; [ a] = 0; [b ] = 0; [ c ] = 0; }",
 			output: "class A { [a]; [b]; [c]; [a] = 0; [b] = 0; [c] = 0; }",
-			options: ["never", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["never", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					column: 12,
 					endColumn: 13,
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					column: 19,
 					endColumn: 20,
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					column: 24,
 					endColumn: 25,
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					column: 26,
 					endColumn: 27,
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					column: 31,
 					endColumn: 32,
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					column: 42,
 					endColumn: 43,
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					column: 51,
 					endColumn: 52,
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					column: 53,
 					endColumn: 54,
 				},
@@ -1378,12 +1378,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { [ a](){} }",
 			output: "class A { [ a ](){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1394,12 +1394,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "A = class { [ a ](){} b(){} static [c ](){} static [ d ](){}}",
 			output: "A = class { [ a ](){} b(){} static [ c ](){} static [ d ](){}}",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 36,
 					endLine: 1,
@@ -1410,12 +1410,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { get [a ](){} set [ a](foo){} get b(){} static set b(bar){} static get [ a](){} static set [a ](baz){} }",
 			output: "class A { get [ a ](){} set [ a ](foo){} get b(){} static set b(bar){} static get [ a ](){} static set [ a ](baz){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1423,7 +1423,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 31,
 					endLine: 1,
@@ -1431,7 +1431,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 84,
 					endLine: 1,
@@ -1439,7 +1439,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 101,
 					endLine: 1,
@@ -1450,12 +1450,12 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "A = class { [a](){} get [b](){} set [c](foo){} static [d](){} static get [e](){} static set [f](bar){} }",
 			output: "A = class { [ a ](){} get [ b ](){} set [ c ](foo){} static [ d ](){} static get [ e ](){} static set [ f ](bar){} }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -1463,7 +1463,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1471,7 +1471,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 25,
 					endLine: 1,
@@ -1479,7 +1479,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -1487,7 +1487,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -1495,7 +1495,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -1503,7 +1503,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 55,
 					endLine: 1,
@@ -1511,7 +1511,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 57,
 					endLine: 1,
@@ -1519,7 +1519,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 74,
 					endLine: 1,
@@ -1527,7 +1527,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 76,
 					endLine: 1,
@@ -1535,7 +1535,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 1,
 					column: 93,
 					endLine: 1,
@@ -1543,7 +1543,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 1,
 					column: 95,
 					endLine: 1,
@@ -1554,8 +1554,8 @@ ruleTester.run("computed-property-spacing", rule, {
 		{
 			code: "class A { [ a]; [b ]; [c]; [ a] = 0; [b ] = 0; [c] = 0; }",
 			output: "class A { [ a ]; [ b ]; [ c ]; [ a ] = 0; [ b ] = 0; [ c ] = 0; }",
-			options: ["always", { enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingSpaceBefore",
@@ -1605,11 +1605,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [(a)]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [ (a) ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -1617,7 +1617,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 7,
 					endLine: 2,
@@ -1629,11 +1629,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [( a )]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [ ( a ) ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -1641,7 +1641,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 9,
 					endLine: 2,
@@ -1653,11 +1653,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [ ( a ) ]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [( a )]: 1", "}"].join("\n"),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 4,
 					endLine: 2,
@@ -1665,7 +1665,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 10,
 					endLine: 2,
@@ -1677,11 +1677,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [/**/ a /**/]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [ /**/ a /**/ ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -1689,7 +1689,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 15,
 					endLine: 2,
@@ -1701,11 +1701,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [ /**/ a /**/ ]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [/**/ a /**/]: 1", "}"].join("\n"),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 4,
 					endLine: 2,
@@ -1713,7 +1713,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 16,
 					endLine: 2,
@@ -1725,11 +1725,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [a[b]]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [ a[ b ] ]: 1", "}"].join("\n"),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -1737,7 +1737,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 5,
 					endLine: 2,
@@ -1745,7 +1745,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 7,
 					endLine: 2,
@@ -1753,7 +1753,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 8,
 					endLine: 2,
@@ -1765,11 +1765,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: ["const foo = {", "  [ a[ b ] ]: 1", "}"].join("\n"),
 			output: ["const foo = {", "  [a[b]]: 1", "}"].join("\n"),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 4,
 					endLine: 2,
@@ -1777,7 +1777,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 7,
 					endLine: 2,
@@ -1785,7 +1785,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 9,
 					endLine: 2,
@@ -1793,7 +1793,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 11,
 					endLine: 2,
@@ -1807,11 +1807,11 @@ ruleTester.run("computed-property-spacing", rule, {
 				"\n",
 			),
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -1819,7 +1819,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 5,
 					endLine: 2,
@@ -1827,7 +1827,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "missingSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 18,
 					endLine: 2,
@@ -1843,11 +1843,11 @@ ruleTester.run("computed-property-spacing", rule, {
 				"\n",
 			),
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 4,
 					endLine: 2,
@@ -1855,7 +1855,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 					line: 2,
 					column: 11,
 					endLine: 2,
@@ -1863,7 +1863,7 @@ ruleTester.run("computed-property-spacing", rule, {
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 					line: 2,
 					column: 18,
 					endLine: 2,
@@ -1877,25 +1877,25 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "obj?.[1];",
 			output: "obj?.[ 1 ];",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "missingSpaceAfter", data: { tokenValue: "[" } },
-				{ messageId: "missingSpaceBefore", data: { tokenValue: "]" } },
+				{messageId: "missingSpaceAfter", data: {tokenValue: "["}},
+				{messageId: "missingSpaceBefore", data: {tokenValue: "]"}},
 			],
 		},
 		{
 			code: "obj?.[ 1 ];",
 			output: "obj?.[1];",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 				},
 			],
 		},
@@ -1905,11 +1905,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "const { [ a]: someProp } = obj;",
 			output: "const { [a]: someProp } = obj;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 				},
 			],
 		},
@@ -1917,11 +1917,11 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "const { [a ]: someProp } = obj;",
 			output: "const { [a]: someProp } = obj;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 				},
 			],
 		},
@@ -1929,15 +1929,15 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "const { [ a ]: someProp } = obj;",
 			output: "const { [a]: someProp } = obj;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 				},
 			],
 		},
@@ -1945,15 +1945,15 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "({ [ a ]: someProp } = obj);",
 			output: "({ [a]: someProp } = obj);",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { tokenValue: "[" },
+					data: {tokenValue: "["},
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { tokenValue: "]" },
+					data: {tokenValue: "]"},
 				},
 			],
 		},
@@ -1961,20 +1961,20 @@ ruleTester.run("computed-property-spacing", rule, {
 			code: "const { [a]: someProp } = obj;",
 			output: "const { [ a ]: someProp } = obj;",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "missingSpaceAfter", data: { tokenValue: "[" } },
-				{ messageId: "missingSpaceBefore", data: { tokenValue: "]" } },
+				{messageId: "missingSpaceAfter", data: {tokenValue: "["}},
+				{messageId: "missingSpaceBefore", data: {tokenValue: "]"}},
 			],
 		},
 		{
 			code: "({ [a]: someProp } = obj);",
 			output: "({ [ a ]: someProp } = obj);",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "missingSpaceAfter", data: { tokenValue: "[" } },
-				{ messageId: "missingSpaceBefore", data: { tokenValue: "]" } },
+				{messageId: "missingSpaceAfter", data: {tokenValue: "["}},
+				{messageId: "missingSpaceBefore", data: {tokenValue: "]"}},
 			],
 		},
 	],

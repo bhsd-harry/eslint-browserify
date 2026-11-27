@@ -62,7 +62,7 @@ ruleTester.run("require-await", rule, {
 		},
 		{
 			code: "async function* run() { yield * anotherAsyncGenerator() }",
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: `async function* run() {
@@ -71,23 +71,23 @@ ruleTester.run("require-await", rule, {
                 console.log('World');
             }
             `,
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: "async function* run() { }",
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: "const foo = async function *(){}",
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: 'const foo = async function *(){ console.log("bar") }',
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: 'async function* run() { console.log("bar") }',
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: "await using resource = getResource();",
@@ -110,7 +110,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async function 'foo'" },
+					data: {name: "Async function 'foo'"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -129,7 +129,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async function" },
+					data: {name: "Async function"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -148,7 +148,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async arrow function" },
+					data: {name: "Async arrow function"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -167,7 +167,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async arrow function" },
+					data: {name: "Async arrow function"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -186,7 +186,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method 'foo'" },
+					data: {name: "Async method 'foo'"},
 					line: 1,
 					column: 4,
 					endLine: 1,
@@ -205,7 +205,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method 'foo'" },
+					data: {name: "Async method 'foo'"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -224,7 +224,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method 'foo'" },
+					data: {name: "Async method 'foo'"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -243,7 +243,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method ''" },
+					data: {name: "Async method ''"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -262,7 +262,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async function 'foo'" },
+					data: {name: "Async function 'foo'"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -281,7 +281,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async arrow function" },
+					data: {name: "Async arrow function"},
 					line: 1,
 					column: 40,
 					endLine: 1,
@@ -300,7 +300,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method 'async'" },
+					data: {name: "Async method 'async'"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -319,7 +319,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async function 'foo'" },
+					data: {name: "Async function 'foo'"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -338,11 +338,11 @@ ruleTester.run("require-await", rule, {
                 a = 0
                 async [b](){ return 0; }
             }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method" },
+					data: {name: "Async method"},
 					line: 3,
 					column: 17,
 					endLine: 3,
@@ -364,11 +364,11 @@ ruleTester.run("require-await", rule, {
                 a
                 async [b](){ return 0; }
             }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method" },
+					data: {name: "Async method"},
 					line: 3,
 					column: 17,
 					endLine: 3,
@@ -390,11 +390,11 @@ ruleTester.run("require-await", rule, {
                 a = 0
                 async in(){ return 0; }
             }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method 'in'" },
+					data: {name: "Async method 'in'"},
 					line: 3,
 					column: 17,
 					endLine: 3,
@@ -419,7 +419,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method 'in'" },
+					data: {name: "Async method 'in'"},
 					line: 3,
 					column: 17,
 					endLine: 3,
@@ -440,11 +440,11 @@ ruleTester.run("require-await", rule, {
 			code: `foo
                 async () => { return 0; }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async arrow function" },
+					data: {name: "Async arrow function"},
 					line: 2,
 					column: 26,
 					endLine: 2,
@@ -465,11 +465,11 @@ ruleTester.run("require-await", rule, {
                 foo() {}
                 async [bar] () { baz; }
             }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async method" },
+					data: {name: "Async method"},
 					line: 3,
 					column: 17,
 					endLine: 3,
@@ -494,7 +494,7 @@ ruleTester.run("require-await", rule, {
 			errors: [
 				{
 					messageId: "missingAwait",
-					data: { name: "Async function 'run'" },
+					data: {name: "Async function 'run'"},
 					line: 1,
 					column: 1,
 					endLine: 1,

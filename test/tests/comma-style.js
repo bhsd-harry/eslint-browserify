@@ -36,35 +36,35 @@ ruleTester.run("comma-style", rule, {
 		"var foo = [\n(bar\n),\nbaz\n];",
 		"var foo = [\n(\nbar\n),\nbaz\n];",
 		"new Foo(a\n,b);",
-		{ code: "var foo = [\n(bar\n)\n,baz\n];", options: ["first"] },
+		{code: "var foo = [\n(bar\n)\n,baz\n];", options: ["first"]},
 		"var foo = \n1, \nbar = [1,\n2,\n3]",
-		{ code: "var foo = ['apples'\n,'oranges'];", options: ["first"] },
-		{ code: "var foo = 1, bar = 2;", options: ["first"] },
-		{ code: "var foo = 1 \n ,bar = 2;", options: ["first"] },
+		{code: "var foo = ['apples'\n,'oranges'];", options: ["first"]},
+		{code: "var foo = 1, bar = 2;", options: ["first"]},
+		{code: "var foo = 1 \n ,bar = 2;", options: ["first"]},
 		{
 			code: "var foo = {'a': 1 \n ,'b': 2 \n,'c': 3};",
 			options: ["first"],
 		},
-		{ code: "var foo = [1 \n ,2 \n, 3];", options: ["first"] },
+		{code: "var foo = [1 \n ,2 \n, 3];", options: ["first"]},
 		{
 			code: "function foo(){return {'a': 1\n,'b': 2}}",
 			options: ["first"],
 		},
-		{ code: "function foo(){var a=[1\n, 2]}", options: ["first"] },
-		{ code: "new Foo(a,\nb);", options: ["first"] },
+		{code: "function foo(){var a=[1\n, 2]}", options: ["first"]},
+		{code: "new Foo(a,\nb);", options: ["first"]},
 		"f(1\n, 2);",
 		"function foo(a\n, b) { return a + b; }",
 		{
 			code: "var a = 'a',\no = 'o';",
-			options: ["first", { exceptions: { VariableDeclaration: true } }],
+			options: ["first", {exceptions: {VariableDeclaration: true}}],
 		},
 		{
 			code: "var arr = ['a',\n'o'];",
-			options: ["first", { exceptions: { ArrayExpression: true } }],
+			options: ["first", {exceptions: {ArrayExpression: true}}],
 		},
 		{
 			code: "var obj = {a: 'a',\nb: 'b'};",
-			options: ["first", { exceptions: { ObjectExpression: true } }],
+			options: ["first", {exceptions: {ObjectExpression: true}}],
 		},
 		{
 			code: "var a = 'a',\no = 'o',\narr = [1,\n2];",
@@ -396,7 +396,7 @@ ruleTester.run("comma-style", rule, {
 					},
 				},
 			],
-			errors: [{ messageId: "unexpectedLineBeforeAndAfterComma" }],
+			errors: [{messageId: "unexpectedLineBeforeAndAfterComma"}],
 		},
 		{
 			code: "var foo = 1\n,bar = 2;",
@@ -666,7 +666,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var a = 'a',\no = 'o',\narr = [1,\n2];",
 			output: "var a = 'a',\no = 'o',\narr = [1\n,2];",
-			options: ["first", { exceptions: { VariableDeclaration: true } }],
+			options: ["first", {exceptions: {VariableDeclaration: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -676,7 +676,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var a = 'a',\nobj = {a: 'a',\nb: 'b'};",
 			output: "var a = 'a',\nobj = {a: 'a'\n,b: 'b'};",
-			options: ["first", { exceptions: { VariableDeclaration: true } }],
+			options: ["first", {exceptions: {VariableDeclaration: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -686,7 +686,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var a = 'a',\nobj = {a: 'a',\nb: 'b'};",
 			output: "var a = 'a'\n,obj = {a: 'a',\nb: 'b'};",
-			options: ["first", { exceptions: { ObjectExpression: true } }],
+			options: ["first", {exceptions: {ObjectExpression: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -696,7 +696,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var a = 'a',\narr = [1,\n2];",
 			output: "var a = 'a'\n,arr = [1,\n2];",
-			options: ["first", { exceptions: { ArrayExpression: true } }],
+			options: ["first", {exceptions: {ArrayExpression: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -706,7 +706,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var ar =[1,\n{a: 'a',\nb: 'b'}];",
 			output: "var ar =[1,\n{a: 'a'\n,b: 'b'}];",
-			options: ["first", { exceptions: { ArrayExpression: true } }],
+			options: ["first", {exceptions: {ArrayExpression: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -716,7 +716,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var ar =[1,\n{a: 'a',\nb: 'b'}];",
 			output: "var ar =[1\n,{a: 'a',\nb: 'b'}];",
-			options: ["first", { exceptions: { ObjectExpression: true } }],
+			options: ["first", {exceptions: {ObjectExpression: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -726,7 +726,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var ar ={fst:1,\nsnd: [1,\n2]};",
 			output: "var ar ={fst:1,\nsnd: [1\n,2]};",
-			options: ["first", { exceptions: { ObjectExpression: true } }],
+			options: ["first", {exceptions: {ObjectExpression: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -736,7 +736,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "var ar ={fst:1,\nsnd: [1,\n2]};",
 			output: "var ar ={fst:1\n,snd: [1,\n2]};",
-			options: ["first", { exceptions: { ArrayExpression: true } }],
+			options: ["first", {exceptions: {ArrayExpression: true}}],
 			errors: [
 				{
 					messageId: "expectedCommaFirst",
@@ -754,7 +754,7 @@ ruleTester.run("comma-style", rule, {
 					},
 				},
 			],
-			errors: [{ messageId: "expectedCommaFirst" }],
+			errors: [{messageId: "expectedCommaFirst"}],
 		},
 		{
 			code: "var foo = [\n(bar\n)\n,\nbaz\n];",
@@ -770,7 +770,7 @@ ruleTester.run("comma-style", rule, {
 		{
 			code: "[(foo),\n,\nbar]",
 			output: "[(foo),,\nbar]",
-			errors: [{ messageId: "unexpectedLineBeforeAndAfterComma" }],
+			errors: [{messageId: "unexpectedLineBeforeAndAfterComma"}],
 		},
 		{
 			code: "new Foo(a\n,b);",
@@ -783,18 +783,18 @@ ruleTester.run("comma-style", rule, {
 					},
 				},
 			],
-			errors: [{ messageId: "expectedCommaLast" }],
+			errors: [{messageId: "expectedCommaLast"}],
 		},
 		{
 			code: "[\n[foo(3)],\n,\nbar\n];",
 			output: "[\n[foo(3)],,\nbar\n];",
-			errors: [{ messageId: "unexpectedLineBeforeAndAfterComma" }],
+			errors: [{messageId: "unexpectedLineBeforeAndAfterComma"}],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/10632
 			code: "[foo//\n,/*block\ncomment*/];",
 			output: "[foo,//\n/*block\ncomment*/];",
-			errors: [{ messageId: "unexpectedLineBeforeAndAfterComma" }],
+			errors: [{messageId: "unexpectedLineBeforeAndAfterComma"}],
 		},
 	],
 });

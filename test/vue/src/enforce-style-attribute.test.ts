@@ -2,7 +2,7 @@
  * @author Mussin Benarbia
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -25,35 +25,35 @@ tester.run('enforce-style-attribute', rule, {
     {
       filename: 'test.vue',
       code: '<template></template><script></script><style scoped></style>',
-      options: [{ allow: ['scoped'] }],
+      options: [{allow: ['scoped']}],
     },
     // With module option
     {
       filename: 'test.vue',
       code: '<template></template><script></script><style module></style>',
-      options: [{ allow: ['module'] }],
+      options: [{allow: ['module']}],
     },
     // With plain option
     {
       filename: 'test.vue',
       code: '<template></template><script></script><style></style>',
-      options: [{ allow: ['plain'] }],
+      options: [{allow: ['plain']}],
     },
     // With all options
     {
       filename: 'test.vue',
       code: '<template></template><script></script><style scoped></style>',
-      options: [{ allow: ['scoped', 'module', 'plain'] }],
+      options: [{allow: ['scoped', 'module', 'plain']}],
     },
     {
       filename: 'test.vue',
       code: '<template></template><script></script><style module></style>',
-      options: [{ allow: ['scoped', 'module', 'plain'] }],
+      options: [{allow: ['scoped', 'module', 'plain']}],
     },
     {
       filename: 'test.vue',
       code: '<template></template><script></script><style></style>',
-      options: [{ allow: ['scoped', 'module', 'plain'] }],
+      options: [{allow: ['scoped', 'module', 'plain']}],
     },
   ],
   invalid: [
@@ -85,7 +85,7 @@ tester.run('enforce-style-attribute', rule, {
     // With scoped option
     {
       code: `<template></template><script></script><style></style>`,
-      options: [{ allow: ['scoped'] }],
+      options: [{allow: ['scoped']}],
       errors: [
         {
           message: 'Plain <style> tags are not allowed. Allowed: scoped.',
@@ -98,7 +98,7 @@ tester.run('enforce-style-attribute', rule, {
     },
     {
       code: `<template></template><script></script><style module></style>`,
-      options: [{ allow: ['scoped'] }],
+      options: [{allow: ['scoped']}],
       errors: [
         {
           message: 'The module attribute is not allowed. Allowed: scoped.',
@@ -112,7 +112,7 @@ tester.run('enforce-style-attribute', rule, {
     // With module option
     {
       code: `<template></template><script></script><style></style>`,
-      options: [{ allow: ['module'] }],
+      options: [{allow: ['module']}],
       errors: [
         {
           message: 'Plain <style> tags are not allowed. Allowed: module.',
@@ -125,7 +125,7 @@ tester.run('enforce-style-attribute', rule, {
     },
     {
       code: `<template></template><script></script><style scoped></style>`,
-      options: [{ allow: ['module'] }],
+      options: [{allow: ['module']}],
       errors: [
         {
           message: 'The scoped attribute is not allowed. Allowed: module.',
@@ -139,7 +139,7 @@ tester.run('enforce-style-attribute', rule, {
     // With different combinations of two options
     {
       code: `<template></template><script></script><style></style>`,
-      options: [{ allow: ['module', 'scoped'] }],
+      options: [{allow: ['module', 'scoped']}],
       errors: [
         {
           message:
@@ -153,7 +153,7 @@ tester.run('enforce-style-attribute', rule, {
     },
     {
       code: `<template></template><script></script><style module></style>`,
-      options: [{ allow: ['scoped', 'plain'] }],
+      options: [{allow: ['scoped', 'plain']}],
       errors: [
         {
           message:
@@ -167,7 +167,7 @@ tester.run('enforce-style-attribute', rule, {
     },
     {
       code: `<template></template><script></script><style scoped></style>`,
-      options: [{ allow: ['module', 'plain'] }],
+      options: [{allow: ['module', 'plain']}],
       errors: [
         {
           message:

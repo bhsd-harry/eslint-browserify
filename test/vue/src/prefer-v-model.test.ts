@@ -1,4 +1,4 @@
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 

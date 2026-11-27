@@ -24,11 +24,11 @@ ruleTester.run("key-spacing", rule, {
 		"({\na: b\n})",
 		{
 			code: "({\n})",
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: "({\na: b\n})",
-			options: [{ align: "value" }],
+			options: [{align: "value"}],
 		},
 		{
 			code: "var obj = { key: value };",
@@ -37,7 +37,7 @@ ruleTester.run("key-spacing", rule, {
 		{
 			code: "var obj = { [(a + b)]: value };",
 			options: [{}],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = { a:bar };",
@@ -106,7 +106,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "colon",
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -123,7 +123,7 @@ ruleTester.run("key-spacing", rule, {
 					afterColon: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -213,25 +213,25 @@ ruleTester.run("key-spacing", rule, {
 		},
 		{
 			code: "({ get fn() {} })",
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: "var obj = {foo: 'fee', bar: 'bam'};",
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: "var obj = {a: 'foo', bar: 'bam'};",
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: ["var x = {", "    foo: 10", "  , b  : 20", "};"].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: ["var x = {", "    foo : 10", "  , b   : 20", "};"].join(
 				"\n",
 			),
-			options: [{ align: "colon", beforeColon: true }],
+			options: [{align: "colon", beforeColon: true}],
 		},
 		{
 			code: [
@@ -240,7 +240,7 @@ ruleTester.run("key-spacing", rule, {
 				" /*lol*/b  : 20",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: [
@@ -252,8 +252,8 @@ ruleTester.run("key-spacing", rule, {
 				"    b",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: [
@@ -263,7 +263,7 @@ ruleTester.run("key-spacing", rule, {
 				"    b",
 				"};",
 			].join("\n"),
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -273,8 +273,8 @@ ruleTester.run("key-spacing", rule, {
 				"    d",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -284,14 +284,14 @@ ruleTester.run("key-spacing", rule, {
 				"    baz:    456",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["var test = {", "    prop: 123,", "    a() { }", "};"].join(
 				"\n",
 			),
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -301,8 +301,8 @@ ruleTester.run("key-spacing", rule, {
 				"    b() { }",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -312,8 +312,8 @@ ruleTester.run("key-spacing", rule, {
 				"    baz:    456",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -327,8 +327,8 @@ ruleTester.run("key-spacing", rule, {
 				"    10",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -338,7 +338,7 @@ ruleTester.run("key-spacing", rule, {
 				"  , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: [
@@ -347,7 +347,7 @@ ruleTester.run("key-spacing", rule, {
 				"          , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 		},
 		{
 			code: [
@@ -374,7 +374,7 @@ ruleTester.run("key-spacing", rule, {
 					afterColon: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: [
@@ -390,7 +390,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "colon",
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: [
@@ -409,7 +409,7 @@ ruleTester.run("key-spacing", rule, {
 					afterColon: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: [
@@ -432,7 +432,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "value",
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: [
@@ -455,7 +455,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "colon",
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// https://github.com/eslint/eslint/issues/4792
@@ -589,7 +589,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "colon",
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// https://github.com/eslint/eslint/issues/5613
@@ -614,7 +614,7 @@ ruleTester.run("key-spacing", rule, {
 					afterColon: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -636,7 +636,7 @@ ruleTester.run("key-spacing", rule, {
 					afterColon: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -657,7 +657,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -676,7 +676,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -696,7 +696,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -717,7 +717,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -758,7 +758,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -792,7 +792,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -823,7 +823,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -851,7 +851,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -879,7 +879,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -1100,7 +1100,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: `
@@ -1116,7 +1116,7 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/16490
@@ -1136,7 +1136,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "value",
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: `
@@ -1200,7 +1200,7 @@ ruleTester.run("key-spacing", rule, {
 					align: "value",
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/16674
@@ -1231,7 +1231,7 @@ ruleTester.run("key-spacing", rule, {
             (1 + 1),
         };
         `,
-			options: [{ align: "value" }],
+			options: [{align: "value"}],
 		},
 	],
 	invalid: [
@@ -1247,7 +1247,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1255,7 +1255,7 @@ ruleTester.run("key-spacing", rule, {
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1275,7 +1275,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1283,7 +1283,7 @@ ruleTester.run("key-spacing", rule, {
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -1303,7 +1303,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 14,
 					endLine: 2,
@@ -1311,7 +1311,7 @@ ruleTester.run("key-spacing", rule, {
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 2,
 					column: 2,
 					endLine: 3,
@@ -1331,7 +1331,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 47,
 					endLine: 1,
@@ -1343,11 +1343,11 @@ ruleTester.run("key-spacing", rule, {
 			code: "var obj = { [ (a + b) ]:value };",
 			output: "var obj = { [ (a + b) ]: value };",
 			options: [{}],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "computed ", key: "a + b" },
+					data: {computed: "computed ", key: "a + b"},
 					line: 1,
 					column: 25,
 				},
@@ -1365,7 +1365,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 20,
 					endLine: 1,
@@ -1385,7 +1385,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "prop" },
+					data: {computed: "", key: "prop"},
 					line: 1,
 					column: 18,
 				},
@@ -1403,7 +1403,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 1,
 					column: 14,
 				},
@@ -1421,7 +1421,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 1,
 					column: 6,
 					endLine: 1,
@@ -1429,7 +1429,7 @@ ruleTester.run("key-spacing", rule, {
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1437,7 +1437,7 @@ ruleTester.run("key-spacing", rule, {
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -1445,7 +1445,7 @@ ruleTester.run("key-spacing", rule, {
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -1465,7 +1465,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 13,
 				},
@@ -1494,19 +1494,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 2,
 					column: 8,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foobar" },
+					data: {computed: "", key: "foobar"},
 					line: 3,
 					column: 12,
 				},
@@ -1539,19 +1539,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 2,
 					column: 9,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 3,
 					column: 5,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 4,
 					column: 6,
 				},
@@ -1581,29 +1581,29 @@ ruleTester.run("key-spacing", rule, {
 					align: "value",
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 2,
 					column: 6,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 3,
 					column: 8,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 4,
 					column: 9,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "computed ", key: "a" },
+					data: {computed: "computed ", key: "a"},
 					line: 6,
 					column: 8,
 				},
@@ -1636,13 +1636,13 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 5,
 					column: 9,
 				},
@@ -1675,19 +1675,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "e" },
+					data: {computed: "", key: "e"},
 					line: 5,
 					column: 5,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "fg" },
+					data: {computed: "", key: "fg"},
 					line: 6,
 					column: 8,
 				},
@@ -1717,13 +1717,13 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 2,
 					column: 8,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "key2" },
+					data: {computed: "", key: "key2"},
 					line: 4,
 					column: 9,
 				},
@@ -1758,11 +1758,11 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "key1" },
+					data: {computed: "", key: "key1"},
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "key12" },
+					data: {computed: "", key: "key12"},
 				},
 			],
 		},
@@ -1772,7 +1772,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 13,
 				},
@@ -1784,7 +1784,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 1,
 					column: 13,
 				},
@@ -1793,11 +1793,11 @@ ruleTester.run("key-spacing", rule, {
 		{
 			code: "var obj = {a  : 'foo', bar: 'bam'};",
 			output: "var obj = {a: 'foo', bar: 'bam'};",
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 1,
 					column: 13,
 				},
@@ -1808,11 +1808,11 @@ ruleTester.run("key-spacing", rule, {
 			output: ["var x = {", "    foo: 10", "  , b  : 20", "};"].join(
 				"\n",
 			),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 3,
 					column: 6,
 				},
@@ -1831,11 +1831,11 @@ ruleTester.run("key-spacing", rule, {
 				" /*lol*/  b   : 20",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon", beforeColon: true }],
+			options: [{align: "colon", beforeColon: true}],
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "b" },
+					data: {computed: "", key: "b"},
 					line: 3,
 					column: 11,
 				},
@@ -1853,7 +1853,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key" },
+					data: {computed: "", key: "key"},
 					line: 2,
 					column: 2,
 				},
@@ -1874,12 +1874,12 @@ ruleTester.run("key-spacing", rule, {
 				"    baz:    456",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 4,
 					column: 10,
 				},
@@ -1900,12 +1900,12 @@ ruleTester.run("key-spacing", rule, {
 				"    baz:    456",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "foobar" },
+					data: {computed: "", key: "foobar"},
 					line: 2,
 					column: 11,
 				},
@@ -1926,12 +1926,12 @@ ruleTester.run("key-spacing", rule, {
 				"    baz:    456",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 4,
 					column: 10,
 				},
@@ -1952,12 +1952,12 @@ ruleTester.run("key-spacing", rule, {
 				"    baz:    456",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "foobar" },
+					data: {computed: "", key: "foobar"},
 					line: 2,
 					column: 11,
 				},
@@ -1986,12 +1986,12 @@ ruleTester.run("key-spacing", rule, {
 				"    10",
 				"};",
 			].join("\n"),
-			options: [{ align: "value" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{align: "value"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 6,
 					column: 8,
 				},
@@ -2007,11 +2007,11 @@ ruleTester.run("key-spacing", rule, {
 				"  , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 5,
 				},
@@ -2030,11 +2030,11 @@ ruleTester.run("key-spacing", rule, {
 				"  , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "cats" },
+					data: {computed: "", key: "cats"},
 					line: 3,
 					column: 9,
 				},
@@ -2049,11 +2049,11 @@ ruleTester.run("key-spacing", rule, {
 				"          , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 13,
 				},
@@ -2070,11 +2070,11 @@ ruleTester.run("key-spacing", rule, {
 				"          , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 16,
 				},
@@ -2089,11 +2089,11 @@ ruleTester.run("key-spacing", rule, {
 				"          , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 18,
 				},
@@ -2110,11 +2110,11 @@ ruleTester.run("key-spacing", rule, {
 				"          , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 17,
 				},
@@ -2131,11 +2131,11 @@ ruleTester.run("key-spacing", rule, {
 				"          , cats: cats",
 				"};",
 			].join("\n"),
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "cats" },
+					data: {computed: "", key: "cats"},
 					line: 2,
 					column: 17,
 				},
@@ -2174,18 +2174,18 @@ ruleTester.run("key-spacing", rule, {
 				"    f: 0",
 				"})",
 			].join("\n"),
-			options: [{ align: "colon" }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{align: "colon"}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 3,
 					column: 5,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "f" },
+					data: {computed: "", key: "f"},
 					line: 12,
 					column: 6,
 				},
@@ -2214,7 +2214,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 2,
 					column: 6,
 				},
@@ -2233,7 +2233,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "c" },
+					data: {computed: "", key: "c"},
 					line: 3,
 					column: 6,
 				},
@@ -2264,7 +2264,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 2,
 					column: 5,
 				},
@@ -2306,7 +2306,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "a1" },
+					data: {computed: "", key: "a1"},
 					line: 6,
 					column: 15,
 				},
@@ -2347,7 +2347,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "a2" },
+					data: {computed: "", key: "a2"},
 					line: 6,
 					column: 11,
 				},
@@ -2379,7 +2379,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "ex" },
+					data: {computed: "", key: "ex"},
 					line: 4,
 					column: 7,
 				},
@@ -2411,7 +2411,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "ex" },
+					data: {computed: "", key: "ex"},
 					line: 4,
 					column: 6,
 				},
@@ -2445,13 +2445,13 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "aInv" },
+					data: {computed: "", key: "aInv"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "aInv" },
+					data: {computed: "", key: "aInv"},
 					line: 2,
 					column: 11,
 				},
@@ -2462,18 +2462,18 @@ ruleTester.run("key-spacing", rule, {
 		{
 			code: "({ a:b, ...object, c : d })",
 			output: "({ a: b, ...object, c: d })",
-			options: [{ align: "colon" }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{align: "colon"}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 1,
 					column: 6,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "c" },
+					data: {computed: "", key: "c"},
 					line: 1,
 					column: 21,
 				},
@@ -2506,29 +2506,29 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "longName" },
+					data: {computed: "", key: "longName"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "longName" },
+					data: {computed: "", key: "longName"},
 					line: 2,
 					column: 14,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "small" },
+					data: {computed: "", key: "small"},
 					line: 3,
 					column: 15,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "xs" },
+					data: {computed: "", key: "xs"},
 					line: 4,
 					column: 5,
 				},
@@ -2577,35 +2577,35 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "func" },
+					data: {computed: "", key: "func"},
 					line: 2,
 					column: 10,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "longName" },
+					data: {computed: "", key: "longName"},
 					line: 5,
 					column: 5,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "small" },
+					data: {computed: "", key: "small"},
 					line: 6,
 					column: 5,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "xs" },
+					data: {computed: "", key: "xs"},
 					line: 7,
 					column: 7,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "singleLine" },
+					data: {computed: "", key: "singleLine"},
 					line: 11,
 					column: 15,
 				},
@@ -2654,41 +2654,41 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "func" },
+					data: {computed: "", key: "func"},
 					line: 2,
 					column: 10,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "small" },
+					data: {computed: "", key: "small"},
 					line: 6,
 					column: 5,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "xs" },
+					data: {computed: "", key: "xs"},
 					line: 7,
 					column: 7,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "xs" },
+					data: {computed: "", key: "xs"},
 					line: 7,
 					column: 19,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "func2" },
+					data: {computed: "", key: "func2"},
 					line: 8,
 					column: 14,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "singleLine" },
+					data: {computed: "", key: "singleLine"},
 					line: 11,
 					column: 15,
 				},
@@ -2729,17 +2729,17 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key2" },
+					data: {computed: "", key: "key2"},
 					line: 4,
 					column: 9,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key3" },
+					data: {computed: "", key: "key3"},
 					line: 5,
 					column: 9,
 				},
@@ -2780,17 +2780,17 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key2" },
+					data: {computed: "", key: "key2"},
 					line: 4,
 					column: 9,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "key3" },
+					data: {computed: "", key: "key3"},
 					line: 5,
 					column: 9,
 				},
@@ -2803,7 +2803,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 20,
 				},
@@ -2812,11 +2812,11 @@ ruleTester.run("key-spacing", rule, {
 		{
 			code: "({ foo: /* comment */bar })",
 			output: "({ foo:/* comment */bar })",
-			options: [{ afterColon: false }],
+			options: [{afterColon: false}],
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 7,
 				},
@@ -2825,17 +2825,17 @@ ruleTester.run("key-spacing", rule, {
 		{
 			code: "({ foo/*comment*/:/*comment*/bar })",
 			output: "({ foo/*comment*/ : /*comment*/bar })",
-			options: [{ beforeColon: true, afterColon: true }],
+			options: [{beforeColon: true, afterColon: true}],
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 7,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 19,
 				},
@@ -2864,37 +2864,37 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 9,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 2,
 					column: 12,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 2,
 					column: 18,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 2,
 					column: 21,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 2,
 					column: 25,
 				},
@@ -2921,25 +2921,25 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 8,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 2,
 					column: 19,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 2,
 					column: 28,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "longlonglong" },
+					data: {computed: "", key: "longlonglong"},
 					line: 2,
 					column: 46,
 				},
@@ -2962,7 +2962,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 9,
 				},
@@ -2985,7 +2985,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 2,
 					column: 9,
 				},
@@ -3008,25 +3008,25 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 1,
 					column: 16,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 1,
 					column: 26,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 1,
 					column: 34,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "longlonglong" },
+					data: {computed: "", key: "longlonglong"},
 					line: 1,
 					column: 51,
 				},
@@ -3059,19 +3059,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 3,
 					column: 5,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 3,
 					column: 15,
 				},
@@ -3106,19 +3106,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 5,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 3,
 					column: 5,
 				},
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 3,
 					column: 16,
 				},
@@ -3153,19 +3153,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "foo" },
+					data: {computed: "", key: "foo"},
 					line: 2,
 					column: 10,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "bar" },
+					data: {computed: "", key: "bar"},
 					line: 3,
 					column: 12,
 				},
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "baz" },
+					data: {computed: "", key: "baz"},
 					line: 3,
 					column: 20,
 				},
@@ -3191,11 +3191,11 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 3,
 					column: 22,
 				},
@@ -3221,11 +3221,11 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 3,
 					column: 17,
 				},
@@ -3251,11 +3251,11 @@ ruleTester.run("key-spacing", rule, {
 					},
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 3,
 					column: 20,
 				},
@@ -3288,19 +3288,19 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "🌷" },
+					data: {computed: "", key: "🌷"},
 					line: 3,
 					column: 21,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "🎁" },
+					data: {computed: "", key: "🎁"},
 					line: 4,
 					column: 21,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "🇮🇳" },
+					data: {computed: "", key: "🇮🇳"},
 					line: 5,
 					column: 23,
 				},
@@ -3334,23 +3334,23 @@ ruleTester.run("key-spacing", rule, {
 					align: "value",
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "id" },
+					data: {computed: "", key: "id"},
 					line: 4,
 					column: 19,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "code" },
+					data: {computed: "", key: "code"},
 					line: 5,
 					column: 21,
 				},
 				{
 					messageId: "extraValue",
-					data: { computed: "computed ", key: "n" },
+					data: {computed: "computed ", key: "n"},
 					line: 6,
 					column: 20,
 				},
@@ -3384,13 +3384,13 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "id" },
+					data: {computed: "", key: "id"},
 					line: 4,
 					column: 19,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "code" },
+					data: {computed: "", key: "code"},
 					line: 5,
 					column: 21,
 				},
@@ -3421,7 +3421,7 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraValue",
-					data: { computed: "", key: "a" },
+					data: {computed: "", key: "a"},
 					line: 3,
 					column: 18,
 				},
@@ -3460,13 +3460,13 @@ ruleTester.run("key-spacing", rule, {
 			errors: [
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "singleLine" },
+					data: {computed: "", key: "singleLine"},
 					line: 2,
 					column: 15,
 				},
 				{
 					messageId: "extraKey",
-					data: { computed: "", key: "newGroup" },
+					data: {computed: "", key: "newGroup"},
 					line: 3,
 					column: 13,
 				},
@@ -3491,11 +3491,11 @@ ruleTester.run("key-spacing", rule, {
             ),
         };
         `,
-			options: [{ align: "colon" }],
+			options: [{align: "colon"}],
 			errors: [
 				{
 					messageId: "missingKey",
-					data: { computed: "", key: "item" },
+					data: {computed: "", key: "item"},
 					line: 3,
 					column: 13,
 				},

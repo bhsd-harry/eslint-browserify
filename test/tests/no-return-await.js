@@ -21,7 +21,7 @@ const RuleTester = require("../rule-tester");
  * @param {string} options.suggestionOutput The suggested output
  * @returns {Array} the list of errors
  */
-function createErrorList({ suggestionOutput: output } = {}) {
+function createErrorList({suggestionOutput: output} = {}) {
 	// pending https://github.com/eslint/espree/issues/304, the type should be "Keyword"
 	return [
 		{
@@ -38,7 +38,7 @@ function createErrorList({ suggestionOutput: output } = {}) {
 	];
 }
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2017 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2017}});
 
 ruleTester.run("no-return-await", rule, {
 	valid: [

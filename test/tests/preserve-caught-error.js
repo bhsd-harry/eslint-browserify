@@ -109,7 +109,7 @@ ruleTester.run("preserve-caught-error", rule, {
 	} catch {
 		throw new Error("Something went wrong");
 	}`,
-			options: [{ requireCatchParameter: false }],
+			options: [{requireCatchParameter: false}],
 		},
 		/* Multiple cause properties are present and the last one is the expected caught error value. */
 		`try {
@@ -137,7 +137,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (error) {
 				throw new errors.AppError("Something failed", { cause: error });
 			}`,
-			options: [{ errorClassNames: ["AppError"] }],
+			options: [{errorClassNames: ["AppError"]}],
 		},
 		{
 			code: `
@@ -147,7 +147,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (error) {
 				throw new lib.APIError("Something failed", { cause: error });
 			}`,
-			options: [{ errorClassNames: ["APIError"] }],
+			options: [{errorClassNames: ["APIError"]}],
 		},
 
 		// Custom error class names - valid (Identifier with correct cause)
@@ -159,7 +159,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (err) {
 				throw new CustomApplicationError("Cause not provided", { cause: err });
 			}`,
-			options: [{ errorClassNames: ["CustomApplicationError"] }],
+			options: [{errorClassNames: ["CustomApplicationError"]}],
 		},
 		{
 			code: `
@@ -169,7 +169,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (error) {
 				throw new APIError("API failed", { cause: error });
 			}`,
-			options: [{ errorClassNames: ["APIError"] }],
+			options: [{errorClassNames: ["APIError"]}],
 		},
 		/* Custom error not in errorClassNames list — rule should not report */
 		{
@@ -180,7 +180,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (err) {
 				throw new CustomError("No cause");
 			}`,
-			options: [{ errorClassNames: [] }],
+			options: [{errorClassNames: []}],
 		},
 
 		// argumentPosition - custom error with options at position 3
@@ -192,7 +192,7 @@ ruleTester.run("preserve-caught-error", rule, {
 				throw new MyError("failed", someData, { cause: err });
 			}`,
 			options: [
-				{ errorClassNames: [{ name: "MyError", argumentPosition: 3 }] },
+				{errorClassNames: [{name: "MyError", argumentPosition: 3}]},
 			],
 		},
 
@@ -207,7 +207,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "SimpleError", argumentPosition: 1 },
+						{name: "SimpleError", argumentPosition: 1},
 					],
 				},
 			],
@@ -224,8 +224,8 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "AppError", argumentPosition: 2 },
-						{ name: "AppError", argumentPosition: 3 },
+						{name: "AppError", argumentPosition: 2},
+						{name: "AppError", argumentPosition: 3},
 					],
 				},
 			],
@@ -239,7 +239,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			}`,
 			options: [
 				{
-					errorClassNames: [{ name: "Error", argumentPosition: 3 }],
+					errorClassNames: [{name: "Error", argumentPosition: 3}],
 				},
 			],
 		},
@@ -252,7 +252,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			}`,
 			options: [
 				{
-					errorClassNames: [{ name: "Error", argumentPosition: 3 }],
+					errorClassNames: [{name: "Error", argumentPosition: 3}],
 				},
 			],
 		},
@@ -266,7 +266,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "AggregateError", argumentPosition: 1 },
+						{name: "AggregateError", argumentPosition: 1},
 					],
 				},
 			],
@@ -762,7 +762,7 @@ ruleTester.run("preserve-caught-error", rule, {
 		} catch {
 			throw new Error("Something went wrong");
 		}`,
-			options: [{ requireCatchParameter: true }],
+			options: [{requireCatchParameter: true}],
 			errors: [
 				{
 					messageId: "missingCatchErrorParam",
@@ -936,13 +936,13 @@ ruleTester.run("preserve-caught-error", rule, {
 			code: `try {} catch (error) {
 				throw new Error("Something failed", { cause: error, cause: anotherError });
 			}`,
-			errors: [{ messageId: "incorrectCause" }],
+			errors: [{messageId: "incorrectCause"}],
 		},
 		{
 			code: `try {} catch (error) {
 				throw new Error("Something failed", { cause: error, "cause": anotherError });
 			}`,
-			errors: [{ messageId: "incorrectCause" }],
+			errors: [{messageId: "incorrectCause"}],
 		},
 		/* 26. Getters and setters as `cause`. */
 		{
@@ -988,7 +988,7 @@ ruleTester.run("preserve-caught-error", rule, {
 					set cause(value) { error = value; },
 				});
 			}`,
-			errors: [{ messageId: "incorrectCause" }],
+			errors: [{messageId: "incorrectCause"}],
 		},
 		/* Parenthesized arguments: insertions must land outside the wrapping parentheses */
 		{
@@ -1049,7 +1049,7 @@ ruleTester.run("preserve-caught-error", rule, {
 		},
 		{
 			code: `try { doSomething(); } catch (err) { throw new CustomError((foo)); }`,
-			options: [{ errorClassNames: ["CustomError"] }],
+			options: [{errorClassNames: ["CustomError"]}],
 			errors: [
 				{
 					messageId: "missingCause",
@@ -1072,7 +1072,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (err) {
 				throw new CustomApplicationError("Cause not provided");
 			}`,
-			options: [{ errorClassNames: ["CustomApplicationError"] }],
+			options: [{errorClassNames: ["CustomApplicationError"]}],
 			errors: [
 				{
 					messageId: "missingCause",
@@ -1099,7 +1099,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (error) {
 				throw new APIError("API failed", { cause: wrong });
 			}`,
-			options: [{ errorClassNames: ["APIError"] }],
+			options: [{errorClassNames: ["APIError"]}],
 			errors: [
 				{
 					messageId: "incorrectCause",
@@ -1128,7 +1128,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (error) {
 				throw new errors.AppError("Something failed");
 			}`,
-			options: [{ errorClassNames: ["AppError"] }],
+			options: [{errorClassNames: ["AppError"]}],
 			errors: [
 				{
 					messageId: "missingCause",
@@ -1157,7 +1157,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (error) {
 				throw new lib.APIError("Something failed", { cause: wrong });
 			}`,
-			options: [{ errorClassNames: ["APIError"] }],
+			options: [{errorClassNames: ["APIError"]}],
 			errors: [
 				{
 					messageId: "incorrectCause",
@@ -1186,7 +1186,7 @@ ruleTester.run("preserve-caught-error", rule, {
 				throw new MyError("failed", someData);
 			}`,
 			options: [
-				{ errorClassNames: [{ name: "MyError", argumentPosition: 3 }] },
+				{errorClassNames: [{name: "MyError", argumentPosition: 3}]},
 			],
 			errors: [
 				{
@@ -1215,7 +1215,7 @@ ruleTester.run("preserve-caught-error", rule, {
 				throw new MyError("failed", someData, { cause: wrong });
 			}`,
 			options: [
-				{ errorClassNames: [{ name: "MyError", argumentPosition: 3 }] },
+				{errorClassNames: [{name: "MyError", argumentPosition: 3}]},
 			],
 			errors: [
 				{
@@ -1246,7 +1246,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "SimpleError", argumentPosition: 1 },
+						{name: "SimpleError", argumentPosition: 1},
 					],
 				},
 			],
@@ -1276,7 +1276,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			} catch (err) {
 				throw new MyError();
 			}`,
-			options: [{ errorClassNames: ["MyError"] }],
+			options: [{errorClassNames: ["MyError"]}],
 			errors: [
 				{
 					messageId: "missingCause",
@@ -1293,7 +1293,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			}`,
 			options: [
 				{
-					errorClassNames: [{ name: "Error", argumentPosition: 3 }],
+					errorClassNames: [{name: "Error", argumentPosition: 3}],
 				},
 			],
 			errors: [
@@ -1322,7 +1322,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			}`,
 			options: [
 				{
-					errorClassNames: [{ name: "Error", argumentPosition: 3 }],
+					errorClassNames: [{name: "Error", argumentPosition: 3}],
 				},
 			],
 			errors: [
@@ -1352,7 +1352,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "AggregateError", argumentPosition: 1 },
+						{name: "AggregateError", argumentPosition: 1},
 					],
 				},
 			],
@@ -1383,7 +1383,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "AggregateError", argumentPosition: 1 },
+						{name: "AggregateError", argumentPosition: 1},
 					],
 				},
 			],
@@ -1443,7 +1443,7 @@ ruleTester.run("preserve-caught-error", rule, {
 			options: [
 				{
 					errorClassNames: [
-						{ name: "CustomError", argumentPosition: 1 },
+						{name: "CustomError", argumentPosition: 1},
 					],
 				},
 			],

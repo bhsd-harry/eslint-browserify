@@ -50,25 +50,25 @@ ruleTester.run("callback-return", rule, {
 		// arrow functions
 		{
 			code: "var x = err => { if (err) { callback(); return; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = err => callback(err)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = err => { setTimeout( () => { callback(); }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// classes
 		{
 			code: "class x { horse() { callback(); } } ",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class x { horse() { if (err) { return callback(); } callback(); } } ",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// options (only warns with the correct callback name)
@@ -194,7 +194,7 @@ ruleTester.run("callback-return", rule, {
 		},
 		{
 			code: "var x = (err) => { if (err) { callback (err); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
@@ -205,7 +205,7 @@ ruleTester.run("callback-return", rule, {
 		},
 		{
 			code: "var x = { x(err) { if (err) { callback (err); } } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
@@ -226,7 +226,7 @@ ruleTester.run("callback-return", rule, {
 		},
 		{
 			code: "var x = { x(err) { if (err) { callback && callback (err); } } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
@@ -267,7 +267,7 @@ ruleTester.run("callback-return", rule, {
 		},
 		{
 			code: "var a = (err) => { callback (err); callback(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
@@ -298,7 +298,7 @@ ruleTester.run("callback-return", rule, {
 		},
 		{
 			code: "class x { horse() { if (err) { callback(); } callback(); } } ",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
@@ -336,7 +336,7 @@ ruleTester.run("callback-return", rule, {
 		},
 		{
 			code: "() => { if (x) { callback(); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",

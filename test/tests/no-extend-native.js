@@ -40,7 +40,7 @@ ruleTester.run("no-extend-native", rule, {
 		"parseFloat.prototype.x = 1",
 		{
 			code: "Object.prototype.g = 0",
-			options: [{ exceptions: ["Object"] }],
+			options: [{exceptions: ["Object"]}],
 		},
 		"obj[Object.prototype] = 0",
 
@@ -52,7 +52,7 @@ ruleTester.run("no-extend-native", rule, {
 		"function foo() { var Object = function() {}; Object.prototype.p = 0 }",
 		{
 			code: "{ let Object = function() {}; Object.prototype.p = 0 }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -61,47 +61,47 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Object" },
+					data: {builtin: "Object"},
 				},
 			],
 		},
 		{
 			code: "BigInt.prototype.p = 0",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "BigInt" },
+					data: {builtin: "BigInt"},
 				},
 			],
 		},
 		{
 			code: "WeakRef.prototype.p = 0",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "WeakRef" },
+					data: {builtin: "WeakRef"},
 				},
 			],
 		},
 		{
 			code: "FinalizationRegistry.prototype.p = 0",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "FinalizationRegistry" },
+					data: {builtin: "FinalizationRegistry"},
 				},
 			],
 		},
 		{
 			code: "AggregateError.prototype.p = 0",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "AggregateError" },
+					data: {builtin: "AggregateError"},
 				},
 			],
 		},
@@ -110,7 +110,7 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Function" },
+					data: {builtin: "Function"},
 				},
 			],
 		},
@@ -119,7 +119,7 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "String" },
+					data: {builtin: "String"},
 				},
 			],
 		},
@@ -128,7 +128,7 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Number" },
+					data: {builtin: "Number"},
 				},
 			],
 		},
@@ -137,7 +137,7 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Array" },
+					data: {builtin: "Array"},
 				},
 			],
 		},
@@ -146,7 +146,7 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Array" },
+					data: {builtin: "Array"},
 				},
 			],
 		},
@@ -155,17 +155,17 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Array" },
+					data: {builtin: "Array"},
 				},
 			],
 		},
 		{
 			code: "Number['prototype']['p'] = 0",
-			options: [{ exceptions: ["Object"] }],
+			options: [{exceptions: ["Object"]}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Number" },
+					data: {builtin: "Number"},
 				},
 			],
 		},
@@ -174,12 +174,12 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Object" },
+					data: {builtin: "Object"},
 					column: 1,
 				},
 				{
 					messageId: "unexpected",
-					data: { builtin: "Object" },
+					data: {builtin: "Object"},
 					column: 25,
 				},
 			],
@@ -189,7 +189,7 @@ ruleTester.run("no-extend-native", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { builtin: "Object" },
+					data: {builtin: "Object"},
 				},
 			],
 		},
@@ -197,40 +197,40 @@ ruleTester.run("no-extend-native", rule, {
 		// Optional chaining
 		{
 			code: "(Object?.prototype).p = 0",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Object" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected", data: {builtin: "Object"}}],
 		},
 		{
 			code: "Object.defineProperty(Object?.prototype, 'p', { value: 0 })",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Object" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected", data: {builtin: "Object"}}],
 		},
 		{
 			code: "Object?.defineProperty(Object.prototype, 'p', { value: 0 })",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Object" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected", data: {builtin: "Object"}}],
 		},
 		{
 			code: "(Object?.defineProperty)(Object.prototype, 'p', { value: 0 })",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Object" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected", data: {builtin: "Object"}}],
 		},
 
 		// Logical assignments
 		{
 			code: "Array.prototype.p &&= 0",
-			languageOptions: { ecmaVersion: 2021 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Array" } }],
+			languageOptions: {ecmaVersion: 2021},
+			errors: [{messageId: "unexpected", data: {builtin: "Array"}}],
 		},
 		{
 			code: "Array.prototype.p ||= 0",
-			languageOptions: { ecmaVersion: 2021 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Array" } }],
+			languageOptions: {ecmaVersion: 2021},
+			errors: [{messageId: "unexpected", data: {builtin: "Array"}}],
 		},
 		{
 			code: "Array.prototype.p ??= 0",
-			languageOptions: { ecmaVersion: 2021 },
-			errors: [{ messageId: "unexpected", data: { builtin: "Array" } }],
+			languageOptions: {ecmaVersion: 2021},
+			errors: [{messageId: "unexpected", data: {builtin: "Array"}}],
 		},
 	],
 });

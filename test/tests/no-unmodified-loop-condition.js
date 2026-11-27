@@ -23,7 +23,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 		"var foo = 0; while (foo) { ++foo; }",
 		{
 			code: "let foo = 0; while (foo) { ++foo; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"var foo = 0; while (foo) { foo += 1; }",
 		"var foo = 0; while (foo++) { }",
@@ -35,15 +35,15 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 		"var foo = 0, f = {}; while (foo === f()) { }",
 		{
 			code: "var foo = 0, tag = 0; while (foo === tag`abc`) { }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function* foo() { var foo = 0; while (yield foo) { } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function* foo() { var foo = 0; while (foo === (yield)) { } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"var foo = 0; while (foo.ok) { }",
 		"var foo = 0; while (foo) { update(); } function update() { ++foo; }",
@@ -60,7 +60,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 		"var a = [1, 2, 3]; var len = a.length; for (var i = 0; i < len - 1; i++) {}",
 		{
 			code: "let foo = 0, bar = 1, baz = 2; while (foo ? bar : baz) { foo += 1; bar += 1; baz += 1; }",
-			options: [{ checkConditionalExpressions: true }],
+			options: [{checkConditionalExpressions: true}],
 		},
 	],
 	invalid: [
@@ -69,7 +69,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -78,7 +78,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -87,7 +87,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -96,11 +96,11 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
@@ -109,7 +109,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -118,15 +118,15 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
 		{
 			code: "var a, b, c; while (a < c && b < c) { ++a; } foo = 1;",
 			errors: [
-				{ messageId: "loopConditionNotModified", data: { name: "b" } },
-				{ messageId: "loopConditionNotModified", data: { name: "c" } },
+				{messageId: "loopConditionNotModified", data: {name: "b"}},
+				{messageId: "loopConditionNotModified", data: {name: "c"}},
 			],
 		},
 		{
@@ -134,7 +134,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -143,7 +143,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -152,7 +152,7 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -161,31 +161,31 @@ ruleTester.run("no-unmodified-loop-condition", rule, {
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "let foo = 0, bar = 1, baz = 2; while (foo ? bar : baz) { foo += 1; }",
-			options: [{ checkConditionalExpressions: true }],
+			options: [{checkConditionalExpressions: true}],
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "baz" },
+					data: {name: "baz"},
 				},
 			],
 		},
 		{
 			code: "let chunk = true, done = false; while (chunk ? !done : false) { chunk = nextOrNull(); }",
-			options: [{ checkConditionalExpressions: true }],
+			options: [{checkConditionalExpressions: true}],
 			errors: [
 				{
 					messageId: "loopConditionNotModified",
-					data: { name: "done" },
+					data: {name: "done"},
 				},
 			],
 		},

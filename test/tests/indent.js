@@ -33,7 +33,7 @@ const fixedFixture = fs.readFileSync(
 	"utf8",
 );
 const parser = require("../../fixtures/fixture-parser");
-const { unIndent } = require("../utils");
+const {unIndent} = require("../utils");
 
 /**
  * Create error message object for failure cases with a single 'found' indentation type
@@ -290,7 +290,7 @@ ruleTester.run("indent", rule, {
                 ;(() => {})()
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -306,12 +306,12 @@ ruleTester.run("indent", rule, {
                     });
                 }
             `,
-			options: [4, { MemberExpression: 0 }],
+			options: [4, {MemberExpression: 0}],
 		},
 
 		{
 			code: "// hi",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -322,11 +322,11 @@ ruleTester.run("indent", rule, {
                   files.concat(fileList)
                 };
             `,
-			options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+			options: [2, {VariableDeclarator: {var: 2, let: 2, const: 3}}],
 		},
 		{
 			code: "  ",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -334,7 +334,7 @@ ruleTester.run("indent", rule, {
                   console.log('hi');
                   b = true;};
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -342,7 +342,7 @@ ruleTester.run("indent", rule, {
                   console.log('hi');
                   return true;};
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -350,7 +350,7 @@ ruleTester.run("indent", rule, {
                   console.log('hi');
                   return true;};
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -358,7 +358,7 @@ ruleTester.run("indent", rule, {
                   console.log('hi');
                 };
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -367,7 +367,7 @@ ruleTester.run("indent", rule, {
                     console.log('hi');
                   }) });
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -375,7 +375,7 @@ ruleTester.run("indent", rule, {
                     ,3
                 ]
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -388,7 +388,7 @@ ruleTester.run("indent", rule, {
                   console.log(method);
                 });
             `,
-			options: [2, { SwitchCase: 1, VariableDeclarator: 2 }],
+			options: [2, {SwitchCase: 1, VariableDeclarator: 2}],
 		},
 		{
 			code: unIndent`
@@ -402,7 +402,7 @@ ruleTester.run("indent", rule, {
                     }
                 });
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -413,7 +413,7 @@ ruleTester.run("indent", rule, {
                         }
                     ];
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -426,7 +426,7 @@ ruleTester.run("indent", rule, {
                     x: 2
                 }];
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		unIndent`
             [{
@@ -458,7 +458,7 @@ ruleTester.run("indent", rule, {
                     ]
                 });
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -472,7 +472,7 @@ ruleTester.run("indent", rule, {
                   ]
                 };
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -483,7 +483,7 @@ ruleTester.run("indent", rule, {
                   }
                 );
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -492,7 +492,7 @@ ruleTester.run("indent", rule, {
                     b: 2
                 });
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -506,7 +506,7 @@ ruleTester.run("indent", rule, {
                     }
                   ];
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -519,7 +519,7 @@ ruleTester.run("indent", rule, {
                   }
                 ];
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -531,7 +531,7 @@ ruleTester.run("indent", rule, {
                       b: 2
                     };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		unIndent`
             var
@@ -585,7 +585,7 @@ ruleTester.run("indent", rule, {
                   bar =
                     2
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
@@ -593,7 +593,7 @@ ruleTester.run("indent", rule, {
                   bar
                     = 2
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
@@ -602,7 +602,7 @@ ruleTester.run("indent", rule, {
                   bar
                     = 2
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
@@ -613,7 +613,7 @@ ruleTester.run("indent", rule, {
                     =
                     2
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
@@ -622,7 +622,7 @@ ruleTester.run("indent", rule, {
                   bar
                     = (2)
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
@@ -631,7 +631,7 @@ ruleTester.run("indent", rule, {
                 const a = 'a',
                       b = 'b';
             `,
-			options: [2, { VariableDeclarator: "first" }],
+			options: [2, {VariableDeclarator: "first"}],
 		},
 		{
 			code: unIndent`
@@ -640,7 +640,7 @@ ruleTester.run("indent", rule, {
                 const a = 'a',
                       b = 'b'  // <-- no semicolon here
             `,
-			options: [2, { VariableDeclarator: "first" }],
+			options: [2, {VariableDeclarator: "first"}],
 		},
 		{
 			code: unIndent`
@@ -649,7 +649,7 @@ ruleTester.run("indent", rule, {
                     baz = 3
                 ;
             `,
-			options: [2, { VariableDeclarator: { var: 2 } }],
+			options: [2, {VariableDeclarator: {var: 2}}],
 		},
 		{
 			code: unIndent`
@@ -658,21 +658,21 @@ ruleTester.run("indent", rule, {
                     baz = 3
                     ;
             `,
-			options: [2, { VariableDeclarator: { var: 2 } }],
+			options: [2, {VariableDeclarator: {var: 2}}],
 		},
 		{
 			code: unIndent`
                 var foo = 'foo',
                     bar = bar;
             `,
-			options: [2, { VariableDeclarator: { var: "first" } }],
+			options: [2, {VariableDeclarator: {var: "first"}}],
 		},
 		{
 			code: unIndent`
                 var foo = 'foo',
                     bar = 'bar'  // <-- no semicolon here
             `,
-			options: [2, { VariableDeclarator: { var: "first" } }],
+			options: [2, {VariableDeclarator: {var: "first"}}],
 		},
 		{
 			code: unIndent`
@@ -680,14 +680,14 @@ ruleTester.run("indent", rule, {
                 bar = 2,
                 baz
             `,
-			options: [2, { VariableDeclarator: "first" }],
+			options: [2, {VariableDeclarator: "first"}],
 		},
 		{
 			code: unIndent`
             let
                 foo
             `,
-			options: [4, { VariableDeclarator: "first" }],
+			options: [4, {VariableDeclarator: "first"}],
 		},
 		{
 			code: unIndent`
@@ -695,7 +695,7 @@ ruleTester.run("indent", rule, {
                 bar =
                 2
             `,
-			options: [2, { VariableDeclarator: "first" }],
+			options: [2, {VariableDeclarator: "first"}],
 		},
 		{
 			code: unIndent`
@@ -705,7 +705,7 @@ ruleTester.run("indent", rule, {
                       b: 2
                     };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -715,7 +715,7 @@ ruleTester.run("indent", rule, {
                     }),
                     b = 2;
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -726,7 +726,7 @@ ruleTester.run("indent", rule, {
                   },
                   b = 2;
             `,
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -737,7 +737,7 @@ ruleTester.run("indent", rule, {
                     },
                     b = 2;
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -747,7 +747,7 @@ ruleTester.run("indent", rule, {
                     },
                     b = 2;
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -756,7 +756,7 @@ ruleTester.run("indent", rule, {
                   b: 2
                 };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -767,7 +767,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		unIndent`
             var foo = bar ||
@@ -793,7 +793,7 @@ ruleTester.run("indent", rule, {
                   if (true)
                     console.log(val);
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -817,7 +817,7 @@ ruleTester.run("indent", rule, {
                     if (true)
                       console.log(val);
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -825,7 +825,7 @@ ruleTester.run("indent", rule, {
                   y++;                   x++;
                 }
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -833,7 +833,7 @@ ruleTester.run("indent", rule, {
                   x++;
                 }
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -845,67 +845,67 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
                 var geometry = 2,
                 rotate = 2;
             `,
-			options: [2, { VariableDeclarator: 0 }],
+			options: [2, {VariableDeclarator: 0}],
 		},
 		{
 			code: unIndent`
                 var geometry,
                     rotate;
             `,
-			options: [4, { VariableDeclarator: 1 }],
+			options: [4, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
                 var geometry,
                 \trotate;
             `,
-			options: ["tab", { VariableDeclarator: 1 }],
+			options: ["tab", {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
                 var geometry,
                   rotate;
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: unIndent`
                 var geometry,
                     rotate;
             `,
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 		},
 		{
 			code: unIndent`
                 let geometry,
                     rotate;
             `,
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 		},
 		{
 			code: unIndent`
                 const geometry = 2,
                     rotate = 3;
             `,
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 		},
 		{
 			code: unIndent`
                 var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth,
                   height, rotate;
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code: "var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth;",
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -969,7 +969,7 @@ ruleTester.run("indent", rule, {
                         baz
                     ]);
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -989,7 +989,7 @@ ruleTester.run("indent", rule, {
                         break;
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1009,7 +1009,7 @@ ruleTester.run("indent", rule, {
                             break;
                 }
             `,
-			options: [4, { SwitchCase: 2 }],
+			options: [4, {SwitchCase: 2}],
 		},
 		unIndent`
             switch (a) {
@@ -1101,7 +1101,7 @@ ruleTester.run("indent", rule, {
                         break;
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 		},
 		unIndent`
             var obj = {foo: 1, bar: 2};
@@ -1121,7 +1121,7 @@ ruleTester.run("indent", rule, {
                 import React from 'react'
             `,
 			options: [2],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -1131,7 +1131,7 @@ ruleTester.run("indent", rule, {
                     baz
                 } from 'qux';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -1142,7 +1142,7 @@ ruleTester.run("indent", rule, {
                     baz
                 } from 'qux';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -1173,7 +1173,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1183,7 +1183,7 @@ ruleTester.run("indent", rule, {
                   }
                 ];
             `,
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 		},
 		{
 			code: unIndent`
@@ -1200,7 +1200,7 @@ ruleTester.run("indent", rule, {
                   }
                 );
             `,
-			options: [2, { VariableDeclarator: 3 }],
+			options: [2, {VariableDeclarator: 3}],
 		},
 		{
 			code: unIndent`
@@ -1211,7 +1211,7 @@ ruleTester.run("indent", rule, {
                 let light = true,
                     shadow = false;
             `,
-			options: [2, { VariableDeclarator: { const: 3, let: 2 } }],
+			options: [2, {VariableDeclarator: {const: 3, let: 2}}],
 		},
 		{
 			code: unIndent`
@@ -1239,7 +1239,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ VariableDeclarator: { var: 2, const: 3 }, SwitchCase: 1 },
+				{VariableDeclarator: {var: 2, const: 3}, SwitchCase: 1},
 			],
 		},
 		{
@@ -1301,8 +1301,8 @@ ruleTester.run("indent", rule, {
                   });
                 };
             `,
-			options: [2, { FunctionDeclaration: { parameters: "first" } }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [2, {FunctionDeclaration: {parameters: "first"}}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -1313,8 +1313,8 @@ ruleTester.run("indent", rule, {
                   // ... function body, indented two spaces
                 }
             `,
-			options: [2, { FunctionDeclaration: { parameters: "first" } }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [2, {FunctionDeclaration: {parameters: "first"}}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -1349,7 +1349,7 @@ ruleTester.run("indent", rule, {
                     a = 5,
                     b = 4
             `,
-			options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+			options: [2, {VariableDeclarator: {var: 2, let: 2, const: 3}}],
 		},
 		{
 			code: unIndent`
@@ -1362,7 +1362,7 @@ ruleTester.run("indent", rule, {
 
                 if (YO) console.log(TE)
             `,
-			options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+			options: [2, {VariableDeclarator: {var: 2, let: 2, const: 3}}],
 		},
 		{
 			code: unIndent`
@@ -1410,7 +1410,7 @@ ruleTester.run("indent", rule, {
                   }
                 };
             `,
-			options: [2, { MemberExpression: 0 }],
+			options: [2, {MemberExpression: 0}],
 		},
 		unIndent`
             const someOtherFunction = argument => {
@@ -1439,7 +1439,7 @@ ruleTester.run("indent", rule, {
                       get b(){}
                     };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1452,7 +1452,7 @@ ruleTester.run("indent", rule, {
                     },
                     c = 3;
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1462,7 +1462,7 @@ ruleTester.run("indent", rule, {
                     get b(){}
                 }
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1472,7 +1472,7 @@ ruleTester.run("indent", rule, {
                     get b(){}
                 }
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1509,7 +1509,7 @@ ruleTester.run("indent", rule, {
                     ]
                 };
             `,
-			options: [4, { VariableDeclarator: 0, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 0, SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -1520,7 +1520,7 @@ ruleTester.run("indent", rule, {
                     }
                 ];
             `,
-			options: [4, { VariableDeclarator: 0, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 0, SwitchCase: 1}],
 		},
 		unIndent`
             [[
@@ -1550,7 +1550,7 @@ ruleTester.run("indent", rule, {
                     });
                 };
             `,
-			options: [4, { MemberExpression: 0 }],
+			options: [4, {MemberExpression: 0}],
 		},
 		{
 			code: unIndent`
@@ -1658,7 +1658,7 @@ ruleTester.run("indent", rule, {
                   files[name] = foo;
                 });
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1668,7 +1668,7 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1678,7 +1678,7 @@ ruleTester.run("indent", rule, {
                         }
                 })();
             `,
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 		},
 		{
 			code: unIndent`
@@ -1688,7 +1688,7 @@ ruleTester.run("indent", rule, {
                 }
                 })(1, 2);
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1698,7 +1698,7 @@ ruleTester.run("indent", rule, {
                 }
                 }());
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1708,7 +1708,7 @@ ruleTester.run("indent", rule, {
                 }
                 }();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1718,7 +1718,7 @@ ruleTester.run("indent", rule, {
                 \t\t\t}
                 }();
             `,
-			options: ["tab", { outerIIFEBody: 3 }],
+			options: ["tab", {outerIIFEBody: 3}],
 		},
 		{
 			code: unIndent`
@@ -1728,7 +1728,7 @@ ruleTester.run("indent", rule, {
                   }
                 };
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1738,7 +1738,7 @@ ruleTester.run("indent", rule, {
                 }
                 }();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1748,7 +1748,7 @@ ruleTester.run("indent", rule, {
                 }
                 }();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1758,7 +1758,7 @@ ruleTester.run("indent", rule, {
                 }
                 }(x));
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1768,7 +1768,7 @@ ruleTester.run("indent", rule, {
                         }
                 }(x));
             `,
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 		},
 		{
 			code: unIndent`
@@ -1778,7 +1778,7 @@ ruleTester.run("indent", rule, {
                   }
                 };
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1790,7 +1790,7 @@ ruleTester.run("indent", rule, {
                   x = x + 1;
                 };
             `,
-			options: [2, { outerIIFEBody: 20 }],
+			options: [2, {outerIIFEBody: 20}],
 		},
 		{
 			code: unIndent`
@@ -1800,14 +1800,14 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
                 function foo() {
                 }
             `,
-			options: ["tab", { outerIIFEBody: 0 }],
+			options: ["tab", {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1817,7 +1817,7 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1825,7 +1825,7 @@ ruleTester.run("indent", rule, {
                   console.log('hi');
                 }
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: unIndent`
@@ -1833,7 +1833,7 @@ ruleTester.run("indent", rule, {
                     return x + 1;
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 		},
 		{
 			code: unIndent`
@@ -1841,7 +1841,7 @@ ruleTester.run("indent", rule, {
                 return x + 1;
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 		},
 		{
 			code: unIndent`
@@ -1851,7 +1851,7 @@ ruleTester.run("indent", rule, {
                     }
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 		},
 		{
 			code: unIndent`
@@ -1861,18 +1861,18 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 		},
 		{
 			code: unIndent`
                 function foo() {
                 }
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 		},
 		{
 			code: "Buffer.length",
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -1880,14 +1880,14 @@ ruleTester.run("indent", rule, {
                     .indexOf('a')
                     .toString()
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
                 Buffer.
                     length
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -1895,7 +1895,7 @@ ruleTester.run("indent", rule, {
                     .foo
                     .bar
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -1903,7 +1903,7 @@ ruleTester.run("indent", rule, {
                 \t.foo
                 \t.bar
             `,
-			options: ["tab", { MemberExpression: 1 }],
+			options: ["tab", {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -1911,7 +1911,7 @@ ruleTester.run("indent", rule, {
                     .foo
                     .bar
             `,
-			options: [2, { MemberExpression: 2 }],
+			options: [2, {MemberExpression: 2}],
 		},
 		unIndent`
             (
@@ -1973,14 +1973,14 @@ ruleTester.run("indent", rule, {
                     .turned
                  .off();
             `,
-			options: [4, { MemberExpression: "off" }],
+			options: [4, {MemberExpression: "off"}],
 		},
 		{
 			code: unIndent`
                 foo = bar.baz()
                     .bip();
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		unIndent`
             function foo() {
@@ -2013,7 +2013,7 @@ ruleTester.run("indent", rule, {
                     bar();
                 }
             `,
-			options: [2, { FunctionDeclaration: { parameters: 1, body: 2 } }],
+			options: [2, {FunctionDeclaration: {parameters: 1, body: 2}}],
 		},
 		{
 			code: unIndent`
@@ -2022,7 +2022,7 @@ ruleTester.run("indent", rule, {
                   bar();
                 }
             `,
-			options: [2, { FunctionDeclaration: { parameters: 3, body: 1 } }],
+			options: [2, {FunctionDeclaration: {parameters: 3, body: 1}}],
 		},
 		{
 			code: unIndent`
@@ -2032,7 +2032,7 @@ ruleTester.run("indent", rule, {
                             bar();
                 }
             `,
-			options: [4, { FunctionDeclaration: { parameters: 1, body: 3 } }],
+			options: [4, {FunctionDeclaration: {parameters: 1, body: 3}}],
 		},
 		{
 			code: unIndent`
@@ -2044,7 +2044,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 1 } },
+				{FunctionDeclaration: {parameters: "first", body: 1}},
 			],
 		},
 		{
@@ -2054,7 +2054,7 @@ ruleTester.run("indent", rule, {
                       bar();
                 }
             `,
-			options: [2, { FunctionDeclaration: { body: 3 } }],
+			options: [2, {FunctionDeclaration: {body: 3}}],
 		},
 		{
 			code: unIndent`
@@ -2066,7 +2066,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 2 } },
+				{FunctionDeclaration: {parameters: "first", body: 2}},
 			],
 		},
 		{
@@ -2078,7 +2078,7 @@ ruleTester.run("indent", rule, {
                 bar();
                 }
             `,
-			options: [2, { FunctionExpression: { parameters: 2, body: 0 } }],
+			options: [2, {FunctionExpression: {parameters: 2, body: 0}}],
 		},
 		{
 			code: unIndent`
@@ -2088,7 +2088,7 @@ ruleTester.run("indent", rule, {
                                     bar();
                 }
             `,
-			options: [2, { FunctionExpression: { parameters: 1, body: 10 } }],
+			options: [2, {FunctionExpression: {parameters: 1, body: 10}}],
 		},
 		{
 			code: unIndent`
@@ -2100,7 +2100,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				4,
-				{ FunctionExpression: { parameters: "first", body: 1 } },
+				{FunctionExpression: {parameters: "first", body: 1}},
 			],
 		},
 		{
@@ -2113,7 +2113,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ FunctionExpression: { parameters: "first", body: 3 } },
+				{FunctionExpression: {parameters: "first", body: 3}},
 			],
 		},
 		{
@@ -2127,8 +2127,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionExpression: { body: 3 },
-					CallExpression: { arguments: 3 },
+					FunctionExpression: {body: 3},
+					CallExpression: {arguments: 3},
 				},
 			],
 		},
@@ -2150,7 +2150,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { FunctionDeclaration: { body: 1 } }],
+			options: [2, {FunctionDeclaration: {body: 1}}],
 		},
 		{
 			code: unIndent`
@@ -2169,7 +2169,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { FunctionDeclaration: { body: 1, parameters: 2 } }],
+			options: [2, {FunctionDeclaration: {body: 1, parameters: 2}}],
 		},
 		{
 			code: unIndent`
@@ -2228,7 +2228,7 @@ ruleTester.run("indent", rule, {
                     return false
                   }
             `,
-			options: [2, { offsetTernaryExpressions: false }],
+			options: [2, {offsetTernaryExpressions: false}],
 		},
 		{
 			code: unIndent`
@@ -2244,7 +2244,7 @@ ruleTester.run("indent", rule, {
                       return false
                     }
             `,
-			options: [2, { offsetTernaryExpressions: true }],
+			options: [2, {offsetTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -2260,7 +2260,7 @@ ruleTester.run("indent", rule, {
                               return false
                           }
             `,
-			options: [4, { offsetTernaryExpressions: true }],
+			options: [4, {offsetTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -2270,7 +2270,7 @@ ruleTester.run("indent", rule, {
                   : Promise.resolve(2)
                 : Promise.resolve(3)
             `,
-			options: [2, { offsetTernaryExpressions: true }],
+			options: [2, {offsetTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -2280,7 +2280,7 @@ ruleTester.run("indent", rule, {
                   ? Promise.resolve(2)
                   : Promise.resolve(3)
             `,
-			options: [2, { offsetTernaryExpressions: true }],
+			options: [2, {offsetTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -2296,7 +2296,7 @@ ruleTester.run("indent", rule, {
               \t\t\t\treturn false
               \t\t\t}
             `,
-			options: ["tab", { offsetTernaryExpressions: true }],
+			options: ["tab", {offsetTernaryExpressions: true}],
 		},
 		unIndent`
             [
@@ -2329,7 +2329,7 @@ ruleTester.run("indent", rule, {
                     // call the baz function
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code: unIndent`
@@ -2339,7 +2339,7 @@ ruleTester.run("indent", rule, {
                   // no default
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		unIndent`
             [
@@ -2431,7 +2431,7 @@ ruleTester.run("indent", rule, {
                     .foo()
                     .bar;
             `,
-			options: [2, { MemberExpression: 2 }],
+			options: [2, {MemberExpression: 2}],
 		},
 		{
 			code: unIndent`
@@ -2509,7 +2509,7 @@ ruleTester.run("indent", rule, {
                     */
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			// Comments in switch cases
@@ -2521,7 +2521,7 @@ ruleTester.run("indent", rule, {
                   case closed:
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			// BinaryExpressions with parens
@@ -2577,7 +2577,7 @@ ruleTester.run("indent", rule, {
                   };
                 }
             `,
-			options: [2, { FunctionExpression: { parameters: 3 } }],
+			options: [2, {FunctionExpression: {parameters: 3}}],
 		},
 		unIndent`
             function foo() {
@@ -2662,7 +2662,7 @@ ruleTester.run("indent", rule, {
                   qux
                 );
             `,
-			options: [2, { CallExpression: { arguments: 1 } }],
+			options: [2, {CallExpression: {arguments: 1}}],
 		},
 		{
 			code: unIndent`
@@ -2672,7 +2672,7 @@ ruleTester.run("indent", rule, {
                 \tqux
                 );
             `,
-			options: ["tab", { CallExpression: { arguments: 1 } }],
+			options: ["tab", {CallExpression: {arguments: 1}}],
 		},
 		{
 			code: unIndent`
@@ -2680,7 +2680,7 @@ ruleTester.run("indent", rule, {
                         baz,
                         qux);
             `,
-			options: [4, { CallExpression: { arguments: 2 } }],
+			options: [4, {CallExpression: {arguments: 2}}],
 		},
 		{
 			code: unIndent`
@@ -2690,7 +2690,7 @@ ruleTester.run("indent", rule, {
                 qux
                 );
             `,
-			options: [2, { CallExpression: { arguments: 0 } }],
+			options: [2, {CallExpression: {arguments: 0}}],
 		},
 		{
 			code: unIndent`
@@ -2699,7 +2699,7 @@ ruleTester.run("indent", rule, {
                     qux
                 );
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code: unIndent`
@@ -2707,7 +2707,7 @@ ruleTester.run("indent", rule, {
                     qux, barbaz,
                     barqux, bazqux);
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code: unIndent`
@@ -2717,7 +2717,7 @@ ruleTester.run("indent", rule, {
                         new Car('!')
                 );
             `,
-			options: [2, { CallExpression: { arguments: 4 } }],
+			options: [2, {CallExpression: {arguments: 4}}],
 		},
 		unIndent`
             foo(
@@ -2730,7 +2730,7 @@ ruleTester.run("indent", rule, {
                     (bar)
                 );
             `,
-			options: [4, { CallExpression: { arguments: 1 } }],
+			options: [4, {CallExpression: {arguments: 1}}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7484
@@ -2754,7 +2754,7 @@ ruleTester.run("indent", rule, {
                 );
             `,
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
@@ -2764,7 +2764,7 @@ ruleTester.run("indent", rule, {
                 )
             `,
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		unIndent`
@@ -2786,7 +2786,7 @@ ruleTester.run("indent", rule, {
                 qux
                 ]
             `,
-			options: [2, { ArrayExpression: 0 }],
+			options: [2, {ArrayExpression: 0}],
 		},
 		{
 			code: unIndent`
@@ -2795,7 +2795,7 @@ ruleTester.run("indent", rule, {
                                 qux
                 ]
             `,
-			options: [2, { ArrayExpression: 8 }],
+			options: [2, {ArrayExpression: 8}],
 		},
 		{
 			code: unIndent`
@@ -2804,7 +2804,7 @@ ruleTester.run("indent", rule, {
                            qux
                 ]
             `,
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -2812,7 +2812,7 @@ ruleTester.run("indent", rule, {
                            baz, qux
                 ]
             `,
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -2823,7 +2823,7 @@ ruleTester.run("indent", rule, {
                           baz: 4 }
                 ]
             `,
-			options: [4, { ArrayExpression: 2, ObjectExpression: "first" }],
+			options: [4, {ArrayExpression: 2, ObjectExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -2832,14 +2832,14 @@ ruleTester.run("indent", rule, {
                 baz: 2
                 };
             `,
-			options: [2, { ObjectExpression: 0 }],
+			options: [2, {ObjectExpression: 0}],
 		},
 		{
 			code: unIndent`
                 var foo = { foo: 1, bar: 2,
                             baz: 3 }
             `,
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -2849,7 +2849,7 @@ ruleTester.run("indent", rule, {
                         }
                 ]
             `,
-			options: [4, { ArrayExpression: 2 }],
+			options: [4, {ArrayExpression: 2}],
 		},
 		{
 			code: unIndent`
@@ -2859,23 +2859,23 @@ ruleTester.run("indent", rule, {
                   ]
                 }
             `,
-			options: [2, { ArrayExpression: 4 }],
+			options: [2, {ArrayExpression: 4}],
 		},
 		{
 			code: "[\n]",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: "[\n]",
-			options: [2, { ArrayExpression: 1 }],
+			options: [2, {ArrayExpression: 1}],
 		},
 		{
 			code: "{\n}",
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 		},
 		{
 			code: "{\n}",
-			options: [2, { ObjectExpression: 1 }],
+			options: [2, {ObjectExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -2885,7 +2885,7 @@ ruleTester.run("indent", rule, {
                   ]
                 ]
             `,
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -2895,7 +2895,7 @@ ruleTester.run("indent", rule, {
                             ]
                 ];
             `,
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -2909,7 +2909,7 @@ ruleTester.run("indent", rule, {
 				4,
 				{
 					ArrayExpression: "first",
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 				},
 			],
 		},
@@ -2922,7 +2922,7 @@ ruleTester.run("indent", rule, {
 			options: [
 				4,
 				{
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 					ArrayExpression: "first",
 				},
 			],
@@ -2940,7 +2940,7 @@ ruleTester.run("indent", rule, {
                   );
                 }
             `,
-			options: [2, { ObjectExpression: 1 }],
+			options: [2, {ObjectExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -2953,7 +2953,7 @@ ruleTester.run("indent", rule, {
                   );
                 }
             `,
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7733
@@ -2982,7 +2982,7 @@ ruleTester.run("indent", rule, {
 				2,
 				{
 					ArrayExpression: "first",
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 				},
 			],
 		},
@@ -3052,7 +3052,7 @@ ruleTester.run("indent", rule, {
                 var foo =
                         1;
             `,
-			options: [4, { VariableDeclarator: 2 }],
+			options: [4, {VariableDeclarator: 2}],
 		},
 		{
 			code: unIndent`
@@ -3071,7 +3071,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 
 		// Template curlies
@@ -3167,7 +3167,7 @@ ruleTester.run("indent", rule, {
                         }
                     );
             `,
-			options: [4, { CallExpression: { arguments: 1 } }],
+			options: [4, {CallExpression: {arguments: 1}}],
 		},
 		unIndent`
             [
@@ -3257,7 +3257,7 @@ ruleTester.run("indent", rule, {
                         );
                 }
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7242
@@ -3287,7 +3287,7 @@ ruleTester.run("indent", rule, {
                     }
                 )
             `,
-			options: [4, { CallExpression: { arguments: "first" } }],
+			options: [4, {CallExpression: {arguments: "first"}}],
 		},
 		"new Foo",
 		"new (Foo)",
@@ -3305,7 +3305,7 @@ ruleTester.run("indent", rule, {
                     baz
                 }
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -3313,7 +3313,7 @@ ruleTester.run("indent", rule, {
                     ? bar
                     : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3321,7 +3321,7 @@ ruleTester.run("indent", rule, {
                     bar :
                     baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3329,7 +3329,7 @@ ruleTester.run("indent", rule, {
                     bar
                     : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3337,7 +3337,7 @@ ruleTester.run("indent", rule, {
                     ? bar :
                     baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3349,7 +3349,7 @@ ruleTester.run("indent", rule, {
                             ? boop
                             : beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3361,7 +3361,7 @@ ruleTester.run("indent", rule, {
                             boop :
                             beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3371,7 +3371,7 @@ ruleTester.run("indent", rule, {
                     foobar ? boop :
                     /*else*/ beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3379,7 +3379,7 @@ ruleTester.run("indent", rule, {
                     ? bar
                     : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3388,7 +3388,7 @@ ruleTester.run("indent", rule, {
                         ? bar
                         : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3398,7 +3398,7 @@ ruleTester.run("indent", rule, {
                     foobar ? boop :
                     /*else*/ beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3406,7 +3406,7 @@ ruleTester.run("indent", rule, {
                     ? bar
                     : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3415,7 +3415,7 @@ ruleTester.run("indent", rule, {
                         ? bar
                         : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3426,7 +3426,7 @@ ruleTester.run("indent", rule, {
                     /*else*/ beep
                 )
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3439,7 +3439,7 @@ ruleTester.run("indent", rule, {
                     )
                 }
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3449,7 +3449,7 @@ ruleTester.run("indent", rule, {
                         : baz
                 }
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3461,7 +3461,7 @@ ruleTester.run("indent", rule, {
                     )
                 }
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3471,7 +3471,7 @@ ruleTester.run("indent", rule, {
                         : baz
                 )
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3480,7 +3480,7 @@ ruleTester.run("indent", rule, {
                     : baz
                 )
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3492,7 +3492,7 @@ ruleTester.run("indent", rule, {
                             ? boop
                             : beep
             `,
-			options: [4, { flatTernaryExpressions: false }],
+			options: [4, {flatTernaryExpressions: false}],
 		},
 		{
 			code: unIndent`
@@ -3504,15 +3504,15 @@ ruleTester.run("indent", rule, {
                             boop :
                             beep
             `,
-			options: [4, { flatTernaryExpressions: false }],
+			options: [4, {flatTernaryExpressions: false}],
 		},
 		{
 			code: "[,]",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: "[,]",
-			options: [2, { ArrayExpression: "off" }],
+			options: [2, {ArrayExpression: "off"}],
 		},
 		{
 			code: unIndent`
@@ -3521,11 +3521,11 @@ ruleTester.run("indent", rule, {
                     foo
                 ]
             `,
-			options: [4, { ArrayExpression: "first" }],
+			options: [4, {ArrayExpression: "first"}],
 		},
 		{
 			code: "[sparse, , array];",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -3533,7 +3533,7 @@ ruleTester.run("indent", rule, {
                   qux;
                 });
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code: unIndent`
@@ -3543,7 +3543,7 @@ ruleTester.run("indent", rule, {
                   cookies;
                 });
             `,
-			options: [2, { MemberExpression: 1 }],
+			options: [2, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -3553,7 +3553,7 @@ ruleTester.run("indent", rule, {
                   cookies;
                 });
             `,
-			options: [2, { MemberExpression: 1 }],
+			options: [2, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -3564,7 +3564,7 @@ ruleTester.run("indent", rule, {
                   }
                 );
             `,
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 		},
 		{
 			code: unIndent`
@@ -3574,7 +3574,7 @@ ruleTester.run("indent", rule, {
                     baz;
                 })
             `,
-			options: [4, { CallExpression: { arguments: "first" } }],
+			options: [4, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code: unIndent`
@@ -3583,7 +3583,7 @@ ruleTester.run("indent", rule, {
                   baz;
                 })
             `,
-			options: [2, { ArrayExpression: "first", MemberExpression: 1 }],
+			options: [2, {ArrayExpression: "first", MemberExpression: 1}],
 		},
 		unIndent`
             foo = bar[
@@ -3596,7 +3596,7 @@ ruleTester.run("indent", rule, {
                     bar
                 ];
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: unIndent`
@@ -3606,7 +3606,7 @@ ruleTester.run("indent", rule, {
                     )
                 ];
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		unIndent`
             if (foo)
@@ -3629,11 +3629,11 @@ ruleTester.run("indent", rule, {
                 import {foo}
                     from 'bar';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import 'foo'",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -3642,8 +3642,8 @@ ruleTester.run("indent", rule, {
                     baz,
                 } from 'qux';
             `,
-			options: [4, { ImportDeclaration: 1 }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [4, {ImportDeclaration: 1}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -3653,8 +3653,8 @@ ruleTester.run("indent", rule, {
                     baz,
                 } from 'qux';
             `,
-			options: [4, { ImportDeclaration: 1 }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [4, {ImportDeclaration: 1}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -3662,8 +3662,8 @@ ruleTester.run("indent", rule, {
                          banana as b } from 'fruits';
                 import { cat } from 'animals';
             `,
-			options: [4, { ImportDeclaration: "first" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [4, {ImportDeclaration: "first"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -3672,8 +3672,8 @@ ruleTester.run("indent", rule, {
                                   be,
                               turned } from 'off';
             `,
-			options: [4, { ImportDeclaration: "off" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [4, {ImportDeclaration: "off"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 
 		// https://github.com/eslint/eslint/issues/8455
@@ -3799,7 +3799,7 @@ ruleTester.run("indent", rule, {
                         bar();
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 		},
 		unIndent`
             foo
@@ -3814,7 +3814,7 @@ ruleTester.run("indent", rule, {
                             baz
                         })
             `,
-			options: [4, { MemberExpression: 2 }],
+			options: [4, {MemberExpression: 2}],
 		},
 		unIndent`
             foo
@@ -3834,7 +3834,7 @@ ruleTester.run("indent", rule, {
                         baz
                     })
             `,
-			options: [4, { MemberExpression: "off" }],
+			options: [4, {MemberExpression: "off"}],
 		},
 		{
 			code: unIndent`
@@ -3843,7 +3843,7 @@ ruleTester.run("indent", rule, {
                                     baz
                                 })
             `,
-			options: [4, { MemberExpression: "off" }],
+			options: [4, {MemberExpression: "off"}],
 		},
 		{
 			code: unIndent`
@@ -3852,7 +3852,7 @@ ruleTester.run("indent", rule, {
                                     baz
                                 })
             `,
-			options: [4, { MemberExpression: "off" }],
+			options: [4, {MemberExpression: "off"}],
 		},
 		{
 			code: unIndent`
@@ -3860,7 +3860,7 @@ ruleTester.run("indent", rule, {
                           bar.
                                       baz
             `,
-			options: [4, { MemberExpression: "off" }],
+			options: [4, {MemberExpression: "off"}],
 		},
 		{
 			code: unIndent`
@@ -3868,7 +3868,7 @@ ruleTester.run("indent", rule, {
                   ).baz(
                   )
             `,
-			options: [4, { MemberExpression: "off" }],
+			options: [4, {MemberExpression: "off"}],
 		},
 		{
 			code: unIndent`
@@ -3877,7 +3877,7 @@ ruleTester.run("indent", rule, {
                     qux
                 ]
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3886,14 +3886,14 @@ ruleTester.run("indent", rule, {
                         baz
                 }
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
                 throw foo ? bar :
                     baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		{
 			code: unIndent`
@@ -3902,7 +3902,7 @@ ruleTester.run("indent", rule, {
                 ) ? baz :
                     qux
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 		},
 		unIndent`
                 foo
@@ -4140,7 +4140,7 @@ ruleTester.run("indent", rule, {
                   | 'POST'
                   | 'PUT';
             `,
-			options: [2, { VariableDeclarator: 0 }],
+			options: [2, {VariableDeclarator: 0}],
 			languageOptions: {
 				parser: require(
 					parser(
@@ -4155,7 +4155,7 @@ ruleTester.run("indent", rule, {
                 | 'POST'
                 | 'PUT';
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 			languageOptions: {
 				parser: require(
 					parser("unknown-nodes/variable-declarator-type-no-indent"),
@@ -4238,7 +4238,7 @@ ruleTester.run("indent", rule, {
                   , c
                 )
             `,
-			options: [2, { CallExpression: { arguments: "off" } }],
+			options: [2, {CallExpression: {arguments: "off"}}],
 		},
 		{
 			code: unIndent`
@@ -4248,7 +4248,7 @@ ruleTester.run("indent", rule, {
                   })
                 );
             `,
-			options: [2, { CallExpression: { arguments: "off" } }],
+			options: [2, {CallExpression: {arguments: "off"}}],
 		},
 		{
 			code: unIndent`
@@ -4256,7 +4256,7 @@ ruleTester.run("indent", rule, {
                 ? bar
                             : baz
             `,
-			options: [4, { ignoredNodes: ["ConditionalExpression"] }],
+			options: [4, {ignoredNodes: ["ConditionalExpression"]}],
 		},
 		{
 			code: unIndent`
@@ -4266,7 +4266,7 @@ ruleTester.run("indent", rule, {
                 }
                 }
             `,
-			options: [4, { ignoredNodes: ["ClassBody"] }],
+			options: [4, {ignoredNodes: ["ClassBody"]}],
 		},
 		{
 			code: unIndent`
@@ -4276,7 +4276,7 @@ ruleTester.run("indent", rule, {
                 }
                 }
             `,
-			options: [4, { ignoredNodes: ["ClassBody", "BlockStatement"] }],
+			options: [4, {ignoredNodes: ["ClassBody", "BlockStatement"]}],
 		},
 		{
 			code: unIndent`
@@ -4292,7 +4292,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				4,
-				{ ignoredNodes: ["CallExpression > ObjectExpression"] },
+				{ignoredNodes: ["CallExpression > ObjectExpression"]},
 			],
 		},
 		{
@@ -4300,7 +4300,7 @@ ruleTester.run("indent", rule, {
                 foo
                                             .bar
             `,
-			options: [4, { ignoredNodes: ["MemberExpression"] }],
+			options: [4, {ignoredNodes: ["MemberExpression"]}],
 		},
 		{
 			code: unIndent`
@@ -4345,7 +4345,7 @@ ruleTester.run("indent", rule, {
                     valueIfFalse
                 );
             `,
-			options: [4, { ignoredNodes: ["ConditionalExpression"] }],
+			options: [4, {ignoredNodes: ["ConditionalExpression"]}],
 		},
 		{
 			code: unIndent`
@@ -4365,7 +4365,7 @@ ruleTester.run("indent", rule, {
 					],
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: unIndent`
@@ -4373,7 +4373,7 @@ ruleTester.run("indent", rule, {
                        ? qux
                        : boop
             `,
-			options: [4, { ignoredNodes: ["ConditionalExpression"] }],
+			options: [4, {ignoredNodes: ["ConditionalExpression"]}],
 		},
 		{
 			code: unIndent`
@@ -4384,7 +4384,7 @@ ruleTester.run("indent", rule, {
                         } FROM THE_DATABASE
                 \`
             `,
-			options: [4, { ignoredNodes: ["TemplateLiteral"] }],
+			options: [4, {ignoredNodes: ["TemplateLiteral"]}],
 		},
 		{
 			code: unIndent`
@@ -4401,7 +4401,7 @@ ruleTester.run("indent", rule, {
                     y = 2;
                 var z;
             `,
-			options: ["tab", { ignoredNodes: ["VariableDeclarator"] }],
+			options: ["tab", {ignoredNodes: ["VariableDeclarator"]}],
 		},
 		{
 			code: unIndent`
@@ -4412,7 +4412,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				"tab",
-				{ ArrayExpression: "first", ignoredNodes: ["CallExpression"] },
+				{ArrayExpression: "first", ignoredNodes: ["CallExpression"]},
 			],
 		},
 		{
@@ -4424,7 +4424,7 @@ ruleTester.run("indent", rule, {
                     doSomethingElse();
                 }
             `,
-			options: [4, { ignoreComments: true }],
+			options: [4, {ignoreComments: true}],
 		},
 		{
 			code: unIndent`
@@ -4435,7 +4435,7 @@ ruleTester.run("indent", rule, {
                     doSomethingElse();
                 }
             `,
-			options: [4, { ignoreComments: true }],
+			options: [4, {ignoreComments: true}],
 		},
 		unIndent`
             const obj = {
@@ -4712,7 +4712,7 @@ ruleTester.run("indent", rule, {
                     // after
                 )
             `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// https://github.com/eslint/eslint/issues/12122
@@ -4728,7 +4728,7 @@ ruleTester.run("indent", rule, {
                     });
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4743,7 +4743,7 @@ ruleTester.run("indent", rule, {
                     });
                 }
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4766,7 +4766,7 @@ ruleTester.run("indent", rule, {
                     });
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4789,7 +4789,7 @@ ruleTester.run("indent", rule, {
                     });
                 };
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4809,7 +4809,7 @@ ruleTester.run("indent", rule, {
                     });
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4826,7 +4826,7 @@ ruleTester.run("indent", rule, {
                     })
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4834,7 +4834,7 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4842,7 +4842,7 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4852,7 +4852,7 @@ ruleTester.run("indent", rule, {
                         baz();
                     })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4863,7 +4863,7 @@ ruleTester.run("indent", rule, {
                         baz();
                     })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4873,7 +4873,7 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4883,7 +4883,7 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4895,7 +4895,7 @@ ruleTester.run("indent", rule, {
                         baz();
                     })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4906,7 +4906,7 @@ ruleTester.run("indent", rule, {
                         baz();
                     })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4917,8 +4917,8 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			options: [4, { MemberExpression: 0 }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [4, {MemberExpression: 0}],
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4929,8 +4929,8 @@ ruleTester.run("indent", rule, {
                             baz();
                         })
             `,
-			options: [4, { MemberExpression: 2 }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [4, {MemberExpression: 2}],
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: unIndent`
@@ -4943,8 +4943,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
 		},
@@ -4959,8 +4959,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
 		},
@@ -4983,8 +4983,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
 		},
@@ -5019,8 +5019,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: 4 },
-					FunctionExpression: { parameters: 4 },
+					FunctionDeclaration: {parameters: 4},
+					FunctionExpression: {parameters: 4},
 				},
 			],
 		},
@@ -5035,8 +5035,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: 4 },
-					FunctionExpression: { parameters: 4 },
+					FunctionDeclaration: {parameters: 4},
+					FunctionExpression: {parameters: 4},
 				},
 			],
 		},
@@ -5048,8 +5048,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
 		},
@@ -5061,8 +5061,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
 		},
@@ -5074,8 +5074,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
 		},
@@ -5089,7 +5089,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5101,7 +5101,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5112,8 +5112,8 @@ ruleTester.run("indent", rule, {
                     }
                 }
             `,
-			options: [4, { StaticBlock: { body: 2 } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [4, {StaticBlock: {body: 2}}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5124,8 +5124,8 @@ ruleTester.run("indent", rule, {
                     }
                 }
             `,
-			options: [4, { StaticBlock: { body: 0 } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [4, {StaticBlock: {body: 0}}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5137,7 +5137,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: ["tab"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5148,8 +5148,8 @@ ruleTester.run("indent", rule, {
                 \t}
                 }
             `,
-			options: ["tab", { StaticBlock: { body: 2 } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["tab", {StaticBlock: {body: 2}}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5162,7 +5162,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5174,7 +5174,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5187,7 +5187,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5200,7 +5200,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5213,7 +5213,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5229,7 +5229,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5246,7 +5246,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5263,7 +5263,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5284,7 +5284,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5298,7 +5298,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -5313,9 +5313,9 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				4,
-				{ FunctionExpression: { body: 2 }, StaticBlock: { body: 2 } },
+				{FunctionExpression: {body: 2}, StaticBlock: {body: 2}},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// https://github.com/eslint/eslint/issues/15930
@@ -5844,7 +5844,7 @@ ruleTester.run("indent", rule, {
 				{
 					SwitchCase: 1,
 					MemberExpression: 1,
-					CallExpression: { arguments: "off" },
+					CallExpression: {arguments: "off"},
 				},
 			],
 			errors: expectedErrors([
@@ -5984,7 +5984,7 @@ ruleTester.run("indent", rule, {
                         break;
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([
 				[4, 8, 4],
 				[7, 8, 4],
@@ -6036,7 +6036,7 @@ ruleTester.run("indent", rule, {
                         break;
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([9, 8, 4]),
 		},
 		{
@@ -6080,7 +6080,7 @@ ruleTester.run("indent", rule, {
                         break;
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([
 				[11, 8, 4],
 				[14, 8, 4],
@@ -6156,7 +6156,7 @@ ruleTester.run("indent", rule, {
                         break;
                 }
             `,
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -6179,7 +6179,7 @@ ruleTester.run("indent", rule, {
                         .bar
                 }
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([3, 8, 10]),
 		},
 		{
@@ -6210,7 +6210,7 @@ ruleTester.run("indent", rule, {
                             .bar
                 }
             `,
-			options: [4, { MemberExpression: 2 }],
+			options: [4, {MemberExpression: 2}],
 			errors: expectedErrors([3, 12, 13]),
 		},
 		{
@@ -6226,7 +6226,7 @@ ruleTester.run("indent", rule, {
                             .bar
                 }
             `,
-			options: [4, { MemberExpression: 2 }],
+			options: [4, {MemberExpression: 2}],
 			errors: expectedErrors([3, 12, 13]),
 		},
 		{
@@ -6246,7 +6246,7 @@ ruleTester.run("indent", rule, {
                     });
                 };
             `,
-			options: [2, { MemberExpression: 1 }],
+			options: [2, {MemberExpression: 1}],
 			errors: expectedErrors([3, 4, 6]),
 		},
 		{
@@ -6520,7 +6520,7 @@ ruleTester.run("indent", rule, {
                         baz
                     ]);
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([
 				[3, 8, 4],
 				[4, 4, 0],
@@ -6693,7 +6693,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 			errors: expectedErrors([[3, 4, 2]]),
 		},
 		{
@@ -6705,7 +6705,7 @@ ruleTester.run("indent", rule, {
                 var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth,
                   height, rotate;
             `,
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 			errors: expectedErrors([[2, 2, 0]]),
 		},
 		{
@@ -6729,7 +6729,7 @@ ruleTester.run("indent", rule, {
                             break;
                 }
             `,
-			options: [4, { SwitchCase: 2 }],
+			options: [4, {SwitchCase: 2}],
 			errors: expectedErrors([
 				[2, 8, 0],
 				[3, 12, 0],
@@ -6748,7 +6748,7 @@ ruleTester.run("indent", rule, {
                 var geometry,
                   rotate;
             `,
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 			errors: expectedErrors([[2, 2, 0]]),
 		},
 		{
@@ -6760,7 +6760,7 @@ ruleTester.run("indent", rule, {
                 var geometry,
                     rotate;
             `,
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -6772,7 +6772,7 @@ ruleTester.run("indent", rule, {
                 var geometry,
                 \t\trotate;
             `,
-			options: ["tab", { VariableDeclarator: 2 }],
+			options: ["tab", {VariableDeclarator: 2}],
 			errors: expectedErrors("tab", [[2, 2, 1]]),
 		},
 		{
@@ -6784,7 +6784,7 @@ ruleTester.run("indent", rule, {
                 let geometry,
                     rotate;
             `,
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -6800,7 +6800,7 @@ ruleTester.run("indent", rule, {
                 const a = 'a',
                       b = 'b';
             `,
-			options: [2, { VariableDeclarator: "first" }],
+			options: [2, {VariableDeclarator: "first"}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[4, 6, 2],
@@ -6815,7 +6815,7 @@ ruleTester.run("indent", rule, {
                 var foo = 'foo',
                     bar = bar;
             `,
-			options: [2, { VariableDeclarator: { var: "first" } }],
+			options: [2, {VariableDeclarator: {var: "first"}}],
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -6831,7 +6831,7 @@ ruleTester.run("indent", rule, {
                     if (true)
                       console.log(val);
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([[4, 6, 4]]),
 		},
 		{
@@ -6847,7 +6847,7 @@ ruleTester.run("indent", rule, {
                   b: 2
                 }
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 2, 4],
@@ -6866,7 +6866,7 @@ ruleTester.run("indent", rule, {
                   b
                 ]
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 2, 4],
@@ -6885,7 +6885,7 @@ ruleTester.run("indent", rule, {
                   b
                 ]
             `,
-			options: [2, { VariableDeclarator: { let: 2 }, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: {let: 2}, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 2, 4],
@@ -6931,7 +6931,7 @@ ruleTester.run("indent", rule, {
                   }),
                   d = 4;
             `,
-			options: [2, { VariableDeclarator: { var: 2 } }],
+			options: [2, {VariableDeclarator: {var: 2}}],
 			errors: expectedErrors([
 				[6, 4, 6],
 				[7, 2, 4],
@@ -6957,7 +6957,7 @@ ruleTester.run("indent", rule, {
                       b: 2
                     };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([6, 6, 7]),
 		},
 		{
@@ -6975,7 +6975,7 @@ ruleTester.run("indent", rule, {
                        b: 2
                      };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([4, 7, 8]),
 		},
 		{
@@ -7045,7 +7045,7 @@ ruleTester.run("indent", rule, {
                     get b(){}
                 }
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -7063,7 +7063,7 @@ ruleTester.run("indent", rule, {
                     get b(){}
                 };
             `,
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[4, 4, 2],
@@ -7086,7 +7086,7 @@ ruleTester.run("indent", rule, {
                       get b(){}
                     };
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([[3, 6, 4]]),
 		},
 		{
@@ -7172,7 +7172,7 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 			errors: expectedErrors([
 				[2, 0, 2],
 				[3, 2, 4],
@@ -7194,7 +7194,7 @@ ruleTester.run("indent", rule, {
                         }
                 })();
             `,
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 			errors: expectedErrors([
 				[2, 8, 4],
 				[3, 12, 8],
@@ -7212,7 +7212,7 @@ ruleTester.run("indent", rule, {
                   console.log('hi');
                 }
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 			errors: expectedErrors([[2, 2, 0]]),
 		},
 		{
@@ -7230,7 +7230,7 @@ ruleTester.run("indent", rule, {
                         }
                 }(x);
             `,
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 			errors: expectedErrors([
 				[2, 8, 4],
 				[3, 12, 8],
@@ -7252,7 +7252,7 @@ ruleTester.run("indent", rule, {
                   }()
                 };
             `,
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 			errors: expectedErrors([[3, 4, 2]]),
 		},
 		{
@@ -7270,7 +7270,7 @@ ruleTester.run("indent", rule, {
                   }
                 }();
             `,
-			options: [2, { outerIIFEBody: 2 }],
+			options: [2, {outerIIFEBody: 2}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 4, 6],
@@ -7292,7 +7292,7 @@ ruleTester.run("indent", rule, {
                 \t}()
                 };
             `,
-			options: ["tab", { outerIIFEBody: 3 }],
+			options: ["tab", {outerIIFEBody: 3}],
 			errors: expectedErrors("tab", [[3, 2, 4]]),
 		},
 		{
@@ -7310,7 +7310,7 @@ ruleTester.run("indent", rule, {
                     }
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 			errors: expectedErrors([[3, 8, 4]]),
 		},
 		{
@@ -7328,7 +7328,7 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 			errors: expectedErrors([[3, 4, 0]]),
 		},
 		{
@@ -7346,7 +7346,7 @@ ruleTester.run("indent", rule, {
                     }
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 			errors: expectedErrors([[3, 8, 4]]),
 		},
 		{
@@ -7364,7 +7364,7 @@ ruleTester.run("indent", rule, {
                 }
                 })();
             `,
-			options: [4, { outerIIFEBody: "off" }],
+			options: [4, {outerIIFEBody: "off"}],
 			errors: expectedErrors([[3, 4, 0]]),
 		},
 		{
@@ -7376,7 +7376,7 @@ ruleTester.run("indent", rule, {
                 Buffer
                     .toString()
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([[2, 4, 0]]),
 		},
 		{
@@ -7390,7 +7390,7 @@ ruleTester.run("indent", rule, {
                     .indexOf('a')
                     .toString()
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([[3, 4, 0]]),
 		},
 		{
@@ -7402,7 +7402,7 @@ ruleTester.run("indent", rule, {
                 Buffer.
                     length
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([[2, 4, 0]]),
 		},
 		{
@@ -7414,7 +7414,7 @@ ruleTester.run("indent", rule, {
                 Buffer.
                 \tlength
             `,
-			options: ["tab", { MemberExpression: 1 }],
+			options: ["tab", {MemberExpression: 1}],
 			errors: expectedErrors("tab", [[2, 1, 2]]),
 		},
 		{
@@ -7428,7 +7428,7 @@ ruleTester.run("indent", rule, {
                     .foo
                     .bar
             `,
-			options: [2, { MemberExpression: 2 }],
+			options: [2, {MemberExpression: 2}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[3, 4, 2],
@@ -7571,7 +7571,7 @@ ruleTester.run("indent", rule, {
                     bar();
                 }
             `,
-			options: [2, { FunctionDeclaration: { parameters: 1, body: 2 } }],
+			options: [2, {FunctionDeclaration: {parameters: 1, body: 2}}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 4, 6],
@@ -7590,7 +7590,7 @@ ruleTester.run("indent", rule, {
                   bar();
                 }
             `,
-			options: [2, { FunctionDeclaration: { parameters: 3, body: 1 } }],
+			options: [2, {FunctionDeclaration: {parameters: 3, body: 1}}],
 			errors: expectedErrors([
 				[2, 6, 2],
 				[3, 2, 0],
@@ -7611,7 +7611,7 @@ ruleTester.run("indent", rule, {
                             bar();
                 }
             `,
-			options: [4, { FunctionDeclaration: { parameters: 1, body: 3 } }],
+			options: [4, {FunctionDeclaration: {parameters: 1, body: 3}}],
 			errors: expectedErrors([
 				[2, 4, 8],
 				[3, 4, 2],
@@ -7635,7 +7635,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 1 } },
+				{FunctionDeclaration: {parameters: "first", body: 1}},
 			],
 			errors: expectedErrors([
 				[2, 13, 2],
@@ -7656,7 +7656,7 @@ ruleTester.run("indent", rule, {
                       bar();
                 }
             `,
-			options: [2, { FunctionDeclaration: { body: 3 } }],
+			options: [2, {FunctionDeclaration: {body: 3}}],
 			errors: expectedErrors([3, 6, 0]),
 		},
 		{
@@ -7676,7 +7676,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 2 } },
+				{FunctionDeclaration: {parameters: "first", body: 2}},
 			],
 			errors: expectedErrors([
 				[2, 2, 0],
@@ -7701,7 +7701,7 @@ ruleTester.run("indent", rule, {
                 bar();
                 }
             `,
-			options: [2, { FunctionExpression: { parameters: 2, body: 0 } }],
+			options: [2, {FunctionExpression: {parameters: 2, body: 0}}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[4, 4, 6],
@@ -7723,7 +7723,7 @@ ruleTester.run("indent", rule, {
                                     bar();
                 }
             `,
-			options: [2, { FunctionExpression: { parameters: 1, body: 10 } }],
+			options: [2, {FunctionExpression: {parameters: 1, body: 10}}],
 			errors: expectedErrors([
 				[2, 2, 3],
 				[3, 2, 1],
@@ -7747,7 +7747,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				4,
-				{ FunctionExpression: { parameters: "first", body: 1 } },
+				{FunctionExpression: {parameters: "first", body: 1}},
 			],
 			errors: expectedErrors([
 				[2, 19, 2],
@@ -7772,7 +7772,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				2,
-				{ FunctionExpression: { parameters: "first", body: 3 } },
+				{FunctionExpression: {parameters: "first", body: 3}},
 			],
 			errors: expectedErrors([
 				[2, 2, 0],
@@ -7842,7 +7842,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { FunctionDeclaration: { body: 1 } }],
+			options: [2, {FunctionDeclaration: {body: 1}}],
 			errors: expectedErrors([3, 4, 8]),
 		},
 		{
@@ -7862,7 +7862,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { FunctionDeclaration: { body: 1, parameters: 2 } }],
+			options: [2, {FunctionDeclaration: {body: 1, parameters: 2}}],
 			errors: expectedErrors([3, 6, 4]),
 		},
 		{
@@ -7882,7 +7882,7 @@ ruleTester.run("indent", rule, {
                   };
                 }
             `,
-			options: [2, { FunctionExpression: { parameters: 3 } }],
+			options: [2, {FunctionExpression: {parameters: 3}}],
 			errors: expectedErrors([3, 8, 10]),
 		},
 		{
@@ -7903,8 +7903,8 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionExpression: { body: 3 },
-					CallExpression: { arguments: 3 },
+					FunctionExpression: {body: 3},
+					CallExpression: {arguments: 3},
 				},
 			],
 			errors: expectedErrors([3, 12, 8]),
@@ -8007,7 +8007,7 @@ ruleTester.run("indent", rule, {
                   }
                 }
             `,
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([[4, 6, 4]]),
 		},
 		{
@@ -8037,7 +8037,7 @@ ruleTester.run("indent", rule, {
                   baz,
                   qux);
             `,
-			options: [2, { CallExpression: { arguments: 1 } }],
+			options: [2, {CallExpression: {arguments: 1}}],
 			errors: expectedErrors([
 				[2, 2, 0],
 				[4, 2, 4],
@@ -8054,7 +8054,7 @@ ruleTester.run("indent", rule, {
                     bar,
                     baz);
             `,
-			options: [2, { CallExpression: { arguments: 2 } }],
+			options: [2, {CallExpression: {arguments: 2}}],
 			errors: expectedErrors([
 				[2, "4 spaces", "1 tab"],
 				[3, "4 spaces", "1 tab"],
@@ -8071,7 +8071,7 @@ ruleTester.run("indent", rule, {
                 \tbaz,
                 \tqux);
             `,
-			options: ["tab", { CallExpression: { arguments: 1 } }],
+			options: ["tab", {CallExpression: {arguments: 1}}],
 			errors: expectedErrors("tab", [
 				[2, 1, 2],
 				[3, 1, 2],
@@ -8086,7 +8086,7 @@ ruleTester.run("indent", rule, {
                 foo(bar, baz,
                     qux);
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([2, 4, 9]),
 		},
 		{
@@ -8100,7 +8100,7 @@ ruleTester.run("indent", rule, {
                   bar,
                   baz);
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([
 				[2, 2, 10],
 				[3, 2, 4],
@@ -8121,7 +8121,7 @@ ruleTester.run("indent", rule, {
                       new Car('!')
                 );
             `,
-			options: [2, { CallExpression: { arguments: 3 } }],
+			options: [2, {CallExpression: {arguments: 3}}],
 			errors: expectedErrors([
 				[2, 6, 2],
 				[3, 6, 14],
@@ -8142,7 +8142,7 @@ ruleTester.run("indent", rule, {
                 );
             `,
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: expectedErrors([3, 0, 4]),
 		},
@@ -8158,7 +8158,7 @@ ruleTester.run("indent", rule, {
                 )
             `,
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: expectedErrors([3, 0, 4]),
 		},
@@ -8203,7 +8203,7 @@ ruleTester.run("indent", rule, {
                     (bar)
                 );
             `,
-			options: [4, { CallExpression: { arguments: 1 } }],
+			options: [4, {CallExpression: {arguments: 1}}],
 			errors: expectedErrors([2, 4, 0]),
 		},
 		{
@@ -8285,7 +8285,7 @@ ruleTester.run("indent", rule, {
                       return false
                     }
             `,
-			options: [2, { offsetTernaryExpressions: true }],
+			options: [2, {offsetTernaryExpressions: true}],
 			errors: expectedErrors([
 				[2, 2, 0],
 				[3, 6, 0],
@@ -8326,7 +8326,7 @@ ruleTester.run("indent", rule, {
                     return false
                   }
             `,
-			options: [2, { offsetTernaryExpressions: false }],
+			options: [2, {offsetTernaryExpressions: false}],
 			errors: expectedErrors([
 				[2, 2, 0],
 				[3, 4, 0],
@@ -8505,7 +8505,7 @@ ruleTester.run("indent", rule, {
                 qux
                 ]
             `,
-			options: [2, { ArrayExpression: 0 }],
+			options: [2, {ArrayExpression: 0}],
 			errors: expectedErrors([
 				[2, 0, 2],
 				[3, 0, 2],
@@ -8524,7 +8524,7 @@ ruleTester.run("indent", rule, {
                                 qux
                 ]
             `,
-			options: [2, { ArrayExpression: 8 }],
+			options: [2, {ArrayExpression: 8}],
 			errors: expectedErrors([
 				[2, 16, 2],
 				[3, 16, 2],
@@ -8543,7 +8543,7 @@ ruleTester.run("indent", rule, {
                            qux
                 ]
             `,
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 			errors: expectedErrors([
 				[2, 11, 4],
 				[3, 11, 4],
@@ -8560,7 +8560,7 @@ ruleTester.run("indent", rule, {
                            baz, qux
                 ]
             `,
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 			errors: expectedErrors([2, 11, 4]),
 		},
 		{
@@ -8580,7 +8580,7 @@ ruleTester.run("indent", rule, {
                           qux: 4 }
                 ]
             `,
-			options: [4, { ArrayExpression: 2, ObjectExpression: "first" }],
+			options: [4, {ArrayExpression: 2, ObjectExpression: "first"}],
 			errors: expectedErrors([
 				[3, 10, 12],
 				[5, 10, 12],
@@ -8599,7 +8599,7 @@ ruleTester.run("indent", rule, {
                 baz: 2
                 };
             `,
-			options: [2, { ObjectExpression: 0 }],
+			options: [2, {ObjectExpression: 0}],
 			errors: expectedErrors([
 				[2, 0, 2],
 				[3, 0, 2],
@@ -8614,7 +8614,7 @@ ruleTester.run("indent", rule, {
                 var quux = { foo: 1, bar: 2,
                              baz: 3 }
             `,
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 			errors: expectedErrors([2, 13, 0]),
 		},
 		{
@@ -8632,7 +8632,7 @@ ruleTester.run("indent", rule, {
                   ]
                 }
             `,
-			options: [2, { ArrayExpression: 4 }],
+			options: [2, {ArrayExpression: 4}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 10, 12],
@@ -8679,7 +8679,7 @@ ruleTester.run("indent", rule, {
                     baz
                 } from 'qux';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 2],
@@ -8698,8 +8698,8 @@ ruleTester.run("indent", rule, {
                          baz,
                 } from 'qux';
             `,
-			options: [4, { ImportDeclaration: "first" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [4, {ImportDeclaration: "first"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([[3, 9, 10]]),
 		},
 		{
@@ -8715,8 +8715,8 @@ ruleTester.run("indent", rule, {
                     baz,
                 } from 'qux';
             `,
-			options: [2, { ImportDeclaration: 2 }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [2, {ImportDeclaration: 2}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([[3, 4, 5]]),
 		},
 		{
@@ -8736,7 +8736,7 @@ ruleTester.run("indent", rule, {
                     baz
                 };
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([
 				[3, 4, 0],
 				[4, 4, 2],
@@ -8759,7 +8759,7 @@ ruleTester.run("indent", rule, {
                     baz
                 } from 'qux';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([
 				[3, 4, 0],
 				[4, 4, 2],
@@ -8777,7 +8777,7 @@ ruleTester.run("indent", rule, {
                     .foo()
                     .bar;
             `,
-			options: [2, { MemberExpression: 2 }],
+			options: [2, {MemberExpression: 2}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[3, 4, 6],
@@ -9114,7 +9114,7 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				4,
-				{ MemberExpression: 1, CallExpression: { arguments: 1 } },
+				{MemberExpression: 1, CallExpression: {arguments: 1}},
 			],
 			errors: expectedErrors([
 				[3, 8, 4],
@@ -9181,7 +9181,7 @@ ruleTester.run("indent", rule, {
 				2,
 				{
 					ArrayExpression: "first",
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 				},
 			],
 			errors: expectedErrors([
@@ -9219,7 +9219,7 @@ ruleTester.run("indent", rule, {
                     }
                 )
             `,
-			options: [4, { CallExpression: { arguments: "first" } }],
+			options: [4, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([[2, 4, 8]]),
 		},
 		{
@@ -9244,7 +9244,7 @@ ruleTester.run("indent", rule, {
                     baz
                 }
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([
 				[3, 4, 0],
 				[4, 4, 8],
@@ -9262,7 +9262,7 @@ ruleTester.run("indent", rule, {
                     ? bar
                     : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([3, 4, 0]),
 		},
 		{
@@ -9276,7 +9276,7 @@ ruleTester.run("indent", rule, {
                     bar :
                     baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([3, 4, 0]),
 		},
 		{
@@ -9290,7 +9290,7 @@ ruleTester.run("indent", rule, {
                     bar
                     : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([3, 4, 2]),
 		},
 		{
@@ -9304,7 +9304,7 @@ ruleTester.run("indent", rule, {
                     ? bar :
                     baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([3, 4, 0]),
 		},
 		{
@@ -9320,7 +9320,7 @@ ruleTester.run("indent", rule, {
                     : foobar ? boop
                     : beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([
 				[3, 4, 8],
 				[4, 4, 12],
@@ -9339,7 +9339,7 @@ ruleTester.run("indent", rule, {
                     foobar ? boop :
                     beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([
 				[3, 4, 8],
 				[4, 4, 12],
@@ -9360,7 +9360,7 @@ ruleTester.run("indent", rule, {
                     foobar ? boop :
                     /*else*/ beep
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([
 				[3, 4, 6],
 				[4, 4, 2],
@@ -9379,7 +9379,7 @@ ruleTester.run("indent", rule, {
                         ? bar
                         : baz
             `,
-			options: [4, { flatTernaryExpressions: true }],
+			options: [4, {flatTernaryExpressions: true}],
 			errors: expectedErrors([
 				[3, 8, 4],
 				[4, 8, 4],
@@ -9398,7 +9398,7 @@ ruleTester.run("indent", rule, {
                         : foobar ? boop
                             : beep
             `,
-			options: [4, { flatTernaryExpressions: false }],
+			options: [4, {flatTernaryExpressions: false}],
 			errors: expectedErrors([
 				[3, 8, 4],
 				[4, 12, 4],
@@ -9417,7 +9417,7 @@ ruleTester.run("indent", rule, {
                         foobar ? boop :
                             beep
             `,
-			options: [4, { flatTernaryExpressions: false }],
+			options: [4, {flatTernaryExpressions: false}],
 			errors: expectedErrors([
 				[3, 8, 4],
 				[4, 12, 4],
@@ -9442,7 +9442,7 @@ ruleTester.run("indent", rule, {
                             ? boop
                             : beep
             `,
-			options: [4, { flatTernaryExpressions: false }],
+			options: [4, {flatTernaryExpressions: false}],
 			errors: expectedErrors([
 				[4, 8, 4],
 				[5, 8, 4],
@@ -9469,7 +9469,7 @@ ruleTester.run("indent", rule, {
                             boop :
                             beep
             `,
-			options: [4, { flatTernaryExpressions: false }],
+			options: [4, {flatTernaryExpressions: false}],
 			errors: expectedErrors([
 				[4, 8, 4],
 				[5, 8, 4],
@@ -9488,7 +9488,7 @@ ruleTester.run("indent", rule, {
                   qux;
                 });
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([2, 2, 10]),
 		},
 		{
@@ -9506,7 +9506,7 @@ ruleTester.run("indent", rule, {
                   cookies;
                 });
             `,
-			options: [2, { MemberExpression: 1 }],
+			options: [2, {MemberExpression: 1}],
 			errors: expectedErrors([
 				[4, 2, 4],
 				[5, 0, 2],
@@ -9527,7 +9527,7 @@ ruleTester.run("indent", rule, {
                   cookies;
                 });
             `,
-			options: [2, { MemberExpression: 1 }],
+			options: [2, {MemberExpression: 1}],
 			errors: expectedErrors([
 				[4, 2, 4],
 				[5, 0, 2],
@@ -9546,7 +9546,7 @@ ruleTester.run("indent", rule, {
                   baz;
                 })
             `,
-			options: [2, { ArrayExpression: "first", MemberExpression: 1 }],
+			options: [2, {ArrayExpression: "first", MemberExpression: 1}],
 			errors: expectedErrors([
 				[3, 2, 4],
 				[4, 0, 2],
@@ -9563,7 +9563,7 @@ ruleTester.run("indent", rule, {
                     bar
                 ];
             `,
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([3, 0, 4]),
 		},
 		{
@@ -9579,7 +9579,7 @@ ruleTester.run("indent", rule, {
                     baz: 2
                 })
             `,
-			options: [4, { ObjectExpression: "first" }],
+			options: [4, {ObjectExpression: "first"}],
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -9596,7 +9596,7 @@ ruleTester.run("indent", rule, {
                   bar, baz,
                   qux);
             `,
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([
 				[2, 2, 24],
 				[3, 2, 24],
@@ -9635,7 +9635,7 @@ ruleTester.run("indent", rule, {
                 import {foo}
                     from 'bar';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([2, 4, 0]),
 		},
 		{
@@ -9647,7 +9647,7 @@ ruleTester.run("indent", rule, {
                 export {foo}
                     from 'bar';
             `,
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: expectedErrors([2, 4, 0]),
 		},
 		{
@@ -10089,7 +10089,7 @@ ruleTester.run("indent", rule, {
                 }
                 }
             `,
-			options: [4, { ignoredNodes: ["ClassBody"] }],
+			options: [4, {ignoredNodes: ["ClassBody"]}],
 			errors: expectedErrors([3, 4, 0]),
 		},
 		{
@@ -10169,7 +10169,7 @@ ruleTester.run("indent", rule, {
                     doSomethingElse();
                 }
             `,
-			options: [4, { ignoreComments: false }],
+			options: [4, {ignoreComments: false}],
 			errors: expectedErrors([4, 4, 0]),
 		},
 		{
@@ -10189,7 +10189,7 @@ ruleTester.run("indent", rule, {
                     doSomethingElse();
                 }
             `,
-			options: [4, { ignoreComments: false }],
+			options: [4, {ignoreComments: false}],
 			errors: expectedErrors([4, 4, 0]),
 		},
 		{
@@ -10575,7 +10575,7 @@ ruleTester.run("indent", rule, {
                     source
                 )
             `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 0, 4],
@@ -10606,7 +10606,7 @@ ruleTester.run("indent", rule, {
                     });
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([[7, 8, 4]]),
 		},
 		{
@@ -10632,7 +10632,7 @@ ruleTester.run("indent", rule, {
                     });
                 }
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[2, 4, 8],
 				[7, 8, 12],
@@ -10678,7 +10678,7 @@ ruleTester.run("indent", rule, {
                     });
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[7, 8, 12],
 				[15, 8, 12],
@@ -10724,7 +10724,7 @@ ruleTester.run("indent", rule, {
                     });
                 }
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[7, 8, 12],
 				[15, 8, 12],
@@ -10764,7 +10764,7 @@ ruleTester.run("indent", rule, {
                     });
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[5, 4, 0],
 				[11, 8, 4],
@@ -10797,7 +10797,7 @@ ruleTester.run("indent", rule, {
                     })
                 });
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[4, 4, 8],
 				[5, 4, 0],
@@ -10815,7 +10815,7 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([[2, 4, 8]]),
 		},
 		{
@@ -10829,7 +10829,7 @@ ruleTester.run("indent", rule, {
                     baz();
                 })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 0, 4],
@@ -10850,7 +10850,7 @@ ruleTester.run("indent", rule, {
                         baz();
                     })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([[5, 4, 0]]),
 		},
 		{
@@ -10870,7 +10870,7 @@ ruleTester.run("indent", rule, {
                         bar();
                     })
             `,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([[5, 8, 0]]),
 		},
 		{
@@ -10890,8 +10890,8 @@ ruleTester.run("indent", rule, {
                     bar();
                 })
             `,
-			options: [4, { MemberExpression: 0 }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [4, {MemberExpression: 0}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: expectedErrors([
 				[2, 0, 4],
 				[5, 4, 0],
@@ -10916,7 +10916,7 @@ ruleTester.run("indent", rule, {
                         [key]
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -10944,7 +10944,7 @@ ruleTester.run("indent", rule, {
                     ?.[key]
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: expectedErrors([
 				[6, 4, 0],
 				[7, 4, 0],
@@ -10964,7 +10964,7 @@ ruleTester.run("indent", rule, {
                     (arg)
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -10991,7 +10991,7 @@ ruleTester.run("indent", rule, {
                     ?.(arg)
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: expectedErrors([
 				[6, 4, 0],
 				[7, 4, 0],
@@ -11015,11 +11015,11 @@ ruleTester.run("indent", rule, {
 			options: [
 				2,
 				{
-					FunctionDeclaration: { parameters: "first" },
-					FunctionExpression: { parameters: "first" },
+					FunctionDeclaration: {parameters: "first"},
+					FunctionExpression: {parameters: "first"},
 				},
 			],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: expectedErrors([[2, 19, 20]]),
 		},
 		{
@@ -11048,7 +11048,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -11082,7 +11082,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11143,7 +11143,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11184,7 +11184,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11209,7 +11209,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -11235,7 +11235,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 2, 0],
 				[3, 4, 0],
@@ -11261,7 +11261,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11287,7 +11287,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 8],
 				[3, 8, 4],
@@ -11312,8 +11312,8 @@ ruleTester.run("indent", rule, {
                     }
                 }
             `,
-			options: [4, { StaticBlock: { body: 2 } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [4, {StaticBlock: {body: 2}}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 12, 0],
@@ -11338,8 +11338,8 @@ ruleTester.run("indent", rule, {
                     }
                 }
             `,
-			options: [4, { StaticBlock: { body: 0 } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [4, {StaticBlock: {body: 0}}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -11365,7 +11365,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: ["tab"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors("tab", [
 				[2, 1, 0],
 				[3, 2, 0],
@@ -11390,8 +11390,8 @@ ruleTester.run("indent", rule, {
                 \t}
                 }
             `,
-			options: ["tab", { StaticBlock: { body: 2 } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["tab", {StaticBlock: {body: 2}}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors("tab", [
 				[2, 1, 0],
 				[3, 3, 0],
@@ -11419,7 +11419,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -11448,7 +11448,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[3, 4, 8],
 				[6, 4, 8],
@@ -11472,7 +11472,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11500,7 +11500,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 0],
@@ -11529,7 +11529,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11558,7 +11558,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11593,7 +11593,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[4, 4, 0],
@@ -11631,7 +11631,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[3, 4, 0],
 				[4, 8, 4],
@@ -11669,7 +11669,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[3, 4, 0],
 				[5, 4, 0],
@@ -11714,7 +11714,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[3, 4, 0],
 				[4, 8, 4],
@@ -11749,7 +11749,7 @@ ruleTester.run("indent", rule, {
                 }
             `,
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -11782,9 +11782,9 @@ ruleTester.run("indent", rule, {
             `,
 			options: [
 				4,
-				{ FunctionExpression: { body: 2 }, StaticBlock: { body: 2 } },
+				{FunctionExpression: {body: 2}, StaticBlock: {body: 2}},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 12, 0],

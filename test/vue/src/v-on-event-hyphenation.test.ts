@@ -1,9 +1,9 @@
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2019 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2019},
 });
 
 tester.run('v-on-event-hyphenation', rule, {
@@ -42,7 +42,7 @@ tester.run('v-on-event-hyphenation', rule, {
           <VueComponent v-on:customEvent="events"/>
       </template>
       `,
-      options: ['never', { ignore: ['custom'] }],
+      options: ['never', {ignore: ['custom']}],
     },
     {
       code: `
@@ -50,7 +50,7 @@ tester.run('v-on-event-hyphenation', rule, {
           <VueComponent v-on:custom-event="events"/>
       </template>
       `,
-      options: ['never', { ignore: ['custom-event'] }],
+      options: ['never', {ignore: ['custom-event']}],
     },
     {
       code: `
@@ -59,7 +59,7 @@ tester.run('v-on-event-hyphenation', rule, {
           <custom-component v-on:custom-event="events"/>
       </template>
       `,
-      options: ['never', { ignoreTags: ['/^Vue/', 'custom-component'] }],
+      options: ['never', {ignoreTags: ['/^Vue/', 'custom-component']}],
     },
     {
       code: `
@@ -68,7 +68,7 @@ tester.run('v-on-event-hyphenation', rule, {
           <custom-component v-on:customEvent="events"/>
       </template>
       `,
-      options: ['always', { ignoreTags: ['/^Vue/', 'custom-component'] }],
+      options: ['always', {ignoreTags: ['/^Vue/', 'custom-component']}],
     },
   ],
   invalid: [
@@ -100,7 +100,7 @@ tester.run('v-on-event-hyphenation', rule, {
           <VueComponent @custom-event="onEvent"/>
       </template>
       `,
-      options: ['always', { autofix: true }],
+      options: ['always', {autofix: true}],
       errors: [
         {
           message: "v-on event '@customEvent' must be hyphenated.",
@@ -122,7 +122,7 @@ tester.run('v-on-event-hyphenation', rule, {
           <VueComponent v-on:customEvent="events"/>
       </template>
       `,
-      options: ['never', { autofix: true }],
+      options: ['never', {autofix: true}],
       errors: [
         {
           message: "v-on event 'v-on:custom-event' can't be hyphenated.",
@@ -146,7 +146,7 @@ tester.run('v-on-event-hyphenation', rule, {
         <VueComponent @update:model-value="foo"/>
       </template>
       `,
-      options: ['always', { autofix: true }],
+      options: ['always', {autofix: true}],
       errors: [
         {
           message: "v-on event '@update:modelValue' must be hyphenated.",
@@ -170,7 +170,7 @@ tester.run('v-on-event-hyphenation', rule, {
         <VueComponent @update:modelValue="foo"/>
       </template>
       `,
-      options: ['never', { autofix: true }],
+      options: ['never', {autofix: true}],
       errors: [
         {
           message: "v-on event '@update:model-value' can't be hyphenated.",
@@ -198,7 +198,7 @@ tester.run('v-on-event-hyphenation', rule, {
         <VueComponent @up-date:model-value="foo"/>
       </template>
       `,
-      options: ['always', { autofix: true }],
+      options: ['always', {autofix: true}],
       errors: [
         {
           message: "v-on event '@upDate:modelValue' must be hyphenated.",
@@ -240,7 +240,7 @@ tester.run('v-on-event-hyphenation', rule, {
         <VueComponent @upDate:modelValue="foo"/>
       </template>
       `,
-      options: ['never', { autofix: true }],
+      options: ['never', {autofix: true}],
       errors: [
         {
           message: "v-on event '@up-date:modelValue' can't be hyphenated.",
@@ -278,7 +278,7 @@ tester.run('v-on-event-hyphenation', rule, {
         <CustomComponent v-on:custom-event="events"/>
       </template>
       `,
-      options: ['never', { autofix: true, ignoreTags: ['CustomComponent'] }],
+      options: ['never', {autofix: true, ignoreTags: ['CustomComponent']}],
       errors: [
         {
           message: "v-on event 'v-on:custom-event' can't be hyphenated.",
@@ -302,7 +302,7 @@ tester.run('v-on-event-hyphenation', rule, {
         <CustomComponent v-on:customEvent="events"/>
       </template>
       `,
-      options: ['always', { autofix: true, ignoreTags: ['CustomComponent'] }],
+      options: ['always', {autofix: true, ignoreTags: ['CustomComponent']}],
       errors: [
         {
           message: "v-on event 'v-on:customEvent' must be hyphenated.",

@@ -29,12 +29,12 @@ ruleTester.run("no-dupe-args", rule, {
 		"var a = function(a, b, c){}",
 		{
 			code: "function a({a, b}, {c, d}){}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "function a([ , a]) {}", languageOptions: { ecmaVersion: 6 } },
+		{code: "function a([ , a]) {}", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "function foo([[a, b], [c, d]]) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -43,7 +43,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "b" },
+					data: {name: "b"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -56,7 +56,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -69,7 +69,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -82,7 +82,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -90,7 +90,7 @@ ruleTester.run("no-dupe-args", rule, {
 				},
 				{
 					messageId: "unexpected",
-					data: { name: "b" },
+					data: {name: "b"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -103,7 +103,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "b" },
+					data: {name: "b"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -116,7 +116,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -129,7 +129,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -142,7 +142,7 @@ ruleTester.run("no-dupe-args", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -150,7 +150,7 @@ ruleTester.run("no-dupe-args", rule, {
 				},
 				{
 					messageId: "unexpected",
-					data: { name: "b" },
+					data: {name: "b"},
 					line: 1,
 					column: 17,
 					endLine: 1,

@@ -42,29 +42,29 @@ ruleTester.run("no-prototype-builtins", rule, {
 		"foo['HasOwnProperty']('bar')",
 		{
 			code: "foo[`isPrototypeOff`]('bar')",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "foo?.['propertyIsEnumerabl']('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		"foo[1]('bar')",
 		"foo[null]('bar')",
 		{
 			code: "class C { #hasOwnProperty; foo() { obj.#hasOwnProperty('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		{
 			code: "class A extends B { m() { return Object.prototype.hasOwnProperty.call(this, 'bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// out of scope for this rule
 		"foo['hasOwn' + 'Property']('bar')",
 		{
 			code: "foo[`hasOwnProperty${''}`]('bar')",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 	],
 
@@ -78,7 +78,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 19,
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -97,7 +97,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 18,
 					messageId: "prototypeBuildIn",
-					data: { prop: "isPrototypeOf" },
+					data: {prop: "isPrototypeOf"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -122,7 +122,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 							output: "Object.prototype.propertyIsEnumerable.call(foo, 'bar')",
 						},
 					],
-					data: { prop: "propertyIsEnumerable" },
+					data: {prop: "propertyIsEnumerable"},
 				},
 			],
 		},
@@ -135,7 +135,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 23,
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -154,7 +154,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 26,
 					messageId: "prototypeBuildIn",
-					data: { prop: "isPrototypeOf" },
+					data: {prop: "isPrototypeOf"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -173,7 +173,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 21,
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -185,7 +185,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 		},
 		{
 			code: "foo[`isPrototypeOf`]('bar').baz",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					line: 1,
@@ -193,7 +193,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 20,
 					messageId: "prototypeBuildIn",
-					data: { prop: "isPrototypeOf" },
+					data: {prop: "isPrototypeOf"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -212,7 +212,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 					endLine: 1,
 					endColumn: 31,
 					messageId: "prototypeBuildIn",
-					data: { prop: "propertyIsEnumerable" },
+					data: {prop: "propertyIsEnumerable"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -228,7 +228,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -244,7 +244,7 @@ ruleTester.run("no-prototype-builtins", rule, {
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -253,33 +253,33 @@ ruleTester.run("no-prototype-builtins", rule, {
 		// Optional chaining
 		{
 			code: "foo?.hasOwnProperty('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo?.bar.hasOwnProperty('baz')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.hasOwnProperty?.('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -290,11 +290,11 @@ ruleTester.run("no-prototype-builtins", rule, {
 			 * and the optional part is before it, then don't suggest the fix
 			 */
 			code: "foo?.hasOwnProperty('bar').baz",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -305,11 +305,11 @@ ruleTester.run("no-prototype-builtins", rule, {
 			 * but the optional part is after it, then the fix is safe
 			 */
 			code: "foo.hasOwnProperty('bar')?.baz",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -321,11 +321,11 @@ ruleTester.run("no-prototype-builtins", rule, {
 		},
 		{
 			code: "(a,b).hasOwnProperty('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						// Make sure the SequenceExpression has parentheses before other arguments
 						{
@@ -339,33 +339,33 @@ ruleTester.run("no-prototype-builtins", rule, {
 		{
 			// No suggestion where no-unsafe-optional-chaining is reported on the call
 			code: "(foo?.hasOwnProperty)('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "(foo?.hasOwnProperty)?.('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo?.['hasOwnProperty']('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -373,11 +373,11 @@ ruleTester.run("no-prototype-builtins", rule, {
 		{
 			// No suggestion where no-unsafe-optional-chaining is reported on the call
 			code: "(foo?.[`hasOwnProperty`])('bar')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -386,55 +386,55 @@ ruleTester.run("no-prototype-builtins", rule, {
 		// No suggestion when the object is `super`, because `super` can't be passed to `.call()`
 		{
 			code: "class A extends B { m() { return super.hasOwnProperty('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "class A extends B { m() { return super.isPrototypeOf('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "isPrototypeOf" },
+					data: {prop: "isPrototypeOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "class A extends B { m() { return super.propertyIsEnumerable('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "propertyIsEnumerable" },
+					data: {prop: "propertyIsEnumerable"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "class A extends B { m() { return super['hasOwnProperty']('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "const o = { m() { return super.hasOwnProperty('bar'); } };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [],
 				},
 			],
@@ -443,11 +443,11 @@ ruleTester.run("no-prototype-builtins", rule, {
 		// Other objects inside methods still get the suggestion
 		{
 			code: "class A extends B { m() { return this.hasOwnProperty('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",
@@ -459,11 +459,11 @@ ruleTester.run("no-prototype-builtins", rule, {
 		},
 		{
 			code: "class A extends B { m() { return super.foo.hasOwnProperty('bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "prototypeBuildIn",
-					data: { prop: "hasOwnProperty" },
+					data: {prop: "hasOwnProperty"},
 					suggestions: [
 						{
 							messageId: "callObjectPrototype",

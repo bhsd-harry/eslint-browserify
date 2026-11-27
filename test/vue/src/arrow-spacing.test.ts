@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -31,7 +31,7 @@ tester.run('arrow-spacing', rule, {
         <template>
           <div :attr="()=>a" />
         </template>`,
-      options: [{ before: false, after: false }],
+      options: [{before: false, after: false}],
     },
   ],
   invalid: [
@@ -128,7 +128,7 @@ tester.run('arrow-spacing', rule, {
         <template>
           <div :attr="()=>a" />
         </template>`,
-      options: [{ before: false, after: false }],
+      options: [{before: false, after: false}],
       errors: [
         {
           message: 'Unexpected space before =>.',

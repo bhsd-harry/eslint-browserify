@@ -2,12 +2,12 @@
  * @fileoverview Define the number of attributes allows per line
  * @author Filipa Lacerda
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 ruleTester.run('max-attributes-per-line', rule, {
@@ -29,7 +29,7 @@ ruleTester.run('max-attributes-per-line', rule, {
         age="30">
       </component>
       </template>`,
-      options: [{ singleline: 1 }],
+      options: [{singleline: 1}],
     },
     `<template><component job="Vet"
         name="John Doe"
@@ -141,7 +141,7 @@ v-bind:age="user.age"></component></template>`,
       code: `<template><component name="John Doe" age="30" job="Vet"></component></template>`,
       output: `<template><component name="John Doe" age="30"
 job="Vet"></component></template>`,
-      options: [{ singleline: { max: 2 } }],
+      options: [{singleline: {max: 2}}],
       errors: [
         {
           message: "'job' should be on a new line.",
@@ -164,7 +164,7 @@ age="30"
         job="Vet">
         </component>
       </template>`,
-      options: [{ singleline: 3, multiline: 1 }],
+      options: [{singleline: 3, multiline: 1}],
       errors: [
         {
           message: "'age' should be on a new line.",
@@ -187,7 +187,7 @@ age="30"
         job="Vet">
         </component>
       </template>`,
-      options: [{ multiline: { max: 1 } }],
+      options: [{multiline: {max: 1}}],
       errors: [
         {
           message: "'age' should be on a new line.",

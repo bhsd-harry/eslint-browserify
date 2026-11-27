@@ -11,14 +11,14 @@
 
 const rule = __filename,
 	RuleTester = require("../rule-tester"),
-	{ unIndent } = require("../utils");
+	{unIndent} = require("../utils");
 
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 6, sourceType: "script" },
+	languageOptions: {ecmaVersion: 6, sourceType: "script"},
 });
 
 ruleTester.run("brace-style", rule, {
@@ -57,8 +57,8 @@ ruleTester.run("brace-style", rule, {
                 }
             }
         `,
-		{ code: "if (foo) {\n}\nelse {\n}", options: ["stroustrup"] },
-		{ code: "if (foo)\n{\n}\nelse\n{\n}", options: ["allman"] },
+		{code: "if (foo) {\n}\nelse {\n}", options: ["stroustrup"]},
+		{code: "if (foo)\n{\n}\nelse\n{\n}", options: ["allman"]},
 		{
 			code: "try { \n bar();\n }\ncatch (e) {\n baz(); \n }",
 			options: ["stroustrup"],
@@ -71,106 +71,106 @@ ruleTester.run("brace-style", rule, {
 		// allowSingleLine: true
 		{
 			code: "function foo () { return; }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "function foo () { a(); b(); return; }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "function a(b,c,d) { }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "!function foo () { return; }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "!function a(b,c,d) { }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "if (foo) {  bar(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "if (a) { b(); } else { c(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "while (foo) {  bar(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "for (;;) {  bar(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "with (foo) {  bar(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: 'switch (foo) {  case "bar": break; }',
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "try {  bar(); } catch (e) { baz();  }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "do {  bar(); } while (true)",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "for (foo in bar) {  baz();  }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "if (a && b && c) {  }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
-		{ code: "switch(0) {}", options: ["1tbs", { allowSingleLine: true }] },
+		{code: "switch(0) {}", options: ["1tbs", {allowSingleLine: true}]},
 		{
 			code: "if (foo) {}\nelse {}",
-			options: ["stroustrup", { allowSingleLine: true }],
+			options: ["stroustrup", {allowSingleLine: true}],
 		},
 		{
 			code: "try {  bar(); }\ncatch (e) { baz();  }",
-			options: ["stroustrup", { allowSingleLine: true }],
+			options: ["stroustrup", {allowSingleLine: true}],
 		},
 		{
 			code: "var foo = () => { return; }",
-			options: ["stroustrup", { allowSingleLine: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["stroustrup", {allowSingleLine: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) {}\nelse {}",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 		},
 		{
 			code: "try {  bar(); }\ncatch (e) { baz();  }",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 		},
 		{
 			code: "var foo = () => { return; }",
-			options: ["allman", { allowSingleLine: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["allman", {allowSingleLine: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { baz(); } else {\n  boom();\n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "if (foo) { baz(); } else if (bar) {\n  boom();\n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "if (foo) { baz(); } else\nif (bar) {\n  boom();\n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "try { somethingRisky(); } catch(e) {\n  handleError();\n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "if (tag === 1) fontstack.name = pbf.readString(); \nelse if (tag === 2) fontstack.range = pbf.readString(); \nelse if (tag === 3) {\n var glyph = pbf.readMessage(readGlyph, {});\n fontstack.glyphs[glyph.id] = glyph; \n}",
@@ -186,7 +186,7 @@ ruleTester.run("brace-style", rule, {
 		},
 		{
 			code: "switch(x) {}",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 		},
 		{
 			code: "class Foo {\n}",
@@ -210,19 +210,19 @@ ruleTester.run("brace-style", rule, {
 		},
 		{
 			code: "class Foo {}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "class Foo {}",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 		},
 		{
 			code: "(class {})",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 		},
 		{
 			code: "(class {})",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7908
@@ -290,7 +290,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -302,7 +302,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -310,8 +310,8 @@ ruleTester.run("brace-style", rule, {
                     static { foo; }
                 }
             `,
-			options: ["1tbs", { allowSingleLine: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["1tbs", {allowSingleLine: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -322,7 +322,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -334,7 +334,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -342,8 +342,8 @@ ruleTester.run("brace-style", rule, {
                     static { foo; }
                 }
             `,
-			options: ["stroustrup", { allowSingleLine: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["stroustrup", {allowSingleLine: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -356,7 +356,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -367,7 +367,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -381,8 +381,8 @@ ruleTester.run("brace-style", rule, {
                     { foo; }
                 }
             `,
-			options: ["allman", { allowSingleLine: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["allman", {allowSingleLine: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -395,7 +395,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 
@@ -412,7 +412,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "var foo = () => { return; }",
 			output: "var foo = () => {\n return; \n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -581,7 +581,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "for (foo of bar) \n { \n baz(); \n }",
 			output: "for (foo of bar) { \n baz(); \n }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -785,7 +785,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "function foo() { return; \n}",
 			output: "function foo() {\n return; \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -795,7 +795,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "function foo() { a(); b(); return; \n}",
 			output: "function foo() {\n a(); b(); return; \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -805,7 +805,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "function foo() { \n return; }",
 			output: "function foo() { \n return; \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -815,7 +815,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "function foo() {\na();\nb();\nreturn; }",
 			output: "function foo() {\na();\nb();\nreturn; \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -825,7 +825,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "!function foo() { \n return; }",
 			output: "!function foo() { \n return; \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -835,7 +835,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (a) { b();\n } else { c(); }",
 			output: "if (a) {\n b();\n } else { c(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -845,7 +845,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (a) { b(); }\nelse { c(); }",
 			output: "if (a) { b(); } else { c(); }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineClose",
@@ -855,7 +855,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "while (foo) { \n bar(); }",
 			output: "while (foo) { \n bar(); \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -865,7 +865,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "for (;;) { bar(); \n }",
 			output: "for (;;) {\n bar(); \n }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -875,7 +875,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "with (foo) { bar(); \n }",
 			output: "with (foo) {\n bar(); \n }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -885,7 +885,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: 'switch (foo) \n { \n case "bar": break; }',
 			output: 'switch (foo) { \n case "bar": break; \n}',
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -898,7 +898,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "switch (foo) \n { }",
 			output: "switch (foo) { }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -908,7 +908,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try {  bar(); }\ncatch (e) { baz();  }",
 			output: "try {  bar(); } catch (e) { baz();  }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineClose",
@@ -918,7 +918,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try \n { \n bar(); \n } catch (e) {}",
 			output: "try { \n bar(); \n } catch (e) {}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -928,7 +928,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try { \n bar(); \n } catch (e) \n {}",
 			output: "try { \n bar(); \n } catch (e) {}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -938,7 +938,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "do \n { \n bar(); \n} while (true)",
 			output: "do { \n bar(); \n} while (true)",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -948,7 +948,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "for (foo in bar) \n { \n baz(); \n }",
 			output: "for (foo in bar) { \n baz(); \n }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -958,7 +958,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try { \n bar(); \n }\ncatch (e) {\n}",
 			output: "try { \n bar(); \n } catch (e) {\n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineClose",
@@ -968,7 +968,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try { \n bar(); \n } catch (e) {\n}\n finally {\n}",
 			output: "try { \n bar(); \n } catch (e) {\n} finally {\n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineClose",
@@ -978,7 +978,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (a) { \nb();\n } \n else { \nc();\n }",
 			output: "if (a) { \nb();\n } else { \nc();\n }",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "nextLineClose",
@@ -988,7 +988,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try { \n bar(); \n }\ncatch (e) {\n} finally {\n}",
 			output: "try { \n bar(); \n }\ncatch (e) {\n}\n finally {\n}",
-			options: ["stroustrup", { allowSingleLine: true }],
+			options: ["stroustrup", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "sameLineClose",
@@ -998,7 +998,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "try { \n bar(); \n } catch (e) {\n}\n finally {\n}",
 			output: "try { \n bar(); \n }\n catch (e) {\n}\n finally {\n}",
-			options: ["stroustrup", { allowSingleLine: true }],
+			options: ["stroustrup", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "sameLineClose",
@@ -1008,7 +1008,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (a) { \nb();\n } else { \nc();\n }",
 			output: "if (a) { \nb();\n }\n else { \nc();\n }",
-			options: ["stroustrup", { allowSingleLine: true }],
+			options: ["stroustrup", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "sameLineClose",
@@ -1018,7 +1018,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (foo)\n{ poop();\n} \nelse if (bar) {\nbaz();\n} else if (thing) {\nboom();\n}\nelse {\nqux();\n}",
 			output: "if (foo)\n{\n poop();\n} \nelse if (bar) \n{\nbaz();\n}\n else if (thing) \n{\nboom();\n}\nelse \n{\nqux();\n}",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -1072,7 +1072,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (foo) { bar\n.baz }",
 			output: "if (foo) {\n bar\n.baz \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -1085,7 +1085,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "if (foo) { bar\n.baz }",
 			output: "if (foo) \n{\n bar\n.baz \n}",
-			options: ["allman", { allowSingleLine: true }],
+			options: ["allman", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "sameLineOpen",
@@ -1101,7 +1101,7 @@ ruleTester.run("brace-style", rule, {
 		{
 			code: "switch (x) {\n case 1: foo() }",
 			output: "switch (x) {\n case 1: foo() \n}",
-			options: ["1tbs", { allowSingleLine: true }],
+			options: ["1tbs", {allowSingleLine: true}],
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -1227,7 +1227,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -1249,7 +1249,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -1271,7 +1271,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -1293,7 +1293,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -1319,7 +1319,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["1tbs"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -1343,7 +1343,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -1365,7 +1365,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -1387,7 +1387,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -1409,7 +1409,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -1435,7 +1435,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["stroustrup"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "nextLineOpen",
@@ -1461,7 +1461,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "sameLineOpen",
@@ -1487,7 +1487,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "blockSameLine",
@@ -1513,7 +1513,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "singleLineClose",
@@ -1537,7 +1537,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "sameLineOpen",
@@ -1565,7 +1565,7 @@ ruleTester.run("brace-style", rule, {
                 }
             `,
 			options: ["allman"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "sameLineOpen",

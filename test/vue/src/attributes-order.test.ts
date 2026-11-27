@@ -3,7 +3,7 @@
  * @author Erin Depew
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -325,7 +325,7 @@ tester.run('attributes-order', rule, {
             v-text="textContent">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -335,7 +335,7 @@ tester.run('attributes-order', rule, {
             :class="bar">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'duplicate.vue',
@@ -345,7 +345,7 @@ tester.run('attributes-order', rule, {
             class="bar">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'duplicate.vue',
@@ -355,7 +355,7 @@ tester.run('attributes-order', rule, {
             :class="bar">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -365,7 +365,7 @@ tester.run('attributes-order', rule, {
             v-show="bar">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -375,7 +375,7 @@ tester.run('attributes-order', rule, {
             v-foo="foo">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -385,7 +385,7 @@ tester.run('attributes-order', rule, {
             v-foo.b="b">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
 
     // v-bind="..."
@@ -398,7 +398,7 @@ tester.run('attributes-order', rule, {
           v-bind="b">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -409,7 +409,7 @@ tester.run('attributes-order', rule, {
           v-bind:id="a">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -421,7 +421,7 @@ tester.run('attributes-order', rule, {
           v-bind="b">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -433,7 +433,7 @@ tester.run('attributes-order', rule, {
           v-bind:id="a">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
     },
     {
       filename: 'test.vue',
@@ -483,7 +483,7 @@ tester.run('attributes-order', rule, {
           attr="a">
         </div>
       </template>`,
-      options: [{ order: ['LIST_RENDERING', 'CONDITIONALS'] }],
+      options: [{order: ['LIST_RENDERING', 'CONDITIONALS']}],
     },
 
     // https://github.com/vuejs/eslint-plugin-vue/issues/1728
@@ -627,7 +627,7 @@ tester.run('attributes-order', rule, {
           very-long-attribute-name="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
     },
     {
       filename: 'test.vue',
@@ -641,7 +641,7 @@ tester.run('attributes-order', rule, {
           very-long-attribute-name="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: false }],
+      options: [{sortLineLength: false}],
     },
     {
       filename: 'test.vue',
@@ -653,7 +653,7 @@ tester.run('attributes-order', rule, {
           @mouseover="handleMouseover">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
     },
     {
       filename: 'test.vue',
@@ -665,7 +665,7 @@ tester.run('attributes-order', rule, {
           :abc="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
     },
     {
       filename: 'test.vue',
@@ -680,7 +680,7 @@ tester.run('attributes-order', rule, {
           @submit="fn"
         ></div>
       </template>`,
-      options: [{ sortLineLength: true, alphabetical: true }],
+      options: [{sortLineLength: true, alphabetical: true}],
     },
 
     // ignoreVBindObject
@@ -693,7 +693,7 @@ tester.run('attributes-order', rule, {
           v-bind="attrs"
         ></div>
       </template>`,
-      options: [{ ignoreVBindObject: true }],
+      options: [{ignoreVBindObject: true}],
     },
     {
       filename: 'test.vue',
@@ -705,7 +705,7 @@ tester.run('attributes-order', rule, {
           v-bind="attrs"
           @input="handleInput"/>
       </template>`,
-      options: [{ ignoreVBindObject: true }],
+      options: [{ignoreVBindObject: true}],
     },
   ],
 
@@ -1128,7 +1128,7 @@ tester.run('attributes-order', rule, {
             z-prop="Z">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "a-prop" should go before "z-prop".',
@@ -1153,7 +1153,7 @@ tester.run('attributes-order', rule, {
             :z-prop="Z">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute ":a-prop" should go before ":z-prop".',
@@ -1178,7 +1178,7 @@ tester.run('attributes-order', rule, {
             @input="bar">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "@change" should go before "@input".',
@@ -1203,7 +1203,7 @@ tester.run('attributes-order', rule, {
             z-prop="value">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "boolean-prop" should go before "z-prop".',
@@ -1228,7 +1228,7 @@ tester.run('attributes-order', rule, {
             v-on:click="functionCall">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-on:[c]" should go before "v-on:click".',
@@ -1253,7 +1253,7 @@ tester.run('attributes-order', rule, {
             v-text="textContent">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-on:click" should go before "v-text".',
@@ -1278,7 +1278,7 @@ tester.run('attributes-order', rule, {
             :class="foo">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "class" should go before ":class".',
@@ -1303,7 +1303,7 @@ tester.run('attributes-order', rule, {
             v-show="foo">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-if" should go before "v-show".',
@@ -1328,7 +1328,7 @@ tester.run('attributes-order', rule, {
             v-foo="foo">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bar" should go before "v-foo".',
@@ -1353,7 +1353,7 @@ tester.run('attributes-order', rule, {
             v-foo.b="b">
           </div>
         </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-foo.a" should go before "v-foo.b".',
@@ -1483,7 +1483,7 @@ tester.run('attributes-order', rule, {
           v-bind="b">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bind:id" should go before "v-on:click".',
@@ -1512,7 +1512,7 @@ tester.run('attributes-order', rule, {
           v-on:click="x">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bind" should go before "v-on:click".',
@@ -1541,7 +1541,7 @@ tester.run('attributes-order', rule, {
           v-on:click="x">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bind:id" should go before "v-on:click".',
@@ -1572,7 +1572,7 @@ tester.run('attributes-order', rule, {
           v-if="x">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bind:a" should go before "v-on:click".',
@@ -1610,7 +1610,7 @@ tester.run('attributes-order', rule, {
           v-if="x">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bind" should go before "v-on:click".',
@@ -1646,7 +1646,7 @@ tester.run('attributes-order', rule, {
           v-bind="x">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-if" should go before "a".',
@@ -1675,7 +1675,7 @@ tester.run('attributes-order', rule, {
           v-if="x">
         </div>
       </template>`,
-      options: [{ alphabetical: true }],
+      options: [{alphabetical: true}],
       errors: [
         {
           message: 'Attribute "v-bind" should go before "v-on:click".',
@@ -1759,7 +1759,7 @@ tester.run('attributes-order', rule, {
         },
       ],
     },
-    ...[{}, { ignoreVBindObject: true }].map(options => ({
+    ...[{}, {ignoreVBindObject: true}].map(options => ({
       filename: 'test.vue',
       code: `
       <template>
@@ -1814,7 +1814,7 @@ tester.run('attributes-order', rule, {
           b="2"
         />
       </template>`,
-      options: [{ ignoreVBindObject: true }],
+      options: [{ignoreVBindObject: true}],
       errors: [
         {
           message: 'Attribute "v-model" should go before "b".',
@@ -1845,7 +1845,7 @@ tester.run('attributes-order', rule, {
           attr="a">
         </div>
       </template>`,
-      options: [{ order: ['LIST_RENDERING', 'CONDITIONALS'] }],
+      options: [{order: ['LIST_RENDERING', 'CONDITIONALS']}],
       errors: [
         {
           message: 'Attribute "v-for" should go before "v-if".',
@@ -1874,7 +1874,7 @@ tester.run('attributes-order', rule, {
           v-if="a">
         </div>
       </template>`,
-      options: [{ order: ['LIST_RENDERING', 'CONDITIONALS'] }],
+      options: [{order: ['LIST_RENDERING', 'CONDITIONALS']}],
       errors: [
         {
           message: 'Attribute "v-for" should go before "v-if".',
@@ -2065,7 +2065,7 @@ tester.run('attributes-order', rule, {
           @input="handleInput"
           v-bind="object"/>
       </template>`,
-      options: [{ order: ['UNIQUE', 'EVENTS', 'OTHER_ATTR'] }],
+      options: [{order: ['UNIQUE', 'EVENTS', 'OTHER_ATTR']}],
       errors: [
         {
           message: 'Attribute "@input" should go before "v-bind".',
@@ -2093,7 +2093,7 @@ tester.run('attributes-order', rule, {
           v-bind="object"
           attr="foo"/>
       </template>`,
-      options: [{ order: ['UNIQUE', 'EVENTS', 'OTHER_ATTR'] }],
+      options: [{order: ['UNIQUE', 'EVENTS', 'OTHER_ATTR']}],
       errors: [
         {
           message: 'Attribute "@click" should go before "v-bind".',
@@ -2121,7 +2121,7 @@ tester.run('attributes-order', rule, {
           v-bind:prop-one="a"
           :prop-three="c"/>
       </template>`,
-      options: [{ order: ['ATTR_STATIC', 'ATTR_DYNAMIC'] }],
+      options: [{order: ['ATTR_STATIC', 'ATTR_DYNAMIC']}],
       errors: [
         {
           message: 'Attribute "prop-two" should go before "v-bind:prop-one".',
@@ -2308,7 +2308,7 @@ tester.run('attributes-order', rule, {
           very-long-attribute-name="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
       errors: [
         {
           message: 'Attribute "short" should go before "medium-attr".',
@@ -2335,7 +2335,7 @@ tester.run('attributes-order', rule, {
           very-long-attribute-name="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
       errors: [
         {
           message:
@@ -2367,7 +2367,7 @@ tester.run('attributes-order', rule, {
           very-long-attribute-name="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
       errors: [
         {
           message:
@@ -2397,7 +2397,7 @@ tester.run('attributes-order', rule, {
           @input="handleInput">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
       errors: [
         {
           message: 'Attribute "@click" should go before "@mouseover".',
@@ -2433,7 +2433,7 @@ tester.run('attributes-order', rule, {
           :ab="value">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
       errors: [
         {
           message: 'Attribute ":a" should go before ":abc".',
@@ -2469,7 +2469,7 @@ tester.run('attributes-order', rule, {
           @click="fn">
         </div>
       </template>`,
-      options: [{ sortLineLength: true }],
+      options: [{sortLineLength: true}],
       errors: [
         {
           message: 'Attribute "short" should go before "very-long-binding".',
@@ -2496,7 +2496,7 @@ tester.run('attributes-order', rule, {
           aa="v"
         ></div>
       </template>`,
-      options: [{ sortLineLength: true, alphabetical: true }],
+      options: [{sortLineLength: true, alphabetical: true}],
       errors: [
         {
           message: 'Attribute "z" should go before "aa".',
@@ -2527,7 +2527,7 @@ tester.run('attributes-order', rule, {
           @keyup="fn"
         ></div>
       </template>`,
-      options: [{ sortLineLength: true, alphabetical: true }],
+      options: [{sortLineLength: true, alphabetical: true}],
       errors: [
         {
           message: 'Attribute "bb" should go before "zz".',

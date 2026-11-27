@@ -2,7 +2,7 @@
  * @author ItMaga <https://github.com/ItMaga>
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -136,7 +136,7 @@ tester.run('no-restricted-component-names', rule as RuleModule, {
       </script>
       `,
       options: [
-        { name: 'Disallow', message: 'Custom message', suggest: 'Allow' },
+        {name: 'Disallow', message: 'Custom message', suggest: 'Allow'},
       ],
       errors: [
         {
@@ -171,7 +171,7 @@ tester.run('no-restricted-component-names', rule as RuleModule, {
       })
       </script>
       `,
-      options: [{ name: 'Disallow', suggest: 'Allow' }],
+      options: [{name: 'Disallow', suggest: 'Allow'}],
       errors: [
         {
           message: 'Using component name `Disallow` is not allowed.',
@@ -205,7 +205,7 @@ tester.run('no-restricted-component-names', rule as RuleModule, {
       })
       </script>
       `,
-      options: [{ name: 'Disallow', message: 'Custom message' }],
+      options: [{name: 'Disallow', message: 'Custom message'}],
       errors: [
         {
           message: 'Custom message',

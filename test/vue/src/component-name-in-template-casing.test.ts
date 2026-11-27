@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -38,81 +38,81 @@ tester.run('component-name-in-template-casing', rule, {
     // element types test
     {
       code: '<template><div/></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><img></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><TheComponent/></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><svg><path/></svg></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><math><mspace/></math></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><div><slot></slot></div></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><div><template v-if="foo">bar</template></div></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><h1>Title</h1></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><h1 :is="customTitle">Title</h1></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><svg><TheComponent /></svg></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><text /></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><circle cx="0" cy="0" :d="radius"></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><component is="div" /></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
 
     // kebab-case
     {
       code: '<template><the-component></the-component></template>',
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><div/></template>',
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><img></template>',
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><svg><path/></svg></template>',
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><math><mspace/></math></template>',
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><component is="div" /></template>',
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
     },
 
     // ignores
@@ -120,14 +120,14 @@ tester.run('component-name-in-template-casing', rule, {
       code: '<template><custom-element></custom-element></template>',
       options: [
         'PascalCase',
-        { ignores: ['custom-element'], registeredComponentsOnly: false },
+        {ignores: ['custom-element'], registeredComponentsOnly: false},
       ],
     },
     {
       code: '<template><custom-element><TheComponent/></custom-element></template>',
       options: [
         'PascalCase',
-        { ignores: ['custom-element'], registeredComponentsOnly: false },
+        {ignores: ['custom-element'], registeredComponentsOnly: false},
       ],
     },
     // regexp ignores
@@ -142,18 +142,18 @@ tester.run('component-name-in-template-casing', rule, {
       `,
       options: [
         'PascalCase',
-        { registeredComponentsOnly: false, ignores: ['/^global/'] },
+        {registeredComponentsOnly: false, ignores: ['/^global/']},
       ],
     },
 
     // Invalid EOF
     {
       code: '<template><the-component a=">test</the-component></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
     {
       code: '<template><the-component><!--test</the-component></template>',
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
     },
 
     // built-in components (behave the same way as other components)
@@ -186,7 +186,7 @@ tester.run('component-name-in-template-casing', rule, {
           </div>
         </template>
       `,
-      options: ['PascalCase', { globals: ['RouterView', 'router-link'] }],
+      options: ['PascalCase', {globals: ['RouterView', 'router-link']}],
     },
     {
       code: `
@@ -197,7 +197,7 @@ tester.run('component-name-in-template-casing', rule, {
           </div>
         </template>
       `,
-      options: ['kebab-case', { globals: ['RouterView', 'router-link'] }],
+      options: ['kebab-case', {globals: ['RouterView', 'router-link']}],
     },
 
     // globals with regex patterns
@@ -212,7 +212,56 @@ tester.run('component-name-in-template-casing', rule, {
           </div>
         </template>
       `,
-      options: ['kebab-case', { globals: ['/^c-/', 'other-component'] }],
+      options: ['kebab-case', {globals: ['/^c-/', 'other-component']}],
+    },
+
+    // namespaced components
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import * as Form from './form-components'
+        </script>
+        <template>
+          <Form.Input>
+            <Form.label>label</Form.label>
+          </Form.Input>
+        </template>
+      `,
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import * as Form from './form-components'
+        </script>
+        <template>
+          <form.Input>
+            <form.label>label</form.label>
+          </form.Input>
+        </template>
+      `,
+      options: ['kebab-case'],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import Input from './Input.vue'
+          const form = { Input }
+        </script>
+        <template>
+          <form.Input />
+        </template>
+      `,
+    },
+    {
+      code: `
+        <template>
+          <Form.Input />
+        </template>
+      `,
+      options: ['PascalCase', {globals: ['/^Form/']}],
     },
 
     // type-only imports
@@ -239,7 +288,7 @@ tester.run('component-name-in-template-casing', rule, {
           <component />
         </template>
       `,
-      options: ['PascalCase', { registeredComponentsOnly: true }],
+      options: ['PascalCase', {registeredComponentsOnly: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -551,7 +600,7 @@ tester.run('component-name-in-template-casing', rule, {
         <the-component id="id"/>
       </template>
       `,
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
       errors: [
         {
           message: 'Component name "TheComponent" is not kebab-case.',
@@ -806,7 +855,7 @@ tester.run('component-name-in-template-casing', rule, {
         <thecomponent/>
       </template>
       `,
-      options: ['kebab-case', { registeredComponentsOnly: false }],
+      options: ['kebab-case', {registeredComponentsOnly: false}],
       errors: [
         {
           message: 'Component name "Thecomponent" is not kebab-case.',
@@ -1074,7 +1123,7 @@ tester.run('component-name-in-template-casing', rule, {
           <KeepAlive />
         </template>
       `,
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
       errors: [
         {
           message: 'Component name "suspense" is not PascalCase.',
@@ -1173,7 +1222,7 @@ tester.run('component-name-in-template-casing', rule, {
           <RouterView />
         </template>
       `,
-      options: ['PascalCase', { globals: ['RouterView'] }],
+      options: ['PascalCase', {globals: ['RouterView']}],
       errors: [
         {
           message: 'Component name "router-view" is not PascalCase.',
@@ -1195,7 +1244,7 @@ tester.run('component-name-in-template-casing', rule, {
           <router-view />
         </template>
       `,
-      options: ['kebab-case', { globals: ['RouterView'] }],
+      options: ['kebab-case', {globals: ['RouterView']}],
       errors: [
         {
           message: 'Component name "RouterView" is not kebab-case.',
@@ -1217,7 +1266,7 @@ tester.run('component-name-in-template-casing', rule, {
           <router-view />
         </template>
       `,
-      options: ['kebab-case', { globals: ['router-view'] }],
+      options: ['kebab-case', {globals: ['router-view']}],
       errors: [
         {
           message: 'Component name "RouterView" is not kebab-case.',
@@ -1243,7 +1292,7 @@ tester.run('component-name-in-template-casing', rule, {
           <CInput />
         </template>
       `,
-      options: ['PascalCase', { globals: ['/^c-/'] }],
+      options: ['PascalCase', {globals: ['/^c-/']}],
       errors: [
         {
           message: 'Component name "c-button" is not PascalCase.',
@@ -1276,7 +1325,7 @@ tester.run('component-name-in-template-casing', rule, {
           <c-input />
         </template>
       `,
-      options: ['kebab-case', { globals: ['/^C[A-Z]/', '/^c-/'] }],
+      options: ['kebab-case', {globals: ['/^C[A-Z]/', '/^c-/']}],
       errors: [
         {
           message: 'Component name "CButton" is not kebab-case.',
@@ -1338,7 +1387,7 @@ tester.run('component-name-in-template-casing', rule, {
           <component />
         </template>
       `,
-      options: ['PascalCase', { registeredComponentsOnly: false }],
+      options: ['PascalCase', {registeredComponentsOnly: false}],
       languageOptions: {
         parserOptions: {},
       },
@@ -1384,6 +1433,130 @@ tester.run('component-name-in-template-casing', rule, {
           column: 11,
           endLine: 18,
           endColumn: 24,
+        },
+      ],
+    },
+    // namespaced components
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import * as Form from './form-components'
+        </script>
+        <template>
+          <form.input>label</form.input>
+          <form.Label />
+        </template>
+      `,
+      output: `
+        <script setup>
+          import * as Form from './form-components'
+        </script>
+        <template>
+          <Form.input>label</Form.input>
+          <Form.Label />
+        </template>
+      `,
+      errors: [
+        {
+          message: 'Component name "form.input" is not PascalCase.',
+          line: 6,
+          column: 11,
+          endLine: 6,
+          endColumn: 22,
+        },
+        {
+          message: 'Component name "form.Label" is not PascalCase.',
+          line: 7,
+          column: 11,
+          endLine: 7,
+          endColumn: 22,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import * as MyForm from './form-components'
+        </script>
+        <template>
+          <MyForm.Input>label</MyForm.Input>
+          <my-form.Label />
+        </template>
+      `,
+      output: `
+        <script setup>
+          import * as MyForm from './form-components'
+        </script>
+        <template>
+          <my-form.Input>label</my-form.Input>
+          <my-form.Label />
+        </template>
+      `,
+      options: ['kebab-case'],
+      errors: [
+        {
+          message: 'Component name "MyForm.Input" is not kebab-case.',
+          line: 6,
+          column: 11,
+          endLine: 6,
+          endColumn: 24,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import * as MyForm from './form-components'
+        </script>
+        <template>
+          <my-form.input />
+        </template>
+      `,
+      output: `
+        <script setup>
+          import * as MyForm from './form-components'
+        </script>
+        <template>
+          <MyForm.input />
+        </template>
+      `,
+      errors: [
+        {
+          message: 'Component name "my-form.input" is not PascalCase.',
+          line: 6,
+          column: 11,
+          endLine: 6,
+          endColumn: 25,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <template>
+          <Form.Input>
+            <the-component />
+          </Form.Input>
+        </template>
+      `,
+      output: `
+        <template>
+          <Form.Input>
+            <TheComponent />
+          </Form.Input>
+        </template>
+      `,
+      options: ['PascalCase', {registeredComponentsOnly: false}],
+      errors: [
+        {
+          message: 'Component name "the-component" is not PascalCase.',
+          line: 4,
+          column: 13,
+          endLine: 4,
+          endColumn: 27,
         },
       ],
     },

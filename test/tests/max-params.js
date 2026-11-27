@@ -21,16 +21,16 @@ const ruleTester = new RuleTester();
 ruleTester.run("max-params", rule, {
 	valid: [
 		"function test(d, e, f) {}",
-		{ code: "var test = function(a, b, c) {};", options: [3] },
+		{code: "var test = function(a, b, c) {};", options: [3]},
 		{
 			code: "var test = (a, b, c) => {};",
 			options: [3],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "var test = function test(a, b, c) {};", options: [3] },
+		{code: "var test = function test(a, b, c) {};", options: [3]},
 
 		// object property options
-		{ code: "var test = function(a, b, c) {};", options: [{ max: 3 }] },
+		{code: "var test = function(a, b, c) {};", options: [{max: 3}]},
 	],
 	invalid: [
 		{
@@ -39,7 +39,7 @@ ruleTester.run("max-params", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'test'", count: 3, max: 2.0 },
+					data: {name: "Function 'test'", count: 3, max: 2.0},
 				},
 			],
 		},
@@ -48,7 +48,7 @@ ruleTester.run("max-params", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'test'", count: 4, max: 3.0 },
+					data: {name: "Function 'test'", count: 4, max: 3.0},
 				},
 			],
 		},
@@ -58,18 +58,18 @@ ruleTester.run("max-params", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 4, max: 3.0 },
+					data: {name: "Function", count: 4, max: 3.0},
 				},
 			],
 		},
 		{
 			code: "var test = (a, b, c, d) => {};",
 			options: [3],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Arrow function", count: 4, max: 3.0 },
+					data: {name: "Arrow function", count: 4, max: 3.0},
 				},
 			],
 		},
@@ -79,7 +79,7 @@ ruleTester.run("max-params", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 4, max: 3.0 },
+					data: {name: "Function", count: 4, max: 3.0},
 				},
 			],
 		},
@@ -89,7 +89,7 @@ ruleTester.run("max-params", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'test'", count: 3, max: 1.0 },
+					data: {name: "Function 'test'", count: 3, max: 1.0},
 				},
 			],
 		},
@@ -97,11 +97,11 @@ ruleTester.run("max-params", rule, {
 		// object property options
 		{
 			code: "function test(a, b, c) {}",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'test'", count: 3, max: 2.0 },
+					data: {name: "Function 'test'", count: 3, max: 2.0},
 				},
 			],
 		},
@@ -111,17 +111,17 @@ ruleTester.run("max-params", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'test'", count: 4, max: 3 },
+					data: {name: "Function 'test'", count: 4, max: 3},
 				},
 			],
 		},
 		{
 			code: "function test(a) {}",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'test'", count: 1, max: 0 },
+					data: {name: "Function 'test'", count: 1, max: 0},
 				},
 			],
 		},
@@ -131,7 +131,7 @@ ruleTester.run("max-params", rule, {
 			code: `function test(a, b, c) {
               // Just to make it longer
             }`,
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -174,11 +174,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 	  `,
 		{
 			code: "function foo(a, b, c, d) {}",
-			options: [{ max: 4 }],
+			options: [{max: 4}],
 		},
 		{
 			code: "function foo(a, b, c, d) {}",
-			options: [{ maximum: 4 }],
+			options: [{maximum: 4}],
 		},
 		{
 			code: `
@@ -186,7 +186,7 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: void) {}
   }
 		`,
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 		},
 		{
 			code: `
@@ -194,7 +194,7 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: void, a) {}
   }
 		`,
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 		},
 		{
 			code: `
@@ -202,62 +202,62 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: void, a) {}
   }
 		`,
-			options: [{ countVoidThis: true, max: 2 }],
+			options: [{countVoidThis: true, max: 2}],
 		},
 		{
 			code: `function testD(this: void, a) {}`,
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 		},
 		{
 			code: `function testD(this: void, a) {}`,
-			options: [{ countVoidThis: true, max: 2 }],
+			options: [{countVoidThis: true, max: 2}],
 		},
 		{
 			code: `const testE = function (this: void, a) {}`,
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 		},
 		{
 			code: `const testE = function (this: void, a) {}`,
-			options: [{ countVoidThis: true, max: 2 }],
+			options: [{countVoidThis: true, max: 2}],
 		},
 		{
 			code: `
   declare function makeDate(m: number, d: number, y: number): Date;
 		`,
-			options: [{ max: 3 }],
+			options: [{max: 3}],
 		},
 		{
 			code: `
   type sum = (a: number, b: number) => number;
 		`,
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 		{
 			code: `function foo(this: unknown[], a, b, c) {}`,
-			options: [{ max: 3, countThis: "never" }],
+			options: [{max: 3, countThis: "never"}],
 		},
 		{
 			code: `function foo(this: void, a, b, c) {}`,
-			options: [{ max: 3, countThis: "except-void" }],
+			options: [{max: 3, countThis: "except-void"}],
 		},
 	],
 	invalid: [
 		{
 			code: "function foo(a, b, c, d) {}",
-			errors: [{ messageId: "exceed" }],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: "const foo = function (a, b, c, d) {};",
-			errors: [{ messageId: "exceed" }],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: "const foo = (a, b, c, d) => {};",
-			errors: [{ messageId: "exceed" }],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: "const foo = a => {};",
-			options: [{ max: 0 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{max: 0}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `
@@ -265,7 +265,7 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: void, a, b, c, d) {}
   }
 		`,
-			errors: [{ messageId: "exceed" }],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `
@@ -273,8 +273,8 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: void, a) {}
   }
 		`,
-			options: [{ countVoidThis: true, max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countVoidThis: true, max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `
@@ -282,38 +282,38 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: void, a) {}
   }
 		`,
-			options: [{ countThis: "always", max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countThis: "always", max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `function testD(this: void, a) {}`,
-			options: [{ countVoidThis: true, max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countVoidThis: true, max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `function testD(this: void, a) {}`,
-			options: [{ countThis: "always", max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countThis: "always", max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `const testE = function (this: void, a) {}`,
-			options: [{ countThis: "always", max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countThis: "always", max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `function testFunction(test: void, a: number) {}`,
-			options: [{ countThis: "except-void", max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countThis: "except-void", max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `const testE = function (this: void, a) {}`,
-			options: [{ countVoidThis: true, max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countVoidThis: true, max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `function testFunction(test: void, a: number) {}`,
-			options: [{ countVoidThis: false, max: 1 }],
-			errors: [{ messageId: "exceed" }],
+			options: [{countVoidThis: false, max: 1}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `
@@ -321,17 +321,17 @@ ruleTesterTypeScript.run("max-params", rule, {
 	method(this: Foo, a, b, c) {}
   }
 		`,
-			errors: [{ messageId: "exceed" }],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `
   declare function makeDate(m: number, d: number, y: number): Date;
 		`,
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'makeDate'", count: 3, max: 1 },
+					data: {name: "Function 'makeDate'", count: 3, max: 1},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -343,11 +343,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 			code: `
   type sum = (a: number, b: number) => number;
 		`,
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 2,
 					column: 37,
 					endLine: 2,
@@ -357,11 +357,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: "let f: (a: number, b: number) => number;",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 31,
 					endLine: 1,
@@ -371,11 +371,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: "interface I { m: (a: number, b: number) => number; }",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 41,
 					endLine: 1,
@@ -385,11 +385,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: "function g(cb: (a: number, b: number) => number) {}",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -399,11 +399,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: "declare function g(): (a: number, b: number) => number;",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 46,
 					endLine: 1,
@@ -413,11 +413,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: "type F = <T>(a: T, b: T) => T;",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 26,
 					endLine: 1,
@@ -427,11 +427,11 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: "type F = (a: number, b: number) => (c: number, d: number) => number;",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 33,
 					endLine: 1,
@@ -439,7 +439,7 @@ ruleTesterTypeScript.run("max-params", rule, {
 				},
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: 2, max: 1 },
+					data: {name: "Function", count: 2, max: 1},
 					line: 1,
 					column: 59,
 					endLine: 1,
@@ -449,13 +449,13 @@ ruleTesterTypeScript.run("max-params", rule, {
 		},
 		{
 			code: `function foo(this: unknown[], a, b, c) {}`,
-			options: [{ max: 3, countThis: "always" }],
-			errors: [{ messageId: "exceed" }],
+			options: [{max: 3, countThis: "always"}],
+			errors: [{messageId: "exceed"}],
 		},
 		{
 			code: `function foo(this: unknown[], a, b, c) {}`,
-			options: [{ max: 3, countThis: "except-void" }],
-			errors: [{ messageId: "exceed" }],
+			options: [{max: 3, countThis: "except-void"}],
+			errors: [{messageId: "exceed"}],
 		},
 	],
 });

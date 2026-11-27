@@ -2,7 +2,7 @@
  * @author ItMaga
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -317,7 +317,7 @@ tester.run('require-macro-variable-name', rule, {
         const attrsCustom = useAttrs({})
       </script>
       `,
-      options: [{ defineSlots: 'slotsCustom' }],
+      options: [{defineSlots: 'slotsCustom'}],
       errors: [
         {
           message: `The variable name of "useAttrs" must be "attrs".`,

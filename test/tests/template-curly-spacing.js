@@ -16,17 +16,17 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("template-curly-spacing", rule, {
 	valid: [
 		"{ foo }",
 		"`${foo} ${bar}`",
-		{ code: "`${foo} ${bar} ${\n  baz\n}`", options: ["never"] },
-		{ code: "`${ foo } ${ bar } ${\n  baz\n}`", options: ["always"] },
+		{code: "`${foo} ${bar} ${\n  baz\n}`", options: ["never"]},
+		{code: "`${ foo } ${ bar } ${\n  baz\n}`", options: ["always"]},
 		"tag`${foo} ${bar}`",
-		{ code: "tag`${foo} ${bar} ${\n  baz\n}`", options: ["never"] },
-		{ code: "tag`${ foo } ${ bar } ${\n  baz\n}`", options: ["always"] },
+		{code: "tag`${foo} ${bar} ${\n  baz\n}`", options: ["never"]},
+		{code: "tag`${ foo } ${ bar } ${\n  baz\n}`", options: ["always"]},
 
 		"`${/*  */ foo} ${bar /*  */}`",
 		"`${/*  */foo/*  */} ${/*  */  bar  /*  */}`",
@@ -36,7 +36,7 @@ ruleTester.run("template-curly-spacing", rule, {
 		"tag`${\n  /*  */  foo  /*  */  \n} ${/*\n  */  bar  /*  \n*/}`",
 		"`${// comment\n foo} ${bar // comment \n}`",
 
-		{ code: "`${/*  */ foo} ${bar /*  */}`", options: ["never"] },
+		{code: "`${/*  */ foo} ${bar /*  */}`", options: ["never"]},
 		{
 			code: "`${/*  */foo/*  */} ${/*  */  bar  /*  */}`",
 			options: ["never"],
@@ -45,7 +45,7 @@ ruleTester.run("template-curly-spacing", rule, {
 			code: "`${\n  /*  */  foo  /*  */  \n} ${/*\n  */  bar  /*  \n*/}`",
 			options: ["never"],
 		},
-		{ code: "tag`${/*  */ foo} ${bar /*  */}}`", options: ["never"] },
+		{code: "tag`${/*  */ foo} ${bar /*  */}}`", options: ["never"]},
 		{
 			code: "tag`${/*  */foo/*  */} ${/*  */  bar  /*  */}`",
 			options: ["never"],
@@ -59,7 +59,7 @@ ruleTester.run("template-curly-spacing", rule, {
 			options: ["never"],
 		},
 
-		{ code: "`${ /*  */ foo } ${ bar /*  */ }`", options: ["always"] },
+		{code: "`${ /*  */ foo } ${ bar /*  */ }`", options: ["always"]},
 		{
 			code: "`${ /*  */foo/*  */ } ${ /*  */  bar  /*  */ }`",
 			options: ["always"],
@@ -68,7 +68,7 @@ ruleTester.run("template-curly-spacing", rule, {
 			code: "`${\n  /*  */  foo  /*  */  \n} ${ /*\n  */  bar  /*  \n*/ }`",
 			options: ["always"],
 		},
-		{ code: "tag`${ /*  */ foo } ${ bar /*  */ }`", options: ["always"] },
+		{code: "tag`${ /*  */ foo } ${ bar /*  */ }`", options: ["always"]},
 		{
 			code: "tag`${ /*  */foo/*  */ } ${ /*  */  bar  /*  */ }`",
 			options: ["always"],

@@ -16,27 +16,27 @@ const RuleTester = require("../rule-tester");
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2022, sourceType: "script" },
+	languageOptions: {ecmaVersion: 2022, sourceType: "script"},
 });
 
 const VARIABLE_ERROR = {
 	messageId: "nonAtomicUpdate",
-	data: { value: "foo" },
+	data: {value: "foo"},
 };
 
 const STATIC_PROPERTY_ERROR = {
 	messageId: "nonAtomicObjectUpdate",
-	data: { value: "foo.bar", object: "foo" },
+	data: {value: "foo.bar", object: "foo"},
 };
 
 const COMPUTED_PROPERTY_ERROR = {
 	messageId: "nonAtomicObjectUpdate",
-	data: { value: "foo[bar].baz", object: "foo" },
+	data: {value: "foo[bar].baz", object: "foo"},
 };
 
 const PRIVATE_PROPERTY_ERROR = {
 	messageId: "nonAtomicObjectUpdate",
-	data: { value: "foo.#bar", object: "foo" },
+	data: {value: "foo.#bar", object: "foo"},
 };
 
 ruleTester.run("require-atomic-updates", rule, {
@@ -221,7 +221,7 @@ ruleTester.run("require-atomic-updates", rule, {
                     }
                 }
             `,
-			options: [{ allowProperties: true }],
+			options: [{allowProperties: true}],
 		},
 		{
 			code: `
@@ -231,18 +231,18 @@ ruleTester.run("require-atomic-updates", rule, {
                     foo.bar = 1;
                 }
             `,
-			options: [{ allowProperties: true }],
+			options: [{allowProperties: true}],
 		},
 	],
 
 	invalid: [
 		{
 			code: "let foo; async function x() { foo += await amount; }",
-			errors: [{ messageId: "nonAtomicUpdate", data: { value: "foo" } }],
+			errors: [{messageId: "nonAtomicUpdate", data: {value: "foo"}}],
 		},
 		{
 			code: "if (1); let foo; async function x() { foo += await amount; }",
-			errors: [{ messageId: "nonAtomicUpdate", data: { value: "foo" } }],
+			errors: [{messageId: "nonAtomicUpdate", data: {value: "foo"}}],
 		},
 		{
 			code: "let foo; async function x() { while (condition) { foo += await amount; } }",
@@ -363,17 +363,17 @@ ruleTester.run("require-atomic-updates", rule, {
             `,
 			languageOptions: {
 				sourceType: "commonjs",
-				globals: { process: "readonly" },
+				globals: {process: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "nonAtomicObjectUpdate",
-					data: { value: "process.exitCode", object: "process" },
+					data: {value: "process.exitCode", object: "process"},
 					line: 6,
 				},
 				{
 					messageId: "nonAtomicObjectUpdate",
-					data: { value: "process.exitCode", object: "process" },
+					data: {value: "process.exitCode", object: "process"},
 					line: 8,
 				},
 			],
@@ -430,7 +430,7 @@ ruleTester.run("require-atomic-updates", rule, {
                     }
                 }
             `,
-			options: [{ allowProperties: false }],
+			options: [{allowProperties: false}],
 			errors: [STATIC_PROPERTY_ERROR],
 		},
 		{
@@ -441,7 +441,7 @@ ruleTester.run("require-atomic-updates", rule, {
                     foo.bar = 1;
                 }
             `,
-			options: [{ allowProperties: false }],
+			options: [{allowProperties: false}],
 			errors: [STATIC_PROPERTY_ERROR],
 		},
 		{
@@ -453,7 +453,7 @@ ruleTester.run("require-atomic-updates", rule, {
                     }
                 }
             `,
-			options: [{ allowProperties: true }],
+			options: [{allowProperties: true}],
 			errors: [VARIABLE_ERROR],
 		},
 		{
@@ -465,7 +465,7 @@ ruleTester.run("require-atomic-updates", rule, {
                     foo = 1;
                 }
             `,
-			options: [{ allowProperties: true }],
+			options: [{allowProperties: true}],
 			errors: [VARIABLE_ERROR],
 		},
 	],

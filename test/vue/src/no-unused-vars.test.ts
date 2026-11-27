@@ -3,12 +3,12 @@
  * @copyright 2017 薛定谔的猫. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-unused-vars', rule, {
@@ -25,15 +25,15 @@ tester.run('no-unused-vars', rule, {
     '<template><div v-for="x in foo" :[x]></div></template>',
     {
       code: '<template><div v-for="_ in foo" ></div></template>',
-      options: [{ ignorePattern: '^_' }],
+      options: [{ignorePattern: '^_'}],
     },
     {
       code: '<template><div v-for="ignorei in foo" ></div></template>',
-      options: [{ ignorePattern: '^ignore' }],
+      options: [{ignorePattern: '^ignore'}],
     },
     {
       code: '<template><div v-for="thisisignore in foo" ></div></template>',
-      options: [{ ignorePattern: 'ignore$' }],
+      options: [{ignorePattern: 'ignore$'}],
     },
     // Slot prop used as component tag
     '<template><my-component v-slot="{ Comp }"><Comp /></my-component></template>',
@@ -192,7 +192,7 @@ tester.run('no-unused-vars', rule, {
     },
     {
       code: '<template><div v-for="x in items">{{value | x}}</div></template>',
-      options: [{ ignorePattern: '^_' }],
+      options: [{ignorePattern: '^_'}],
       errors: [
         {
           message: "'x' is defined but never used.",
@@ -212,7 +212,7 @@ tester.run('no-unused-vars', rule, {
     },
     {
       code: '<template><div v-for="x in items">{{value}}</div></template>',
-      options: [{ ignorePattern: 'ignore$' }],
+      options: [{ignorePattern: 'ignore$'}],
       errors: [
         {
           message: "'x' is defined but never used.",
@@ -225,7 +225,7 @@ tester.run('no-unused-vars', rule, {
     },
     {
       code: '<template><span slot-scope="props"></span></template>',
-      options: [{ ignorePattern: '^ignore' }],
+      options: [{ignorePattern: '^ignore'}],
       errors: [
         {
           message: "'props' is defined but never used.",
@@ -238,7 +238,7 @@ tester.run('no-unused-vars', rule, {
     },
     {
       code: '<template><span><template scope="props"></template></span></template>',
-      options: [{ ignorePattern: '^ignore' }],
+      options: [{ignorePattern: '^ignore'}],
       errors: [
         {
           message: "'props' is defined but never used.",
@@ -263,7 +263,7 @@ tester.run('no-unused-vars', rule, {
     },
     {
       code: '<template><div v-for="(a, _i) in foo" ></div></template>',
-      options: [{ ignorePattern: '^_' }],
+      options: [{ignorePattern: '^_'}],
       errors: [
         {
           message: "'a' is defined but never used.",

@@ -2,7 +2,7 @@
  * @author Yosuke Ota <https://github.com/ota-meshi>
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -221,7 +221,7 @@ tester.run('no-ref-object-reactivity-loss', rule, {
         close: modal.value?.close
       })
       </script>`,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -386,7 +386,7 @@ tester.run('no-ref-object-reactivity-loss', rule, {
         mod.value // OK
       )
       </script>`,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:

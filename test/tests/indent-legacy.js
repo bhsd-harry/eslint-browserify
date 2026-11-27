@@ -137,7 +137,7 @@ ruleTester.run("indent-legacy", rule, {
 				"   );\n" +
 				"}\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -158,7 +158,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        return 100 * x;\n" +
 				"    });\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -247,7 +247,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  expect(true).toBe(true);\n" +
 				"});\n",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -277,12 +277,12 @@ ruleTester.run("indent-legacy", rule, {
 				"        return true;\n" +
 				"    });\n" +
 				"}",
-			options: [4, { MemberExpression: 0 }],
+			options: [4, {MemberExpression: 0}],
 		},
 
 		{
 			code: "// hi",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -292,37 +292,37 @@ ruleTester.run("indent-legacy", rule, {
 				"\n" +
 				"  files.concat(fileList)\n" +
 				"};\n",
-			options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
+			options: [2, {VariableDeclarator: {var: 2, let: 2, const: 3}}],
 		},
 		{
 			code: "  ",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: 'if(data) {\n  console.log(\'hi\');\n  b = true;};',
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
 				"foo = () => {\n" +
 				"  console.log('hi');\n" +
 				"  return true;};",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
 				"function test(data) {\n" +
 				"  console.log('hi');\n" +
 				"  return true;};",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
 				"var test = function(data) {\n" +
 				"  console.log('hi');\n" +
 				"};",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -330,11 +330,11 @@ ruleTester.run("indent-legacy", rule, {
 				"  otherdata.forEach(function(zero) {\n" +
 				"    console.log('hi');\n" +
 				"  }) });",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: 'a = [\n    ,3\n]',
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -346,7 +346,7 @@ ruleTester.run("indent-legacy", rule, {
 				"].forEach(function(method) {\n" +
 				"  console.log(method);\n" +
 				"});\n",
-			options: [2, { SwitchCase: 1, VariableDeclarator: 2 }],
+			options: [2, {SwitchCase: 1, VariableDeclarator: 2}],
 		},
 		{
 			code:
@@ -359,7 +359,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        ]\n" +
 				"    }\n" +
 				"});",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -369,7 +369,7 @@ ruleTester.run("indent-legacy", rule, {
 				"            a: 1\n" +
 				"        }\n" +
 				"    ];",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -382,7 +382,7 @@ ruleTester.run("indent-legacy", rule, {
 				"{\n" +
 				"    x: 2\n" +
 				"}];",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -395,7 +395,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        ].join(',')\n" +
 				"    ]\n" +
 				"});",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -408,7 +408,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    ]\n" +
 				"  ]\n" +
 				"};",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -418,11 +418,11 @@ ruleTester.run("indent-legacy", rule, {
 				"    b: 2\n" +
 				"  }\n" +
 				");",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code: 'abc({\n    a: 1,\n    b: 2\n});',
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -435,7 +435,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      b: 2\n" +
 				"    }\n" +
 				"  ];",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -447,7 +447,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    b: 2\n" +
 				"  }\n" +
 				"];",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -458,7 +458,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      a: 1,\n" +
 				"      b: 2\n" +
 				"    };",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -467,7 +467,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      a: 1,\n" +
 				"      b: 2\n" +
 				"    };",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -476,7 +476,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        b: 2\n" +
 				"    }),\n" +
 				"    b = 2;",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -486,7 +486,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    b: 2\n" +
 				"  },\n" +
 				"  b = 2;",
-			options: [2, { VariableDeclarator: 1, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 1, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -496,7 +496,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      b: 2\n" +
 				"    },\n" +
 				"    b = 2;",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -505,11 +505,11 @@ ruleTester.run("indent-legacy", rule, {
 				"      b: 2\n" +
 				"    },\n" +
 				"    b = 2;",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: 'var a = {\n  a: 1,\n  b: 2\n};',
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -519,14 +519,14 @@ ruleTester.run("indent-legacy", rule, {
 				"    console.log(val);\n" +
 				"  }\n" +
 				"}",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
 				"for (var val in obj)\n" +
 				"  if (true)\n" +
 				"    console.log(val);",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -534,21 +534,21 @@ ruleTester.run("indent-legacy", rule, {
 				"  if (true)\n" +
 				"    if (true)\n" +
 				"      console.log(val);",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
 				"function hi(){     var a = 1;\n" +
 				"  y++;                   x++;\n" +
 				"}",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
 				"for(;length > index; index++)if(NO_HOLES || index in self){\n" +
 				"  x++;\n" +
 				"}",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -559,47 +559,47 @@ ruleTester.run("indent-legacy", rule, {
 				"    };\n" +
 				"  }\n" +
 				"}",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 		},
 		{
 			code: 'var geometry = 2,\nrotate = 2;',
-			options: [2, { VariableDeclarator: 0 }],
+			options: [2, {VariableDeclarator: 0}],
 		},
 		{
 			code: 'var geometry,\n    rotate;',
-			options: [4, { VariableDeclarator: 1 }],
+			options: [4, {VariableDeclarator: 1}],
 		},
 		{
 			code: 'var geometry,\n\trotate;',
-			options: ["tab", { VariableDeclarator: 1 }],
+			options: ["tab", {VariableDeclarator: 1}],
 		},
 		{
 			code: 'var geometry,\n  rotate;',
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 		},
 		{
 			code: 'var geometry,\n    rotate;',
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 		},
 		{
 			code: 'let geometry,\n    rotate;',
-			options: [2, { VariableDeclarator: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 2}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'const geometry = 2,\n    rotate = 3;',
-			options: [2, { VariableDeclarator: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 2}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
 				"var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth,\n" +
 				"  height, rotate;",
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code: "var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth;",
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code: 'if (1 < 2){\n//hi sd \n}',
@@ -621,12 +621,12 @@ ruleTester.run("indent-legacy", rule, {
 				"        index;\n" +
 				"    });\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: '[a, b, c].forEach((index) => {\n    index;\n});\n',
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -634,7 +634,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return index;\n" +
 				"});\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -653,7 +653,7 @@ ruleTester.run("indent-legacy", rule, {
 				'    case "test":\n' +
 				"        break;\n" +
 				"}",
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 		},
 		{
 			code:
@@ -672,7 +672,7 @@ ruleTester.run("indent-legacy", rule, {
 				'        case "test":\n' +
 				"            break;\n" +
 				"}",
-			options: [4, { SwitchCase: 2 }],
+			options: [4, {SwitchCase: 2}],
 		},
 		"switch (a) {\n" +
 			'case "foo":\n' +
@@ -750,7 +750,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    default:\n" +
 				"        break;\n" +
 				"}",
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 		},
 		"var obj = {foo: 1, bar: 2};\n" +
 			"with (obj) {\n" +
@@ -763,7 +763,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: "import {addons} from 'react/addons'\nimport React from 'react'",
 			options: [2],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: 'var a = 1,\n    b = 2,\n    c = 3;\n',
@@ -785,7 +785,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    case 1: return console.log('hey')\n" +
 				"  }\n" +
 				"}\n",
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 		},
 		{
 			code:
@@ -794,7 +794,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foo: 'bar'\n" +
 				"  }\n" +
 				"];\n",
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 		},
 		{
 			code:
@@ -810,8 +810,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    foo: 'bar'\n" +
 				"  }\n" +
 				");\n",
-			options: [2, { VariableDeclarator: 3 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 3}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -821,8 +821,8 @@ ruleTester.run("indent-legacy", rule, {
 				"  b = 2;\n" +
 				"let light = true,\n" +
 				"    shadow = false;",
-			options: [2, { VariableDeclarator: { const: 3, let: 2 } }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: {const: 3, let: 2}}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -849,9 +849,9 @@ ruleTester.run("indent-legacy", rule, {
 				"    };\n",
 			options: [
 				2,
-				{ VariableDeclarator: { var: 2, const: 3 }, SwitchCase: 1 },
+				{VariableDeclarator: {var: 2, const: 3}, SwitchCase: 1},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -892,7 +892,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  });\n" +
 				"};",
 			options: [2],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code:
@@ -903,7 +903,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  // ... function body, indented two spaces\n" +
 				"}\n",
 			options: [2],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code:
@@ -935,8 +935,8 @@ ruleTester.run("indent-legacy", rule, {
 				"var res,\n" +
 				"    a = 5,\n" +
 				"    b = 4\n",
-			options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: {var: 2, let: 2, const: 3}}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -948,8 +948,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    b = 4\n" +
 				"\n" +
 				"if (YO) console.log(TE)",
-			options: [2, { VariableDeclarator: { var: 2, let: 2, const: 3 } }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: {var: 2, let: 2, const: 3}}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -994,7 +994,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    });\n" +
 				"  }\n" +
 				"};\n",
-			options: [2, { MemberExpression: 0 }],
+			options: [2, {MemberExpression: 0}],
 		},
 		{
 			code:
@@ -1002,7 +1002,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        console.log(argument);\n" +
 				"    },\n" +
 				"    someOtherValue = 'someOtherValue';\n",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1023,8 +1023,8 @@ ruleTester.run("indent-legacy", rule, {
 				"      a(){}\n" +
 				"      get b(){}\n" +
 				"    };",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1036,8 +1036,8 @@ ruleTester.run("indent-legacy", rule, {
 				"      get b(){}\n" +
 				"    },\n" +
 				"    c = 3;",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1046,8 +1046,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    a(){}\n" +
 				"    get b(){}\n" +
 				"}",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1056,8 +1056,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    a(){}\n" +
 				"    get b(){}\n" +
 				"}",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'var a = {\n  some: 1\n, name: 2\n};\n',
@@ -1087,7 +1087,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        }\n" +
 				"    ]\n" +
 				"};\n",
-			options: [4, { VariableDeclarator: 0, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 0, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -1097,7 +1097,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        name: 'compile'\n" +
 				"    }\n" +
 				"];\n",
-			options: [4, { VariableDeclarator: 0, SwitchCase: 1 }],
+			options: [4, {VariableDeclarator: 0, SwitchCase: 1}],
 		},
 		{
 			code:
@@ -1109,8 +1109,8 @@ ruleTester.run("indent-legacy", rule, {
 				"        ].forEach(command => { doSomething(); });\n" +
 				"    });\n" +
 				"};",
-			options: [4, { MemberExpression: 0 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [4, {MemberExpression: 0}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1123,7 +1123,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        });\n" +
 				"};",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1167,25 +1167,25 @@ ruleTester.run("indent-legacy", rule, {
 				"  }\n" +
 				"};",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'class Foo\n  extends Bar {\n  baz() {}\n}',
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'class Foo extends\n  Bar {\n  baz() {}\n}',
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
 				"fs.readdirSync(path.join(__dirname, '../rules')).forEach(name => {\n" +
 				"  files[name] = foo;\n" +
 				"});",
-			options: [2, { outerIIFEBody: 0 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {outerIIFEBody: 0}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1194,7 +1194,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"})();",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1203,7 +1203,7 @@ ruleTester.run("indent-legacy", rule, {
 				"            return x + 1;\n" +
 				"        }\n" +
 				"})();",
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 		},
 		{
 			code:
@@ -1212,7 +1212,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"})(1, 2);",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1221,7 +1221,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"}());",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1230,7 +1230,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"}();",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1239,7 +1239,7 @@ ruleTester.run("indent-legacy", rule, {
 				"\t\t\t\treturn x + 1;\n" +
 				"\t\t\t}\n" +
 				"}();",
-			options: ["tab", { outerIIFEBody: 3 }],
+			options: ["tab", {outerIIFEBody: 3}],
 		},
 		{
 			code:
@@ -1248,7 +1248,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return x + 1;\n" +
 				"  }\n" +
 				"};",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1257,7 +1257,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"}();",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1266,7 +1266,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"}();",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1275,7 +1275,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"}(x));",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1284,7 +1284,7 @@ ruleTester.run("indent-legacy", rule, {
 				"            return x + 1;\n" +
 				"        }\n" +
 				"}(x));",
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 		},
 		{
 			code:
@@ -1293,7 +1293,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return true;\n" +
 				"  }\n" +
 				"};",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1304,7 +1304,7 @@ ruleTester.run("indent-legacy", rule, {
 				"\n" +
 				"  x = x + 1;\n" +
 				"};",
-			options: [2, { outerIIFEBody: 20 }],
+			options: [2, {outerIIFEBody: 20}],
 		},
 		{
 			code:
@@ -1313,12 +1313,12 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"})();",
-			options: [2, { outerIIFEBody: 0 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {outerIIFEBody: 0}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'function foo() {\n}',
-			options: ["tab", { outerIIFEBody: 0 }],
+			options: ["tab", {outerIIFEBody: 0}],
 		},
 		{
 			code:
@@ -1327,36 +1327,36 @@ ruleTester.run("indent-legacy", rule, {
 				"  return x + 1;\n" +
 				"}\n" +
 				"})();",
-			options: [2, { outerIIFEBody: 0 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {outerIIFEBody: 0}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'if(data) {\n  console.log(\'hi\');\n}',
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 		},
 		{
 			code: "Buffer.length",
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: 'Buffer\n    .indexOf(\'a\')\n    .toString()',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: 'Buffer.\n    length',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: 'Buffer\n    .foo\n    .bar',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code: 'Buffer\n\t.foo\n\t.bar',
-			options: ["tab", { MemberExpression: 1 }],
+			options: ["tab", {MemberExpression: 1}],
 		},
 		{
 			code: 'Buffer\n    .foo\n    .bar',
-			options: [2, { MemberExpression: 2 }],
+			options: [2, {MemberExpression: 2}],
 		},
 		{
 			code:
@@ -1369,7 +1369,7 @@ ruleTester.run("indent-legacy", rule, {
 		},
 		{
 			code: 'foo = bar.baz()\n        .bip();',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 		},
 		{
 			code:
@@ -1388,7 +1388,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  bbb, ccc, ddd) {\n" +
 				"    bar();\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { parameters: 1, body: 2 } }],
+			options: [2, {FunctionDeclaration: {parameters: 1, body: 2}}],
 		},
 		{
 			code:
@@ -1396,7 +1396,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      ccc, ddd) {\n" +
 				"  bar();\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { parameters: 3, body: 1 } }],
+			options: [2, {FunctionDeclaration: {parameters: 3, body: 1}}],
 		},
 		{
 			code:
@@ -1405,7 +1405,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    ccc) {\n" +
 				"            bar();\n" +
 				"}",
-			options: [4, { FunctionDeclaration: { parameters: 1, body: 3 } }],
+			options: [4, {FunctionDeclaration: {parameters: 1, body: 3}}],
 		},
 		{
 			code:
@@ -1416,12 +1416,12 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 1 } },
+				{FunctionDeclaration: {parameters: "first", body: 1}},
 			],
 		},
 		{
 			code: 'function foo(aaa, bbb)\n{\n      bar();\n}',
-			options: [2, { FunctionDeclaration: { body: 3 } }],
+			options: [2, {FunctionDeclaration: {body: 3}}],
 		},
 		{
 			code:
@@ -1432,7 +1432,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 2 } },
+				{FunctionDeclaration: {parameters: "first", body: 2}},
 			],
 		},
 		{
@@ -1443,7 +1443,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    ddd) {\n" +
 				"bar();\n" +
 				"}",
-			options: [2, { FunctionExpression: { parameters: 2, body: 0 } }],
+			options: [2, {FunctionExpression: {parameters: 2, body: 0}}],
 		},
 		{
 			code:
@@ -1452,7 +1452,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  ccc) {\n" +
 				"                    bar();\n" +
 				"}",
-			options: [2, { FunctionExpression: { parameters: 1, body: 10 } }],
+			options: [2, {FunctionExpression: {parameters: 1, body: 10}}],
 		},
 		{
 			code:
@@ -1463,7 +1463,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				4,
-				{ FunctionExpression: { parameters: "first", body: 1 } },
+				{FunctionExpression: {parameters: "first", body: 1}},
 			],
 		},
 		{
@@ -1475,7 +1475,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				2,
-				{ FunctionExpression: { parameters: "first", body: 3 } },
+				{FunctionExpression: {parameters: "first", body: 3}},
 			],
 		},
 		{
@@ -1494,7 +1494,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    baz();\n" +
 				"  }\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { body: 1 } }],
+			options: [2, {FunctionDeclaration: {body: 1}}],
 		},
 		{
 			code: 'function foo() {\n  bar();\n   \t\t}',
@@ -1508,7 +1508,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foobar();\n" +
 				"  }\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { body: 1, parameters: 2 } }],
+			options: [2, {FunctionDeclaration: {body: 1, parameters: 2}}],
 		},
 		{
 			code:
@@ -1518,7 +1518,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foobar();\n" +
 				"  };\n" +
 				"}",
-			options: [2, { FunctionExpression: { parameters: 3 } }],
+			options: [2, {FunctionExpression: {parameters: 3}}],
 		},
 		{
 			code:
@@ -1556,37 +1556,37 @@ ruleTester.run("indent-legacy", rule, {
 		},
 		{
 			code: 'foo(\n  bar,\n  baz,\n  qux\n);',
-			options: [2, { CallExpression: { arguments: 1 } }],
+			options: [2, {CallExpression: {arguments: 1}}],
 		},
 		{
 			code: 'foo(\n\tbar,\n\tbaz,\n\tqux\n);',
-			options: ["tab", { CallExpression: { arguments: 1 } }],
+			options: ["tab", {CallExpression: {arguments: 1}}],
 		},
 		{
 			code: 'foo(bar,\n        baz,\n        qux);',
-			options: [4, { CallExpression: { arguments: 2 } }],
+			options: [4, {CallExpression: {arguments: 2}}],
 		},
 		{
 			code: 'foo(\nbar,\nbaz,\nqux\n);',
-			options: [2, { CallExpression: { arguments: 0 } }],
+			options: [2, {CallExpression: {arguments: 0}}],
 		},
 		{
 			code: 'foo(bar,\n    baz,\n    qux\n);',
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code:
 				"foo(bar, baz,\n" +
 				"    qux, barbaz,\n" +
 				"    barqux, bazqux);",
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code:
 				"foo(\n" +
 				"                        bar, baz,\n" +
 				"                        qux);",
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 		},
 		{
 			code:
@@ -1595,7 +1595,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        !baz,\n" +
 				"        new Car('!')\n" +
 				");",
-			options: [2, { CallExpression: { arguments: 4 } }],
+			options: [2, {CallExpression: {arguments: 4}}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7484
@@ -1615,20 +1615,20 @@ ruleTester.run("indent-legacy", rule, {
 			code: 'return (\n    foo\n);',
 			languageOptions: {
 				sourceType: "script",
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: 'return (\n    foo\n)',
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		'var foo = [\n    bar,\n    baz\n]',
 		'var foo = [bar,\n    baz,\n    qux\n]',
 		{
 			code: 'var foo = [bar,\nbaz,\nqux\n]',
-			options: [2, { ArrayExpression: 0 }],
+			options: [2, {ArrayExpression: 0}],
 		},
 		{
 			code:
@@ -1636,7 +1636,7 @@ ruleTester.run("indent-legacy", rule, {
 				"                baz,\n" +
 				"                qux\n" +
 				"]",
-			options: [2, { ArrayExpression: 8 }],
+			options: [2, {ArrayExpression: 8}],
 		},
 		{
 			code:
@@ -1644,11 +1644,11 @@ ruleTester.run("indent-legacy", rule, {
 				"           baz,\n" +
 				"           qux\n" +
 				"]",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: 'var foo = [bar,\n           baz, qux\n]',
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code:
@@ -1658,15 +1658,15 @@ ruleTester.run("indent-legacy", rule, {
 				"        { bar: 3,\n" +
 				"          qux: 4 }\n" +
 				"]",
-			options: [4, { ArrayExpression: 2, ObjectExpression: "first" }],
+			options: [4, {ArrayExpression: 2, ObjectExpression: "first"}],
 		},
 		{
 			code: 'var foo = {\nbar: 1,\nbaz: 2\n};',
-			options: [2, { ObjectExpression: 0 }],
+			options: [2, {ObjectExpression: 0}],
 		},
 		{
 			code: 'var foo = { foo: 1, bar: 2,\n            baz: 3 }',
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 		},
 		{
 			code:
@@ -1675,7 +1675,7 @@ ruleTester.run("indent-legacy", rule, {
 				"            foo: 1\n" +
 				"        }\n" +
 				"]",
-			options: [4, { ArrayExpression: 2 }],
+			options: [4, {ArrayExpression: 2}],
 		},
 		{
 			code:
@@ -1684,27 +1684,27 @@ ruleTester.run("indent-legacy", rule, {
 				"          foo\n" +
 				"  ]\n" +
 				"}",
-			options: [2, { ArrayExpression: 4 }],
+			options: [2, {ArrayExpression: 4}],
 		},
 		{
 			code: "[\n]",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code: "[\n]",
-			options: [2, { ArrayExpression: 1 }],
+			options: [2, {ArrayExpression: 1}],
 		},
 		{
 			code: "{\n}",
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 		},
 		{
 			code: "{\n}",
-			options: [2, { ObjectExpression: 1 }],
+			options: [2, {ObjectExpression: 1}],
 		},
 		{
 			code: 'var foo = [\n  [\n    1\n  ]\n]',
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code:
@@ -1713,7 +1713,7 @@ ruleTester.run("indent-legacy", rule, {
 				"              2\n" +
 				"            ]\n" +
 				"];",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 		},
 		{
 			code:
@@ -1726,7 +1726,7 @@ ruleTester.run("indent-legacy", rule, {
 				4,
 				{
 					ArrayExpression: "first",
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 				},
 			],
 		},
@@ -1735,7 +1735,7 @@ ruleTester.run("indent-legacy", rule, {
 			options: [
 				4,
 				{
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 					ArrayExpression: "first",
 				},
 			],
@@ -1752,8 +1752,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    }\n" +
 				"  );" +
 				"}",
-			options: [2, { ObjectExpression: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {ObjectExpression: 1}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1765,8 +1765,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    }\n" +
 				"  );" +
 				"}",
-			options: [2, { ObjectExpression: "first" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {ObjectExpression: "first"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/7733
@@ -1793,7 +1793,7 @@ ruleTester.run("indent-legacy", rule, {
 				2,
 				{
 					ArrayExpression: "first",
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 				},
 			],
 		},
@@ -1863,7 +1863,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: fixture,
 			output: fixedFixture,
-			options: [2, { SwitchCase: 1, MemberExpression: 1 }],
+			options: [2, {SwitchCase: 1, MemberExpression: 1}],
 			errors: expectedErrors([
 				[5, 2, 4],
 				[10, 4, 6, "BlockStatement"],
@@ -1984,7 +1984,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        a();\n" +
 				"        break;\n" +
 				"}",
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([
 				[4, 8, 4],
 				[7, 8, 4],
@@ -2032,7 +2032,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    default:\n" +
 				"        break;\n" +
 				"}",
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([9, 8, 4]),
 		},
 		{
@@ -2074,7 +2074,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        a();\n" +
 				"        break;\n" +
 				"}",
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([
 				[11, 8, 4, "BreakStatement"],
 				[14, 8, 4, "BreakStatement"],
@@ -2144,7 +2144,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        c();\n" +
 				"        break;\n" +
 				"}\n",
-			options: [4, { SwitchCase: 1 }],
+			options: [4, {SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 8, 0],
@@ -2165,7 +2165,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foo\n" +
 				"        .bar\n" +
 				"}",
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([3, 8, 10, "Punctuator"]),
 		},
 		{
@@ -2179,7 +2179,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foo\n" +
 				"            .bar\n" +
 				"}",
-			options: [4, { MemberExpression: 2 }],
+			options: [4, {MemberExpression: 2}],
 			errors: expectedErrors([3, 12, 13, "Punctuator"]),
 		},
 		{
@@ -2193,8 +2193,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    foo\n" +
 				"            .bar\n" +
 				"}",
-			options: [4, { MemberExpression: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [4, {MemberExpression: 2}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([3, 12, 13, "Punctuator"]),
 		},
 		{
@@ -2212,8 +2212,8 @@ ruleTester.run("indent-legacy", rule, {
 				"        return x;\n" +
 				"      });\n" +
 				"};",
-			options: [2, { MemberExpression: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {MemberExpression: 1}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[3, 4, 6]]),
 		},
 		{
@@ -2296,7 +2296,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    index;\n" +
 				"});\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 2],
@@ -2313,7 +2313,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return index;\n" +
 				"});\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([
 				[2, 4, 0],
 				[3, 4, 2],
@@ -2330,7 +2330,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return index;\n" +
 				"});\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[2, 4, 0]]),
 		},
 		{
@@ -2338,7 +2338,7 @@ ruleTester.run("indent-legacy", rule, {
 			output:
 				'[a, b, c].forEach((index) => {\n    index;\n});\n',
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -2351,7 +2351,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return index;\n" +
 				"});\n",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -2419,7 +2419,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    'c'\n" +
 				"];",
 			options: [4],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([
 				[2, 4, 9],
 				[3, 4, 9],
@@ -2451,7 +2451,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    case 1: return console.log('hey')\n" +
 				"  }\n" +
 				"}\n",
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 			errors: expectedErrors([[3, 4, 2]]),
 		},
 		{
@@ -2461,7 +2461,7 @@ ruleTester.run("indent-legacy", rule, {
 			output:
 				"var geometry, box, face1, face2, colorT, colorB, sprite, padding, maxWidth,\n" +
 				"  height, rotate;",
-			options: [2, { SwitchCase: 1 }],
+			options: [2, {SwitchCase: 1}],
 			errors: expectedErrors([[2, 2, 0]]),
 		},
 		{
@@ -2483,7 +2483,7 @@ ruleTester.run("indent-legacy", rule, {
 				"            c();\n" +
 				"            break;\n" +
 				"}\n",
-			options: [4, { SwitchCase: 2 }],
+			options: [4, {SwitchCase: 2}],
 			errors: expectedErrors([
 				[2, 8, 0],
 				[3, 12, 0],
@@ -2496,26 +2496,26 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'var geometry,\nrotate;',
 			output: 'var geometry,\n  rotate;',
-			options: [2, { VariableDeclarator: 1 }],
+			options: [2, {VariableDeclarator: 1}],
 			errors: expectedErrors([[2, 2, 0]]),
 		},
 		{
 			code: 'var geometry,\n  rotate;',
 			output: 'var geometry,\n    rotate;',
-			options: [2, { VariableDeclarator: 2 }],
+			options: [2, {VariableDeclarator: 2}],
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
 			code: 'var geometry,\n\trotate;',
 			output: 'var geometry,\n\t\trotate;',
-			options: ["tab", { VariableDeclarator: 2 }],
+			options: ["tab", {VariableDeclarator: 2}],
 			errors: expectedErrors("tab", [[2, 2, 1]]),
 		},
 		{
 			code: 'let geometry,\n  rotate;',
 			output: 'let geometry,\n    rotate;',
-			options: [2, { VariableDeclarator: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 2}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -2529,13 +2529,13 @@ ruleTester.run("indent-legacy", rule, {
 				"  if (true)\n" +
 				"    if (true)\n" +
 				"      console.log(val);",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([[4, 6, 4]]),
 		},
 		{
 			code: 'var a = {\n    a: 1,\n    b: 2\n}',
 			output: 'var a = {\n  a: 1,\n  b: 2\n}',
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 2, 4],
@@ -2544,7 +2544,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'var a = [\n    a,\n    b\n]',
 			output: 'var a = [\n  a,\n  b\n]',
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 2, 4],
@@ -2553,8 +2553,8 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'let a = [\n    a,\n    b\n]',
 			output: 'let a = [\n  a,\n  b\n]',
-			options: [2, { VariableDeclarator: { let: 2 }, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: {let: 2}, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 2, 4],
@@ -2596,8 +2596,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    a: 1\n" +
 				"  }),\n" +
 				"  d = 4;\n",
-			options: [2, { VariableDeclarator: { var: 2 } }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: {var: 2}}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([
 				[6, 4, 6],
 				[7, 2, 4],
@@ -2621,7 +2621,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      a: 1,\n" +
 				"      b: 2\n" +
 				"    };",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([
 				[4, 4, 5],
 				[5, 6, 7],
@@ -2642,7 +2642,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      a: 1,\n" +
 				"      b: 2\n" +
 				"    };",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([
 				[2, 4, 5],
 				[3, 6, 7],
@@ -2680,8 +2680,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    a(){}\n" +
 				"    get b(){}\n" +
 				"}",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[2, 4, 2]]),
 		},
 		{
@@ -2697,8 +2697,8 @@ ruleTester.run("indent-legacy", rule, {
 				"    a(){}\n" +
 				"    get b(){}\n" +
 				"};",
-			options: [4, { VariableDeclarator: 1, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [4, {VariableDeclarator: 1, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([
 				[2, 4, 2],
 				[4, 4, 2],
@@ -2719,8 +2719,8 @@ ruleTester.run("indent-legacy", rule, {
 				"      a(){}\n" +
 				"      get b(){}\n" +
 				"    };",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
+			languageOptions: {ecmaVersion: 6},
 			errors: expectedErrors([[3, 6, 4]]),
 		},
 		{
@@ -2798,7 +2798,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return x + 1;\n" +
 				"  }\n" +
 				"})();",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 			errors: expectedErrors([[2, 0, 2]]),
 		},
 		{
@@ -2814,13 +2814,13 @@ ruleTester.run("indent-legacy", rule, {
 				"        return x + 1;\n" +
 				"    }\n" +
 				"})();",
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 			errors: expectedErrors([[2, 8, 4]]),
 		},
 		{
 			code: 'if(data) {\nconsole.log(\'hi\');\n}',
 			output: 'if(data) {\n  console.log(\'hi\');\n}',
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 			errors: expectedErrors([[2, 2, 0]]),
 		},
 		{
@@ -2836,7 +2836,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        return x + 1;\n" +
 				"    }\n" +
 				"}(x);",
-			options: [4, { outerIIFEBody: 2 }],
+			options: [4, {outerIIFEBody: 2}],
 			errors: expectedErrors([[2, 8, 4]]),
 		},
 		{
@@ -2852,7 +2852,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    return true;\n" +
 				"  }()\n" +
 				"};\n",
-			options: [2, { outerIIFEBody: 0 }],
+			options: [2, {outerIIFEBody: 0}],
 			errors: expectedErrors([[3, 4, 2]]),
 		},
 		{
@@ -2868,7 +2868,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      return x + 1;\n" +
 				"    }\n" +
 				"}();",
-			options: [2, { outerIIFEBody: 2 }],
+			options: [2, {outerIIFEBody: 2}],
 			errors: expectedErrors([[2, 2, 4]]),
 		},
 		{
@@ -2884,37 +2884,37 @@ ruleTester.run("indent-legacy", rule, {
 				"\t\treturn x + 1;\n" +
 				"\t}()\n" +
 				"};",
-			options: ["tab", { outerIIFEBody: 3 }],
+			options: ["tab", {outerIIFEBody: 3}],
 			errors: expectedErrors("tab", [[3, 2, 4]]),
 		},
 		{
 			code: 'Buffer\n.toString()',
 			output: 'Buffer\n    .toString()',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([[2, 4, 0]]),
 		},
 		{
 			code: 'Buffer\n    .indexOf(\'a\')\n.toString()',
 			output: 'Buffer\n    .indexOf(\'a\')\n    .toString()',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([[3, 4, 0]]),
 		},
 		{
 			code: 'Buffer.\nlength',
 			output: 'Buffer.\n    length',
-			options: [4, { MemberExpression: 1 }],
+			options: [4, {MemberExpression: 1}],
 			errors: expectedErrors([[2, 4, 0]]),
 		},
 		{
 			code: 'Buffer.\n\t\tlength',
 			output: 'Buffer.\n\tlength',
-			options: ["tab", { MemberExpression: 1 }],
+			options: ["tab", {MemberExpression: 1}],
 			errors: expectedErrors("tab", [[2, 1, 2]]),
 		},
 		{
 			code: 'Buffer\n  .foo\n  .bar',
 			output: 'Buffer\n    .foo\n    .bar',
-			options: [2, { MemberExpression: 2 }],
+			options: [2, {MemberExpression: 2}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[3, 4, 2],
@@ -3003,7 +3003,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  bbb, ccc, ddd) {\n" +
 				"    bar();\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { parameters: 1, body: 2 } }],
+			options: [2, {FunctionDeclaration: {parameters: 1, body: 2}}],
 			errors: expectedErrors([
 				[2, 2, 4],
 				[3, 4, 6],
@@ -3020,7 +3020,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      ccc, ddd) {\n" +
 				"  bar();\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { parameters: 3, body: 1 } }],
+			options: [2, {FunctionDeclaration: {parameters: 3, body: 1}}],
 			errors: expectedErrors([
 				[2, 6, 2],
 				[3, 2, 0],
@@ -3039,7 +3039,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    ccc) {\n" +
 				"            bar();\n" +
 				"}",
-			options: [4, { FunctionDeclaration: { parameters: 1, body: 3 } }],
+			options: [4, {FunctionDeclaration: {parameters: 1, body: 3}}],
 			errors: expectedErrors([
 				[2, 4, 8],
 				[3, 4, 2],
@@ -3061,7 +3061,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 1 } },
+				{FunctionDeclaration: {parameters: "first", body: 1}},
 			],
 			errors: expectedErrors([
 				[2, 13, 2],
@@ -3072,7 +3072,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'function foo(aaa, bbb)\n{\nbar();\n}',
 			output: 'function foo(aaa, bbb)\n{\n      bar();\n}',
-			options: [2, { FunctionDeclaration: { body: 3 } }],
+			options: [2, {FunctionDeclaration: {body: 3}}],
 			errors: expectedErrors([3, 6, 0]),
 		},
 		{
@@ -3090,7 +3090,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				2,
-				{ FunctionDeclaration: { parameters: "first", body: 2 } },
+				{FunctionDeclaration: {parameters: "first", body: 2}},
 			],
 			errors: expectedErrors([
 				[3, 0, 4],
@@ -3112,7 +3112,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    ddd) {\n" +
 				"bar();\n" +
 				"}",
-			options: [2, { FunctionExpression: { parameters: 2, body: 0 } }],
+			options: [2, {FunctionExpression: {parameters: 2, body: 0}}],
 			errors: expectedErrors([
 				[2, 4, 2],
 				[4, 4, 6],
@@ -3132,7 +3132,7 @@ ruleTester.run("indent-legacy", rule, {
 				"  ccc) {\n" +
 				"                    bar();\n" +
 				"}",
-			options: [2, { FunctionExpression: { parameters: 1, body: 10 } }],
+			options: [2, {FunctionExpression: {parameters: 1, body: 10}}],
 			errors: expectedErrors([
 				[2, 2, 3],
 				[3, 2, 1],
@@ -3154,7 +3154,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				4,
-				{ FunctionExpression: { parameters: "first", body: 1 } },
+				{FunctionExpression: {parameters: "first", body: 1}},
 			],
 			errors: expectedErrors([
 				[2, 19, 2],
@@ -3177,7 +3177,7 @@ ruleTester.run("indent-legacy", rule, {
 				"}",
 			options: [
 				2,
-				{ FunctionExpression: { parameters: "first", body: 3 } },
+				{FunctionExpression: {parameters: "first", body: 3}},
 			],
 			errors: expectedErrors([
 				[3, 0, 4],
@@ -3233,7 +3233,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    baz();\n" +
 				"  }\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { body: 1 } }],
+			options: [2, {FunctionDeclaration: {body: 1}}],
 			errors: expectedErrors([3, 4, 8]),
 		},
 		{
@@ -3251,7 +3251,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foobar();\n" +
 				"  }\n" +
 				"}",
-			options: [2, { FunctionDeclaration: { body: 1, parameters: 2 } }],
+			options: [2, {FunctionDeclaration: {body: 1, parameters: 2}}],
 			errors: expectedErrors([3, 6, 4]),
 		},
 		{
@@ -3269,7 +3269,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    foobar();\n" +
 				"  };\n" +
 				"}",
-			options: [2, { FunctionExpression: { parameters: 3 } }],
+			options: [2, {FunctionExpression: {parameters: 3}}],
 			errors: expectedErrors([3, 8, 10, "Identifier"]),
 		},
 		{
@@ -3351,7 +3351,7 @@ ruleTester.run("indent-legacy", rule, {
 				"    };\n" +
 				"  }\n" +
 				"}",
-			options: [2, { VariableDeclarator: 2, SwitchCase: 1 }],
+			options: [2, {VariableDeclarator: 2, SwitchCase: 1}],
 			errors: expectedErrors([[4, "6 spaces", "4"]]),
 		},
 		{
@@ -3369,7 +3369,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'foo(\nbar,\n  baz,\n    qux);',
 			output: 'foo(\n  bar,\n  baz,\n  qux);',
-			options: [2, { CallExpression: { arguments: 1 } }],
+			options: [2, {CallExpression: {arguments: 1}}],
 			errors: expectedErrors([
 				[2, 2, 0],
 				[4, 2, 4],
@@ -3378,7 +3378,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'foo(\n\tbar,\n\tbaz);',
 			output: 'foo(\n    bar,\n    baz);',
-			options: [2, { CallExpression: { arguments: 2 } }],
+			options: [2, {CallExpression: {arguments: 2}}],
 			errors: expectedErrors([
 				[2, "4 spaces", "1 tab"],
 				[3, "4 spaces", "1 tab"],
@@ -3387,7 +3387,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'foo(bar,\n\t\tbaz,\n\t\tqux);',
 			output: 'foo(bar,\n\tbaz,\n\tqux);',
-			options: ["tab", { CallExpression: { arguments: 1 } }],
+			options: ["tab", {CallExpression: {arguments: 1}}],
 			errors: expectedErrors("tab", [
 				[2, 1, 2],
 				[3, 1, 2],
@@ -3396,13 +3396,13 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'foo(bar, baz,\n         qux);',
 			output: 'foo(bar, baz,\n    qux);',
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([2, 4, 9]),
 		},
 		{
 			code: 'foo(\n          bar,\n    baz);',
 			output: 'foo(\n          bar,\n          baz);',
-			options: [2, { CallExpression: { arguments: "first" } }],
+			options: [2, {CallExpression: {arguments: "first"}}],
 			errors: expectedErrors([3, 10, 4, "Identifier"]),
 		},
 		{
@@ -3418,7 +3418,7 @@ ruleTester.run("indent-legacy", rule, {
 				"      !baz,\n" +
 				"      new Car('!')\n" +
 				");",
-			options: [2, { CallExpression: { arguments: 3 } }],
+			options: [2, {CallExpression: {arguments: 3}}],
 			errors: expectedErrors([
 				[2, 6, 2],
 				[3, 6, 14],
@@ -3431,7 +3431,7 @@ ruleTester.run("indent-legacy", rule, {
 			code: 'return (\n    foo\n    );',
 			output: 'return (\n    foo\n);',
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: expectedErrors([3, 0, 4]),
 		},
@@ -3439,7 +3439,7 @@ ruleTester.run("indent-legacy", rule, {
 			code: 'return (\n    foo\n    )',
 			output: 'return (\n    foo\n)',
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: expectedErrors([3, 0, 4]),
 		},
@@ -3484,7 +3484,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'var foo = [bar,\n  baz,\n  qux\n]',
 			output: 'var foo = [bar,\nbaz,\nqux\n]',
-			options: [2, { ArrayExpression: 0 }],
+			options: [2, {ArrayExpression: 0}],
 			errors: expectedErrors([
 				[2, 0, 2],
 				[3, 0, 2],
@@ -3497,7 +3497,7 @@ ruleTester.run("indent-legacy", rule, {
 				"                baz,\n" +
 				"                qux\n" +
 				"]",
-			options: [2, { ArrayExpression: 8 }],
+			options: [2, {ArrayExpression: 8}],
 			errors: expectedErrors([
 				[2, 16, 2, "Identifier"],
 				[3, 16, 2, "Identifier"],
@@ -3510,7 +3510,7 @@ ruleTester.run("indent-legacy", rule, {
 				"           baz,\n" +
 				"           qux\n" +
 				"]",
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 			errors: expectedErrors([
 				[2, 11, 4, "Identifier"],
 				[3, 11, 4, "Identifier"],
@@ -3519,7 +3519,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'var foo = [bar,\n    baz, qux\n]',
 			output: 'var foo = [bar,\n           baz, qux\n]',
-			options: [2, { ArrayExpression: "first" }],
+			options: [2, {ArrayExpression: "first"}],
 			errors: expectedErrors([2, 11, 4, "Identifier"]),
 		},
 		{
@@ -3537,7 +3537,7 @@ ruleTester.run("indent-legacy", rule, {
 				"        { bar: 3,\n" +
 				"          qux: 4 }\n" +
 				"]",
-			options: [4, { ArrayExpression: 2, ObjectExpression: "first" }],
+			options: [4, {ArrayExpression: 2, ObjectExpression: "first"}],
 			errors: expectedErrors([
 				[3, 10, 12, "Property"],
 				[5, 10, 12, "Property"],
@@ -3546,7 +3546,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'var foo = {\n  bar: 1,\n  baz: 2\n};',
 			output: 'var foo = {\nbar: 1,\nbaz: 2\n};',
-			options: [2, { ObjectExpression: 0 }],
+			options: [2, {ObjectExpression: 0}],
 			errors: expectedErrors([
 				[2, 0, 2],
 				[3, 0, 2],
@@ -3555,7 +3555,7 @@ ruleTester.run("indent-legacy", rule, {
 		{
 			code: 'var quux = { foo: 1, bar: 2,\nbaz: 3 }',
 			output: 'var quux = { foo: 1, bar: 2,\n             baz: 3 }',
-			options: [2, { ObjectExpression: "first" }],
+			options: [2, {ObjectExpression: "first"}],
 			errors: expectedErrors([2, 13, 0, "Property"]),
 		},
 		{
@@ -3571,7 +3571,7 @@ ruleTester.run("indent-legacy", rule, {
 				"            foo\n" +
 				"    ]\n" +
 				"}",
-			options: [2, { ArrayExpression: 4 }],
+			options: [2, {ArrayExpression: 4}],
 			errors: expectedErrors([2, 2, 4]),
 		},
 		{
@@ -3587,7 +3587,7 @@ ruleTester.run("indent-legacy", rule, {
 				2,
 				{
 					ArrayExpression: "first",
-					CallExpression: { arguments: "first" },
+					CallExpression: {arguments: "first"},
 				},
 			],
 			errors: expectedErrors([2, 13, 12, "ArrayExpression"]),

@@ -16,7 +16,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 6, sourceType: "script" },
+	languageOptions: {ecmaVersion: 6, sourceType: "script"},
 });
 
 ruleTester.run("max-classes-per-file", rule, {
@@ -35,18 +35,18 @@ ruleTester.run("max-classes-per-file", rule, {
 		},
 		{
 			code: "class Foo {}",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 		},
 		{
 			code: "class Foo {}\nclass Bar {}",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 		{
 			code: `
                 class Foo {}
                 const myExpression = class {}
             `,
-			options: [{ ignoreExpressions: true, max: 1 }],
+			options: [{ignoreExpressions: true, max: 1}],
 		},
 		{
 			code: `
@@ -54,7 +54,7 @@ ruleTester.run("max-classes-per-file", rule, {
                 class Bar {}
                 const myExpression = class {}
             `,
-			options: [{ ignoreExpressions: true, max: 2 }],
+			options: [{ignoreExpressions: true, max: 2}],
 		},
 	],
 
@@ -64,7 +64,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -77,7 +77,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -90,7 +90,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -103,7 +103,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -117,7 +117,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -131,7 +131,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 3, max: 2 },
+					data: {classCount: 3, max: 2},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -145,11 +145,11 @@ ruleTester.run("max-classes-per-file", rule, {
                 class Bar {}
                 const myExpression = class {}
             `,
-			options: [{ ignoreExpressions: true, max: 1 }],
+			options: [{ignoreExpressions: true, max: 1}],
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 2,
 					column: 17,
 					endLine: 4,
@@ -164,11 +164,11 @@ ruleTester.run("max-classes-per-file", rule, {
                 class Baz {}
                 const myExpression = class {}
             `,
-			options: [{ ignoreExpressions: true, max: 2 }],
+			options: [{ignoreExpressions: true, max: 2}],
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 3, max: 2 },
+					data: {classCount: 3, max: 2},
 					line: 2,
 					column: 17,
 					endLine: 5,
@@ -181,7 +181,7 @@ ruleTester.run("max-classes-per-file", rule, {
 			errors: [
 				{
 					messageId: "maximumExceeded",
-					data: { classCount: 2, max: 1 },
+					data: {classCount: 2, max: 1},
 					line: 2,
 					column: 1,
 					endLine: 3,

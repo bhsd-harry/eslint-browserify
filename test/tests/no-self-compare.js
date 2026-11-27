@@ -26,11 +26,11 @@ ruleTester.run("no-self-compare", rule, {
 		"foo.bar.baz === foo.bar.qux",
 		{
 			code: "class C { #field; foo() { this.#field === this['#field']; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #field; foo() { this['#field'] === this.#field; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -148,7 +148,7 @@ ruleTester.run("no-self-compare", rule, {
 		},
 		{
 			code: "class C { #field; foo() { this.#field === this.#field; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "comparingToSelf",

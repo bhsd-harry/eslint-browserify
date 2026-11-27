@@ -3,11 +3,11 @@
  * See LICENSE file in root directory for full license.
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 ruleTester.run('no-deprecated-v-on-native-modifier', rule, {

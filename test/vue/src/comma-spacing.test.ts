@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2020 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2020},
 });
 
 tester.run('comma-spacing', rule, {
@@ -45,7 +45,7 @@ tester.run('comma-spacing', rule, {
             fn(a ,b)
           "/>
         </template>`,
-      options: [{ before: true, after: false }],
+      options: [{before: true, after: false}],
     },
     `<template>
       <div :[fn(a,b)]="val" />
@@ -330,7 +330,7 @@ tester.run('comma-spacing', rule, {
             fn(a ,b)
           "/>
         </template>`,
-      options: [{ before: true, after: false }],
+      options: [{before: true, after: false}],
       errors: [
         {
           message: "A space is required before ','.",

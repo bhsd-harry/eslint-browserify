@@ -11,7 +11,7 @@
 
 const rule = __filename,
 	RuleTester = require("../rule-tester");
-const { unIndent } = require("../utils");
+const {unIndent} = require("../utils");
 
 //------------------------------------------------------------------------------
 // Tests
@@ -39,7 +39,7 @@ const MIXED_SHORTHAND_ERROR = {
 	messageId: "unexpectedMix",
 };
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2018 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2018}});
 
 ruleTester.run("object-shorthand", rule, {
 	valid: [
@@ -164,108 +164,108 @@ ruleTester.run("object-shorthand", rule, {
 		},
 		{
 			code: "const obj = { 'describe'() { return super.toString(); } };",
-			options: ["always", { avoidQuotes: true }],
+			options: ["always", {avoidQuotes: true}],
 		},
 		{
 			code: "const obj = { outer() { return class { [super.key] = 1; }; } };",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// ignoreConstructors
 		{
 			code: "var x = {ConstructorFunction: function(){}, a: b}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {_ConstructorFunction: function(){}, a: b}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {$ConstructorFunction: function(){}, a: b}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {__ConstructorFunction: function(){}, a: b}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {_0ConstructorFunction: function(){}, a: b}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/21267
 			code: 'var x = {"ConstructorFunction": function(){}, a: b}',
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/21267
 			code: "var x = {'ConstructorFunction': function(){}, a: b}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {𐐀Foo: function() {}}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {notConstructorFunction(){}, b: c}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {[notConstructorFunction](){}, b: c}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {[NotConstructorFunction](){}, b: c}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {'.NotConstructorFunction'(){}, b: c}",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {ConstructorFunction: function(){}, a: b}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {_ConstructorFunction: function(){}, a: b}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {$ConstructorFunction: function(){}, a: b}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {__ConstructorFunction: function(){}, a: b}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {_0ConstructorFunction: function(){}, a: b}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: 'var x = {"ConstructorFunction": function(){}, a: b}',
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {'ConstructorFunction': function(){}, a: b}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {notConstructorFunction(){}, b: c}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {[notConstructorFunction](){}, b: c}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {[NotConstructorFunction](){}, b: c}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {'.NotConstructorFunction'(){}, b: c}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 		},
 		{
 			code: "var x = {ConstructorFunction: function(){}, a: b}",
@@ -299,19 +299,19 @@ ruleTester.run("object-shorthand", rule, {
 		// methodsIgnorePattern
 		{
 			code: "var x = { foo: function() {}  }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 		},
 		{
 			code: "var x = { foo: function() {}  }",
-			options: ["methods", { methodsIgnorePattern: "^foo$" }],
+			options: ["methods", {methodsIgnorePattern: "^foo$"}],
 		},
 		{
 			code: "var x = { foo: function*() {}  }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 		},
 		{
 			code: "var x = { foo: async function() {}  }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 		},
 		{
 			code: "var x = { foo: () => { return 5; }  }",
@@ -325,41 +325,41 @@ ruleTester.run("object-shorthand", rule, {
 		},
 		{
 			code: "var x = { 'foo': function() {}  }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 		},
 		{
 			code: "var x = { ['foo']: function() {}  }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 		},
 		{
 			code: "var x = { 123: function() {}  }",
-			options: ["always", { methodsIgnorePattern: "^123$" }],
+			options: ["always", {methodsIgnorePattern: "^123$"}],
 		},
 		{
 			code: "var x = { afoob: function() {}  }",
-			options: ["always", { methodsIgnorePattern: "foo" }],
+			options: ["always", {methodsIgnorePattern: "foo"}],
 		},
 		{
 			code: "var x = { afoob: function() {}  }",
-			options: ["always", { methodsIgnorePattern: "^.foo.$" }],
+			options: ["always", {methodsIgnorePattern: "^.foo.$"}],
 		},
 		{
 			code: "var x = { '👍foo👍': function() {}  }", // this wouldn't pass without the "u" flag
-			options: ["always", { methodsIgnorePattern: "^.foo.$" }],
+			options: ["always", {methodsIgnorePattern: "^.foo.$"}],
 		},
 
 		// avoidQuotes
 		{
 			code: "var x = {'a': function(){}}",
-			options: ["always", { avoidQuotes: true }],
+			options: ["always", {avoidQuotes: true}],
 		},
 		{
 			code: "var x = {['a']: function(){}}",
-			options: ["methods", { avoidQuotes: true }],
+			options: ["methods", {avoidQuotes: true}],
 		},
 		{
 			code: "var x = {'y': y}",
-			options: ["properties", { avoidQuotes: true }],
+			options: ["properties", {avoidQuotes: true}],
 		},
 
 		// ignore object shorthand
@@ -370,7 +370,7 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = {foo: foo, bar: bar, ...baz}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// consistent
@@ -393,22 +393,22 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = {...bar}",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var x = {foo, bar, ...baz}",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var x = {bar: baz, ...qux}",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var x = {...foo, bar: bar, baz: baz}",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// consistent-as-needed
@@ -447,55 +447,55 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = {bar, ...baz}",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var x = {bar: baz, ...qux}",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var x = {...foo, bar, baz}",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// avoidExplicitReturnArrows
 		{
 			code: "({ x: () => foo })",
-			options: ["always", { avoidExplicitReturnArrows: false }],
+			options: ["always", {avoidExplicitReturnArrows: false}],
 		},
 		{
 			code: "({ x: () => { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: false }],
+			options: ["always", {avoidExplicitReturnArrows: false}],
 		},
 		{
 			code: "({ x: () => foo })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "({ x() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "({ x() { return; }, y() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "({ x() { return; }, y: () => foo })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "({ x: () => foo, y() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "({ x: () => { this; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "function foo() { ({ x: () => { arguments; } }) }",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: `
@@ -505,7 +505,7 @@ ruleTester.run("object-shorthand", rule, {
                   }
               }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: `
@@ -515,7 +515,7 @@ ruleTester.run("object-shorthand", rule, {
                     }
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: `
@@ -523,7 +523,7 @@ ruleTester.run("object-shorthand", rule, {
                     var x = { x: () => { new.target; } };
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: `
@@ -535,7 +535,7 @@ ruleTester.run("object-shorthand", rule, {
                     };
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: `
@@ -548,7 +548,7 @@ ruleTester.run("object-shorthand", rule, {
                     };
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: `
@@ -560,11 +560,11 @@ ruleTester.run("object-shorthand", rule, {
                     };
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 		},
 		{
 			code: "({ [foo.bar]: () => {} })",
-			options: ["always", { ignoreConstructors: true }],
+			options: ["always", {ignoreConstructors: true}],
 		},
 
 		// JSDoc @type annotation
@@ -586,7 +586,7 @@ ruleTester.run("object-shorthand", rule, {
 		"const obj = { '__proto__': __proto__ };",
 		{
 			code: "const obj = { '__proto__'() {} };",
-			options: ["always", { avoidQuotes: true }],
+			options: ["always", {avoidQuotes: true}],
 		},
 		{
 			code: "const obj = { __proto__() {} };",
@@ -764,19 +764,19 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "({ foo: async function () {} })",
 			output: "({ async foo () {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ 'foo': async function() {} })",
 			output: "({ async 'foo'() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ [foo]: async function() {} })",
 			output: "({ async [foo]() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -792,7 +792,7 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "({ [ foo ]: async function() {} })",
 			output: "({ async [ foo ]() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -844,7 +844,7 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "({ [(foo)]: async function() { return; } })",
 			output: "({ async [(foo)]() { return; } })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -862,7 +862,7 @@ ruleTester.run("object-shorthand", rule, {
 			code: "({ async [(foo)]() { return; } })",
 			output: "({ [(foo)]: async function() { return; } })",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [LONGFORM_METHOD_ERROR],
 		},
 		{
@@ -893,14 +893,14 @@ ruleTester.run("object-shorthand", rule, {
 			code: "({ async foo() { return; } })",
 			output: "({ foo: async function() { return; } })",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [LONGFORM_METHOD_ERROR],
 		},
 		{
 			code: "({ *['foo bar']() { return; } })",
 			output: "({ ['foo bar']: function*() { return; } })",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [LONGFORM_METHOD_ERROR],
 		},
 		{
@@ -967,7 +967,7 @@ ruleTester.run("object-shorthand", rule, {
 			code: "const obj = { outer() { return class extends Base { field = super.value; static { super.value; } }; } };",
 			output: "const obj = { outer: function() { return class extends Base { field = super.value; static { super.value; } }; } };",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [LONGFORM_METHOD_ERROR],
 		},
 		{
@@ -986,14 +986,14 @@ ruleTester.run("object-shorthand", rule, {
 			code: "var x = {foo: foo, bar: baz, ...qux}",
 			output: "var x = {foo, bar: baz, ...qux}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [PROPERTY_ERROR],
 		},
 		{
 			code: "var x = {foo, bar: baz, ...qux}",
 			output: "var x = {foo: foo, bar: baz, ...qux}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [LONGFORM_PROPERTY_ERROR],
 		},
 
@@ -1001,69 +1001,69 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = {y: function() {}}",
 			output: "var x = {y() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/11595
 			code: "var x = {_y: function() {}}",
 			output: "var x = {_y() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/11595
 			code: "var x = {$y: function() {}}",
 			output: "var x = {$y() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/11595
 			code: "var x = {__y: function() {}}",
 			output: "var x = {__y() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/11595
 			code: "var x = {_0y: function() {}}",
 			output: "var x = {_0y() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		// https://github.com/eslint/eslint/pull/21271#discussion_r3889188639
 		{
 			code: "var x = {[y]: function() {}}",
 			output: "var x = {[y]() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		// https://github.com/eslint/eslint/pull/21271#discussion_r3889188639
 		{
 			code: "var x = {[Y]: function() {}}",
 			output: "var x = {[Y]() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = {'.Y': function() {}}",
 			output: "var x = {'.Y'() {}}",
-			options: ["methods", { ignoreConstructors: true }],
+			options: ["methods", {ignoreConstructors: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/21267
 			code: 'var x = {"ConstructorFunction": function() {}, a: b}',
 			output: 'var x = {"ConstructorFunction"() {}, a: b}',
-			options: ["methods", { ignoreConstructors: false }],
+			options: ["methods", {ignoreConstructors: false}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/21267
 			code: "var x = {'ConstructorFunction': function() {}, a: b}",
 			output: "var x = {'ConstructorFunction'() {}, a: b}",
-			options: ["methods", { ignoreConstructors: false }],
+			options: ["methods", {ignoreConstructors: false}],
 			errors: [METHOD_ERROR],
 		},
 
@@ -1071,43 +1071,43 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = { afoob: function() {} }",
 			output: "var x = { afoob() {} }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = { afoob: function() {} }",
 			output: "var x = { afoob() {} }",
-			options: ["methods", { methodsIgnorePattern: "^foo$" }],
+			options: ["methods", {methodsIgnorePattern: "^foo$"}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = { 'afoob': function() {} }",
 			output: "var x = { 'afoob'() {} }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = { 1234: function() {} }",
 			output: "var x = { 1234() {} }",
-			options: ["always", { methodsIgnorePattern: "^123$" }],
+			options: ["always", {methodsIgnorePattern: "^123$"}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = { bar: function() {} }",
 			output: "var x = { bar() {} }",
-			options: ["always", { methodsIgnorePattern: "foo" }],
+			options: ["always", {methodsIgnorePattern: "foo"}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = { [foo]: function() {} }",
 			output: "var x = { [foo]() {} }",
-			options: ["always", { methodsIgnorePattern: "foo" }],
+			options: ["always", {methodsIgnorePattern: "foo"}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = { foo: foo }", // does not apply to properties
 			output: "var x = { foo }",
-			options: ["always", { methodsIgnorePattern: "^foo$" }],
+			options: ["always", {methodsIgnorePattern: "^foo$"}],
 			errors: [PROPERTY_ERROR],
 		},
 
@@ -1115,31 +1115,31 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = {a: a}",
 			output: "var x = {a}",
-			options: ["always", { avoidQuotes: true }],
+			options: ["always", {avoidQuotes: true}],
 			errors: [PROPERTY_ERROR],
 		},
 		{
 			code: "var x = {a: function(){}}",
 			output: "var x = {a(){}}",
-			options: ["methods", { avoidQuotes: true }],
+			options: ["methods", {avoidQuotes: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = {[a]: function(){}}",
 			output: "var x = {[a](){}}",
-			options: ["methods", { avoidQuotes: true }],
+			options: ["methods", {avoidQuotes: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "var x = {'a'(){}}",
 			output: "var x = {'a': function(){}}",
-			options: ["always", { avoidQuotes: true }],
+			options: ["always", {avoidQuotes: true}],
 			errors: [LONGFORM_METHOD_STRING_LITERAL_ERROR],
 		},
 		{
 			code: "const obj = { 'ok'() {}, 'bad'() { return super.x; } };",
 			output: "const obj = { 'ok': function() {}, 'bad'() { return super.x; } };",
-			options: ["always", { avoidQuotes: true }],
+			options: ["always", {avoidQuotes: true}],
 			errors: [
 				{
 					...LONGFORM_METHOD_STRING_LITERAL_ERROR,
@@ -1151,7 +1151,7 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "var x = {['a'](){}}",
 			output: "var x = {['a']: function(){}}",
-			options: ["methods", { avoidQuotes: true }],
+			options: ["methods", {avoidQuotes: true}],
 			errors: [LONGFORM_METHOD_STRING_LITERAL_ERROR],
 		},
 
@@ -1172,7 +1172,7 @@ ruleTester.run("object-shorthand", rule, {
 			code: "var x = {foo, bar: baz, ...qux}",
 			output: null,
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [MIXED_SHORTHAND_ERROR],
 		},
 
@@ -1199,14 +1199,14 @@ ruleTester.run("object-shorthand", rule, {
 			code: "var x = {a: a, b: b, ...baz}",
 			output: null,
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [ALL_SHORTHAND_ERROR],
 		},
 		{
 			code: "var x = {foo, bar: bar, ...qux}",
 			output: null,
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [MIXED_SHORTHAND_ERROR],
 		},
 
@@ -1214,67 +1214,67 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "({ x: (arg => { return; }) })",
 			output: "({ x(arg) { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: () => { return; } })",
 			output: "({ x() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x() { return; }, y: () => { return; } })",
 			output: "({ x() { return; }, y() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: () => { return; }, y: () => foo })",
 			output: "({ x() { return; }, y: () => foo })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: () => { return; }, y: () => { return; } })",
 			output: "({ x() { return; }, y() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR, METHOD_ERROR],
 		},
 		{
 			code: "({ x: foo => { return; } })",
 			output: "({ x(foo) { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: (foo = 1) => { return; } })",
 			output: "({ x(foo = 1) { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: ({ foo: bar = 1 } = {}) => { return; } })",
 			output: "({ x({ foo: bar = 1 } = {}) { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: () => { function foo() { this; } } })",
 			output: "({ x() { function foo() { this; } } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: () => { var foo = function() { arguments; } } })",
 			output: "({ x() { var foo = function() { arguments; } } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ x: () => { function foo() { arguments; } } })",
 			output: "({ x() { function foo() { arguments; } } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -1300,7 +1300,7 @@ ruleTester.run("object-shorthand", rule, {
                     }
                 })
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -1322,40 +1322,40 @@ ruleTester.run("object-shorthand", rule, {
                     }
                 })
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ 'foo bar': () => { return; } })",
 			output: "({ 'foo bar'() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ [foo]: () => { return; } })",
 			output: "({ [foo]() { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ a: 1, foo: async (bar = 1) => { return; } })",
 			output: "({ a: 1, async foo(bar = 1) { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
-			languageOptions: { ecmaVersion: 8 },
+			options: ["always", {avoidExplicitReturnArrows: true}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ [ foo ]: async bar => { return; } })",
 			output: "({ async [ foo ](bar) { return; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
-			languageOptions: { ecmaVersion: 8 },
+			options: ["always", {avoidExplicitReturnArrows: true}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [METHOD_ERROR],
 		},
 		{
 			// https://github.com/eslint/eslint/issues/11305
 			code: "({ key: (arg = () => {}) => {} })",
 			output: "({ key(arg = () => {}) {} })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -1379,7 +1379,7 @@ ruleTester.run("object-shorthand", rule, {
                     };
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -1403,7 +1403,7 @@ ruleTester.run("object-shorthand", rule, {
                     };
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
@@ -1414,37 +1414,37 @@ ruleTester.run("object-shorthand", rule, {
 		{
 			code: "({ a: (() => { return foo; }) })",
 			output: "({ a() { return foo; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ a: ((arg) => { return foo; }) })",
 			output: "({ a(arg) { return foo; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ a: ((arg, arg2) => { return foo; }) })",
 			output: "({ a(arg, arg2) { return foo; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ a: (async () => { return foo; }) })",
 			output: "({ async a() { return foo; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ a: (async (arg) => { return foo; }) })",
 			output: "({ async a(arg) { return foo; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 		{
 			code: "({ a: (async (arg, arg2) => { return foo; }) })",
 			output: "({ async a(arg, arg2) { return foo; } })",
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			errors: [METHOD_ERROR],
 		},
 
@@ -1482,7 +1482,7 @@ ruleTester.run("object-shorthand", rule, {
                     async key<T>(arg: T): Promise<T> { return arg },
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			languageOptions: {
 				parser: require("../../fixtures/parsers/typescript-parsers/object-with-generic-arrow-fn-props"),
 			},
@@ -1545,7 +1545,7 @@ ruleTester.run("object-shorthand", rule, {
                     async key(arg: t, arg2: t): (void) {x()},
                 }
             `,
-			options: ["always", { avoidExplicitReturnArrows: true }],
+			options: ["always", {avoidExplicitReturnArrows: true}],
 			languageOptions: {
 				parser: require("../../fixtures/parsers/typescript-parsers/object-with-arrow-fn-props"),
 			},

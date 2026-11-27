@@ -3,11 +3,11 @@
  * @author Jonathan Santerre
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 ruleTester.run('html-button-has-type', rule, {
   valid: [
@@ -105,7 +105,7 @@ ruleTester.run('html-button-has-type', rule, {
     {
       filename: 'test.vue',
       code: '<template><button type="button">Hello World</button></template>',
-      options: [{ button: false }],
+      options: [{button: false}],
       errors: [
         {
           message: 'button is a forbidden value for button type attribute.',
@@ -119,7 +119,7 @@ ruleTester.run('html-button-has-type', rule, {
     {
       filename: 'test.vue',
       code: '<template><button type="submit">Hello World</button></template>',
-      options: [{ submit: false }],
+      options: [{submit: false}],
       errors: [
         {
           message: 'submit is a forbidden value for button type attribute.',
@@ -133,7 +133,7 @@ ruleTester.run('html-button-has-type', rule, {
     {
       filename: 'test.vue',
       code: '<template><button type="reset">Hello World</button></template>',
-      options: [{ reset: false }],
+      options: [{reset: false}],
       errors: [
         {
           message: 'reset is a forbidden value for button type attribute.',
@@ -151,7 +151,7 @@ ruleTester.run('html-button-has-type', rule, {
                 <button type="submit">Hello World</button>
                 <button type="reset">Hello World</button>
              </template>`,
-      options: [{ button: false, submit: false, reset: false }],
+      options: [{button: false, submit: false, reset: false}],
       errors: [
         {
           message: 'button is a forbidden value for button type attribute.',
@@ -185,7 +185,7 @@ ruleTester.run('html-button-has-type', rule, {
                 <button type="">Hello World</button>
                 <button type="foo">Hello World</button>
              </template>`,
-      options: [{ button: true, submit: true, reset: false }],
+      options: [{button: true, submit: true, reset: false}],
       errors: [
         {
           message: 'reset is a forbidden value for button type attribute.',

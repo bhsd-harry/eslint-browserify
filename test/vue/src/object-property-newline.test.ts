@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2020 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2020},
 });
 
 tester.run('object-property-newline', rule, {
@@ -35,7 +35,7 @@ tester.run('object-property-newline', rule, {
         <div :foo="{a: 1, b: [2, {a: 3, b: 4}]}" />
       </template>
       `,
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [{allowAllPropertiesOnSameLine: true}],
     },
   ],
   invalid: [
@@ -83,7 +83,7 @@ b: 2,
           c: 3}" />
       </template>
       `,
-      options: [{ allowAllPropertiesOnSameLine: true }],
+      options: [{allowAllPropertiesOnSameLine: true}],
       errors: [
         {
           message:

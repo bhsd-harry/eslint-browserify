@@ -16,7 +16,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2022 },
+	languageOptions: {ecmaVersion: 2022},
 });
 
 ruleTester.run("no-empty-static-block", rule, {

@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("no-new-native-nonconstructor", rule, {
 	valid: [

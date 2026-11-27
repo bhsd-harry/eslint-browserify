@@ -63,7 +63,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		"[,,,] == true",
 		{
 			code: "new Foo() === bar;",
-			languageOptions: { globals: { Foo: "writable" } },
+			languageOptions: {globals: {Foo: "writable"}},
 		},
 		"(foo && true) ?? bar",
 		"foo ?? null ?? bar",
@@ -80,47 +80,47 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		"null >= 5",
 		{
 			code: "5 < 10",
-			options: [{ checkRelationalComparisons: false }],
+			options: [{checkRelationalComparisons: false}],
 		},
 		{
 			code: "x < 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "5 < x",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "x > y",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "x >= undefined",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "`${x}` < 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "5 > `${x}`",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "~x < 10",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "-x >= 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "x < /a/",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 		{
 			code: "/a/ >= x",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 		},
 	],
 	invalid: [
@@ -236,7 +236,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -249,7 +249,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -262,7 +262,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -275,7 +275,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -288,7 +288,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -301,7 +301,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -316,7 +316,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -329,7 +329,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "||" },
+					data: {property: "truthiness", operator: "||"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -342,7 +342,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -355,7 +355,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -368,7 +368,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -381,7 +381,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -394,7 +394,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -407,7 +407,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -420,7 +420,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -433,7 +433,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -446,7 +446,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -459,7 +459,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -472,7 +472,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -485,7 +485,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -498,7 +498,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -511,7 +511,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -524,7 +524,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -537,7 +537,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -550,7 +550,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -563,7 +563,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -578,7 +578,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -591,7 +591,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -604,7 +604,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -617,7 +617,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -630,7 +630,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -643,7 +643,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -656,7 +656,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -669,7 +669,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -682,7 +682,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -695,7 +695,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -710,7 +710,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -723,7 +723,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -736,7 +736,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -749,7 +749,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -762,7 +762,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -775,7 +775,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -788,7 +788,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -801,7 +801,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -814,7 +814,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -827,7 +827,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -840,7 +840,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -853,7 +853,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -866,7 +866,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -879,7 +879,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -892,7 +892,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -905,7 +905,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -918,7 +918,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -931,7 +931,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -944,7 +944,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -957,7 +957,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -970,7 +970,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -983,7 +983,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -996,7 +996,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1009,7 +1009,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1022,7 +1022,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1035,7 +1035,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1048,7 +1048,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1061,7 +1061,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1074,7 +1074,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1087,7 +1087,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1100,7 +1100,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1113,7 +1113,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1126,7 +1126,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1139,7 +1139,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1152,7 +1152,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1165,7 +1165,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1178,7 +1178,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1191,7 +1191,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1204,7 +1204,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1217,7 +1217,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1230,7 +1230,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1243,7 +1243,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1258,7 +1258,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!=" },
+					data: {otherSide: "right", operator: "!="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1271,7 +1271,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1284,7 +1284,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -1297,7 +1297,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1310,7 +1310,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1323,7 +1323,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!=" },
+					data: {otherSide: "right", operator: "!="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1336,7 +1336,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!=" },
+					data: {otherSide: "right", operator: "!="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1349,7 +1349,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!=" },
+					data: {otherSide: "right", operator: "!="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1362,7 +1362,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!=" },
+					data: {otherSide: "right", operator: "!="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1377,7 +1377,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!=" },
+					data: {otherSide: "right", operator: "!="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1390,7 +1390,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1403,7 +1403,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1416,7 +1416,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1429,7 +1429,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1442,7 +1442,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1455,7 +1455,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -1468,7 +1468,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1481,7 +1481,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 8,
 					endLine: 1,
@@ -1494,7 +1494,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1507,7 +1507,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1520,7 +1520,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1533,7 +1533,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1546,7 +1546,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1559,7 +1559,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1572,7 +1572,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1585,7 +1585,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1598,7 +1598,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1613,7 +1613,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!==" },
+					data: {otherSide: "right", operator: "!=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1626,7 +1626,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "==" },
+					data: {otherSide: "right", operator: "=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1639,7 +1639,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1652,7 +1652,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1665,7 +1665,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1678,7 +1678,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1691,7 +1691,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1704,7 +1704,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1717,7 +1717,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -1730,7 +1730,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1743,7 +1743,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1756,7 +1756,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1769,7 +1769,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -1782,7 +1782,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1795,7 +1795,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1808,7 +1808,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1821,7 +1821,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1834,7 +1834,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1847,7 +1847,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1860,7 +1860,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1873,7 +1873,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1886,7 +1886,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1899,7 +1899,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1912,7 +1912,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1925,7 +1925,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1938,7 +1938,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1951,7 +1951,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1964,7 +1964,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1977,7 +1977,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -1990,7 +1990,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2003,7 +2003,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2016,7 +2016,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2029,7 +2029,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2042,7 +2042,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2055,7 +2055,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2068,7 +2068,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2081,7 +2081,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2094,7 +2094,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2107,7 +2107,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -2120,7 +2120,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2133,7 +2133,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2146,7 +2146,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2159,7 +2159,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2172,7 +2172,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "==" },
+					data: {otherSide: "left", operator: "=="},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -2187,7 +2187,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!==" },
+					data: {otherSide: "right", operator: "!=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2200,7 +2200,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2213,7 +2213,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2226,7 +2226,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2239,7 +2239,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2252,7 +2252,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2265,7 +2265,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2278,7 +2278,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2291,7 +2291,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2304,7 +2304,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2317,7 +2317,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2330,7 +2330,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2343,7 +2343,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2356,7 +2356,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2369,7 +2369,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2382,7 +2382,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2395,7 +2395,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2408,7 +2408,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2421,7 +2421,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2434,7 +2434,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2447,7 +2447,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -2460,7 +2460,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -2473,7 +2473,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2486,7 +2486,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2499,7 +2499,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2512,7 +2512,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2525,7 +2525,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2538,7 +2538,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2553,7 +2553,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "!==" },
+					data: {otherSide: "right", operator: "!=="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2566,7 +2566,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2579,7 +2579,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2592,7 +2592,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2605,7 +2605,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2618,7 +2618,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2631,7 +2631,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2644,7 +2644,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2657,7 +2657,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2670,7 +2670,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2683,7 +2683,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2696,7 +2696,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2709,7 +2709,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -2722,7 +2722,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2735,7 +2735,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2748,7 +2748,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2761,7 +2761,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2774,7 +2774,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2787,7 +2787,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2800,7 +2800,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2813,7 +2813,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -2826,7 +2826,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "left", operator: "===" },
+					data: {otherSide: "left", operator: "==="},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -2839,7 +2839,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2852,7 +2852,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2865,7 +2865,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2878,7 +2878,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -2891,7 +2891,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -2904,7 +2904,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantBinaryOperand",
-					data: { otherSide: "right", operator: "===" },
+					data: {otherSide: "right", operator: "==="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3041,7 +3041,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "x === new Promise()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "alwaysNew",
@@ -3054,7 +3054,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "x === new WeakSet()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "alwaysNew",
@@ -3133,7 +3133,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "&&" },
+					data: {property: "truthiness", operator: "&&"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3146,7 +3146,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "truthiness", operator: "||" },
+					data: {property: "truthiness", operator: "||"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3159,7 +3159,7 @@ ruleTester.run("no-constant-binary-expression", rule, {
 			errors: [
 				{
 					messageId: "constantShortCircuit",
-					data: { property: "nullishness", operator: "??" },
+					data: {property: "nullishness", operator: "??"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3169,11 +3169,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "5 < 10",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3183,11 +3183,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "5 <= 10",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<=" },
+					data: {operator: "<="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3197,11 +3197,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "10 > 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">" },
+					data: {operator: ">"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3211,11 +3211,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "10 >= 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3225,11 +3225,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "'a' < 'b'",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3239,11 +3239,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "true >= false",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3253,11 +3253,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "undefined < 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3267,11 +3267,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "5 > undefined",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">" },
+					data: {operator: ">"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3281,11 +3281,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "`` < ``",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3295,11 +3295,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "`` >= 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3309,11 +3309,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "`foo` < `bar`",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3323,11 +3323,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "1n < 2n",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3337,11 +3337,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "null >= 5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3351,11 +3351,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "-5 < 10",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3365,11 +3365,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "10 >= +5",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3379,11 +3379,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "~5 <= 10",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<=" },
+					data: {operator: "<="},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3393,11 +3393,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "~1 > ~2",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">" },
+					data: {operator: ">"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3407,11 +3407,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "/a/ < /b/",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -3421,11 +3421,11 @@ ruleTester.run("no-constant-binary-expression", rule, {
 		},
 		{
 			code: "/a/ >= /b/",
-			options: [{ checkRelationalComparisons: true }],
+			options: [{checkRelationalComparisons: true}],
 			errors: [
 				{
 					messageId: "constantRelationalComparison",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					line: 1,
 					column: 1,
 					endLine: 1,

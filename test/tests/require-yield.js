@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("require-yield", rule, {
 	valid: [

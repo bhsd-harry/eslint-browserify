@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -196,7 +196,7 @@ tester.run('custom-event-name-casing', rule, {
       }
       </script>
       `,
-      options: ['kebab-case', { ignores: ['fooBar', 'barBaz', 'bazQux'] }],
+      options: ['kebab-case', {ignores: ['fooBar', 'barBaz', 'bazQux']}],
     },
     {
       filename: 'test.vue',
@@ -232,7 +232,7 @@ tester.run('custom-event-name-casing', rule, {
       `,
       options: [
         'kebab-case',
-        { ignores: ['/^[a-z]+(?:-[a-z]+)*:[a-z]+(?:-[a-z]+)*$/u'] },
+        {ignores: ['/^[a-z]+(?:-[a-z]+)*:[a-z]+(?:-[a-z]+)*$/u']},
       ],
     },
 
@@ -518,7 +518,7 @@ tester.run('custom-event-name-casing', rule, {
       `,
       options: [
         'kebab-case',
-        { ignores: ['/^[a-z]+(?:-[a-z]+)*:[a-z]+(?:-[a-z]+)*$/u'] },
+        {ignores: ['/^[a-z]+(?:-[a-z]+)*:[a-z]+(?:-[a-z]+)*$/u']},
       ],
       errors: [
         {
@@ -570,7 +570,7 @@ tester.run('custom-event-name-casing', rule, {
       `,
       options: [
         'kebab-case',
-        { ignores: ['input:update', 'search:update', 'click:row'] },
+        {ignores: ['input:update', 'search:update', 'click:row']},
       ],
       errors: [
         {

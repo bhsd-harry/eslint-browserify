@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("grouped-accessor-pairs", rule, {
 	valid: [
@@ -181,7 +181,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "notGrouped",
-					data: { formerName: "getter", latterName: "setter" },
+					data: {formerName: "getter", latterName: "setter"},
 					column: 22,
 				},
 			],
@@ -313,7 +313,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "invalidOrder",
-					data: { latterName: "setter", formerName: "getter" },
+					data: {latterName: "setter", formerName: "getter"},
 					column: 17,
 				},
 			],
@@ -503,7 +503,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "invalidOrder",
-					data: { formerName: "setter ''", latterName: "getter ''" },
+					data: {formerName: "setter ''", latterName: "getter ''"},
 				},
 			],
 		},
@@ -578,7 +578,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "invalidOrder",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 				},
 			],
 		},
@@ -588,7 +588,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "invalidOrder",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 				},
 			],
 		},
@@ -649,7 +649,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 				},
 				{
 					messageId: "notGrouped",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 					column: 45,
 				},
 			],
@@ -682,12 +682,12 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "invalidOrder",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 					column: 20,
 				},
 				{
 					messageId: "invalidOrder",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 					column: 50,
 				},
 			],
@@ -761,12 +761,12 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "notGrouped",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 					column: 41,
 				},
 				{
 					messageId: "notGrouped",
-					data: { formerName: "getter", latterName: "setter" },
+					data: {formerName: "getter", latterName: "setter"},
 					column: 55,
 				},
 			],
@@ -817,7 +817,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 			errors: [
 				{
 					messageId: "notGrouped",
-					data: { formerName: "setter", latterName: "getter" },
+					data: {formerName: "setter", latterName: "getter"},
 					column: 34,
 				},
 			],
@@ -920,7 +920,7 @@ ruleTester.run("grouped-accessor-pairs", rule, {
 		},
 		{
 			code: "class A { get a(){} a; set a(foo){} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "notGrouped",
@@ -982,38 +982,38 @@ ruleTesterTypeScript.run("grouped-accessor-pairs", rule, {
 
 		{
 			code: "interface I { get prop(): any, set prop(value: any): void }",
-			options: ["anyOrder", { enforceForTSTypes: true }],
+			options: ["anyOrder", {enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { set prop(value: any): void, get prop(): any }",
-			options: ["anyOrder", { enforceForTSTypes: true }],
+			options: ["anyOrder", {enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { get a(): any, between: true, set b(value: any): void }",
-			options: ["anyOrder", { enforceForTSTypes: true }],
+			options: ["anyOrder", {enforceForTSTypes: true}],
 		},
 
 		{
 			code: "interface I { before: true, get prop(): any, set prop(value: any): void, after: true }",
-			options: ["getBeforeSet", { enforceForTSTypes: true }],
+			options: ["getBeforeSet", {enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { set prop(value: any): void, get prop(): any }",
-			options: ["setBeforeGet", { enforceForTSTypes: true }],
+			options: ["setBeforeGet", {enforceForTSTypes: true}],
 		},
 		{
 			code: "type T = { get prop(): any, set prop(value: any): void }",
-			options: ["anyOrder", { enforceForTSTypes: true }],
+			options: ["anyOrder", {enforceForTSTypes: true}],
 		},
 		{
 			code: "type T = { set prop(value: any): void, get prop(): any }",
-			options: ["setBeforeGet", { enforceForTSTypes: true }],
+			options: ["setBeforeGet", {enforceForTSTypes: true}],
 		},
 	],
 	invalid: [
 		{
 			code: "interface I { get a(): any, between: true, set a(value: any): void }",
-			options: ["anyOrder", { enforceForTSTypes: true }],
+			options: ["anyOrder", {enforceForTSTypes: true}],
 			errors: [
 				{
 					messageId: "notGrouped",
@@ -1027,7 +1027,7 @@ ruleTesterTypeScript.run("grouped-accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { get a(): any, set a(value: any): void }",
-			options: ["setBeforeGet", { enforceForTSTypes: true }],
+			options: ["setBeforeGet", {enforceForTSTypes: true}],
 			errors: [
 				{
 					messageId: "invalidOrder",
@@ -1041,7 +1041,7 @@ ruleTesterTypeScript.run("grouped-accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { set a(value: any): void, get a(): any }",
-			options: ["getBeforeSet", { enforceForTSTypes: true }],
+			options: ["getBeforeSet", {enforceForTSTypes: true}],
 			errors: [
 				{
 					messageId: "invalidOrder",
@@ -1055,7 +1055,7 @@ ruleTesterTypeScript.run("grouped-accessor-pairs", rule, {
 		},
 		{
 			code: "type T = { get a(): any, between: true, set a(value: any): void }",
-			options: ["anyOrder", { enforceForTSTypes: true }],
+			options: ["anyOrder", {enforceForTSTypes: true}],
 			errors: [
 				{
 					messageId: "notGrouped",
@@ -1069,7 +1069,7 @@ ruleTesterTypeScript.run("grouped-accessor-pairs", rule, {
 		},
 		{
 			code: "type T = { get a(): any, set a(value: any): void }",
-			options: ["setBeforeGet", { enforceForTSTypes: true }],
+			options: ["setBeforeGet", {enforceForTSTypes: true}],
 			errors: [
 				{
 					messageId: "invalidOrder",

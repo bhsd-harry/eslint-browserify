@@ -16,7 +16,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2015 },
+	languageOptions: {ecmaVersion: 2015},
 });
 
 /*
@@ -45,7 +45,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		"const regex = /[👍]/u; new RegExp(regex);",
 		{
 			code: "new RegExp('[👍]')",
-			languageOptions: { globals: { RegExp: "off" } },
+			languageOptions: {globals: {RegExp: "off"}},
 		},
 
 		// Ignore solo lead/tail surrogate.
@@ -78,11 +78,11 @@ ruleTester.run("no-misleading-character-class", rule, {
 		"var r = RegExp('{ [Á]', 'u');",
 		{
 			code: "var r = new globalThis.RegExp('[Á] [ ');",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var r = globalThis.RegExp('{ [Á]', 'u');",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// don't report on templates with expressions
@@ -96,69 +96,69 @@ ruleTester.run("no-misleading-character-class", rule, {
 		"const args = ['[👍]', 'i']; new RegExp(...args);",
 
 		// ES2024
-		{ code: "var r = /[👍]/v", languageOptions: { ecmaVersion: 2024 } },
+		{code: "var r = /[👍]/v", languageOptions: {ecmaVersion: 2024}},
 		{
 			code: String.raw`var r = /^[\q{👶🏻}]$/v`,
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 		{
 			code: String.raw`var r = /[🇯\q{abc}🇵]/v`,
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
-		{ code: "var r = /[🇯[A]🇵]/v", languageOptions: { ecmaVersion: 2024 } },
+		{code: "var r = /[🇯[A]🇵]/v", languageOptions: {ecmaVersion: 2024}},
 		{
 			code: "var r = /[🇯[A--B]🇵]/v",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 
 		// allowEscape
 		{
 			code: String.raw`/[\ud83d\udc4d]/`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: '/[\ud83d\\udc4d]/u // U+D83D + Backslash + "udc4d"',
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`/[A\u0301]/`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`/[👶\u{1f3fb}]/u`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`/[\u{1F1EF}\u{1F1F5}]/u`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`/[👨\u200d👩\u200d👦]/u`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`/[\u00B7\u0300-\u036F]/u`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`/[\n\u0305]/`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`RegExp("[\uD83D\uDC4D]")`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`RegExp("[A\u0301]")`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: String.raw`RegExp("[\x41\\u0301]")`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 		{
 			code: 'RegExp(`[\\uD83D\\uDC4D]`) // Backslash + "uD83D" + Backslash + "uDC4D"',
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 		},
 	],
 	invalid: [
@@ -198,7 +198,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: "var r = /[\\uD83D\\uDC4D-\\uffff]/",
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					column: 11,
@@ -210,7 +210,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: "var r = /[👍]/",
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					column: 11,
@@ -270,7 +270,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: "var r = /[👍]/",
-			languageOptions: { ecmaVersion: 5, sourceType: "script" },
+			languageOptions: {ecmaVersion: 5, sourceType: "script"},
 			errors: [
 				{
 					column: 11,
@@ -304,7 +304,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: "var r = /(?<=[👍])/",
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 			errors: [
 				{
 					column: 15,
@@ -321,7 +321,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: "var r = /(?<=[👍])/",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					column: 15,
@@ -1007,7 +1007,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new RegExp("[👍]", "")`,
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					column: 22,
@@ -1019,7 +1019,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new RegExp("[👍]", "")`,
-			languageOptions: { ecmaVersion: 5, sourceType: "script" },
+			languageOptions: {ecmaVersion: 5, sourceType: "script"},
 			errors: [
 				{
 					column: 22,
@@ -1042,7 +1042,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new RegExp("/(?<=[👍])", "")`,
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 			errors: [
 				{
 					column: 27,
@@ -1059,7 +1059,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new RegExp("/(?<=[👍])", "")`,
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					column: 27,
@@ -1425,7 +1425,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new RegExp("[🇯🇵]",)`,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					column: 22,
@@ -1507,7 +1507,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new RegExp(("[🇯🇵]"),)`,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					column: 23,
@@ -1713,7 +1713,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new globalThis.RegExp("[❇️]", "")`,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					column: 33,
@@ -1725,7 +1725,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new globalThis.RegExp("[👶🏻]", "u")`,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					column: 33,
@@ -1737,7 +1737,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new globalThis.RegExp("[🇯🇵]", "")`,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					column: 33,
@@ -1765,7 +1765,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`var r = new globalThis.RegExp("[\\u{1F468}\\u{200D}\\u{1F469}\\u{200D}\\u{1F466}]", "u")`,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					column: 33,
@@ -1942,7 +1942,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 		// ignore RegExp if not built-in
 		{
 			code: "RegExp(/[👍]/, 'g');",
-			languageOptions: { globals: { RegExp: "off" } },
+			languageOptions: {globals: {RegExp: "off"}},
 			errors: [
 				{
 					column: 10,
@@ -1997,7 +1997,7 @@ ruleTester.run("no-misleading-character-class", rule, {
             new RegExp("[ \\ufe\60f]")
 
             `,
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 			errors: [
 				{
 					column: 26,
@@ -2098,7 +2098,7 @@ ruleTester.run("no-misleading-character-class", rule, {
 
 		{
 			code: "var r = /[[👶🏻]]/v",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					column: 12,
@@ -2154,37 +2154,37 @@ ruleTester.run("no-misleading-character-class", rule, {
 
 		{
 			code: String.raw`/[Á]/`,
-			options: [{ allowEscape: false }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: false}],
+			errors: [{messageId: "combiningClass"}],
 		},
 		{
 			code: String.raw`/[Á]/`,
-			options: [{ allowEscape: void 0 }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: void 0}],
+			errors: [{messageId: "combiningClass"}],
 		},
 		{
 			code: String.raw`/[\\̶]/`, // Backslash + Backslash + Combining Long Stroke Overlay
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "combiningClass"}],
 		},
 		{
 			code: String.raw`/[\n̅]/`,
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "combiningClass"}],
 		},
 		{
 			code: String.raw`/[\👍]/`,
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "surrogatePairWithoutUFlag" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "surrogatePairWithoutUFlag"}],
 		},
 		{
 			code: String.raw`RegExp('[\è]')`, // Backslash + Latin Small Letter E + Combining Grave Accent
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "combiningClass"}],
 		},
 		{
 			code: String.raw`RegExp('[\👍]')`,
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 			errors: [
 				{
 					messageId: "surrogatePairWithoutUFlag",
@@ -2199,17 +2199,17 @@ ruleTester.run("no-misleading-character-class", rule, {
 		},
 		{
 			code: String.raw`RegExp('[\\👍]')`,
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "surrogatePairWithoutUFlag" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "surrogatePairWithoutUFlag"}],
 		},
 		{
 			code: String.raw`RegExp('[\❇️]')`,
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "combiningClass"}],
 		},
 		{
 			code: "RegExp(`[\\👍]`) // Backslash + U+D83D + U+DC4D",
-			options: [{ allowEscape: true }],
+			options: [{allowEscape: true}],
 			errors: [
 				{
 					messageId: "surrogatePairWithoutUFlag",
@@ -2228,8 +2228,8 @@ ruleTester.run("no-misleading-character-class", rule, {
 			 * so it doesn't know that escape sequences were used. This is a limitation with our tools.
 			 */
 			code: String.raw`const pattern = "[\x41\u0301]"; RegExp(pattern);`,
-			options: [{ allowEscape: true }],
-			errors: [{ messageId: "combiningClass" }],
+			options: [{allowEscape: true}],
+			errors: [{messageId: "combiningClass"}],
 		},
 	],
 });

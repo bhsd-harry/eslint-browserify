@@ -31,7 +31,7 @@ ruleTester.run("no-caller", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { prop: "callee" },
+					data: {prop: "callee"},
 				},
 			],
 		},
@@ -40,7 +40,7 @@ ruleTester.run("no-caller", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { prop: "caller" },
+					data: {prop: "caller"},
 				},
 			],
 		},

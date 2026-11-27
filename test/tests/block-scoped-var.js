@@ -17,7 +17,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 5, sourceType: "script" },
+	languageOptions: {ecmaVersion: 5, sourceType: "script"},
 });
 
 ruleTester.run("block-scoped-var", rule, {
@@ -25,11 +25,11 @@ ruleTester.run("block-scoped-var", rule, {
 		// See issue https://github.com/eslint/eslint/issues/2242
 		{
 			code: "function f() { } f(); var exports = { f: f };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var f = () => {}; f(); var exports = { f: f };",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		"!function f(){ f; }",
 		"function f() { } f(); var exports = { f: f };",
@@ -51,37 +51,37 @@ ruleTester.run("block-scoped-var", rule, {
 		"var i; for(i; i; i) { i; }",
 		{
 			code: 'function myFunc(foo) {  "use strict";  var { bar } = foo;  bar.hello();}',
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'function myFunc(foo) {  "use strict";  var [ bar ]  = foo;  bar.hello();}',
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function myFunc(...foo) {  return foo;}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var f = () => { var g = f; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class Foo {}\nexport default Foo;",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
-		{ code: "new Date", languageOptions: { globals: { Date: false } } },
-		{ code: "new Date", languageOptions: { globals: {} } },
+		{code: "new Date", languageOptions: {globals: {Date: false}}},
+		{code: "new Date", languageOptions: {globals: {}}},
 		{
 			code: "var eslint = require('eslint');",
-			languageOptions: { globals: { require: false } },
+			languageOptions: {globals: {require: false}},
 		},
 		{
 			code: "var fun = function({x}) {return x;};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var fun = function([,x]) {return x;};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function f(a) { return a.b; }",
 		'var a = { "foo": 3 };',
@@ -103,66 +103,66 @@ ruleTester.run("block-scoped-var", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
-				globals: { require: false },
+				globals: {require: false},
 			},
 		},
 		{
 			code: "var v = 1;  function x() { return v; };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'import * as y from "./other.js"; y();',
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: 'import y from "./other.js"; y();',
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: 'import {x as y} from "./other.js"; y();',
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "var x; export {x};",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "var x; export {x as v};",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: 'export {x} from "./other.js";',
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: 'export {x as v} from "./other.js";',
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "class Test { myFunction() { return true; }}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class Test { get flag() { return true; }}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var Test = class { myFunction() { return true; }}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var doStuff; let {x: y} = {x: 1}; doStuff(y);",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo({x: y}) { return y; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// those are the same as `no-undef`.
 		"!function f(){}; f",
 		"var f = function foo() { }; foo(); var exports = { f: foo };",
-		{ code: "var f = () => { x; }", languageOptions: { ecmaVersion: 6 } },
+		{code: "var f = () => { x; }", languageOptions: {ecmaVersion: 6}},
 		"function f(){ x; }",
 		"var eslint = require('eslint');",
 		"function f(a) { return a[b]; }",
@@ -180,15 +180,15 @@ ruleTester.run("block-scoped-var", rule, {
 		// https://github.com/eslint/eslint/issues/2253
 		{
 			code: "/*global React*/ let {PropTypes, addons: {PureRenderMixin}} = React; let Test = React.createClass({mixins: [PureRenderMixin]});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "/*global prevState*/ const { virtualSize: prevVirtualSize = 0 } = prevState;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const { dummy: { data, isLoading }, auth: { isLoggedIn } } = this.props;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/2747
@@ -198,36 +198,36 @@ ruleTester.run("block-scoped-var", rule, {
 		"(function () { foo(); })(); function foo() {}",
 		{
 			code: "(function () { foo(); })(); function foo() {}",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 
 		{
 			code: "class C { static { var foo; foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { foo; var foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { if (bar) { foo; } var foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "var foo; class C { static { foo; } } ",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { foo; } } var foo;",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "var foo; class C { static {} [foo]; } ",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "foo; class C { static {} } var foo; ",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -308,7 +308,7 @@ ruleTester.run("block-scoped-var", rule, {
 		},
 		{
 			code: "function a() { for(var b of {}) { var c = b; } c; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "outOfScope",
@@ -369,7 +369,7 @@ ruleTester.run("block-scoped-var", rule, {
 		},
 		{
 			code: "for (var a of []) {} a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "outOfScope",
@@ -385,7 +385,7 @@ ruleTester.run("block-scoped-var", rule, {
 		},
 		{
 			code: "{ var a = 0; } a;",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "outOfScope",
@@ -466,7 +466,7 @@ ruleTester.run("block-scoped-var", rule, {
 		},
 		{
 			code: "class C { static { if (bar) { var foo; } foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "outOfScope",
@@ -497,7 +497,7 @@ ruleTester.run("block-scoped-var", rule, {
 		},
 		{
 			code: "{ var { foo,\n  bar } = baz; } bar;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "outOfScope",

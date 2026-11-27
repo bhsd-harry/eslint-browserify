@@ -23,7 +23,7 @@ const errors = [
 ];
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2020, sourceType: "script" },
+	languageOptions: {ecmaVersion: 2020, sourceType: "script"},
 });
 
 ruleTester.run("prefer-arrow-callback", rule, {
@@ -33,7 +33,7 @@ ruleTester.run("prefer-arrow-callback", rule, {
 		"foo(function() { this; });",
 		{
 			code: "foo(function bar() {});",
-			options: [{ allowNamedFunctions: true }],
+			options: [{allowNamedFunctions: true}],
 		},
 		"foo(function() { (() => this); });",
 		"foo(function() { this; }.bind(obj));",
@@ -67,13 +67,13 @@ ruleTester.run("prefer-arrow-callback", rule, {
 		{
 			code: "foo(function() {});",
 			output: "foo(() => {});",
-			options: [{ allowNamedFunctions: true }],
+			options: [{allowNamedFunctions: true}],
 			errors,
 		},
 		{
 			code: "foo(function bar() {});",
 			output: "foo(() => {});",
-			options: [{ allowNamedFunctions: false }],
+			options: [{allowNamedFunctions: false}],
 			errors,
 		},
 		{
@@ -134,13 +134,13 @@ ruleTester.run("prefer-arrow-callback", rule, {
 		{
 			code: "foo(function() { this; });",
 			output: null, // No fix applied
-			options: [{ allowUnboundThis: false }],
+			options: [{allowUnboundThis: false}],
 			errors,
 		},
 		{
 			code: "foo(function() { (() => this); });",
 			output: null, // No fix applied
-			options: [{ allowUnboundThis: false }],
+			options: [{allowUnboundThis: false}],
 			errors,
 		},
 		{
@@ -302,7 +302,7 @@ ruleTesterTypeScript.run("prefer-arrow-callback", rule, {
 		"foo(function() { this; });",
 		{
 			code: "foo(function bar(a:string) {});",
-			options: [{ allowNamedFunctions: true }],
+			options: [{allowNamedFunctions: true}],
 		},
 		"foo(function() { (() => this); });",
 		"foo(function() { this; }.bind(obj));",
@@ -330,13 +330,13 @@ ruleTesterTypeScript.run("prefer-arrow-callback", rule, {
 		{
 			code: "foo(function(a:string) {});",
 			output: "foo((a:string) => {});",
-			options: [{ allowNamedFunctions: true }],
+			options: [{allowNamedFunctions: true}],
 			errors,
 		},
 		{
 			code: "foo(function bar() {});",
 			output: "foo(() => {});",
-			options: [{ allowNamedFunctions: false }],
+			options: [{allowNamedFunctions: false}],
 			errors,
 		},
 		{
@@ -392,13 +392,13 @@ ruleTesterTypeScript.run("prefer-arrow-callback", rule, {
 		{
 			code: "foo(function(a:string) { this; });",
 			output: null, // No fix applied
-			options: [{ allowUnboundThis: false }],
+			options: [{allowUnboundThis: false}],
 			errors,
 		},
 		{
 			code: "foo(function() { (() => this); });",
 			output: null, // No fix applied
-			options: [{ allowUnboundThis: false }],
+			options: [{allowUnboundThis: false}],
 			errors,
 		},
 		{

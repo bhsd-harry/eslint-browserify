@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -149,7 +149,7 @@ tester.run('no-reserved-props', rule, {
       }
       </script>
       `,
-      options: [{ vueVersion: 3 }],
+      options: [{vueVersion: 3}],
       errors: [
         {
           message: "'ref' is a reserved attribute and cannot be used as props.",
@@ -312,7 +312,7 @@ tester.run('no-reserved-props', rule, {
       }
       </script>
       `,
-      options: [{ vueVersion: 2 }],
+      options: [{vueVersion: 2}],
       errors: [
         {
           message: "'ref' is a reserved attribute and cannot be used as props.",
@@ -368,7 +368,7 @@ tester.run('no-reserved-props', rule, {
       }
       </script>
       `,
-      options: [{ vueVersion: 2 }],
+      options: [{vueVersion: 2}],
       errors: [
         {
           message: "'ref' is a reserved attribute and cannot be used as props.",
@@ -422,7 +422,7 @@ tester.run('no-reserved-props', rule, {
       }
       </script>
       `,
-      options: [{ vueVersion: 2 }],
+      options: [{vueVersion: 2}],
       errors: [
         {
           message:

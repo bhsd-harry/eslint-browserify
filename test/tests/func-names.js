@@ -23,7 +23,7 @@ ruleTester.run("func-names", rule, {
 		"Foo.prototype.bar = function bar(){};",
 		{
 			code: "Foo.prototype.bar = () => {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo(){}",
 		"function test(d, e, f) {}",
@@ -31,11 +31,11 @@ ruleTester.run("func-names", rule, {
 		"exports = { get foo() { return 1; }, set bar(val) { return val; } };",
 		{
 			code: "({ foo() { return 1; } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { constructor(){} foo(){} get bar(){} set baz(value){} static qux(){}}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() {}",
@@ -48,12 +48,12 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class A { constructor(){} foo(){} get bar(){} set baz(value){} static qux(){}}",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ foo() {} });",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function(){};",
@@ -70,22 +70,22 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "({foo = function(){}} = {});",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({key: foo = function(){}} = {});",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[foo = function(){}] = [];",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function fn(foo = function(){}) {}",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() {}",
@@ -114,229 +114,229 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class A { constructor(){} foo(){} get bar(){} set baz(value){} static qux(){}}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ foo() {} });",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// export default
 		{
 			code: "export default function foo() {}",
 			options: ["always"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 		{
 			code: "export default function foo() {}",
 			options: ["as-needed"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 		{
 			code: "export default function foo() {}",
 			options: ["never"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 		{
 			code: "export default function() {}",
 			options: ["never"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 
 		// generators
 		{
 			code: "var foo = bar(function *baz() {});",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["always", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["always", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["always", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["as-needed", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["as-needed", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["as-needed", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["never", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["never", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["never", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		{
 			code: "var foo = bar(function *() {});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function*() {}())",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["never", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["never", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function*() {}())",
-			options: ["never", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["always", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["always", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function*() {}())",
-			options: ["always", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["as-needed", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["as-needed", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function*() {}())",
-			options: ["as-needed", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// class fields
 		{
 			code: "class C { foo = function() {}; }",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo] = function() {}; }",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #foo = function() {}; }",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const obj = { ['__proto__']: function() {} };",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const obj = { __proto__() {} };",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const obj = { __proto__: function foo() {} };",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(fn) = function foo() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[fn = function() {}] = foo;",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ bar: fn = function() {} } = baz);",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[(fn) = function foo() {}] = bar;",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ bar: (fn) = function foo() {} } = baz);",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "fn &&= function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "fn ||= function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "fn ??= function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 	],
 	invalid: [
@@ -345,7 +345,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 21,
 					endColumn: 29,
@@ -357,7 +357,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 2,
 					endColumn: 10,
@@ -369,7 +369,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 3,
 					endColumn: 11,
@@ -381,7 +381,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 18,
 					endColumn: 26,
@@ -393,7 +393,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 12,
 					endColumn: 20,
@@ -405,7 +405,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 5,
 					endColumn: 13,
@@ -418,7 +418,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 21,
 					endColumn: 29,
@@ -431,7 +431,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 2,
 					endColumn: 10,
@@ -444,7 +444,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 3,
 					endColumn: 11,
@@ -457,7 +457,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 18,
 					endColumn: 26,
@@ -470,7 +470,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 5,
 					endColumn: 13,
@@ -480,11 +480,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "var {foo} = function(){};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 13,
 					endColumn: 21,
@@ -494,11 +494,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "({ a: obj.prop = function(){} } = foo);",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 18,
 					endColumn: 26,
@@ -508,11 +508,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "[obj.prop = function(){}] = foo;",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 13,
 					endColumn: 21,
@@ -522,11 +522,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "var { a: [b] = function(){} } = foo;",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 16,
 					endColumn: 24,
@@ -536,11 +536,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "function foo({ a } = function(){}) {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 22,
 					endColumn: 30,
@@ -553,7 +553,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "function 'foo'" },
+					data: {name: "function 'foo'"},
 					line: 1,
 					column: 9,
 					endColumn: 21,
@@ -566,7 +566,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "function 'foo'" },
+					data: {name: "function 'foo'"},
 					line: 1,
 					column: 21,
 					endColumn: 33,
@@ -579,7 +579,7 @@ ruleTester.run("func-names", rule, {
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					line: 1,
 					column: 3,
 					endColumn: 20,
@@ -591,11 +591,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "export default function() {}",
 			options: ["always"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 16,
 					endColumn: 24,
 				},
@@ -604,11 +604,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "export default function() {}",
 			options: ["as-needed"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 16,
 					endColumn: 24,
 				},
@@ -617,11 +617,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "export default (function(){});",
 			options: ["as-needed"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 17,
 					endColumn: 25,
 				},
@@ -632,11 +632,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "var foo = bar(function *() {});",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -646,11 +646,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "var foo = function*() {};",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 11,
 					endColumn: 20,
@@ -660,11 +660,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "(function*() {}())",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -673,12 +673,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["always", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -687,12 +687,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["always", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 11,
 					endColumn: 20,
@@ -701,12 +701,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "(function*() {}())",
-			options: ["always", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -715,12 +715,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["always", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -729,12 +729,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "(function*() {}())",
-			options: ["always", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -744,11 +744,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "var foo = bar(function *() {});",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -758,11 +758,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "(function*() {}())",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -771,12 +771,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["as-needed", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -785,12 +785,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["as-needed", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 11,
 					endColumn: 20,
@@ -799,12 +799,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "(function*() {}())",
-			options: ["as-needed", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -813,12 +813,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["as-needed", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -827,12 +827,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "(function*() {}())",
-			options: ["as-needed", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -841,12 +841,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["never", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -855,12 +855,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = function*() {};",
-			options: ["never", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 11,
 					endColumn: 20,
@@ -869,12 +869,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "(function*() {}())",
-			options: ["never", { generators: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -883,12 +883,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *() {});",
-			options: ["never", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 15,
 					endColumn: 25,
@@ -897,12 +897,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "(function*() {}())",
-			options: ["never", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator function" },
+					data: {name: "generator function"},
 					line: 1,
 					column: 2,
 					endColumn: 11,
@@ -913,11 +913,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "var foo = bar(function *baz() {});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "generator function 'baz'" },
+					data: {name: "generator function 'baz'"},
 					line: 1,
 					column: 15,
 					endColumn: 28,
@@ -926,12 +926,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["never", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "generator function 'baz'" },
+					data: {name: "generator function 'baz'"},
 					line: 1,
 					column: 15,
 					endColumn: 28,
@@ -940,12 +940,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["always", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "generator function 'baz'" },
+					data: {name: "generator function 'baz'"},
 					line: 1,
 					column: 15,
 					endColumn: 28,
@@ -954,12 +954,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "var foo = bar(function *baz() {});",
-			options: ["as-needed", { generators: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "generator function 'baz'" },
+					data: {name: "generator function 'baz'"},
 					line: 1,
 					column: 15,
 					endColumn: 28,
@@ -971,11 +971,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class C { foo = function() {} }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 25,
 				},
@@ -984,11 +984,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class C { [foo] = function() {} }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "method" },
+					data: {name: "method"},
 					column: 11,
 					endColumn: 27,
 				},
@@ -997,11 +997,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class C { #foo = function() {} }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "private method #foo" },
+					data: {name: "private method #foo"},
 					column: 11,
 					endColumn: 26,
 				},
@@ -1010,11 +1010,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class C { foo = bar(function() {}) }",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 21,
 					endColumn: 29,
 				},
@@ -1023,11 +1023,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "class C { foo = function bar() {} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "named",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 29,
 				},
@@ -1036,11 +1036,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "const obj = { __proto__: function() {} };",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "method '__proto__'" },
+					data: {name: "method '__proto__'"},
 					column: 15,
 					endColumn: 34,
 				},
@@ -1049,11 +1049,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: 'const obj = { "__proto__": function() {} };',
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "method '__proto__'" },
+					data: {name: "method '__proto__'"},
 					column: 15,
 					endColumn: 36,
 				},
@@ -1061,12 +1061,12 @@ ruleTester.run("func-names", rule, {
 		},
 		{
 			code: "const obj = { '__proto__': function*() {} };",
-			options: ["as-needed", { generators: "as-needed" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["as-needed", {generators: "as-needed"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "generator method '__proto__'" },
+					data: {name: "generator method '__proto__'"},
 					column: 15,
 					endColumn: 37,
 				},
@@ -1075,11 +1075,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "(fn) = function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 8,
 					endColumn: 16,
 				},
@@ -1088,11 +1088,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "((fn)) = function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 10,
 					endColumn: 18,
 				},
@@ -1101,11 +1101,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "(fn) ||= function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 10,
 					endColumn: 18,
 				},
@@ -1114,11 +1114,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "fn += function() {};",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 7,
 					endColumn: 15,
 				},
@@ -1127,11 +1127,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "[(fn) = function() {}] = foo;",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 9,
 					endColumn: 17,
 				},
@@ -1140,11 +1140,11 @@ ruleTester.run("func-names", rule, {
 		{
 			code: "({ bar: (fn) = function() {} } = baz);",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnamed",
-					data: { name: "function" },
+					data: {name: "function"},
 					column: 16,
 					endColumn: 24,
 				},

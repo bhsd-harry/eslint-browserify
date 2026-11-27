@@ -34,23 +34,23 @@ ruleTester.run("no-inner-declarations", rule, {
 		"function decl(arg) { var fn; if (arg) { fn = function() { }; } }",
 		{
 			code: "var x = {doSomething() {function doSomethingElse() {}}}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function decl(arg) { var fn; if (arg) { fn = function expr() { }; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function decl(arg) { var fn; if (arg) { fn = function expr() { }; } }",
 		"if (test) { var foo; }",
 		{
 			code: "if (test) { let x = 1; }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (test) { const x = 1; }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (test) { using x = 1; }",
@@ -69,43 +69,43 @@ ruleTester.run("no-inner-declarations", rule, {
 			},
 		},
 		"function doSomething() { while (test) { var foo; } }",
-		{ code: "var foo;", options: ["both"] },
-		{ code: "var foo = 42;", options: ["both"] },
-		{ code: "function doSomething() { var foo; }", options: ["both"] },
-		{ code: "(function() { var foo; }());", options: ["both"] },
+		{code: "var foo;", options: ["both"]},
+		{code: "var foo = 42;", options: ["both"]},
+		{code: "function doSomething() { var foo; }", options: ["both"]},
+		{code: "(function() { var foo; }());", options: ["both"]},
 		{
 			code: "foo(() => { function bar() { } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var fn = () => {var foo;}",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = {doSomething() {var foo;}}",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "export var foo;",
 			options: ["both"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 		{
 			code: "export function bar() {}",
 			options: ["both"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 		{
 			code: "export default function baz() {}",
 			options: ["both"],
-			languageOptions: { sourceType: "module", ecmaVersion: 6 },
+			languageOptions: {sourceType: "module", ecmaVersion: 6},
 		},
 		{
 			code: "exports.foo = () => {}",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "exports.foo = function(){}",
@@ -118,52 +118,52 @@ ruleTester.run("no-inner-declarations", rule, {
 		{
 			code: "class C { method() { function foo() {} } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { method() { var x; } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { function foo() {} } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { var x; } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "'use strict' \n if (test) { function doSomething() { } }",
-			options: ["functions", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["functions", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "'use strict' \n if (test) { function doSomething() { } }",
 			options: ["functions"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() {'use strict' \n if (test) { function doSomething() { } } }",
-			options: ["functions", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["functions", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { { function bar() { } } }",
-			options: ["functions", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 2022, sourceType: "module" },
+			options: ["functions", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 2022, sourceType: "module"},
 		},
 		{
 			code: "class C { method() { if(test) { function somethingElse() { } } } }",
-			options: ["functions", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["functions", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { method() { if(test) { function somethingElse() { } } } }",
-			options: ["functions", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["functions", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 
@@ -378,7 +378,7 @@ ruleTester.run("no-inner-declarations", rule, {
 		{
 			code: "const doSomething = () => { if (test) { var foo = 42; } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -392,7 +392,7 @@ ruleTester.run("no-inner-declarations", rule, {
 		{
 			code: "class C { method() { if(test) { var foo; } } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -406,7 +406,7 @@ ruleTester.run("no-inner-declarations", rule, {
 		{
 			code: "class C { static { if (test) { var foo; } } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -419,8 +419,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "class C { static { if (test) { function foo() {} } } }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -434,7 +434,7 @@ ruleTester.run("no-inner-declarations", rule, {
 		{
 			code: "class C { static { if (test) { if (anotherTest) { var foo; } } } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -447,8 +447,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "if (test) { function doSomething() { } }",
-			options: ["both", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 5 },
+			options: ["both", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 5},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -461,8 +461,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "if (test) { function doSomething() { } }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -475,8 +475,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "'use strict' \n if (test) { function doSomething() { } }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -489,8 +489,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "'use strict' \n if (test) { function doSomething() { } }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 5 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 5},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -503,8 +503,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "'use strict' \n if (test) { function doSomething() { } }",
-			options: ["both", { blockScopedFunctions: "allow" }],
-			languageOptions: { ecmaVersion: 5 },
+			options: ["both", {blockScopedFunctions: "allow"}],
+			languageOptions: {ecmaVersion: 5},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -517,8 +517,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "function foo() {'use strict' \n { function bar() { } } }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -531,8 +531,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "function foo() {'use strict' \n { function bar() { } } }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 5 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 5},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -545,8 +545,8 @@ ruleTester.run("no-inner-declarations", rule, {
 		},
 		{
 			code: "function doSomething() { 'use strict' \n do { function somethingElse() { } } while (test); }",
-			options: ["both", { blockScopedFunctions: "disallow" }],
-			languageOptions: { ecmaVersion: 5 },
+			options: ["both", {blockScopedFunctions: "disallow"}],
+			languageOptions: {ecmaVersion: 5},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",
@@ -560,7 +560,7 @@ ruleTester.run("no-inner-declarations", rule, {
 		{
 			code: "{ function foo () {'use strict' \n console.log('foo called'); } }",
 			options: ["both"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "moveDeclToRoot",

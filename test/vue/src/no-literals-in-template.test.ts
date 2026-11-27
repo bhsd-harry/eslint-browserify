@@ -2,7 +2,7 @@
  * @author rzzf
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -80,17 +80,17 @@ tester.run('no-literals-in-template', rule, {
     {
       filename: 'test.vue',
       code: '<template><MyComponent :slot-class="[{ active: isActive }]" /></template>',
-      options: [{ ignores: ['slot-class'] }],
+      options: [{ignores: ['slot-class']}],
     },
     {
       filename: 'test.vue',
       code: '<template><MyComponent v-bind:slot-style="{ color: themeColor }" /></template>',
-      options: [{ ignores: ['slot-style'] }],
+      options: [{ignores: ['slot-style']}],
     },
     {
       filename: 'test.vue',
       code: '<template><MyComponent :slot-class="[{ active: isActive }]" /></template>',
-      options: [{ ignores: ['/^slot-(?:class|style)$/'] }],
+      options: [{ignores: ['/^slot-(?:class|style)$/']}],
     },
     {
       filename: 'test.vue',
@@ -216,7 +216,7 @@ tester.run('no-literals-in-template', rule, {
     {
       filename: 'test.vue',
       code: '<template><MyComponent :slot-class="[{ active: isActive }]" /></template>',
-      options: [{ ignores: ['slot-style'] }],
+      options: [{ignores: ['slot-style']}],
       errors: [
         {
           message: 'Unexpected array literal in template.',
@@ -230,7 +230,7 @@ tester.run('no-literals-in-template', rule, {
     {
       filename: 'test.vue',
       code: '<template><MyComponent :wrapper-class="[{ active: isActive }]" /></template>',
-      options: [{ ignores: ['/^slot-(?:class|style)$/'] }],
+      options: [{ignores: ['/^slot-(?:class|style)$/']}],
       errors: [
         {
           message: 'Unexpected array literal in template.',

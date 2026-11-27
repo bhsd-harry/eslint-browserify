@@ -27,12 +27,12 @@ ruleTester.run("no-unused-expressions", rule, {
 		"f(); g()",
 		"i++",
 		"a()",
-		{ code: "a && a()", options: [{ allowShortCircuit: true }] },
-		{ code: "a() || (b = c)", options: [{ allowShortCircuit: true }] },
-		{ code: "a ? b() : c()", options: [{ allowTernary: true }] },
+		{code: "a && a()", options: [{allowShortCircuit: true}]},
+		{code: "a() || (b = c)", options: [{allowShortCircuit: true}]},
+		{code: "a ? b() : c()", options: [{allowTernary: true}]},
 		{
 			code: "a ? b() || (c = d) : e()",
-			options: [{ allowShortCircuit: true, allowTernary: true }],
+			options: [{allowShortCircuit: true, allowTernary: true}],
 		},
 		"delete foo.bar",
 		"void new C",
@@ -41,113 +41,113 @@ ruleTester.run("no-unused-expressions", rule, {
 		'function foo() {"use strict"; return true; }',
 		{
 			code: 'var foo = () => {"use strict"; return true; }',
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		'function foo() {"directive one"; "directive two"; f(); }',
 		'function foo() { var foo = "use strict"; return true; }',
 		{
 			code: "function* foo(){ yield 0; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "async function foo() { await 5; }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async function foo() { await foo.bar; }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async function foo() { bar && await baz; }",
-			options: [{ allowShortCircuit: true }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{allowShortCircuit: true}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async function foo() { foo ? await bar : await baz; }",
-			options: [{ allowTernary: true }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{allowTernary: true}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "tag`tagged template literal`",
-			options: [{ allowTaggedTemplates: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{allowTaggedTemplates: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "shouldNotBeAffectedByAllowTemplateTagsOption()",
-			options: [{ allowTaggedTemplates: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{allowTaggedTemplates: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'import("foo")',
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 		},
 		{
 			code: 'func?.("foo")',
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 		},
 		{
 			code: 'obj?.foo("bar")',
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 		},
 
 		// JSX
 		{
 			code: "<div />",
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code: "<></>",
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code: "var partial = <div />",
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code: "var partial = <div />",
-			options: [{ enforceForJSX: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [{enforceForJSX: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code: "var partial = <></>",
-			options: [{ enforceForJSX: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [{enforceForJSX: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code: '"use strict";',
-			options: [{ ignoreDirectives: true }],
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			options: [{ignoreDirectives: true}],
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 		},
 		{
 			code: '"directive one"; "directive two"; f();',
-			options: [{ ignoreDirectives: true }],
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			options: [{ignoreDirectives: true}],
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 		},
 		{
 			code: 'function foo() {"use strict"; return true; }',
-			options: [{ ignoreDirectives: true }],
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			options: [{ignoreDirectives: true}],
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 		},
 		{
 			code: 'function foo() {"directive one"; "directive two"; f(); }',
-			options: [{ ignoreDirectives: true }],
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			options: [{ignoreDirectives: true}],
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 		},
 		{
 			code: '"use strict";',
-			options: [{ ignoreDirectives: true }],
+			options: [{ignoreDirectives: true}],
 		},
 		{
 			code: '"directive one"; "directive two"; f();',
-			options: [{ ignoreDirectives: true }],
+			options: [{ignoreDirectives: true}],
 		},
 		{
 			code: 'function foo() {"use strict"; return true; }',
-			options: [{ ignoreDirectives: true }],
+			options: [{ignoreDirectives: true}],
 		},
 		{
 			code: 'function foo() {"directive one"; "directive two"; f(); }',
-			options: [{ ignoreDirectives: true }],
+			options: [{ignoreDirectives: true}],
 		},
 	],
 	invalid: [
@@ -225,17 +225,17 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "`untagged template literal`",
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "unusedExpression" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "unusedExpression"}],
 		},
 		{
 			code: "tag`tagged template literal`",
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "unusedExpression" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "unusedExpression"}],
 		},
 		{
 			code: "a && b()",
-			options: [{ allowTernary: true }],
+			options: [{allowTernary: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -244,7 +244,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "a ? b() : c()",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -253,7 +253,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "a || b",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -262,7 +262,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "a() && b",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -271,7 +271,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "a ? b : 0",
-			options: [{ allowTernary: true }],
+			options: [{allowTernary: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -280,7 +280,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "a ? b : c()",
-			options: [{ allowTernary: true }],
+			options: [{allowTernary: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -345,7 +345,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: 'var foo = () => { var foo = true; "use strict"; }',
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -354,27 +354,27 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "`untagged template literal`",
-			options: [{ allowTaggedTemplates: true }],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "unusedExpression" }],
+			options: [{allowTaggedTemplates: true}],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "unusedExpression"}],
 		},
 		{
 			code: "`untagged template literal`",
-			options: [{ allowTaggedTemplates: false }],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "unusedExpression" }],
+			options: [{allowTaggedTemplates: false}],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "unusedExpression"}],
 		},
 		{
 			code: "tag`tagged template literal`",
-			options: [{ allowTaggedTemplates: false }],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "unusedExpression" }],
+			options: [{allowTaggedTemplates: false}],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "unusedExpression"}],
 		},
 
 		// Optional chaining
 		{
 			code: "obj?.foo",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -383,7 +383,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "obj?.foo.bar",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -392,7 +392,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "obj?.foo().bar",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -403,8 +403,8 @@ ruleTester.run("no-unused-expressions", rule, {
 		// JSX
 		{
 			code: "<div />",
-			options: [{ enforceForJSX: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [{enforceForJSX: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -413,8 +413,8 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "<></>",
-			options: [{ enforceForJSX: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [{enforceForJSX: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -425,7 +425,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		// class static blocks do not have directive prologues
 		{
 			code: "class C { static { 'use strict'; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -434,7 +434,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "class C { static { \n'foo'\n'bar'\n } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -448,7 +448,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "foo;",
-			options: [{ ignoreDirectives: true }],
+			options: [{ignoreDirectives: true}],
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -457,7 +457,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: '"use strict";',
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -466,7 +466,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: '"directive one"; "directive two"; f();',
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -478,7 +478,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: 'function foo() {"use strict"; return true; }',
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -487,7 +487,7 @@ ruleTester.run("no-unused-expressions", rule, {
 		},
 		{
 			code: 'function foo() {"directive one"; "directive two"; f(); }',
-			languageOptions: { ecmaVersion: 3, sourceType: "script" },
+			languageOptions: {ecmaVersion: 3, sourceType: "script"},
 			errors: [
 				{
 					messageId: "unusedExpression",
@@ -572,39 +572,39 @@ ruleTesterTypeScript.run("no-unused-expressions", rule, {
 	  `,
 		{
 			code: "foo && foo?.();",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 		},
 		{
 			code: "foo && import('./foo');",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 		},
 		{
 			code: "foo ? import('./foo') : import('./bar');",
-			options: [{ allowTernary: true }],
+			options: [{allowTernary: true}],
 		},
 		{
 			code: "<div/> as any",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 		},
 		{
 			code: "foo && foo()!;",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 		},
 		{
 			code: `
 				declare const foo:  Function | undefined;
 				<any>(foo && foo()!)
 			`,
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 		},
 		{
 			code: `
 				(Foo && Foo())<string, number>;
 			`,
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 		},
 	],
 	invalid: [
@@ -796,7 +796,7 @@ ruleTesterTypeScript.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "foo && foo?.bar;",
-			options: [{ allowShortCircuit: true }],
+			options: [{allowShortCircuit: true}],
 			errors: error([
 				{
 					column: 1,
@@ -808,7 +808,7 @@ ruleTesterTypeScript.run("no-unused-expressions", rule, {
 		},
 		{
 			code: "foo ? foo?.bar : bar.baz;",
-			options: [{ allowTernary: true }],
+			options: [{allowTernary: true}],
 			errors: error([
 				{
 					column: 1,

@@ -2,9 +2,9 @@
  * @fileoverview Enforces component's data property to be a function.
  * @author Armano
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 
 const languageOptions: Linter.LanguageOptions = {
   ecmaVersion: 2018,

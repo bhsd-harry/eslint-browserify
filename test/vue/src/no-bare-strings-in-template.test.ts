@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -122,7 +122,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1> foo_bar </h1>
       </template>
       `,
-      options: [{ allowlist: ['foo', 'foo_bar'] }],
+      options: [{allowlist: ['foo', 'foo_bar']}],
     },
     {
       code: `
@@ -130,7 +130,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>@@</h1>
       </template>
       `,
-      options: [{ allowlist: ['@@'] }],
+      options: [{allowlist: ['@@']}],
     },
     // regex
     {
@@ -139,7 +139,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>123 321</h1>
       </template>
       `,
-      options: [{ allowlist: [String.raw`/\d+/g`] }],
+      options: [{allowlist: [String.raw`/\d+/g`]}],
     },
     {
       code: `
@@ -148,7 +148,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>$bar</h1>
       </template>
       `,
-      options: [{ allowlist: [String.raw`/\$\w+/`] }],
+      options: [{allowlist: [String.raw`/\$\w+/`]}],
     },
     {
       code: `
@@ -156,7 +156,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>foo123foo</h1>
       </template>
       `,
-      options: [{ allowlist: [String.raw`/\d+/`, 'foo'] }],
+      options: [{allowlist: [String.raw`/\d+/`, 'foo']}],
     },
   ],
   invalid: [
@@ -252,7 +252,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>ipsum</h1>
       </template>
       `,
-      options: [{ allowlist: ['Lorem'] }],
+      options: [{allowlist: ['Lorem']}],
       errors: [
         {
           messageId: 'unexpected',
@@ -277,7 +277,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>foo_bar</h1>
       </template>
       `,
-      options: [{ allowlist: ['foo'] }],
+      options: [{allowlist: ['foo']}],
       errors: [
         {
           messageId: 'unexpected',
@@ -299,7 +299,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <div bar="Lorem ipsum" />
       </template>
       `,
-      options: [{ attributes: { '/^h\\d$/': ['foo'], h1: ['bar'] } }],
+      options: [{attributes: {'/^h\\d$/': ['foo'], h1: ['bar']}}],
       errors: [
         {
           message: 'Unexpected non-translated string used in `foo`.',
@@ -331,7 +331,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1 v-bar="'Lorem ipsum'" />
       </template>
       `,
-      options: [{ directives: ['v-foo'] }],
+      options: [{directives: ['v-foo']}],
       errors: [
         {
           message: 'Unexpected non-translated string used in `v-foo`.',
@@ -348,7 +348,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>123, foo is invalid, 321</h1>
       </template>
       `,
-      options: [{ allowlist: [String.raw`/^\d+$/g`] }],
+      options: [{allowlist: [String.raw`/^\d+$/g`]}],
       errors: [
         {
           messageId: 'unexpected',
@@ -365,7 +365,7 @@ tester.run('no-bare-strings-in-template', rule, {
         <h1>foo123bar</h1>
       </template>
       `,
-      options: [{ allowlist: [String.raw`/\d+/`, 'foo'] }],
+      options: [{allowlist: [String.raw`/\d+/`, 'foo']}],
       errors: [
         {
           messageId: 'unexpected',

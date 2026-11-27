@@ -51,28 +51,28 @@ ruleTester.run("max-nested-callbacks", rule, {
 			code: "var foo = function() {}; bar(function(){ baz(function() { qux(foo); }) });",
 			options: [2],
 		},
-		{ code: "fn(function(){}, function(){}, function(){});", options: [2] },
+		{code: "fn(function(){}, function(){}, function(){});", options: [2]},
 		{
 			code: "fn(() => {}, function(){}, function(){});",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		nestFunctions(10),
 
 		// object property options
 		{
 			code: "foo(function() { bar(thing, function(data) {}); });",
-			options: [{ max: 3 }],
+			options: [{max: 3}],
 		},
 
 		// callback detection
 		{
 			code: "(() => {})();",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 		},
 		{
 			code: "(function() {})();",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 		},
 
 		// Constructor calls
@@ -82,19 +82,19 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "new Promise(() => {});",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 		},
 		{
 			code: "new Promise(() => {});",
-			options: [{ max: 0, checkConstructorCallCallbacks: false }],
+			options: [{max: 0, checkConstructorCallCallbacks: false}],
 		},
 		{
 			code: "new (() => {})();",
-			options: [{ max: 0, checkConstructorCallCallbacks: true }],
+			options: [{max: 0, checkConstructorCallCallbacks: true}],
 		},
 		{
 			code: "new Promise(() => {});",
-			options: [{ max: 1, checkConstructorCallCallbacks: true }],
+			options: [{max: 1, checkConstructorCallCallbacks: true}],
 		},
 	],
 	invalid: [
@@ -104,7 +104,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 50,
 					endLine: 1,
@@ -118,7 +118,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 69,
 					endLine: 1,
@@ -132,7 +132,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 64,
 					endLine: 1,
@@ -146,7 +146,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -154,7 +154,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 				},
 				{
 					messageId: "exceed",
-					data: { num: 4, max: 2 },
+					data: {num: 4, max: 2},
 					line: 1,
 					column: 56,
 					endLine: 1,
@@ -168,7 +168,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -179,11 +179,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		{
 			code: "foo(function() { bar(thing, (data) => { baz(function() {}); }); });",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 45,
 					endLine: 1,
@@ -194,11 +194,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		{
 			code: "foo(() => { bar(thing, (data) => { baz( () => {}); }); });",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -212,7 +212,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 57,
 					endLine: 1,
@@ -225,7 +225,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 11, max: 10 },
+					data: {num: 11, max: 10},
 					line: 1,
 					column: 165,
 					endLine: 1,
@@ -239,7 +239,7 @@ ruleTester.run("max-nested-callbacks", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 11, max: 10 },
+					data: {num: 11, max: 10},
 					line: 1,
 					column: 165,
 					endLine: 1,
@@ -249,11 +249,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "foo(function() {})",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 1, max: 0 },
+					data: {num: 1, max: 0},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -265,11 +265,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		// object property options
 		{
 			code: "foo(function() { bar(thing, function(data) { baz(function() {}); }); });",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 3, max: 2 },
+					data: {num: 3, max: 2},
 					line: 1,
 					column: 50,
 					endLine: 1,
@@ -281,11 +281,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		// callback detection
 		{
 			code: "fn('before', () => 'counted', 'after');",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 1, max: 0 },
+					data: {num: 1, max: 0},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -295,11 +295,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "object.method(() => 'counted');",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 1, max: 0 },
+					data: {num: 1, max: 0},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -309,11 +309,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "(() => {})(() => 'counted');",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 1, max: 0 },
+					data: {num: 1, max: 0},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -325,11 +325,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		// Constructor calls
 		{
 			code: "new Promise(() => {});",
-			options: [{ max: 0, checkConstructorCallCallbacks: true }],
+			options: [{max: 0, checkConstructorCallCallbacks: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 1, max: 0 },
+					data: {num: 1, max: 0},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -339,11 +339,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "fn(() => { new Promise(() => {}); });",
-			options: [{ max: 1, checkConstructorCallCallbacks: true }],
+			options: [{max: 1, checkConstructorCallCallbacks: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 2, max: 1 },
+					data: {num: 2, max: 1},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -353,11 +353,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "new Promise(() => { fn(() => {}); });",
-			options: [{ max: 1, checkConstructorCallCallbacks: true }],
+			options: [{max: 1, checkConstructorCallCallbacks: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 2, max: 1 },
+					data: {num: 2, max: 1},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -367,11 +367,11 @@ ruleTester.run("max-nested-callbacks", rule, {
 		},
 		{
 			code: "new Promise(() => { new Promise(() => {}); });",
-			options: [{ max: 1, checkConstructorCallCallbacks: true }],
+			options: [{max: 1, checkConstructorCallCallbacks: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { num: 2, max: 1 },
+					data: {num: 2, max: 1},
 					line: 1,
 					column: 36,
 					endLine: 1,

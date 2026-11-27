@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2021 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2021}});
 
 ruleTester.run("no-constant-condition", rule, {
 	valid: [
@@ -141,15 +141,15 @@ ruleTester.run("no-constant-condition", rule, {
 		"if ((foo || 'bar' || 'bar') === 'bar');",
 		{
 			code: "if ((foo || 1n) === 'baz') {}",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 		},
 		{
 			code: "if (a && 0n || b);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 		},
 		{
 			code: "if(1n && a){};",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 		},
 
 		// #12225
@@ -162,28 +162,28 @@ ruleTester.run("no-constant-condition", rule, {
 		"if ([...x]+'' === 'y'){}",
 
 		// { checkLoops: false }
-		{ code: "while(true);", options: [{ checkLoops: false }] },
-		{ code: "for(;true;);", options: [{ checkLoops: false }] },
-		{ code: "do{}while(true)", options: [{ checkLoops: false }] },
+		{code: "while(true);", options: [{checkLoops: false}]},
+		{code: "for(;true;);", options: [{checkLoops: false}]},
+		{code: "do{}while(true)", options: [{checkLoops: false}]},
 
 		// { checkLoops: "none" }
-		{ code: "while(true);", options: [{ checkLoops: "none" }] },
-		{ code: "for(;true;);", options: [{ checkLoops: "none" }] },
-		{ code: "do{}while(true)", options: [{ checkLoops: "none" }] },
+		{code: "while(true);", options: [{checkLoops: "none"}]},
+		{code: "for(;true;);", options: [{checkLoops: "none"}]},
+		{code: "do{}while(true)", options: [{checkLoops: "none"}]},
 
 		// { checkloops: "allExceptWhileTrue" }
 		{
 			code: "while(true);",
-			options: [{ checkLoops: "allExceptWhileTrue" }],
+			options: [{checkLoops: "allExceptWhileTrue"}],
 		},
 		"while(true);",
 
 		// { checkloops: "all" }
-		{ code: "while(a == b);", options: [{ checkLoops: "all" }] },
-		{ code: "do{ }while(x);", options: [{ checkLoops: "all" }] },
+		{code: "while(a == b);", options: [{checkLoops: "all"}]},
+		{code: "do{ }while(x);", options: [{checkLoops: "all"}]},
 		{
 			code: "for (let x = 0; x <= 10; x++) {};",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 		},
 
 		"function* foo(){while(true){yield 'foo';}}",
@@ -215,12 +215,12 @@ ruleTester.run("no-constant-condition", rule, {
 		"const Boolean = () => {}; if (Boolean(1)) {}",
 		{
 			code: "if (Boolean()) {}",
-			languageOptions: { globals: { Boolean: "off" } },
+			languageOptions: {globals: {Boolean: "off"}},
 		},
 		"const undefined = 'lol'; if (undefined) {}",
 		{
 			code: "if (undefined) {}",
-			languageOptions: { globals: { undefined: "off" } },
+			languageOptions: {globals: {undefined: "off"}},
 		},
 	],
 	invalid: [
@@ -811,7 +811,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "while(true);",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1085,7 +1085,7 @@ ruleTester.run("no-constant-condition", rule, {
 
 		{
 			code: "while(x = 1);",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1094,7 +1094,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "do{ }while(x = 1)",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1103,7 +1103,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "for (;true;) {};",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1113,7 +1113,7 @@ ruleTester.run("no-constant-condition", rule, {
 
 		{
 			code: "function* foo(){while(true){} yield 'foo';}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1122,7 +1122,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function* foo(){while(true){} yield 'foo';}",
-			options: [{ checkLoops: true }],
+			options: [{checkLoops: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1131,7 +1131,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function* foo(){while(true){if (true) {yield 'foo';}}}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1140,7 +1140,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function* foo(){while(true){if (true) {yield 'foo';}}}",
-			options: [{ checkLoops: true }],
+			options: [{checkLoops: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1149,7 +1149,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function* foo(){while(true){yield 'foo';} while(true) {}}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1158,7 +1158,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function* foo(){while(true){yield 'foo';} while(true) {}}",
-			options: [{ checkLoops: true }],
+			options: [{checkLoops: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1167,7 +1167,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "var a = function* foo(){while(true){} yield 'foo';}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1176,7 +1176,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "var a = function* foo(){while(true){} yield 'foo';}",
-			options: [{ checkLoops: true }],
+			options: [{checkLoops: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1185,7 +1185,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "while (true) { function* foo() {yield;}}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1194,7 +1194,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "while (true) { function* foo() {yield;}}",
-			options: [{ checkLoops: true }],
+			options: [{checkLoops: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1227,7 +1227,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function foo() {while (true) {function* bar() {while (true) {yield;}}}}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1236,7 +1236,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "function foo() {while (true) {const bar = function*() {while (true) {yield;}}}}",
-			options: [{ checkLoops: "all" }],
+			options: [{checkLoops: "all"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1305,7 +1305,7 @@ ruleTester.run("no-constant-condition", rule, {
 		// #13238
 		{
 			code: "if(/foo/ui);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1314,7 +1314,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1323,7 +1323,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0b0n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1332,7 +1332,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0o0n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1341,7 +1341,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0x0n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1350,7 +1350,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0b1n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1359,7 +1359,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0o1n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1368,7 +1368,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0x1n);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1377,7 +1377,7 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 		{
 			code: "if(0x1n || foo);",
-			languageOptions: { ecmaVersion: 11 },
+			languageOptions: {ecmaVersion: 11},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1386,42 +1386,42 @@ ruleTester.run("no-constant-condition", rule, {
 		},
 
 		// Classes and instances are always truthy
-		{ code: "if(class {}) {}", errors: [{ messageId: "unexpected" }] },
-		{ code: "if(new Foo()) {}", errors: [{ messageId: "unexpected" }] },
+		{code: "if(class {}) {}", errors: [{messageId: "unexpected"}]},
+		{code: "if(new Foo()) {}", errors: [{messageId: "unexpected"}]},
 
 		// Boxed primitives are always truthy
 		{
 			code: "if(new Boolean(foo)) {}",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "if(new String(foo)) {}",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "if(new Number(foo)) {}",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// Spreading a constant array
 		{
 			code: "if(`${[...['a']]}`) {}",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 
 		/*
 		 * undefined is always falsy (except in old browsers that let you
 		 * re-assign, but that's an obscure enough edge case to not worry about)
 		 */
-		{ code: "if (undefined) {}", errors: [{ messageId: "unexpected" }] },
+		{code: "if (undefined) {}", errors: [{messageId: "unexpected"}]},
 
 		// Coercion to boolean via Boolean function
-		{ code: "if (Boolean(1)) {}", errors: [{ messageId: "unexpected" }] },
-		{ code: "if (Boolean()) {}", errors: [{ messageId: "unexpected" }] },
-		{ code: "if (Boolean([a])) {}", errors: [{ messageId: "unexpected" }] },
+		{code: "if (Boolean(1)) {}", errors: [{messageId: "unexpected"}]},
+		{code: "if (Boolean()) {}", errors: [{messageId: "unexpected"}]},
+		{code: "if (Boolean([a])) {}", errors: [{messageId: "unexpected"}]},
 		{
 			code: "if (Boolean(1)) { function Boolean() {}}",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 	],
 });

@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2020 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2020},
 });
 
 tester.run('no-restricted-v-bind', rule as RuleModule, {
@@ -45,12 +45,12 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div :foo="foo"></div></template>',
-      options: [{ argument: 'foo', modifiers: ['sync'] }],
+      options: [{argument: 'foo', modifiers: ['sync']}],
     },
     {
       filename: 'test.vue',
       code: '<template><div :foo="foo"></div></template>',
-      options: [{ argument: 'foo', element: 'input' }],
+      options: [{argument: 'foo', element: 'input'}],
     },
   ],
   invalid: [
@@ -120,7 +120,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div :foo="bar" :bar.sync="foo"></div></template>',
-      options: [{ argument: '/^(foo|bar)$/' }],
+      options: [{argument: '/^(foo|bar)$/'}],
       errors: [
         {
           message: 'Using `:foo` is not allowed.',
@@ -141,7 +141,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div :foo.sync="foo" /><div :foo="foo" /></template>',
-      options: [{ argument: 'foo', modifiers: ['sync'] }],
+      options: [{argument: 'foo', modifiers: ['sync']}],
       errors: [
         {
           message: 'Using `:foo.sync` is not allowed.',
@@ -155,7 +155,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div :v-on :foo.sync /><div :foo="foo" v-bind="listener" /></template>',
-      options: ['/^v-/', { argument: 'foo', modifiers: ['sync'] }, null],
+      options: ['/^v-/', {argument: 'foo', modifiers: ['sync']}, null],
       errors: [
         {
           message: 'Using `:v-on` is not allowed.',
@@ -187,7 +187,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
         <div :v-on :foo.sync />
         <MyButton :foo="foo" :bar="bar" />
       </template>`,
-      options: ['/^v-/', { argument: 'foo', element: `/^My/` }],
+      options: ['/^v-/', {argument: 'foo', element: `/^My/`}],
       errors: [
         {
           message: 'Using `:v-on` is not allowed.',
@@ -211,7 +211,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
       <template>
         <div :foo="x" />
       </template>`,
-      options: ['/^f/', { argument: 'foo' }],
+      options: ['/^f/', {argument: 'foo'}],
       errors: [
         {
           message: 'Using `:foo` is not allowed.',
@@ -228,7 +228,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
       <template>
         <div :foo="x" />
       </template>`,
-      options: [{ argument: 'foo', message: 'foo' }],
+      options: [{argument: 'foo', message: 'foo'}],
       errors: [
         {
           message: 'foo',
@@ -243,7 +243,7 @@ tester.run('no-restricted-v-bind', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div :foo.attr="foo" /><div :bar.attr="foo" /></template>',
-      options: [{ argument: 'foo', modifiers: ['attr'] }],
+      options: [{argument: 'foo', modifiers: ['attr']}],
       errors: [
         {
           message: 'Using `:foo.attr` is not allowed.',

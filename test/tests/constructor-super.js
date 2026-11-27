@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2021 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2021}});
 
 ruleTester.run("constructor-super", rule, {
 	valid: [

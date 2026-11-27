@@ -3,7 +3,7 @@
  * @author IWANABETHATGUY
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
@@ -331,7 +331,7 @@ ruleTester.run('new-line-between-multi-line-property', rule, {
       }
       </script>
       `,
-      options: [{ minLineOfMultilineProperty: 5 }],
+      options: [{minLineOfMultilineProperty: 5}],
       errors: [
         {
           message:
@@ -387,7 +387,7 @@ ruleTester.run('new-line-between-multi-line-property', rule, {
       }
       </script>
       `,
-      options: [{ minLineOfMultilineProperty: 5 }],
+      options: [{minLineOfMultilineProperty: 5}],
       errors: [
         {
           message:

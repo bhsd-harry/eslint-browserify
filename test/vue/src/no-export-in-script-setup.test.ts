@@ -3,10 +3,10 @@
  * See LICENSE file in root directory for full license.
  */
 import semver from 'semver';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
-import typescriptPackageJson from 'typescript/package.json' with { type: 'json' };
+import typescriptPackageJson from 'typescript/package.json' with {type: 'json'};
 
 const ruleTester = new RuleTester({
   languageOptions: {

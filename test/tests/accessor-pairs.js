@@ -27,13 +27,13 @@ ruleTester.run("accessor-pairs", rule, {
 		// Does not check object patterns
 		{
 			code: "var { get: foo } = bar; ({ set: foo } = bar);",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var { set } = foo; ({ get } = foo);",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		//------------------------------------------------------------------------------
@@ -50,252 +50,252 @@ ruleTester.run("accessor-pairs", rule, {
 		// No accessors
 		{
 			code: "var o = {};",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { a: 1 };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { a };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { a: get };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { a: set };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get: function(){} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { set: function(foo){} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { set };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { [get]: function() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { [set]: function(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { set(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Disabled options
 		{
 			code: "var o = { get a() {} };",
-			options: [{ setWithoutGet: false, getWithoutSet: false }],
+			options: [{setWithoutGet: false, getWithoutSet: false}],
 		},
 		{
 			code: "var o = { get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: false }],
+			options: [{setWithoutGet: true, getWithoutSet: false}],
 		},
 		{
 			code: "var o = { set a(foo) {} };",
-			options: [{ setWithoutGet: false, getWithoutSet: false }],
+			options: [{setWithoutGet: false, getWithoutSet: false}],
 		},
 		{
 			code: "var o = { set a(foo) {} };",
-			options: [{ setWithoutGet: false, getWithoutSet: true }],
+			options: [{setWithoutGet: false, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { set a(foo) {} };",
-			options: [{ setWithoutGet: false }],
+			options: [{setWithoutGet: false}],
 		},
 
 		// Valid pairs with identifiers
 		{
 			code: "var o = { get a() {}, set a(foo) {} };",
-			options: [{ setWithoutGet: false, getWithoutSet: true }],
+			options: [{setWithoutGet: false, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get a() {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: false }],
+			options: [{setWithoutGet: true, getWithoutSet: false}],
 		},
 		{
 			code: "var o = { get a() {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { set a(foo) {}, get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 
 		// Valid pairs with statically computed names
 		{
 			code: "var o = { get 'a'() {}, set 'a'(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get a() {}, set 'a'(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get ['abc']() {}, set ['abc'](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [1e2]() {}, set 100(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get abc() {}, set [`abc`](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get ['123']() {}, set 123(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Valid pairs with expressions
 		{
 			code: "var o = { get [a]() {}, set [a](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [a]() {}, set [(a)](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [(a)]() {}, set [a](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [a]() {}, set [ a ](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [/*comment*/a/*comment*/]() {}, set [a](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [f()]() {}, set [f()](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [f(a)]() {}, set [f(a)](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [a + b]() {}, set [a + b](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get [`${a}`]() {}, set [`${a}`](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Multiple valid pairs in the same literal
 		{
 			code: "var o = { get a() {}, set a(foo) {}, get b() {}, set b(bar) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get a() {}, set c(foo) {}, set a(bar) {}, get b() {}, get c() {}, set b(baz) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 
 		// Valid pairs with other elements
 		{
 			code: "var o = { get a() {}, set a(foo) {}, b: bar };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 		},
 		{
 			code: "var o = { get a() {}, b, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get a() {}, ...b, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var o = { get a() {}, set a(foo) {}, ...a };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// Duplicate keys. This is the responsibility of no-dupe-keys, but this rule still checks is there the other accessor kind.
 		{
 			code: "var o = { get a() {}, get a() {}, set a(foo) {}, };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get a() {}, set a(foo) {}, get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get a() {}, set a(foo) {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { set a(bar) {}, get a() {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get a() {}, get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { set a(foo) {}, set a(foo) {} };",
-			options: [{ setWithoutGet: false, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: false, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { get a() {}, set a(foo) {}, a };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = { a, get a() {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		/*
@@ -306,8 +306,8 @@ ruleTester.run("accessor-pairs", rule, {
 		 */
 		{
 			code: "var o = { get a() {}, a:1, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		//------------------------------------------------------------------------------
@@ -322,73 +322,73 @@ ruleTester.run("accessor-pairs", rule, {
 		"Object.create(null, {set: {value: function() {}}});",
 		{
 			code: "var o = {get: function() {}}",
-			options: [{ getWithoutSet: true }],
+			options: [{getWithoutSet: true}],
 		},
 		{
 			code: "var o = {[set]: function() {}}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var set = 'value'; Object.defineProperty(obj, 'foo', {[set]: function(value) {}});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"Object.defineProperty(obj, 'foo', { 'get': function() {}, set: function(value) {} });",
 		"Object.defineProperty(obj, 'foo', { get: function() {}, 'set': function(value) {} });",
 		"Object.defineProperty(obj, 'foo', { 'get': function() {}, 'set': function(value) {} });",
 		{
 			code: "Reflect.defineProperty(obj, 'foo', { ['get']: function() {}, set: function(value) {} });",
-			options: [{ getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.defineProperties(obj, { foo: { get: function() {}, [`set`]: function(value) {} } });",
-			options: [{ getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.create(null, { foo: { ['get']() {}, 'set'(value) {} } });",
-			options: [{ getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// wrong argument index (not in the property descriptor position)
 		"Object.defineProperty({ set: function(value) {} }, 'foo', { value: 1 });",
 		{
 			code: "Reflect.defineProperty({ get() {} }, 'foo', { value: 1 });",
-			options: [{ getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.defineProperties({ foo: { get() {} } }, { bar: { value: 1 } });",
-			options: [{ getWithoutSet: true }],
+			options: [{getWithoutSet: true}],
 		},
 		"Object.create({ foo: { set(value) {} } }, { bar: { value: 1 } });",
 
 		// global object is shadowed
 		{
 			code: "let Object; Object.defineProperty(foo, 'bar', { get() {} })",
-			options: [{ getWithoutSet: true }],
+			options: [{getWithoutSet: true}],
 		},
 		{
 			code: "function f() { Reflect.defineProperty(foo, 'bar', { set(value) {} }); var Reflect;}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function f(Object) { Object.defineProperties(foo, { bar: { set(value) {} } }) }",
 		{
 			code: "if (x) { const Object = getObject(); Object.create(foo, { bar: { get() {} } }) }",
-			options: [{ getWithoutSet: true }],
+			options: [{getWithoutSet: true}],
 		},
 
 		// global object doesn't exist
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { get() {} })",
-			options: [{ getWithoutSet: true }],
-			languageOptions: { globals: { Reflect: "off" } },
+			options: [{getWithoutSet: true}],
+			languageOptions: {globals: {Reflect: "off"}},
 		},
 		"/* globals Object:off */ Object.defineProperty(foo, 'bar', { set(value) {} })",
 		{
 			code: "Object.defineProperties(foo, { bar: { set(value) {} } })",
-			languageOptions: { globals: { Object: "off" } },
+			languageOptions: {globals: {Object: "off"}},
 		},
 
 		//------------------------------------------------------------------------------
@@ -398,20 +398,20 @@ ruleTester.run("accessor-pairs", rule, {
 		// Test default settings
 		{
 			code: "class A { get a() {} }",
-			options: [{ enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get #a() {} }",
-			options: [{ enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 13 },
+			options: [{enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 13},
 		},
 
 		// Explicitly disabled option
 		{
 			code: "class A { set a(foo) {} }",
-			options: [{ enforceForClassMembers: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForClassMembers: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get a() {} set b(foo) {} static get c() {} static set d(bar) {} }",
@@ -422,7 +422,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class A { get a() {} set b(foo) {} static get c() {} static set d(bar) {} });",
@@ -433,7 +433,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Disabled accessor kind options
@@ -446,7 +446,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { set a(foo) {} }",
@@ -457,7 +457,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static get a() {} }",
@@ -468,7 +468,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static set a(foo) {} }",
@@ -479,7 +479,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { set a(foo) {} };",
@@ -490,7 +490,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get a() {} set b(foo) {} static get c() {} static set d(bar) {} }",
@@ -501,7 +501,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// No accessors
@@ -514,7 +514,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class {})",
@@ -525,7 +525,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { constructor () {} }",
@@ -536,7 +536,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { a() {} }",
@@ -547,7 +547,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static a() {} 'b'() {} }",
@@ -558,7 +558,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { [a]() {} }",
@@ -569,7 +569,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { a() {} static a() {} b() {} static c() {} }",
@@ -580,7 +580,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Valid pairs with identifiers
@@ -593,7 +593,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { set a(foo) {} get a() {} }",
@@ -604,7 +604,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static get a() {} static set a(foo) {} }",
@@ -615,7 +615,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static set a(foo) {} static get a() {} }",
@@ -626,7 +626,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class { set a(foo) {} get a() {} });",
@@ -637,7 +637,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Valid pairs with statically computed names
@@ -650,7 +650,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { set [`a`](foo) {} get a() {} }",
@@ -661,7 +661,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get 'a'() {} set a(foo) {} }",
@@ -672,7 +672,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { static get 1e2() {} static set [100](foo) {} };",
@@ -683,7 +683,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Valid pairs with expressions
@@ -696,7 +696,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { set [(f())](foo) {} get [(f())]() {} };",
@@ -707,7 +707,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static set [f(a)](foo) {} static get [f(a)]() {} }",
@@ -718,7 +718,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Multiple valid pairs in the same class
@@ -731,7 +731,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get a() {} set a(bar) {} b() {} set c(foo) {} get c() {} }",
@@ -742,7 +742,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class { get a() {} static set a(foo) {} set a(bar) {} static get a() {} });",
@@ -753,7 +753,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Valid pairs with other elements
@@ -766,7 +766,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { set a(foo) {} get a() {} b() {} }",
@@ -777,7 +777,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { a() {} get b() {} c() {} set b(foo) {} d() {} }",
@@ -788,7 +788,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get a() {} set a(foo) {} static a() {} }",
@@ -799,7 +799,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { static get a() {} static b() {} static set a(foo) {} };",
@@ -810,7 +810,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { static set a(foo) {} static get a() {} a() {} };",
@@ -821,7 +821,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// Duplicate keys. This is the responsibility of no-dupe-class-members, but this rule still checks if there is the other accessor kind.
@@ -834,7 +834,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get [a]() {} set [a](foo) {} set [a](foo) {} }",
@@ -845,7 +845,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { get a() {} set 'a'(foo) {} get [`a`]() {} }",
@@ -856,7 +856,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { get a() {} set a(foo) {} a() {} }",
@@ -867,7 +867,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "A = class { a() {} get a() {} set a(foo) {} }",
@@ -878,7 +878,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static set a(foo) {} static set a(foo) {} static get a() {} }",
@@ -889,7 +889,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static get a() {} static set a(foo) {} static get a() {} }",
@@ -900,7 +900,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static set a(foo) {} static get a() {} static a() {} }",
@@ -911,7 +911,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		/*
@@ -927,7 +927,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static set a(foo) {} static a() {} static get a() {} }",
@@ -938,7 +938,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -969,7 +969,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Test that the options do not affect each other
 		{
 			code: "var o = { set a(value) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: false }],
+			options: [{setWithoutGet: true, getWithoutSet: false}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -978,7 +978,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(value) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -987,7 +987,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {} };",
-			options: [{ setWithoutGet: false, getWithoutSet: true }],
+			options: [{setWithoutGet: false, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -996,7 +996,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1005,7 +1005,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {} };",
-			options: [{ getWithoutSet: true }],
+			options: [{getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1016,7 +1016,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Various kinds of the getter's key
 		{
 			code: "var o = { get abc() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'abc'.",
@@ -1025,7 +1025,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get 'abc'() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'abc'.",
@@ -1034,7 +1034,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get 123() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter '123'.",
@@ -1043,7 +1043,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get 1e2() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter '100'.",
@@ -1052,8 +1052,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get ['abc']() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'abc'.",
@@ -1062,8 +1062,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [`abc`]() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'abc'.",
@@ -1072,8 +1072,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [123]() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter '123'.",
@@ -1082,8 +1082,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [abc]() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1092,8 +1092,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [f(abc)]() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1102,8 +1102,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [a + b]() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1114,7 +1114,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Various kinds of the setter's key
 		{
 			code: "var o = { set abc(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'abc'.",
@@ -1123,7 +1123,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set 'abc'(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'abc'.",
@@ -1132,7 +1132,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set 123(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter '123'.",
@@ -1141,7 +1141,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set 1e2(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter '100'.",
@@ -1150,8 +1150,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set ['abc'](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter 'abc'.",
@@ -1160,8 +1160,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set [`abc`](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter 'abc'.",
@@ -1170,8 +1170,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set [123](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter '123'.",
@@ -1180,8 +1180,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set [abc](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter.",
@@ -1190,8 +1190,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set [f(abc)](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter.",
@@ -1200,8 +1200,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set [a + b](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter.",
@@ -1212,7 +1212,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Different keys
 		{
 			code: "var o = { get a() {}, set b(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1226,7 +1226,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(foo) {}, get b() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1240,7 +1240,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get 1() {}, set b(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter '1'.",
@@ -1254,7 +1254,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, set 1(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1268,7 +1268,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, set 'a '(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1282,7 +1282,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get ' a'() {}, set 'a'(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter ' a'.",
@@ -1296,7 +1296,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get ''() {}, set ' '(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter ''.",
@@ -1310,7 +1310,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get ''() {}, set null(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter ''.",
@@ -1324,8 +1324,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [`a`]() {}, set b(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1339,8 +1339,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [a]() {}, set [b](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1354,8 +1354,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [a]() {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1369,8 +1369,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, set [a](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1384,8 +1384,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [a + b]() {}, set [a - b](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1399,8 +1399,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get [`${0} `]() {}, set [`${0}`](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter.",
@@ -1416,7 +1416,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Multiple invalid of same and different kinds
 		{
 			code: "var o = { get a() {}, get b() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1430,7 +1430,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(foo) {}, set b(bar) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1444,7 +1444,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, set b(foo) {}, set c(foo) {}, get d() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1468,7 +1468,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Checks per object literal
 		{
 			code: "var o1 = { get a() {} }, o2 = { set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1482,7 +1482,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o1 = { set a(foo) {} }, o2 = { get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1498,7 +1498,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Combinations or valid and invalid
 		{
 			code: "var o = { get a() {}, get b() {}, set b(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1508,7 +1508,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get b() {}, get a() {}, set b(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1518,7 +1518,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get b() {}, set b(foo) {}, get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1528,7 +1528,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(foo) {}, get b() {}, set b(bar) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1538,7 +1538,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get b() {}, set a(foo) {}, set b(bar) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1548,7 +1548,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get b() {}, set b(bar) {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1558,7 +1558,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get v1() {}, set i1(foo) {}, get v2() {}, set v2(bar) {}, get i2() {}, set v1(baz) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Getter is not present for setter 'i1'.",
@@ -1574,8 +1574,8 @@ ruleTester.run("accessor-pairs", rule, {
 		// In the case of duplicates which don't have the other kind, all nodes are reported
 		{
 			code: "var o = { get a() {}, get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1589,8 +1589,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(foo) {}, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1606,8 +1606,8 @@ ruleTester.run("accessor-pairs", rule, {
 		// Other elements or even value property duplicates in the same literal do not affect this rule
 		{
 			code: "var o = { a, get b() {}, c };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'b'.",
@@ -1617,8 +1617,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { a, get b() {}, c, set d(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'b'.",
@@ -1632,8 +1632,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, a:1 };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1643,8 +1643,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { a, get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1654,8 +1654,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(foo) {}, a:1 };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1665,8 +1665,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { a, set a(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1676,8 +1676,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, ...b };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1687,8 +1687,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { get a() {}, ...a };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -1698,8 +1698,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = { set a(foo) {}, ...a };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message: "Getter is not present for setter 'a'.",
@@ -1711,7 +1711,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Full location tests
 		{
 			code: "var o = { get b() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
+			options: [{setWithoutGet: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for getter 'b'.",
@@ -1724,8 +1724,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = {\n  set [\n a](foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					message: "Getter is not present for setter.",
@@ -1775,7 +1775,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = {d: 1};\n Object?.defineProperty(o, 'c', \n{set: function(value) {\n val = value; \n} \n});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1784,7 +1784,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Reflect?.defineProperty(obj, 'foo', {set: function(value) {}});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1793,7 +1793,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Object?.defineProperties(obj, {foo: {set: function(value) {}}});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1802,7 +1802,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Object?.create(null, {foo: {set: function(value) {}}});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1811,7 +1811,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "var o = {d: 1};\n (Object?.defineProperty)(o, 'c', \n{set: function(value) {\n val = value; \n} \n});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1820,7 +1820,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "(Reflect?.defineProperty)(obj, 'foo', {set: function(value) {}});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1829,7 +1829,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "(Object?.defineProperties)(obj, {foo: {set: function(value) {}}});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1838,7 +1838,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "(Object?.create)(null, {foo: {set: function(value) {}}});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "Getter is not present in property descriptor.",
@@ -1855,7 +1855,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Reflect.defineProperty(obj, 'foo', { ['set']: function(value) {} });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingGetterInPropertyDescriptor",
@@ -1864,7 +1864,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Object.defineProperties(obj, { foo: { [`set`]: function(value) {} } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingGetterInPropertyDescriptor",
@@ -1873,7 +1873,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Object.create(null, { foo: { 'set'(value) {} } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingGetterInPropertyDescriptor",
@@ -1882,7 +1882,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Object.defineProperty(obj, 'foo', { 'get': function() {} });",
-			options: [{ getWithoutSet: true }],
+			options: [{getWithoutSet: true}],
 			errors: [
 				{
 					messageId: "missingSetterInPropertyDescriptor",
@@ -1891,8 +1891,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "Object.defineProperty(obj, 'foo', { ['get']: function() {} });",
-			options: [{ getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSetterInPropertyDescriptor",
@@ -1907,7 +1907,7 @@ ruleTester.run("accessor-pairs", rule, {
 		// Test default settings
 		{
 			code: "class A { set a(foo) {} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -1917,7 +1917,7 @@ ruleTester.run("accessor-pairs", rule, {
 		{
 			code: "class A { get a() {} set b(foo) {} }",
 			options: [{}],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'b'.",
@@ -1926,8 +1926,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { get a() {} }",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -1936,8 +1936,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { set a(foo) {} }",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -1946,8 +1946,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { static get a() {} }",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -1957,8 +1957,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { static set a(foo) {} }",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -1968,8 +1968,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "A = class { get a() {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -1978,8 +1978,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "A = class { get a() {} set b(foo) {} };",
-			options: [{ setWithoutGet: true, getWithoutSet: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{setWithoutGet: true, getWithoutSet: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -1991,8 +1991,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { set a(value) {} }",
-			options: [{ enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -2001,8 +2001,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { static set a(value) {} }",
-			options: [{ enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2012,8 +2012,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "A = class { set a(value) {} };",
-			options: [{ enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -2022,8 +2022,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "(class A { static set a(value) {} });",
-			options: [{ enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2033,7 +2033,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { set '#a'(foo) {} }",
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message: "Getter is not present for class setter '#a'.",
@@ -2042,7 +2042,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { set #a(foo) {} }",
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2052,7 +2052,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { static set '#a'(foo) {} }",
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2062,7 +2062,7 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "class A { static set #a(foo) {} }",
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2081,7 +2081,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -2097,7 +2097,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2114,7 +2114,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2130,7 +2130,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2140,8 +2140,8 @@ ruleTester.run("accessor-pairs", rule, {
 		},
 		{
 			code: "(class { get a() {} });",
-			options: [{ getWithoutSet: true, enforceForClassMembers: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{getWithoutSet: true, enforceForClassMembers: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2157,7 +2157,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message: "Setter is not present for class getter '#a'.",
@@ -2173,7 +2173,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2190,7 +2190,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2207,7 +2207,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2226,7 +2226,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'abc'.",
@@ -2242,7 +2242,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2259,7 +2259,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter '123'.",
@@ -2275,7 +2275,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2292,7 +2292,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'abc'.",
@@ -2308,7 +2308,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'abc'.",
@@ -2324,7 +2324,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2341,7 +2341,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter.",
@@ -2357,7 +2357,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class static getter.",
@@ -2373,7 +2373,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter.",
@@ -2389,7 +2389,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2408,7 +2408,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2429,7 +2429,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -2450,7 +2450,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2473,7 +2473,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2490,7 +2490,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'b'.",
@@ -2507,7 +2507,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a '.",
@@ -2528,7 +2528,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2549,7 +2549,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter '1'.",
@@ -2570,7 +2570,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter ''.",
@@ -2591,7 +2591,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2612,7 +2612,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter.",
@@ -2633,7 +2633,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter.",
@@ -2654,7 +2654,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter.",
@@ -2675,7 +2675,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message:
@@ -2697,7 +2697,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 13 },
+			languageOptions: {ecmaVersion: 13},
 			errors: [
 				{
 					message: "Setter is not present for class getter '#a'.",
@@ -2721,7 +2721,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2743,7 +2743,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2765,7 +2765,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter.",
@@ -2786,7 +2786,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class static setter.",
@@ -2809,7 +2809,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2830,7 +2830,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2851,7 +2851,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter.",
@@ -2872,7 +2872,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -2893,7 +2893,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2916,7 +2916,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2939,7 +2939,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -2972,7 +2972,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -2993,7 +2993,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -3014,7 +3014,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -3035,7 +3035,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for getter 'a'.",
@@ -3058,7 +3058,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -3075,7 +3075,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -3092,7 +3092,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -3109,7 +3109,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -3126,7 +3126,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3144,7 +3144,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3162,7 +3162,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3180,7 +3180,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3213,7 +3213,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -3234,7 +3234,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -3255,7 +3255,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3278,7 +3278,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -3301,7 +3301,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'b'.",
@@ -3318,7 +3318,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'b'.",
@@ -3339,7 +3339,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'b'.",
@@ -3356,7 +3356,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -3373,7 +3373,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter 'a'.",
@@ -3390,7 +3390,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3408,7 +3408,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3426,7 +3426,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3444,7 +3444,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3464,7 +3464,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Setter is not present for class getter 'a'.",
@@ -3484,7 +3484,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "Getter is not present for class setter.",
@@ -3504,7 +3504,7 @@ ruleTester.run("accessor-pairs", rule, {
 					enforceForClassMembers: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -3531,49 +3531,49 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		"type T = { set prop(value: any): void }",
 		{
 			code: "interface I { get prop(): any, set prop(value: any): void }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "type T = { get prop(): any, set prop(value: any): void }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { get prop(): any, between: true, set prop(value: any): void }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { set prop(value: any): void, get prop(): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { set prop(value: any): void, get 'prop'(): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 
 		{
 			code: "interface I {}",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { (...args): void }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { new(...args): unknown }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { prop: () => any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 		{
 			code: "interface I { method(): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 
 		{
 			code: "type T = { get prop(): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 		},
 	],
 	invalid: [
@@ -3587,7 +3587,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { set prop(value: any): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'prop'.",
@@ -3596,7 +3596,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { set prop(value: any): any, get other(): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'prop'.",
@@ -3605,7 +3605,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { set prop(value: any): any, prop(): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'prop'.",
@@ -3614,7 +3614,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { set [prop](value: any): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'null'.",
@@ -3623,7 +3623,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "interface I { get prop(): any } interface J { set prop(value: any): void }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'prop'.",
@@ -3632,7 +3632,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "type T = { set prop(value: any): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'prop'.",
@@ -3641,7 +3641,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "function fn(): { set prop(value: any): any }",
-			options: [{ enforceForTSTypes: true }],
+			options: [{enforceForTSTypes: true}],
 			errors: [
 				{
 					message: "Getter is not present for type setter 'prop'.",
@@ -3650,7 +3650,7 @@ ruleTesterTypeScript.run("accessor-pairs", rule, {
 		},
 		{
 			code: "type T = { get prop(): any }",
-			options: [{ enforceForTSTypes: true, getWithoutSet: true }],
+			options: [{enforceForTSTypes: true, getWithoutSet: true}],
 			errors: [
 				{
 					message: "Setter is not present for type getter 'prop'.",

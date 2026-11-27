@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2018 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2018}});
 
 const loopTemplates = {
 	WhileStatement: ["while (a) <body>", "while (a && b) <body>"],
@@ -201,27 +201,27 @@ ruleTester.run("no-unreachable-loop", rule, {
 		// "ignore"
 		{
 			code: "while (a) break;",
-			options: [{ ignore: ["WhileStatement"] }],
+			options: [{ignore: ["WhileStatement"]}],
 		},
 		{
 			code: "do break; while (a)",
-			options: [{ ignore: ["DoWhileStatement"] }],
+			options: [{ignore: ["DoWhileStatement"]}],
 		},
 		{
 			code: "for (a; b; c) break;",
-			options: [{ ignore: ["ForStatement"] }],
+			options: [{ignore: ["ForStatement"]}],
 		},
 		{
 			code: "for (a in b) break;",
-			options: [{ ignore: ["ForInStatement"] }],
+			options: [{ignore: ["ForInStatement"]}],
 		},
 		{
 			code: "for (a of b) break;",
-			options: [{ ignore: ["ForOfStatement"] }],
+			options: [{ignore: ["ForOfStatement"]}],
 		},
 		{
 			code: "for (var key in obj) { hasEnumerableProperties = true; break; } for (const a of b) break;",
-			options: [{ ignore: ["ForInStatement", "ForOfStatement"] }],
+			options: [{ignore: ["ForInStatement", "ForOfStatement"]}],
 		},
 		{
 			code: "while (a) break;",
@@ -355,7 +355,7 @@ ruleTester.run("no-unreachable-loop", rule, {
 		// "ignore"
 		{
 			code: "while (a) break; do break; while (b); for (;;) break; for (c in d) break; for (e of f) break;",
-			options: [{ ignore: [] }],
+			options: [{ignore: []}],
 			errors: [
 				{
 					messageId: "invalid",
@@ -376,7 +376,7 @@ ruleTester.run("no-unreachable-loop", rule, {
 		},
 		{
 			code: "while (a) break;",
-			options: [{ ignore: ["DoWhileStatement"] }],
+			options: [{ignore: ["DoWhileStatement"]}],
 			errors: [
 				{
 					messageId: "invalid",
@@ -385,7 +385,7 @@ ruleTester.run("no-unreachable-loop", rule, {
 		},
 		{
 			code: "do break; while (a)",
-			options: [{ ignore: ["WhileStatement"] }],
+			options: [{ignore: ["WhileStatement"]}],
 			errors: [
 				{
 					messageId: "invalid",
@@ -394,7 +394,7 @@ ruleTester.run("no-unreachable-loop", rule, {
 		},
 		{
 			code: "for (a in b) break; for (c of d) break;",
-			options: [{ ignore: ["ForStatement"] }],
+			options: [{ignore: ["ForStatement"]}],
 			errors: [
 				{
 					messageId: "invalid",
@@ -406,7 +406,7 @@ ruleTester.run("no-unreachable-loop", rule, {
 		},
 		{
 			code: "for (a in b) break; for (;;) break; for (c of d) break;",
-			options: [{ ignore: ["ForInStatement", "ForOfStatement"] }],
+			options: [{ignore: ["ForInStatement", "ForOfStatement"]}],
 			errors: [
 				{
 					messageId: "invalid",

@@ -11,7 +11,7 @@
 const rule = __filename;
 const RuleTester = require("../rule-tester");
 
-const { unIndent } = require("../utils");
+const {unIndent} = require("../utils");
 const fixtureParser = require("../../fixtures/fixture-parser");
 
 //------------------------------------------------------------------------------
@@ -35,7 +35,7 @@ const EXPECTED_BETWEEN = {
 };
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 6, sourceType: "script" },
+	languageOptions: {ecmaVersion: 6, sourceType: "script"},
 });
 
 ruleTester.run("function-paren-newline", rule, {
@@ -103,7 +103,7 @@ ruleTester.run("function-paren-newline", rule, {
 		},
 		{
 			code: "async (foo, bar) => {};",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -112,19 +112,19 @@ ruleTester.run("function-paren-newline", rule, {
                     bar
                 ) => {};
             `,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async foo => {};",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "import(source)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "import(source\n  + ext)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// multiline-arguments
@@ -283,12 +283,12 @@ ruleTester.run("function-paren-newline", rule, {
 		{
 			code: "async (foo, bar) => {};",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async (foo) => {};",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -297,7 +297,7 @@ ruleTester.run("function-paren-newline", rule, {
                 ) => {};
             `,
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -307,22 +307,22 @@ ruleTester.run("function-paren-newline", rule, {
                 ) => {};
             `,
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async foo => {};",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "import(source)",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "import(source\n  + ext)",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		{
@@ -401,7 +401,7 @@ ruleTester.run("function-paren-newline", rule, {
                 ) => {};
             `,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -411,17 +411,17 @@ ruleTester.run("function-paren-newline", rule, {
                 ) => {};
             `,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async foo => {};",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "import(\n  source\n)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// never option
@@ -452,23 +452,23 @@ ruleTester.run("function-paren-newline", rule, {
 		{
 			code: "async (foo, bar) => {};",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async foo => {};",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "import(source)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// minItems option
 		{
 			code: "function baz(foo, bar) {}",
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 		},
 		{
 			code: `
@@ -476,7 +476,7 @@ ruleTester.run("function-paren-newline", rule, {
                     foo, bar, qux
                 ) {}
             `,
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 		},
 		{
 			code: `
@@ -484,16 +484,16 @@ ruleTester.run("function-paren-newline", rule, {
                     foo, bar, qux
                 );
             `,
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 		},
 		{
 			code: "baz(foo, bar);",
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 		},
 		{
 			code: "async (foo, bar) => {};",
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -503,23 +503,23 @@ ruleTester.run("function-paren-newline", rule, {
                     baz
                 ) => {};
             `,
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async foo => {};",
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "import(source)",
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "import(\n  source\n)",
-			options: [{ minItems: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{minItems: 1}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// consistent option
@@ -554,12 +554,12 @@ ruleTester.run("function-paren-newline", rule, {
 		{
 			code: "async (foo, bar) => {};",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "async foo => {};",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -567,7 +567,7 @@ ruleTester.run("function-paren-newline", rule, {
                     bar) => {};
             `,
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -576,7 +576,7 @@ ruleTester.run("function-paren-newline", rule, {
                 ) => {};
             `,
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
@@ -586,17 +586,17 @@ ruleTester.run("function-paren-newline", rule, {
                 ) => {};
             `,
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "import(source)",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "import(\n  source\n)",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// https://github.com/eslint/eslint/issues/15091#issuecomment-975605821
@@ -752,7 +752,7 @@ ruleTester.run("function-paren-newline", rule, {
 			output: `
                 async (foo, bar) => {};
             `,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 		{
@@ -763,7 +763,7 @@ ruleTester.run("function-paren-newline", rule, {
 			output: `
                 async (foo, bar) => {};
             `,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_UNEXPECTED_ERROR],
 		},
 		{
@@ -775,7 +775,7 @@ ruleTester.run("function-paren-newline", rule, {
                 async (\nfoo,
                     bar\n) => {};
             `,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
@@ -789,13 +789,13 @@ ruleTester.run("function-paren-newline", rule, {
                     foo,
                     bar\n) => {};
             `,
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_MISSING_ERROR],
 		},
 		{
 			code: "import(\n  source\n)",
 			output: "import(source)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 
@@ -994,7 +994,7 @@ ruleTester.run("function-paren-newline", rule, {
                 async (foo, bar) => {};
             `,
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_UNEXPECTED_ERROR],
 		},
 		{
@@ -1007,7 +1007,7 @@ ruleTester.run("function-paren-newline", rule, {
                     bar\n) => {};
             `,
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
@@ -1022,21 +1022,21 @@ ruleTester.run("function-paren-newline", rule, {
                     bar\n) => {};
             `,
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_MISSING_ERROR],
 		},
 		{
 			code: "import(source\n)",
 			output: "import(source)",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [RIGHT_UNEXPECTED_ERROR],
 		},
 		{
 			code: "import(\n  source)",
 			output: "import(\n  source\n)",
 			options: ["multiline-arguments"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [RIGHT_MISSING_ERROR],
 		},
 
@@ -1125,7 +1125,7 @@ ruleTester.run("function-paren-newline", rule, {
                 async (\nfoo, bar\n) => {};
             `,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
@@ -1138,7 +1138,7 @@ ruleTester.run("function-paren-newline", rule, {
                     bar\n) => {};
             `,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
@@ -1153,14 +1153,14 @@ ruleTester.run("function-paren-newline", rule, {
                     bar\n) => {};
             `,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_MISSING_ERROR],
 		},
 		{
 			code: "import(source)",
 			output: "import(\nsource\n)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 
@@ -1296,7 +1296,7 @@ ruleTester.run("function-paren-newline", rule, {
                     bar) => {};
             `,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 		{
@@ -1310,14 +1310,14 @@ ruleTester.run("function-paren-newline", rule, {
                     bar) => {};
             `,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_UNEXPECTED_ERROR],
 		},
 		{
 			code: "import(\n  source\n)",
 			output: "import(source)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 
@@ -1325,7 +1325,7 @@ ruleTester.run("function-paren-newline", rule, {
 		{
 			code: "function baz(foo, bar, qux) {}",
 			output: "function baz(\nfoo, bar, qux\n) {}",
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
@@ -1337,13 +1337,13 @@ ruleTester.run("function-paren-newline", rule, {
 			output: `
                 function baz(foo, bar) {}
             `,
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 		{
 			code: "baz(foo, bar, qux);",
 			output: "baz(\nfoo, bar, qux\n);",
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
@@ -1357,7 +1357,7 @@ ruleTester.run("function-paren-newline", rule, {
                 baz(foo,
                     bar);
             `,
-			options: [{ minItems: 3 }],
+			options: [{minItems: 3}],
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 		{
@@ -1371,8 +1371,8 @@ ruleTester.run("function-paren-newline", rule, {
                 async (foo,
                     bar) => {};
             `,
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 		{
@@ -1385,8 +1385,8 @@ ruleTester.run("function-paren-newline", rule, {
                 async (foo,
                     bar) => {};
             `,
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_UNEXPECTED_ERROR],
 		},
 		{
@@ -1396,22 +1396,22 @@ ruleTester.run("function-paren-newline", rule, {
 			output: `
                 async (\nfoo, bar, baz\n) => {};
             `,
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2017},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 		{
 			code: "import(\n  source\n)",
 			output: "import(source)",
-			options: [{ minItems: 3 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{minItems: 3}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [LEFT_UNEXPECTED_ERROR, RIGHT_UNEXPECTED_ERROR],
 		},
 		{
 			code: "import(source)",
 			output: "import(\nsource\n)",
-			options: [{ minItems: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{minItems: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [LEFT_MISSING_ERROR, RIGHT_MISSING_ERROR],
 		},
 
@@ -1455,7 +1455,7 @@ ruleTester.run("function-paren-newline", rule, {
                     bar\n) => {};
             `,
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_MISSING_ERROR],
 		},
 		{
@@ -1469,21 +1469,21 @@ ruleTester.run("function-paren-newline", rule, {
                     bar) => {};
             `,
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [RIGHT_UNEXPECTED_ERROR],
 		},
 		{
 			code: "import(source\n)",
 			output: "import(source)",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [RIGHT_UNEXPECTED_ERROR],
 		},
 		{
 			code: "import(\n  source)",
 			output: "import(\n  source\n)",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [RIGHT_MISSING_ERROR],
 		},
 

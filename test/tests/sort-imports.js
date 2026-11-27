@@ -17,12 +17,12 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-		languageOptions: { ecmaVersion: 6, sourceType: "module" },
+		languageOptions: {ecmaVersion: 6, sourceType: "module"},
 	}),
 	expectedError = {
 		messageId: "sortImportsAlphabetically",
 	},
-	ignoreCaseArgs = [{ ignoreCase: true }];
+	ignoreCaseArgs = [{ignoreCase: true}];
 
 ruleTester.run("sort-imports", rule, {
 	valid: [
@@ -100,39 +100,39 @@ ruleTester.run("sort-imports", rule, {
 		// allowSeparatedGroups
 		{
 			code: "import b from 'b';\n\nimport a from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import a from 'a';\n\nimport 'b';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import { b } from 'b';\n\n\nimport { a } from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import b from 'b';\n// comment\nimport a from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import b from 'b';\nfoo();\nimport a from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import { b } from 'b';/*\n comment \n*/import { a } from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import b from\n'b';\n\nimport\n a from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import c from 'c';\n\nimport a from 'a';\nimport b from 'b';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 		{
 			code: "import c from 'c';\n\nimport b from 'b';\n\nimport a from 'a';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 		},
 	],
 	invalid: [
@@ -228,7 +228,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "a" },
+					data: {memberName: "a"},
 				},
 			],
 		},
@@ -247,7 +247,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "a" },
+					data: {memberName: "a"},
 				},
 			],
 		},
@@ -257,7 +257,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "B" },
+					data: {memberName: "B"},
 				},
 			],
 		},
@@ -267,7 +267,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "aaaaa" },
+					data: {memberName: "aaaaa"},
 				},
 			],
 		},
@@ -277,7 +277,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "aaaaa" },
+					data: {memberName: "aaaaa"},
 				},
 			],
 		},
@@ -287,7 +287,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "aaaaa" },
+					data: {memberName: "aaaaa"},
 				},
 			],
 		},
@@ -297,7 +297,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "aaaaa" },
+					data: {memberName: "aaaaa"},
 				},
 			],
 		},
@@ -325,7 +325,7 @@ ruleTester.run("sort-imports", rule, {
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",
-					data: { memberName: "qux" },
+					data: {memberName: "qux"},
 				},
 			],
 		},
@@ -362,7 +362,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b from 'b';\nimport a from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -372,7 +372,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b from 'b';import a from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -382,7 +382,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b from 'b'; /* comment */ import a from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -392,7 +392,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b from 'b'; // comment\nimport a from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -402,7 +402,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b from 'b'; // comment 1\n/* comment 2 */import a from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -412,7 +412,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import { b } from 'b'; /* comment line 1 \n comment line 2 */ import { a } from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -422,7 +422,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b\nfrom 'b'; import a\nfrom 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -432,7 +432,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import { b } from \n'b'; /* comment */ import\n { a } from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -442,7 +442,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import { b } from \n'b';\nimport\n { a } from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: false }],
+			options: [{allowSeparatedGroups: false}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -452,7 +452,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import c from 'c';\n\nimport b from 'b';\nimport a from 'a';",
 			output: null,
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 			errors: [
 				{
 					messageId: "sortImportsAlphabetically",
@@ -463,7 +463,7 @@ ruleTester.run("sort-imports", rule, {
 		{
 			code: "import b from 'b';\n\nimport { c, a } from 'c';",
 			output: "import b from 'b';\n\nimport { a, c } from 'c';",
-			options: [{ allowSeparatedGroups: true }],
+			options: [{allowSeparatedGroups: true}],
 			errors: [
 				{
 					messageId: "sortMembersAlphabetically",

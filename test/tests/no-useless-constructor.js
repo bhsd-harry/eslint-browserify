@@ -11,13 +11,13 @@
 
 const rule = __filename;
 const RuleTester = require("../rule-tester");
-const { unIndent } = require("../utils");
+const {unIndent} = require("../utils");
 
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 const error = {
 	messageId: "noUselessConstructor",
 };
@@ -235,7 +235,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 [0]() { }
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -264,7 +264,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 *baz() {}
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -293,7 +293,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 in
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -322,7 +322,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 instanceof
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -351,7 +351,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 #instanceof
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -380,7 +380,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 [0]() { }
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -409,7 +409,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 [0]() { }
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -438,7 +438,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 [0]() { }
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -467,7 +467,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 [0]() { }
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,
@@ -496,7 +496,7 @@ ruleTester.run("no-useless-constructor", rule, {
                 constructor() { }
                 [0]() { }
               }`,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...error,

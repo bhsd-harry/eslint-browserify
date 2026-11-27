@@ -25,7 +25,7 @@ function destructuringTest(code) {
 	return {
 		code,
 		options: ["self"],
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 	};
 }
 
@@ -43,15 +43,15 @@ const ruleTester = new RuleTester({
 ruleTester.run("consistent-this", rule, {
 	valid: [
 		"var foo = 42, that = this",
-		{ code: "var foo = 42, self = this", options: ["self"] },
-		{ code: "var self = 42", options: ["that"] },
-		{ code: "var self", options: ["that"] },
-		{ code: "var self; self = this", options: ["self"] },
-		{ code: "var foo, self; self = this", options: ["self"] },
-		{ code: "var foo, self; foo = 42; self = this", options: ["self"] },
-		{ code: "self = 42", options: ["that"] },
-		{ code: "var foo = {}; foo.bar = this", options: ["self"] },
-		{ code: "var self = this; var vm = this;", options: ["self", "vm"] },
+		{code: "var foo = 42, self = this", options: ["self"]},
+		{code: "var self = 42", options: ["that"]},
+		{code: "var self", options: ["that"]},
+		{code: "var self; self = this", options: ["self"]},
+		{code: "var foo, self; self = this", options: ["self"]},
+		{code: "var foo, self; foo = 42; self = this", options: ["self"]},
+		{code: "self = 42", options: ["that"]},
+		{code: "var foo = {}; foo.bar = this", options: ["self"]},
+		{code: "var self = this; var vm = this;", options: ["self", "vm"]},
 		destructuringTest("var {foo, bar} = this"),
 		destructuringTest("({foo, bar} = this)"),
 		destructuringTest("var [foo, bar] = this"),
@@ -63,7 +63,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "unexpectedAlias",
-					data: { name: "context" },
+					data: {name: "context"},
 				},
 			],
 		},
@@ -73,7 +73,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "unexpectedAlias",
-					data: { name: "that" },
+					data: {name: "that"},
 				},
 			],
 		},
@@ -83,7 +83,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "unexpectedAlias",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
@@ -93,7 +93,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
@@ -103,7 +103,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
@@ -113,11 +113,11 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
@@ -127,7 +127,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "unexpectedAlias",
-					data: { name: "context" },
+					data: {name: "context"},
 				},
 			],
 		},
@@ -137,7 +137,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "unexpectedAlias",
-					data: { name: "that" },
+					data: {name: "that"},
 				},
 			],
 		},
@@ -147,7 +147,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "unexpectedAlias",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
@@ -157,7 +157,7 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
@@ -167,18 +167,18 @@ ruleTester.run("consistent-this", rule, {
 			errors: [
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},
 		{
 			code: "var self; (function() { self = this; }())",
 			options: ["self"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "aliasNotAssignedToThis",
-					data: { name: "self" },
+					data: {name: "self"},
 				},
 			],
 		},

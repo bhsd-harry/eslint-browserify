@@ -2,7 +2,7 @@
  * @author Flo Edelmann
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 import tsParser from '@typescript-eslint/parser';
@@ -19,7 +19,7 @@ const tsLanguageOptions = {
   parser: vueEslintParser,
   ecmaVersion: 2020 as const,
   sourceType: 'module' as const,
-  parserOptions: { parser: tsParser },
+  parserOptions: {parser: tsParser},
 };
 
 tester.run('prefer-single-event-payload', rule, {

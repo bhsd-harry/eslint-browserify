@@ -1,12 +1,12 @@
 /**
  * @author Flo Edelmann
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 6 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 6},
 });
 
 tester.run('no-constant-condition', rule, {

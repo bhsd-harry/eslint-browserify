@@ -2,7 +2,7 @@
  * @author alshyra
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -63,7 +63,7 @@ tester.run('array-element-newline', rule, {
     },
     {
       code: '<template><div :attr="[a, b, c]" /></template>',
-      options: [{ multiline: true }],
+      options: [{multiline: true}],
     },
     {
       code: `
@@ -73,7 +73,7 @@ tester.run('array-element-newline', rule, {
                         b:c
                       }]" />
         </template>`,
-      options: [{ multiline: true }],
+      options: [{multiline: true}],
     },
     {
       code: '<template><div :attr="[a, b, c]" /></template>',
@@ -91,7 +91,7 @@ tester.run('array-element-newline', rule, {
     },
     {
       code: '<template><div :attr="[a,b]" /></template>',
-      options: [{ minItems: 3 }],
+      options: [{minItems: 3}],
     },
   ],
   invalid: [
@@ -200,7 +200,7 @@ c]" />
         <template>
           <div :attr="[a, b, c]" />
         </template>`,
-      options: [{ multiline: true }],
+      options: [{multiline: true}],
       errors: [
         {
           message: 'There should be no linebreak here.',
@@ -225,7 +225,7 @@ c]" />
                             b:c
                           }]" />
         </template>`,
-      options: [{ multiline: true }],
+      options: [{multiline: true}],
       errors: [
         {
           message: 'There should be a linebreak after this element.',
@@ -247,7 +247,7 @@ c]" />
 b,
 c]" />
         </template>`,
-      options: [{ minItems: 2 }],
+      options: [{minItems: 2}],
       errors: [
         {
           message: 'There should be a linebreak after this element.',

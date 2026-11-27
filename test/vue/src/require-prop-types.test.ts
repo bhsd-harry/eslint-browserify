@@ -3,8 +3,8 @@
  * @author Armano
  */
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
-import { RuleTester } from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
 import tsParser from '@typescript-eslint/parser';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -22,7 +22,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 2018, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 2018, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -33,7 +33,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -46,7 +46,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -59,7 +59,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -72,7 +72,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -85,7 +85,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -94,7 +94,7 @@ ruleTester.run('require-prop-types', rule, {
           props
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -103,7 +103,7 @@ ruleTester.run('require-prop-types', rule, {
           props: externalProps
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -112,7 +112,7 @@ ruleTester.run('require-prop-types', rule, {
           props: []
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -121,7 +121,7 @@ ruleTester.run('require-prop-types', rule, {
           props: {}
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -202,7 +202,7 @@ ruleTester.run('require-prop-types', rule, {
       const foo = defineModel('foo', {type:String})
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       // defineModel
@@ -212,7 +212,7 @@ ruleTester.run('require-prop-types', rule, {
       const foo = defineModel('foo', String)
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       code: `
@@ -238,7 +238,7 @@ ruleTester.run('require-prop-types', rule, {
           props: ['foo', bar, \`baz\`, foo()]
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Prop "foo" should define at least its type.',
@@ -277,7 +277,7 @@ ruleTester.run('require-prop-types', rule, {
           props: ['foo', bar, \`baz\`, foo()]
         })
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Prop "foo" should define at least its type.',
@@ -319,7 +319,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Prop "foo" should define at least its type.',
@@ -341,7 +341,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Prop "foo" should define at least its type.',
@@ -361,7 +361,7 @@ ruleTester.run('require-prop-types', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           message: 'Prop "foo" should define at least its type.',
@@ -474,7 +474,7 @@ ruleTester.run('require-prop-types', rule, {
       const foo = defineModel('foo')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message: 'Prop "modelValue" should define at least its type.',
@@ -500,7 +500,7 @@ ruleTester.run('require-prop-types', rule, {
       const foo = defineModel('foo',{})
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message: 'Prop "modelValue" should define at least its type.',

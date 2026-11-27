@@ -21,7 +21,7 @@ const languageOptions = {
 	ecmaVersion: 2022,
 };
 
-const ruleTester = new RuleTester({ languageOptions });
+const ruleTester = new RuleTester({languageOptions});
 
 ruleTester.run("prefer-object-has-own", rule, {
 	valid: [
@@ -91,12 +91,12 @@ ruleTester.run("prefer-object-has-own", rule, {
 		{
 			// Object is shadowed
 			code: "var Object = foo;\nObject.prototype.hasOwnProperty.call(obj, prop);",
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 		},
 		{
 			// Object is shadowed
 			code: "var Object = foo;\n({}).hasOwnProperty.call(obj, prop);",
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 		},
 	],
 	invalid: [

@@ -55,7 +55,7 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "var foo = () => {};\n var bar = () => {}",
 			options: ["expression"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/3819
@@ -66,36 +66,36 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "var foo = () => { this; };",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C extends D { foo() { var bar = () => { super.baz(); }; } }",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var obj = { foo() { var bar = () => super.baz; } }",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "export default function () {};",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "var foo = () => {};",
-			options: ["declaration", { allowArrowFunctions: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["declaration", {allowArrowFunctions: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = () => { function foo() { this; } };",
-			options: ["declaration", { allowArrowFunctions: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["declaration", {allowArrowFunctions: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = () => ({ bar() { super.baz(); } });",
-			options: ["declaration", { allowArrowFunctions: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["declaration", {allowArrowFunctions: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "export function foo() {};",
@@ -105,23 +105,23 @@ ruleTester.run("func-style", rule, {
 			code: "export function foo() {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 		},
 		{
 			code: "export function foo() {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 		},
 		{
 			code: "export function foo() {};",
-			options: ["expression", { overrides: { namedExports: "ignore" } }],
+			options: ["expression", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export function foo() {};",
-			options: ["declaration", { overrides: { namedExports: "ignore" } }],
+			options: ["declaration", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export var foo = function(){};",
@@ -131,45 +131,45 @@ ruleTester.run("func-style", rule, {
 			code: "export var foo = function(){};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		{
 			code: "export var foo = function(){};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		{
 			code: "export var foo = function(){};",
-			options: ["declaration", { overrides: { namedExports: "ignore" } }],
+			options: ["declaration", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export var foo = function(){};",
-			options: ["expression", { overrides: { namedExports: "ignore" } }],
+			options: ["expression", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export var foo = () => {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		{
 			code: "export var foo = () => {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		{
 			code: "export var foo = () => {};",
-			options: ["declaration", { overrides: { namedExports: "ignore" } }],
+			options: ["declaration", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export var foo = () => {};",
-			options: ["expression", { overrides: { namedExports: "ignore" } }],
+			options: ["expression", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export var foo = () => {};",
@@ -177,7 +177,7 @@ ruleTester.run("func-style", rule, {
 				"declaration",
 				{
 					allowArrowFunctions: true,
-					overrides: { namedExports: "expression" },
+					overrides: {namedExports: "expression"},
 				},
 			],
 		},
@@ -187,7 +187,7 @@ ruleTester.run("func-style", rule, {
 				"expression",
 				{
 					allowArrowFunctions: true,
-					overrides: { namedExports: "expression" },
+					overrides: {namedExports: "expression"},
 				},
 			],
 		},
@@ -197,14 +197,14 @@ ruleTester.run("func-style", rule, {
 				"declaration",
 				{
 					allowArrowFunctions: true,
-					overrides: { namedExports: "ignore" },
+					overrides: {namedExports: "ignore"},
 				},
 			],
 		},
 		{
 			code: "$1: function $2() { }",
 			options: ["declaration"],
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 		},
 		{
 			code: "switch ($0) { case $1: function $2() { } }",
@@ -225,7 +225,7 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "var foo = () => {};",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -235,7 +235,7 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "var foo = () => { function foo() { this; } };",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -245,7 +245,7 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "var foo = () => ({ bar() { super.baz(); } });",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -274,7 +274,7 @@ ruleTester.run("func-style", rule, {
 			code: "export function foo() {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{
@@ -286,7 +286,7 @@ ruleTester.run("func-style", rule, {
 			code: "export function foo() {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{
@@ -297,7 +297,7 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "export var foo = function(){};",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -308,9 +308,9 @@ ruleTester.run("func-style", rule, {
 			code: "export var foo = function(){};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -321,9 +321,9 @@ ruleTester.run("func-style", rule, {
 			code: "export var foo = function(){};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -333,7 +333,7 @@ ruleTester.run("func-style", rule, {
 		{
 			code: "export var foo = () => {};",
 			options: ["declaration"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -344,9 +344,9 @@ ruleTester.run("func-style", rule, {
 			code: "export var b = () => {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -357,9 +357,9 @@ ruleTester.run("func-style", rule, {
 			code: "export var c = () => {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -370,9 +370,9 @@ ruleTester.run("func-style", rule, {
 			code: "function foo() {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expression",
@@ -383,9 +383,9 @@ ruleTester.run("func-style", rule, {
 			code: "var foo = function() {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -396,9 +396,9 @@ ruleTester.run("func-style", rule, {
 			code: "var foo = () => {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "declaration",
@@ -407,7 +407,7 @@ ruleTester.run("func-style", rule, {
 		},
 		{
 			code: "const foo = function() {};",
-			options: ["declaration", { allowTypeAnnotation: true }],
+			options: ["declaration", {allowTypeAnnotation: true}],
 			errors: [
 				{
 					messageId: "declaration",
@@ -416,7 +416,7 @@ ruleTester.run("func-style", rule, {
 		},
 		{
 			code: "$1: function $2() { }",
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 			errors: [
 				{
 					messageId: "expression",
@@ -425,7 +425,7 @@ ruleTester.run("func-style", rule, {
 		},
 		{
 			code: "const foo = () => {};",
-			options: ["declaration", { allowTypeAnnotation: true }],
+			options: ["declaration", {allowTypeAnnotation: true}],
 			errors: [
 				{
 					messageId: "declaration",
@@ -438,7 +438,7 @@ ruleTester.run("func-style", rule, {
 				"expression",
 				{
 					allowTypeAnnotation: true,
-					overrides: { namedExports: "declaration" },
+					overrides: {namedExports: "declaration"},
 				},
 			],
 			errors: [
@@ -453,7 +453,7 @@ ruleTester.run("func-style", rule, {
 				"expression",
 				{
 					allowTypeAnnotation: true,
-					overrides: { namedExports: "declaration" },
+					overrides: {namedExports: "declaration"},
 				},
 			],
 			errors: [
@@ -464,7 +464,7 @@ ruleTester.run("func-style", rule, {
 		},
 		{
 			code: "if (foo) function bar() {}",
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 			errors: [
 				{
 					messageId: "expression",
@@ -528,15 +528,15 @@ ruleTesterTypeScript.run("func-style", rule, {
 		},
 		{
 			code: "const foo: () => void = (): void => {};",
-			options: ["declaration", { allowArrowFunctions: true }],
+			options: ["declaration", {allowArrowFunctions: true}],
 		},
 		{
 			code: "const foo: () => void = (): void => { function foo(): void { this; } };",
-			options: ["declaration", { allowArrowFunctions: true }],
+			options: ["declaration", {allowArrowFunctions: true}],
 		},
 		{
 			code: "const foo: () => { bar(): void } = (): { bar(): void } => ({ bar(): void { super.baz(); } });",
-			options: ["declaration", { allowArrowFunctions: true }],
+			options: ["declaration", {allowArrowFunctions: true}],
 		},
 		{
 			code: "export function foo(): void {};",
@@ -546,23 +546,23 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export function foo(): void {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 		},
 		{
 			code: "export function foo(): void {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 		},
 		{
 			code: "export function foo(): void {};",
-			options: ["expression", { overrides: { namedExports: "ignore" } }],
+			options: ["expression", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export function foo(): void {};",
-			options: ["declaration", { overrides: { namedExports: "ignore" } }],
+			options: ["declaration", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export const foo: () => void = function(): void {};",
@@ -572,39 +572,39 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export const foo: () => void = function(): void {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		{
 			code: "export const foo: () => void = function(): void {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		{
 			code: "export const foo: () => void = function(): void {};",
-			options: ["declaration", { overrides: { namedExports: "ignore" } }],
+			options: ["declaration", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "export const foo: () => void = function(): void {};",
-			options: ["expression", { overrides: { namedExports: "ignore" } }],
+			options: ["expression", {overrides: {namedExports: "ignore"}}],
 		},
 		{
 			code: "const expression: Fn = function () {}",
-			options: ["declaration", { allowTypeAnnotation: true }],
+			options: ["declaration", {allowTypeAnnotation: true}],
 		},
 		{
 			code: "const arrow: Fn = () => {}",
-			options: ["declaration", { allowTypeAnnotation: true }],
+			options: ["declaration", {allowTypeAnnotation: true}],
 		},
 		{
 			code: "export const expression: Fn = function () {}",
-			options: ["declaration", { allowTypeAnnotation: true }],
+			options: ["declaration", {allowTypeAnnotation: true}],
 		},
 		{
 			code: "export const arrow: Fn = () => {}",
-			options: ["declaration", { allowTypeAnnotation: true }],
+			options: ["declaration", {allowTypeAnnotation: true}],
 		},
 		{
 			code: "export const expression: Fn = function () {}",
@@ -612,7 +612,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 				"expression",
 				{
 					allowTypeAnnotation: true,
-					overrides: { namedExports: "declaration" },
+					overrides: {namedExports: "declaration"},
 				},
 			],
 		},
@@ -622,7 +622,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 				"expression",
 				{
 					allowTypeAnnotation: true,
-					overrides: { namedExports: "declaration" },
+					overrides: {namedExports: "declaration"},
 				},
 			],
 		},
@@ -658,7 +658,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			`,
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 		},
 		`
@@ -742,7 +742,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export function foo(): void {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{
@@ -754,7 +754,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export function foo(): void {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{
@@ -775,7 +775,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export const foo: () => void = function(): void {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 			errors: [
 				{
@@ -787,7 +787,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export const foo: () => void = function(): void {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 			errors: [
 				{
@@ -808,7 +808,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export const b: () => void = (): void => {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 			errors: [
 				{
@@ -820,7 +820,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "export const c: () => void = (): void => {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 			errors: [
 				{
@@ -832,7 +832,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "function foo(): void {};",
 			options: [
 				"expression",
-				{ overrides: { namedExports: "declaration" } },
+				{overrides: {namedExports: "declaration"}},
 			],
 			errors: [
 				{
@@ -844,7 +844,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "const foo: () => void = function(): void {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{
@@ -856,7 +856,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			code: "const foo: () => void = (): void => {};",
 			options: [
 				"declaration",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{
@@ -916,7 +916,7 @@ ruleTesterTypeScript.run("func-style", rule, {
 			`,
 			options: [
 				"expression",
-				{ overrides: { namedExports: "expression" } },
+				{overrides: {namedExports: "expression"}},
 			],
 			errors: [
 				{

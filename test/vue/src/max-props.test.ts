@@ -2,7 +2,7 @@
  * @author kevsommer Kevin Sommer
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -23,7 +23,7 @@ tester.run('max-props', rule, {
       defineProps({ prop1: '', prop2: '' })
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -32,7 +32,7 @@ tester.run('max-props', rule, {
       defineProps(['prop1', 'prop2'])
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -46,7 +46,7 @@ tester.run('max-props', rule, {
       }
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -63,7 +63,7 @@ tester.run('max-props', rule, {
       }
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -74,7 +74,7 @@ tester.run('max-props', rule, {
       }
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -83,7 +83,7 @@ tester.run('max-props', rule, {
       defineProps({})
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -91,7 +91,7 @@ tester.run('max-props', rule, {
       <script>
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
     },
     {
       filename: 'test.vue',
@@ -100,7 +100,7 @@ tester.run('max-props', rule, {
       defineProps<{ prop1: string, prop2: string }>();
       </script>
       `,
-      options: [{ maxProps: 5 }],
+      options: [{maxProps: 5}],
       languageOptions: {
         parser: vueEslintParser,
         parserOptions: {},
@@ -113,7 +113,7 @@ tester.run('max-props', rule, {
       defineProps<{prop1: string, prop2: string} | {prop1: number}>()
       </script>
       `,
-      options: [{ maxProps: 2 }],
+      options: [{maxProps: 2}],
       languageOptions: {
         parserOptions: {},
       },
@@ -127,7 +127,7 @@ tester.run('max-props', rule, {
       defineProps({ prop1: '', prop2: '' })
       </script>
       `,
-      options: [{ maxProps: 1 }],
+      options: [{maxProps: 1}],
       errors: [
         {
           message: 'Component has too many props (2). Maximum allowed is 1.',
@@ -150,7 +150,7 @@ tester.run('max-props', rule, {
       }
       </script>
       `,
-      options: [{ maxProps: 1 }],
+      options: [{maxProps: 1}],
       errors: [
         {
           message: 'Component has too many props (2). Maximum allowed is 1.',
@@ -168,7 +168,7 @@ tester.run('max-props', rule, {
       defineProps<{ prop1: string, prop2: string, prop3: string }>();
       </script>
       `,
-      options: [{ maxProps: 2 }],
+      options: [{maxProps: 2}],
       languageOptions: {
         parser: vueEslintParser,
         parserOptions: {},
@@ -190,7 +190,7 @@ tester.run('max-props', rule, {
       defineProps<{prop1: string, prop2: string} | {prop1: number, prop3: string}>()
       </script>
       `,
-      options: [{ maxProps: 2 }],
+      options: [{maxProps: 2}],
       languageOptions: {
         parserOptions: {},
       },
@@ -219,7 +219,7 @@ tester.run('max-props', rule, {
       }>()
       </script>
       `,
-      options: [{ maxProps: 2 }],
+      options: [{maxProps: 2}],
       languageOptions: {
         parserOptions: {},
       },

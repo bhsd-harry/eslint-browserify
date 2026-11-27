@@ -35,12 +35,12 @@ ruleTester.run("no-catch-shadow", rule, {
 				"",
 				"module.exports = broken;",
 			].join("\n"),
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"try {} catch (error) {}",
 		{
 			code: "try {} catch {}",
-			languageOptions: { ecmaVersion: 2019 },
+			languageOptions: {ecmaVersion: 2019},
 		},
 	],
 	invalid: [
@@ -49,7 +49,7 @@ ruleTester.run("no-catch-shadow", rule, {
 			errors: [
 				{
 					messageId: "mutable",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -58,7 +58,7 @@ ruleTester.run("no-catch-shadow", rule, {
 			errors: [
 				{
 					messageId: "mutable",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -67,7 +67,7 @@ ruleTester.run("no-catch-shadow", rule, {
 			errors: [
 				{
 					messageId: "mutable",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -76,7 +76,7 @@ ruleTester.run("no-catch-shadow", rule, {
 			errors: [
 				{
 					messageId: "mutable",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},

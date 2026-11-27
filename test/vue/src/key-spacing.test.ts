@@ -1,12 +1,12 @@
 /**
  * @author Toru Nagashima
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('key-spacing', rule, {
@@ -15,7 +15,7 @@ tester.run('key-spacing', rule, {
     '<template><div :[{a:1}[`a`]]="a" /></template>',
     {
       code: '<template><div :[{a:1}[`a`]]="a" /></template>',
-      options: [{ beforeColon: true }],
+      options: [{beforeColon: true}],
     },
   ],
   invalid: [
@@ -42,7 +42,7 @@ tester.run('key-spacing', rule, {
     {
       code: '<template><div :[{a:1}[`a`]]="{a:1}[`a`]" /></template>',
       output: '<template><div :[{a:1}[`a`]]="{a : 1}[`a`]" /></template>',
-      options: [{ beforeColon: true }],
+      options: [{beforeColon: true}],
       errors: [
         {
           message: "Missing space after key 'a'.",

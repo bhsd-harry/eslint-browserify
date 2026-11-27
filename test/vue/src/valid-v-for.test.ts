@@ -3,12 +3,12 @@
  * @copyright 2017 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('valid-v-for', rule, {
@@ -169,22 +169,22 @@ tester.run('valid-v-for', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="(,a) in list"></div></div></template>',
-      options: [{ allowEmptyAlias: true }],
+      options: [{allowEmptyAlias: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="(,a,b) in list"></div></div></template>',
-      options: [{ allowEmptyAlias: true }],
+      options: [{allowEmptyAlias: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="(a,,b) in list"></div></div></template>',
-      options: [{ allowEmptyAlias: true }],
+      options: [{allowEmptyAlias: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="(a,b,,) in list"></div></div></template>',
-      options: [{ allowEmptyAlias: true }],
+      options: [{allowEmptyAlias: true}],
     },
   ],
   invalid: [
@@ -521,7 +521,7 @@ tester.run('valid-v-for', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="(,a) in list"></div></div></template>',
-      options: [{ allowEmptyAlias: false }],
+      options: [{allowEmptyAlias: false}],
       errors: [
         {
           message: 'Invalid empty alias.',

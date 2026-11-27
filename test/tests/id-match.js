@@ -130,7 +130,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var { category_id } = query;",
@@ -141,7 +141,7 @@ ruleTester.run("id-match", rule, {
 					ignoreDestructuring: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var { category_id: category_id } = query;",
@@ -152,7 +152,7 @@ ruleTester.run("id-match", rule, {
 					ignoreDestructuring: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var { category_id = 1 } = query;",
@@ -163,7 +163,7 @@ ruleTester.run("id-match", rule, {
 					ignoreDestructuring: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var o = {key: 1}",
@@ -233,7 +233,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -249,7 +249,7 @@ ruleTester.run("id-match", rule, {
 					properties: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -265,7 +265,7 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -282,7 +282,7 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -297,26 +297,26 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Class Methods
 		{
 			code: "class x { foo() {} }",
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class x { #foo() {} }",
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Class Fields
 		{
 			code: "class x { _foo = 1; }",
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class x { _foo = 1; }",
@@ -326,7 +326,7 @@ ruleTester.run("id-match", rule, {
 					classFields: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class x { #_foo = 1; }",
@@ -336,12 +336,12 @@ ruleTester.run("id-match", rule, {
 					classFields: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class x { #_foo = 1; }",
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Meta-properties
@@ -363,7 +363,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		{
 			code: "export * from 'foo.json' with { type: 'json' }",
@@ -373,7 +373,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		{
 			code: "export { default } from 'foo.json' with { type: 'json' }",
@@ -383,7 +383,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		{
 			code: "import('foo.json', { with: { type: 'json' } })",
@@ -393,7 +393,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		{
 			code: "import('foo.json', { 'with': { type: 'json' } })",
@@ -403,7 +403,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		{
 			code: "import('foo.json', { with: { type } })",
@@ -413,7 +413,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 	],
 	invalid: [
@@ -553,7 +553,7 @@ ruleTester.run("id-match", rule, {
 			errors: [
 				{
 					messageId: "notMatch",
-					data: { name: "no_under30", pattern: "^[^_]+$" },
+					data: {name: "no_under30", pattern: "^[^_]+$"},
 				},
 			],
 		},
@@ -565,7 +565,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -582,7 +582,7 @@ ruleTester.run("id-match", rule, {
 					ignoreDestructuring: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -599,7 +599,7 @@ ruleTester.run("id-match", rule, {
 					ignoreDestructuring: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message:
@@ -615,7 +615,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -631,7 +631,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -647,7 +647,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -663,7 +663,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -674,7 +674,7 @@ ruleTester.run("id-match", rule, {
 		{
 			code: 'export * as no_camelcased from "external-module";',
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2020, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2020, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -690,7 +690,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -706,7 +706,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -722,7 +722,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -738,7 +738,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -754,7 +754,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -770,7 +770,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -786,7 +786,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message:
@@ -802,7 +802,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -818,7 +818,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -834,7 +834,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -854,7 +854,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -870,7 +870,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -886,7 +886,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -902,7 +902,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -918,7 +918,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -947,7 +947,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -1004,7 +1004,7 @@ ruleTester.run("id-match", rule, {
 		{
 			code: "class x { _foo() {} }",
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1015,7 +1015,7 @@ ruleTester.run("id-match", rule, {
 		{
 			code: "class x { #_foo() {} }",
 			options: ["^[^_]+$"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1033,7 +1033,7 @@ ruleTester.run("id-match", rule, {
 					classFields: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1049,7 +1049,7 @@ ruleTester.run("id-match", rule, {
 					classFields: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1074,7 +1074,7 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1101,7 +1101,7 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1126,7 +1126,7 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1149,7 +1149,7 @@ ruleTester.run("id-match", rule, {
 					onlyDeclarations: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					message:
@@ -1167,7 +1167,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 			errors: [
 				{
 					message:
@@ -1183,7 +1183,7 @@ ruleTester.run("id-match", rule, {
 					properties: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 			errors: [
 				{
 					message:

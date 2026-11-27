@@ -17,7 +17,7 @@ const RuleTester = require("../rule-tester");
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2025, sourceType: "script" },
+	languageOptions: {ecmaVersion: 2025, sourceType: "script"},
 });
 
 ruleTester.run("no-useless-backreference", rule, {
@@ -44,7 +44,7 @@ ruleTester.run("no-useless-backreference", rule, {
 		{
 			code: String.raw`RegExp('\\1(a)');`,
 			languageOptions: {
-				globals: { RegExp: "off" },
+				globals: {RegExp: "off"},
 			},
 		},
 

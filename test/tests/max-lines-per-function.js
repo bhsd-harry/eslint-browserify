@@ -15,7 +15,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("max-lines-per-function", rule, {
 	valid: [
@@ -52,61 +52,61 @@ ruleTester.run("max-lines-per-function", rule, {
 		// skipBlankLines: false with simple standalone function
 		{
 			code: "function name() {\nvar x = 5;\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 7, skipComments: false, skipBlankLines: false }],
+			options: [{max: 7, skipComments: false, skipBlankLines: false}],
 		},
 
 		// skipBlankLines: true with simple standalone function
 		{
 			code: "function name() {\nvar x = 5;\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 4, skipComments: false, skipBlankLines: true }],
+			options: [{max: 4, skipComments: false, skipBlankLines: true}],
 		},
 
 		// skipComments: true with an individual single line comment
 		{
 			code: "function name() {\nvar x = 5;\nvar x = 2; // end of line comment\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true with an individual single line comment
 		{
 			code: "function name() {\nvar x = 5;\n// a comment on it's own line\nvar x = 2; // end of line comment\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true with single line comments
 		{
 			code: "function name() {\nvar x = 5;\n// a comment on it's own line\n// and another line comment\nvar x = 2; // end of line comment\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true test with multiple different comment types
 		{
 			code: "function name() {\nvar x = 5;\n/* a \n multi \n line \n comment \n*/\n\nvar x = 2; // end of line comment\n}",
-			options: [{ max: 5, skipComments: true, skipBlankLines: false }],
+			options: [{max: 5, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true with multiple different comment types, including trailing and leading whitespace
 		{
 			code: "function name() {\nvar x = 5;\n\t/* a comment with leading whitespace */\n/* a comment with trailing whitespace */\t\t\n\t/* a comment with trailing and leading whitespace */\t\t\n/* a \n multi \n line \n comment \n*/\t\t\n\nvar x = 2; // end of line comment\n}",
-			options: [{ max: 5, skipComments: true, skipBlankLines: false }],
+			options: [{max: 5, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true with several comments on one line
 		{
 			code: "function name() {\nconst x = 5;\n/* a */ /* b */ // c\nconst y = 2;\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true with lines that end one comment and start another
 		{
 			code: "function name() {\nconst x = 5;\n/* a\nb */ /* c\nd */ // e\nconst y = 2;\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 		},
 
 		// skipComments: true with several comments per line surrounded by whitespace
 		{
 			code: "function name() {\nconst x = 5;\n\t/* a */\t/* b */\t\n  // c\n/* d */ // e\nconst y = 2;\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 		},
 
 		// Multiple params on separate lines test
@@ -118,7 +118,7 @@ ruleTester.run("max-lines-per-function", rule, {
 ) {
     return aaa + bbb + ccc
 }`,
-			options: [{ max: 7, skipComments: true, skipBlankLines: false }],
+			options: [{max: 7, skipComments: true, skipBlankLines: false}],
 		},
 
 		// IIFE validity test
@@ -152,7 +152,7 @@ if ( x === y ) {
     x++;
 }
 }`,
-			options: [{ max: 10, skipComments: true, skipBlankLines: false }],
+			options: [{max: 10, skipComments: true, skipBlankLines: false}],
 		},
 
 		// Class method validity test
@@ -164,7 +164,7 @@ if ( x === y ) {
         return y + x;
     }
 }`,
-			options: [{ max: 5, skipComments: true, skipBlankLines: false }],
+			options: [{max: 5, skipComments: true, skipBlankLines: false}],
 		},
 
 		// IIFEs should be recognized if IIFEs: true
@@ -272,7 +272,7 @@ if ( x === y ) {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", lineCount: 2, maxLines: 1 },
+					data: {name: "Function", lineCount: 2, maxLines: 1},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -288,7 +288,7 @@ if ( x === y ) {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Arrow function", lineCount: 4, maxLines: 3 },
+					data: {name: "Arrow function", lineCount: 4, maxLines: 3},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -304,7 +304,7 @@ if ( x === y ) {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Arrow function", lineCount: 2, maxLines: 1 },
+					data: {name: "Arrow function", lineCount: 2, maxLines: 1},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -336,7 +336,7 @@ if ( x === y ) {
 		// Test skipBlankLines: false
 		{
 			code: "function name() {\nvar x = 5;\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 6, skipComments: false, skipBlankLines: false }],
+			options: [{max: 6, skipComments: false, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -356,7 +356,7 @@ if ( x === y ) {
 		// Test skipBlankLines: false with CRLF line endings
 		{
 			code: "function name() {\r\nvar x = 5;\r\n\t\r\n \r\n\r\nvar x = 2;\r\n}",
-			options: [{ max: 6, skipComments: true, skipBlankLines: false }],
+			options: [{max: 6, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -376,7 +376,7 @@ if ( x === y ) {
 		// Test skipBlankLines: true
 		{
 			code: "function name() {\nvar x = 5;\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 2, skipComments: true, skipBlankLines: true }],
+			options: [{max: 2, skipComments: true, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -396,7 +396,7 @@ if ( x === y ) {
 		// Test skipBlankLines: true with CRLF line endings
 		{
 			code: "function name() {\r\nvar x = 5;\r\n\t\r\n \r\n\r\nvar x = 2;\r\n}",
-			options: [{ max: 2, skipComments: true, skipBlankLines: true }],
+			options: [{max: 2, skipComments: true, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -416,7 +416,7 @@ if ( x === y ) {
 		// Test skipComments: true and skipBlankLines: false for multiple types of comment
 		{
 			code: "function name() { // end of line comment\nvar x = 5; /* mid line comment */\n\t// single line comment taking up whole line\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 6, skipComments: true, skipBlankLines: false }],
+			options: [{max: 6, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -436,7 +436,7 @@ if ( x === y ) {
 		// Test skipComments: true and skipBlankLines: true for multiple types of comment
 		{
 			code: "function name() { // end of line comment\nvar x = 5; /* mid line comment */\n\t// single line comment taking up whole line\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 1, skipComments: true, skipBlankLines: true }],
+			options: [{max: 1, skipComments: true, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -456,7 +456,7 @@ if ( x === y ) {
 		// Test skipComments: false and skipBlankLines: true for multiple types of comment
 		{
 			code: "function name() { // end of line comment\nvar x = 5; /* mid line comment */\n\t// single line comment taking up whole line\n\t\n \n\nvar x = 2;\n}",
-			options: [{ max: 1, skipComments: false, skipBlankLines: true }],
+			options: [{max: 1, skipComments: false, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -476,7 +476,7 @@ if ( x === y ) {
 		// Test skipComments: true still counts a line with code between two comments
 		{
 			code: "function name() {\nconst x = 5;\n/* a */ const y = 6; /* b */\nconst z = 2;\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -496,7 +496,7 @@ if ( x === y ) {
 		// Test skipComments: true still counts a line with code followed by two comments
 		{
 			code: "function name() {\nconst x = 5;\nconst y = 6; /* a */ // b\nconst z = 2;\n}",
-			options: [{ max: 4, skipComments: true, skipBlankLines: false }],
+			options: [{max: 4, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -516,7 +516,7 @@ if ( x === y ) {
 		// Test skipComments: true counts the first line of a multi-line comment that follows code, but not its other lines
 		{
 			code: "function name() {\nconst x = 5; /* a\nb\nc */ /* d */\nconst y = 2;\n}",
-			options: [{ max: 3, skipComments: true, skipBlankLines: false }],
+			options: [{max: 3, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -536,7 +536,7 @@ if ( x === y ) {
 		// Test skipComments: false counts a line with several comments
 		{
 			code: "function name() {\nconst x = 5;\n/* a */ /* b */ // c\nconst y = 2;\n}",
-			options: [{ max: 4, skipComments: false, skipBlankLines: false }],
+			options: [{max: 4, skipComments: false, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -562,11 +562,11 @@ if ( x === y ) {
 ) {
     return aaa + bbb + ccc
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", lineCount: 7, maxLines: 2 },
+					data: {name: "Function 'foo'", lineCount: 7, maxLines: 2},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -595,7 +595,7 @@ function
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", lineCount: 4, maxLines: 2 },
+					data: {name: "Function", lineCount: 4, maxLines: 2},
 					line: 2,
 					column: 1,
 					endLine: 3,
@@ -616,7 +616,7 @@ if ( x === y ) {
     x++;
 }
 }`,
-			options: [{ max: 9, skipComments: true, skipBlankLines: false }],
+			options: [{max: 9, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -645,7 +645,7 @@ if ( x === y ) {
     x++;
 }
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -683,7 +683,7 @@ if ( x === y ) {
         return y + x;
     }
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -709,7 +709,7 @@ if ( x === y ) {
         return a
     }
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
@@ -735,11 +735,11 @@ if ( x === y ) {
         return 1
     }
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Getter 'foo'", lineCount: 5, maxLines: 2 },
+					data: {name: "Getter 'foo'", lineCount: 5, maxLines: 2},
 					line: 2,
 					column: 5,
 					endLine: 4,
@@ -757,11 +757,11 @@ if ( x === y ) {
         this._foo = val;
     }
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Setter 'foo'", lineCount: 5, maxLines: 2 },
+					data: {name: "Setter 'foo'", lineCount: 5, maxLines: 2},
 					line: 2,
 					column: 5,
 					endLine: 4,
@@ -782,11 +782,11 @@ if ( x === y ) {
         return a
     }
 }`,
-			options: [{ max: 2, skipComments: true, skipBlankLines: false }],
+			options: [{max: 2, skipComments: true, skipBlankLines: false}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Static method", lineCount: 8, maxLines: 2 },
+					data: {name: "Static method", lineCount: 8, maxLines: 2},
 					line: 2,
 					column: 5,
 					endLine: 7,
@@ -815,7 +815,7 @@ if ( x === y ) {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", lineCount: 7, maxLines: 2 },
+					data: {name: "Function", lineCount: 7, maxLines: 2},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -844,7 +844,7 @@ if ( x === y ) {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Arrow function", lineCount: 7, maxLines: 2 },
+					data: {name: "Arrow function", lineCount: 7, maxLines: 2},
 					line: 1,
 					column: 5,
 					endLine: 1,

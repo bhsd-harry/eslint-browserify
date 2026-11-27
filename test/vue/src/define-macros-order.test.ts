@@ -2,7 +2,7 @@
  * @author *****your name*****
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -496,7 +496,7 @@ tester.run('define-macros-order', rule, {
           console.log('test2')
         </script>
       `,
-      options: [{ order: ['definePage', 'defineProps'] }],
+      options: [{order: ['definePage', 'defineProps']}],
       errors: [
         {
           message: notAtTopMessage('definePage'),
@@ -592,7 +592,7 @@ tester.run('define-macros-order', rule, {
         </script>
       `,
       options: [
-        { order: ['definePage', 'defineCustom', 'defineProps', 'defineEmits'] },
+        {order: ['definePage', 'defineCustom', 'defineProps', 'defineEmits']},
       ],
       languageOptions: {
         parserOptions: {},
@@ -735,7 +735,7 @@ tester.run('define-macros-order', rule, {
         <script setup>
           definePage({name: 'hello'});const props = defineProps({ test: Boolean });        </script>
       `,
-      options: [{ order: ['definePage', 'defineProps'] }],
+      options: [{order: ['definePage', 'defineProps']}],
       errors: [
         {
           message: unorderedMessage('definePage', 'defineProps'),
@@ -870,7 +870,7 @@ tester.run('define-macros-order', rule, {
           console.log('test1')
         </script>
       `,
-      options: [{ order: ['defineCustom', 'definePage'] }],
+      options: [{order: ['defineCustom', 'definePage']}],
       errors: [
         {
           message: unorderedMessage('defineCustom', 'definePage'),
@@ -897,7 +897,7 @@ tester.run('define-macros-order', rule, {
           console.log('test1')
         </script>
       `,
-      options: [{ order: ['defineCustom', 'definePage'] }],
+      options: [{order: ['defineCustom', 'definePage']}],
       errors: [
         {
           message: unorderedMessage('defineCustom', 'definePage'),

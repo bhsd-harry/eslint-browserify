@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  */
 import path from 'node:path';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -29,7 +29,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'vue-i18n', path: 'useI18n' }],
+      options: [{module: 'vue-i18n', path: 'useI18n'}],
     },
     {
       filename: 'test.vue',
@@ -45,7 +45,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'vue-i18n', path: 'useI18n' }],
+      options: [{module: 'vue-i18n', path: 'useI18n'}],
     },
     {
       filename: 'test.vue',
@@ -60,7 +60,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'foo', path: ['bar', 'baz'] }],
+      options: [{module: 'foo', path: ['bar', 'baz']}],
     },
     {
       filename: path.join(process.cwd(), 'test.vue'),
@@ -77,9 +77,9 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       </script>
       `,
       options: [
-        { module: './foo', path: 'bar' },
-        { module: './baz', path: 'qux' },
-        { module: 'vue-i18n', path: 'useI18n' },
+        {module: './foo', path: 'bar'},
+        {module: './baz', path: 'qux'},
+        {module: 'vue-i18n', path: 'useI18n'},
       ],
     },
     {
@@ -100,9 +100,9 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       </script>
       `,
       options: [
-        { module: './foo', path: 'bar' },
-        { module: './baz', path: 'qux' },
-        { module: 'vue-i18n', path: 'useI18n' },
+        {module: './foo', path: 'bar'},
+        {module: './baz', path: 'qux'},
+        {module: 'vue-i18n', path: 'useI18n'},
       ],
     },
     {
@@ -123,9 +123,9 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       </script>
       `,
       options: [
-        { module: './foo', path: 'bar' },
-        { module: './baz', path: 'qux' },
-        { module: 'vue-i18n', path: 'useI18n' },
+        {module: './foo', path: 'bar'},
+        {module: './baz', path: 'qux'},
+        {module: 'vue-i18n', path: 'useI18n'},
       ],
     },
     {
@@ -137,8 +137,8 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       await doSomething()
       </script>
       `,
-      options: [{ module: 'vue-i18n', path: 'useI18n' }],
-      languageOptions: { ecmaVersion: 2022 },
+      options: [{module: 'vue-i18n', path: 'useI18n'}],
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -149,8 +149,8 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       useI18n()
       </script>
       `,
-      options: [{ module: 'vue-i18n', path: 'useI18n' }],
-      languageOptions: { ecmaVersion: 2022 },
+      options: [{module: 'vue-i18n', path: 'useI18n'}],
+      languageOptions: {ecmaVersion: 2022},
     },
   ],
   invalid: [
@@ -168,7 +168,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'vue-i18n', path: 'useI18n' }],
+      options: [{module: 'vue-i18n', path: 'useI18n'}],
       errors: [
         {
           message:
@@ -193,7 +193,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'foo', path: ['bar', 'baz'] }],
+      options: [{module: 'foo', path: ['bar', 'baz']}],
       errors: [
         {
           message:
@@ -221,8 +221,8 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       </script>
       `,
       options: [
-        { module: 'vue-i18n', path: 'useI18n' },
-        { module: 'foo', path: ['bar', 'baz'] },
+        {module: 'vue-i18n', path: 'useI18n'},
+        {module: 'foo', path: ['bar', 'baz']},
       ],
       errors: [
         {
@@ -256,7 +256,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'foo', path: 'default' }],
+      options: [{module: 'foo', path: 'default'}],
       errors: [
         {
           message:
@@ -281,7 +281,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'foo' }],
+      options: [{module: 'foo'}],
       errors: [
         {
           message:
@@ -306,7 +306,7 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ module: 'vue-i18n', path: 'useI18n' }],
+      options: [{module: 'vue-i18n', path: 'useI18n'}],
       errors: [
         {
           message:
@@ -337,9 +337,9 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       </script>
       `,
       options: [
-        { module: './foo', path: 'bar' },
-        { module: './baz', path: 'qux' },
-        { module: 'vue-i18n', path: 'useI18n' },
+        {module: './foo', path: 'bar'},
+        {module: './baz', path: 'qux'},
+        {module: 'vue-i18n', path: 'useI18n'},
       ],
       errors: [
         {
@@ -387,9 +387,9 @@ tester.run('no-restricted-call-after-await', rule as RuleModule, {
       </script>
       `,
       options: [
-        { module: path.join(process.cwd(), './foo'), path: 'bar' },
-        { module: path.join(process.cwd(), './baz'), path: 'qux' },
-        { module: 'vue-i18n', path: 'useI18n' },
+        {module: path.join(process.cwd(), './foo'), path: 'bar'},
+        {module: path.join(process.cwd(), './baz'), path: 'qux'},
+        {module: 'vue-i18n', path: 'useI18n'},
       ],
       errors: [
         {

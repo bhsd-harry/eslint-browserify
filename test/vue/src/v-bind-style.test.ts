@@ -3,12 +3,12 @@
  * @copyright 2017 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 const expectedShorthand = 'Expected same-name shorthand.';
@@ -36,7 +36,7 @@ tester.run('v-bind-style', rule, {
     {
       filename: 'test.vue',
       code: '<template><div v-bind:foo="foo"></div></template>',
-      options: ['longform', { sameNameShorthand: 'ignore' }],
+      options: ['longform', {sameNameShorthand: 'ignore'}],
     },
 
     // Don't enforce `.prop` shorthand because of experimental.
@@ -62,12 +62,12 @@ tester.run('v-bind-style', rule, {
     {
       filename: 'test.vue',
       code: '<template><div :foo="foo" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
     },
     {
       filename: 'test.vue',
       code: '<template><div v-bind:foo="foo" /></template>',
-      options: ['longform', { sameNameShorthand: 'never' }],
+      options: ['longform', {sameNameShorthand: 'never'}],
     },
     {
       // modifier
@@ -78,29 +78,29 @@ tester.run('v-bind-style', rule, {
       <div .foo="foo" />
       </template>
       `,
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
     },
     {
       filename: 'test.vue',
       code: '<template><div v-bind:foo.prop="foo" /></template>',
-      options: ['longform', { sameNameShorthand: 'never' }],
+      options: ['longform', {sameNameShorthand: 'never'}],
     },
     {
       // camel case
       filename: 'test.vue',
       code: '<template><div :foo-bar="fooBar" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
     },
     // same-name shorthand: always
     {
       filename: 'test.vue',
       code: '<template><div :foo /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
     },
     {
       filename: 'test.vue',
       code: '<template><div v-bind:foo /></template>',
-      options: ['longform', { sameNameShorthand: 'always' }],
+      options: ['longform', {sameNameShorthand: 'always'}],
     },
     {
       // modifier
@@ -111,24 +111,24 @@ tester.run('v-bind-style', rule, {
       <div .foo />
       </template>
       `,
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
     },
     {
       filename: 'test.vue',
       code: '<template><div v-bind:foo.prop /></template>',
-      options: ['longform', { sameNameShorthand: 'always' }],
+      options: ['longform', {sameNameShorthand: 'always'}],
     },
     {
       // camel case
       filename: 'test.vue',
       code: '<template><div :foo-bar/></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
     },
     {
       // https://github.com/vuejs/eslint-plugin-vue/issues/2409
       filename: 'test.vue',
       code: '<template><div :foo-bar="foo_bar" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
     },
   ],
   invalid: [
@@ -272,7 +272,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo /></template>',
       output: '<template><div :foo="foo" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -287,7 +287,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div v-bind:foo /></template>',
       output: '<template><div v-bind:foo="foo" /></template>',
-      options: ['longform', { sameNameShorthand: 'never' }],
+      options: ['longform', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -303,7 +303,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo.prop /></template>',
       output: '<template><div :foo.prop="foo" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -318,7 +318,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div .foo /></template>',
       output: '<template><div .foo="foo" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -333,7 +333,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div .foo /></template>',
       output: '<template><div v-bind:foo.prop /></template>',
-      options: ['longform', { sameNameShorthand: 'never' }],
+      options: ['longform', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -356,7 +356,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo-bar /></template>',
       output: '<template><div :foo-bar="fooBar" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -372,7 +372,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo_bar /></template>',
       output: '<template><div :foo_bar="foo_bar" /></template>',
-      options: ['shorthand', { sameNameShorthand: 'never' }],
+      options: ['shorthand', {sameNameShorthand: 'never'}],
       errors: [
         {
           message: unexpectedShorthand,
@@ -388,7 +388,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo="foo" /></template>',
       output: '<template><div :foo /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
       errors: [
         {
           message: expectedShorthand,
@@ -403,7 +403,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo_bar="foo_bar" /></template>',
       output: '<template><div :foo_bar /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
       errors: [
         {
           message: expectedShorthand,
@@ -418,7 +418,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div v-bind:foo="foo" /></template>',
       output: '<template><div v-bind:foo /></template>',
-      options: ['longform', { sameNameShorthand: 'always' }],
+      options: ['longform', {sameNameShorthand: 'always'}],
       errors: [
         {
           message: expectedShorthand,
@@ -434,7 +434,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo.prop="foo" /></template>',
       output: '<template><div :foo.prop /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
       errors: [
         {
           message: expectedShorthand,
@@ -449,7 +449,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div .foo="foo" /></template>',
       output: '<template><div .foo /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
       errors: [
         {
           message: expectedShorthand,
@@ -465,7 +465,7 @@ tester.run('v-bind-style', rule, {
       filename: 'test.vue',
       code: '<template><div :foo-bar="fooBar" /></template>',
       output: '<template><div :foo-bar /></template>',
-      options: ['shorthand', { sameNameShorthand: 'always' }],
+      options: ['shorthand', {sameNameShorthand: 'always'}],
       errors: [
         {
           message: expectedShorthand,

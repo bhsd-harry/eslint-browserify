@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-use-v-if-with-v-for', rule, {
@@ -18,17 +18,17 @@ tester.run('no-use-v-if-with-v-for', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="x in list" v-if="x"></div></div></template>',
-      options: [{ allowUsingIterationVar: true }],
+      options: [{allowUsingIterationVar: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="x in list" v-if="x.foo"></div></div></template>',
-      options: [{ allowUsingIterationVar: true }],
+      options: [{allowUsingIterationVar: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="(x,i) in list" v-if="i%2==0"></div></div></template>',
-      options: [{ allowUsingIterationVar: true }],
+      options: [{allowUsingIterationVar: true}],
     },
     {
       filename: 'test.vue',
@@ -67,17 +67,17 @@ tester.run('no-use-v-if-with-v-for', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="{x} in list" v-if="x"></div></div></template>',
-      options: [{ allowUsingIterationVar: true }],
+      options: [{allowUsingIterationVar: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="{x,y,z} in list" v-if="y.foo"></div></div></template>',
-      options: [{ allowUsingIterationVar: true }],
+      options: [{allowUsingIterationVar: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div v-for="({x,y,z},i) in list" v-if="i%2==0"></div></div></template>',
-      options: [{ allowUsingIterationVar: true }],
+      options: [{allowUsingIterationVar: true}],
     },
     {
       filename: 'test.vue',

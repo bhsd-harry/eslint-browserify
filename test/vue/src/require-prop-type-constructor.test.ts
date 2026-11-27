@@ -3,8 +3,8 @@
  * @author Michał Sajnóg
  */
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
-import { RuleTester } from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
 import tsParser from '@typescript-eslint/parser';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -252,7 +252,7 @@ ruleTester.run('require-prop-type-constructor', rule, {
         }
       }
       `,
-      languageOptions: { parser: tsParser },
+      languageOptions: {parser: tsParser},
       errors: [
         {
           message: 'The "a" property should be a constructor.',
@@ -279,7 +279,7 @@ ruleTester.run('require-prop-type-constructor', rule, {
         }
       }
       `,
-      languageOptions: { parser: tsParser },
+      languageOptions: {parser: tsParser},
       errors: [
         {
           message: 'The "name" property should be a constructor.',
@@ -457,7 +457,7 @@ ruleTester.run('require-prop-type-constructor', rule, {
       })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message: 'The "a" property should be a constructor.',

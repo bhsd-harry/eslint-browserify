@@ -17,7 +17,7 @@ const languageOptions = {
 	sourceType: "module",
 };
 
-const ruleTester = new RuleTester({ languageOptions });
+const ruleTester = new RuleTester({languageOptions});
 
 ruleTester.run("no-unsafe-optional-chaining", rule, {
 	valid: [
@@ -387,7 +387,7 @@ ruleTester.run("no-unsafe-optional-chaining", rule, {
 			"async function foo() { bar + (foo || await obj?.foo); }",
 		].map(code => ({
 			code,
-			options: [{ disallowArithmeticOperators: true }],
+			options: [{disallowArithmeticOperators: true}],
 			errors: [
 				{
 					messageId: "unsafeArithmetic",

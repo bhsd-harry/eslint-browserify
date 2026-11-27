@@ -24,11 +24,11 @@ ruleTester.run("no-native-reassign", rule, {
 	valid: [
 		"string = 'hello world';",
 		"var string;",
-		{ code: "Object = 0;", options: [{ exceptions: ["Object"] }] },
+		{code: "Object = 0;", options: [{exceptions: ["Object"]}]},
 		"top = 0;",
-		{ code: "onload = 0;", languageOptions: { globals: globals.browser } },
+		{code: "onload = 0;", languageOptions: {globals: globals.browser}},
 		"require = 0;",
-		{ code: "a = 1", languageOptions: { globals: { a: true } } },
+		{code: "a = 1", languageOptions: {globals: {a: true}}},
 		"/*global a:true*/ a = 1",
 	],
 	invalid: [
@@ -37,7 +37,7 @@ ruleTester.run("no-native-reassign", rule, {
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "String" },
+					data: {name: "String"},
 				},
 			],
 		},
@@ -46,41 +46,41 @@ ruleTester.run("no-native-reassign", rule, {
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "String" },
+					data: {name: "String"},
 				},
 			],
 		},
 		{
 			code: "({Object = 0, String = 0} = {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "Object" },
+					data: {name: "Object"},
 				},
 				{
 					messageId: "nativeReassign",
-					data: { name: "String" },
+					data: {name: "String"},
 				},
 			],
 		},
 		{
 			code: "top = 0;",
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "top" },
+					data: {name: "top"},
 				},
 			],
 		},
 		{
 			code: "require = 0;",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "require" },
+					data: {name: "require"},
 				},
 			],
 		},
@@ -91,17 +91,17 @@ ruleTester.run("no-native-reassign", rule, {
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "function f() { b = 1; }",
-			languageOptions: { globals: { b: false } },
+			languageOptions: {globals: {b: false}},
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
@@ -110,7 +110,7 @@ ruleTester.run("no-native-reassign", rule, {
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
@@ -119,7 +119,7 @@ ruleTester.run("no-native-reassign", rule, {
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
@@ -128,7 +128,7 @@ ruleTester.run("no-native-reassign", rule, {
 			errors: [
 				{
 					messageId: "nativeReassign",
-					data: { name: "Array" },
+					data: {name: "Array"},
 				},
 			],
 		},

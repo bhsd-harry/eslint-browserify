@@ -23,11 +23,11 @@ ruleTester.run("no-sync", rule, {
 		"var foo = fs.foo.foo();",
 		{
 			code: "var foo = fs.fooSync;",
-			options: [{ allowAtRootLevel: true }],
+			options: [{allowAtRootLevel: true}],
 		},
 		{
 			code: "if (true) {fs.fooSync();}",
-			options: [{ allowAtRootLevel: true }],
+			options: [{allowAtRootLevel: true}],
 		},
 	],
 	invalid: [
@@ -36,17 +36,17 @@ ruleTester.run("no-sync", rule, {
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},
 		{
 			code: "var foo = fs.fooSync();",
-			options: [{ allowAtRootLevel: false }],
+			options: [{allowAtRootLevel: false}],
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},
@@ -55,7 +55,7 @@ ruleTester.run("no-sync", rule, {
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},
@@ -64,7 +64,7 @@ ruleTester.run("no-sync", rule, {
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},
@@ -73,27 +73,27 @@ ruleTester.run("no-sync", rule, {
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},
 		{
 			code: "function someFunction() {fs.fooSync();}",
-			options: [{ allowAtRootLevel: true }],
+			options: [{allowAtRootLevel: true}],
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},
 		{
 			code: "var a = function someFunction() {fs.fooSync();}",
-			options: [{ allowAtRootLevel: true }],
+			options: [{allowAtRootLevel: true}],
 			errors: [
 				{
 					messageId: "noSync",
-					data: { propertyName: "fooSync" },
+					data: {propertyName: "fooSync"},
 				},
 			],
 		},

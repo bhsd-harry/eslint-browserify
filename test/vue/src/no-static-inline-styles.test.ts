@@ -2,12 +2,12 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2019 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2019},
 });
 
 tester.run('no-static-inline-styles', rule, {
@@ -49,7 +49,7 @@ tester.run('no-static-inline-styles', rule, {
         }">
       </template>
       `,
-      options: [{ allowBinding: true }],
+      options: [{allowBinding: true}],
     },
     // has unknown key name
     `

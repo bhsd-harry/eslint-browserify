@@ -2,12 +2,12 @@
  * @fileoverview Enforce the location of first attribute
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 ruleTester.run('first-attribute-linebreak', rule, {
@@ -49,7 +49,7 @@ ruleTester.run('first-attribute-linebreak', rule, {
         <component name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'ignore', multiline: 'ignore' }],
+      options: [{singleline: 'ignore', multiline: 'ignore'}],
     },
     {
       code: `
@@ -66,7 +66,7 @@ ruleTester.run('first-attribute-linebreak', rule, {
         <component name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'beside', multiline: 'ignore' }],
+      options: [{singleline: 'beside', multiline: 'ignore'}],
     },
     {
       code: `
@@ -81,7 +81,7 @@ ruleTester.run('first-attribute-linebreak', rule, {
         <component name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'ignore', multiline: 'beside' }],
+      options: [{singleline: 'ignore', multiline: 'beside'}],
     },
     {
       code: `
@@ -99,7 +99,7 @@ ruleTester.run('first-attribute-linebreak', rule, {
           name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'below', multiline: 'ignore' }],
+      options: [{singleline: 'below', multiline: 'ignore'}],
     },
     {
       code: `
@@ -115,7 +115,7 @@ ruleTester.run('first-attribute-linebreak', rule, {
         <component name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'ignore', multiline: 'below' }],
+      options: [{singleline: 'ignore', multiline: 'below'}],
     },
   ],
 
@@ -199,7 +199,7 @@ name="John Doe"
         <component name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'beside', multiline: 'beside' }],
+      options: [{singleline: 'beside', multiline: 'beside'}],
       errors: [
         {
           message: 'Expected no linebreak before this attribute.',
@@ -254,7 +254,7 @@ name="John Doe"
 name="John Doe"
         ></component>
       </template>`,
-      options: [{ singleline: 'below', multiline: 'below' }],
+      options: [{singleline: 'below', multiline: 'below'}],
       errors: [
         {
           message: 'Expected a linebreak before this attribute.',

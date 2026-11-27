@@ -31,18 +31,18 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 		"try {} catch(e) {}",
 		{
 			code: "export default function() {}",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "try {} catch {}",
-			languageOptions: { ecmaVersion: 2019 },
+			languageOptions: {ecmaVersion: 2019},
 		},
 		"var undefined;",
 		"var undefined; doSomething(undefined);",
 		"var undefined; var undefined;",
 		{
 			code: "let undefined",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "import { undefined as undef } from 'foo';",
@@ -53,17 +53,17 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 		},
 		{
 			code: "let globalThis;",
-			options: [{ reportGlobalThis: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{reportGlobalThis: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "class globalThis {}",
-			options: [{ reportGlobalThis: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{reportGlobalThis: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "import { baz as globalThis } from 'foo';",
-			options: [{ reportGlobalThis: false }],
+			options: [{reportGlobalThis: false}],
 			languageOptions: {
 				ecmaVersion: 2020,
 				sourceType: "module",
@@ -71,19 +71,19 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 		},
 		{
 			code: "globalThis.foo",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "const foo = globalThis",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "function foo() { return globalThis; }",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "import { globalThis as foo } from 'bar'",
-			languageOptions: { ecmaVersion: 2020, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2020, sourceType: "module"},
 		},
 	],
 	invalid: [
@@ -92,32 +92,32 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "NaN" },
+					data: {name: "NaN"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "NaN" },
+					data: {name: "NaN"},
 					column: 14,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "NaN" },
+					data: {name: "NaN"},
 					column: 25,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "NaN" },
+					data: {name: "NaN"},
 					column: 40,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "NaN" },
+					data: {name: "NaN"},
 					column: 44,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "NaN" },
+					data: {name: "NaN"},
 					column: 64,
 				},
 			],
@@ -127,27 +127,27 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 20,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 43,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 53,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 79,
 				},
 			],
@@ -157,32 +157,32 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "Infinity" },
+					data: {name: "Infinity"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "Infinity" },
+					data: {name: "Infinity"},
 					column: 19,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "Infinity" },
+					data: {name: "Infinity"},
 					column: 35,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "Infinity" },
+					data: {name: "Infinity"},
 					column: 55,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "Infinity" },
+					data: {name: "Infinity"},
 					column: 64,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "Infinity" },
+					data: {name: "Infinity"},
 					column: 89,
 				},
 			],
@@ -192,32 +192,32 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "arguments" },
+					data: {name: "arguments"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "arguments" },
+					data: {name: "arguments"},
 					column: 20,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "arguments" },
+					data: {name: "arguments"},
 					column: 37,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "arguments" },
+					data: {name: "arguments"},
 					column: 58,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "arguments" },
+					data: {name: "arguments"},
 					column: 68,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "arguments" },
+					data: {name: "arguments"},
 					column: 94,
 				},
 			],
@@ -227,105 +227,105 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 15,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 27,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 43,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 48,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 69,
 				},
 			],
 		},
 		{
 			code: "var eval = (eval) => { var eval; !function eval(eval) { try {} catch(eval) {} }; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 5,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 13,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 28,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 44,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 49,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "eval" },
+					data: {name: "eval"},
 					column: 70,
 				},
 			],
 		},
 		{
 			code: "var [undefined] = [1]",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 6,
 				},
 			],
 		},
 		{
 			code: "var {undefined} = obj; var {a: undefined} = obj; var {a: {b: {undefined}}} = obj; var {a, ...undefined} = obj;",
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 6,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 32,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 63,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 94,
 				},
 			],
@@ -335,7 +335,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 5,
 				},
 			],
@@ -348,7 +348,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 7,
 				},
 			],
@@ -361,7 +361,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 8,
 				},
 			],
@@ -375,7 +375,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 8,
 				},
 			],
@@ -389,7 +389,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 10,
 				},
 			],
@@ -403,7 +403,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 17,
 				},
 			],
@@ -417,149 +417,149 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 13,
 				},
 			],
 		},
 		{
 			code: "function globalThis(globalThis) { var globalThis; !function globalThis(globalThis) { try {} catch(globalThis) {} }; }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 21,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 39,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 61,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 72,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 99,
 				},
 			],
 		},
 		{
 			code: "function globalThis(globalThis) { var globalThis; !function globalThis(globalThis) { try {} catch(globalThis) {} }; }",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 10,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 21,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 39,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 61,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 72,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 99,
 				},
 			],
 		},
 		{
 			code: "const [globalThis] = [1]",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 8,
 				},
 			],
 		},
 		{
 			code: "var {globalThis} = obj; var {a: globalThis} = obj; var {a: {b: {globalThis}}} = obj; var {a, ...globalThis} = obj;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 6,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 33,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 65,
 				},
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 97,
 				},
 			],
 		},
 		{
 			code: "let globalThis; globalThis = 5;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 5,
 				},
 			],
 		},
 		{
 			code: "class globalThis {}",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 7,
 				},
 			],
 		},
 		{
 			code: "(class globalThis {})",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 8,
 				},
 			],
@@ -573,7 +573,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 8,
 				},
 			],
@@ -587,7 +587,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 10,
 				},
 			],
@@ -601,7 +601,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 17,
 				},
 			],
@@ -615,7 +615,7 @@ ruleTester.run("no-shadow-restricted-names", rule, {
 			errors: [
 				{
 					messageId: "shadowingRestrictedName",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 					column: 13,
 				},
 			],

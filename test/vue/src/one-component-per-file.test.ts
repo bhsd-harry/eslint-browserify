@@ -3,7 +3,7 @@
  * @author Armano
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 
 const ruleTester = new RuleTester({
   languageOptions: {

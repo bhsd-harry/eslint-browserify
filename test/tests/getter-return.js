@@ -16,13 +16,13 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
-const expectedError = { messageId: "expected", data: { name: "getter 'bar'" } };
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
+const expectedError = {messageId: "expected", data: {name: "getter 'bar'"}};
 const expectedAlwaysError = {
 	messageId: "expectedAlways",
-	data: { name: "getter 'bar'" },
+	data: {name: "getter 'bar'"},
 };
-const options = [{ allowImplicit: true }];
+const options = [{allowImplicit: true}];
 
 ruleTester.run("getter-return", rule, {
 	valid: [
@@ -33,8 +33,8 @@ ruleTester.run("getter-return", rule, {
 		"var foo = { get bar(){return true;} };",
 
 		// option: {allowImplicit: true}
-		{ code: "var foo = { get bar() {return;} };", options },
-		{ code: "var foo = { get bar(){return true;} };", options },
+		{code: "var foo = { get bar() {return;} };", options},
+		{code: "var foo = { get bar(){return true;} };", options},
 		{
 			code: "var foo = { get bar(){if(bar) {return;} return true;} };",
 			options,
@@ -49,8 +49,8 @@ ruleTester.run("getter-return", rule, {
 		"class foo { get(){return true;} }",
 
 		// option: {allowImplicit: true}
-		{ code: "class foo { get bar(){return true;} }", options },
-		{ code: "class foo { get bar(){return;} }", options },
+		{code: "class foo { get bar(){return true;} }", options},
+		{code: "class foo { get bar(){return;} }", options},
 
 		/*
 		 * test object.defineProperty(s)
@@ -117,7 +117,7 @@ ruleTester.run("getter-return", rule, {
 		"Object.defineProperty({ get() {} }, 'foo', { value: 1 });",
 		{
 			code: "Reflect.defineProperty({ get() {} }, 'foo', { value: 1 });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"Object.defineProperties({ foo: { get() {} } }, { bar: { value: 1 } });",
 		"Object.create({ foo: { get() {} } }, { bar: { value: 1 } });",
@@ -126,7 +126,7 @@ ruleTester.run("getter-return", rule, {
 		"let Object; Object.defineProperty(foo, 'bar', { get() {} })",
 		{
 			code: "function f() { Reflect.defineProperty(foo, 'bar', { get() {} }); var Reflect;}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function f(Object) { Object.defineProperties(foo, { bar: { get() {} } }) }",
 		"if (x) { const Object = getObject(); Object.create(foo, { bar: { get() {} } }) }",
@@ -134,12 +134,12 @@ ruleTester.run("getter-return", rule, {
 		// global object doesn't exist
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { get() {} })",
-			languageOptions: { globals: { Reflect: "off" } },
+			languageOptions: {globals: {Reflect: "off"}},
 		},
 		"/* globals Object:off */ Object.defineProperty(foo, 'bar', { get() {} })",
 		{
 			code: "Object.defineProperties(foo, { bar: { get() {} } })",
-			languageOptions: { globals: { Object: "off" } },
+			languageOptions: {globals: {Object: "off"}},
 		},
 	],
 
@@ -242,7 +242,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "static getter 'bar'" },
+					data: {name: "static getter 'bar'"},
 					line: 2,
 					column: 3,
 					endLine: 3,
@@ -260,7 +260,7 @@ ruleTester.run("getter-return", rule, {
 		},
 
 		// option: {allowImplicit: true}
-		{ code: "class foo { get bar(){} }", options, errors: [expectedError] },
+		{code: "class foo { get bar(){} }", options, errors: [expectedError]},
 		{
 			code: "class foo { get bar(){if (baz) {return true;} } }",
 			options,
@@ -276,7 +276,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -289,7 +289,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -302,7 +302,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -315,7 +315,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 37,
 					endLine: 1,
@@ -325,11 +325,11 @@ ruleTester.run("getter-return", rule, {
 		},
 		{
 			code: 'Object.defineProperty(foo, "bar", { get: function (){if(bar) {return true;}}});',
-			errors: [{ messageId: "expectedAlways" }],
+			errors: [{messageId: "expectedAlways"}],
 		},
 		{
 			code: 'Object.defineProperty(foo, "bar", { get: function (){ ~function () { return true; }()}});',
-			errors: [{ messageId: "expected" }],
+			errors: [{messageId: "expected"}],
 		},
 
 		/*
@@ -341,7 +341,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 38,
 					endLine: 1,
@@ -359,7 +359,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -372,7 +372,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -385,7 +385,7 @@ ruleTester.run("getter-return", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { name: "method 'get'" },
+					data: {name: "method 'get'"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -398,62 +398,62 @@ ruleTester.run("getter-return", rule, {
 		{
 			code: "Object.defineProperties(foo, { bar: { get: function () {}} });",
 			options,
-			errors: [{ messageId: "expected" }],
+			errors: [{messageId: "expected"}],
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { get: function (){if(bar) {return true;}}}});",
 			options,
-			errors: [{ messageId: "expectedAlways" }],
+			errors: [{messageId: "expectedAlways"}],
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { get: function () {~function () { return true; }()}} });",
 			options,
-			errors: [{ messageId: "expected" }],
+			errors: [{messageId: "expected"}],
 		},
 		{
 			code: 'Object.defineProperty(foo, "bar", { get: function (){}});',
 			options,
-			errors: [{ messageId: "expected" }],
+			errors: [{messageId: "expected"}],
 		},
 		{
 			code: "Object.create(foo, { bar: { get: function (){} } });",
 			options,
-			errors: [{ messageId: "expected" }],
+			errors: [{messageId: "expected"}],
 		},
 		{
 			code: 'Reflect.defineProperty(foo, "bar", { get: function (){}});',
 			options,
-			errors: [{ messageId: "expected" }],
+			errors: [{messageId: "expected"}],
 		},
 
 		// Optional chaining
 		{
 			code: "Object?.defineProperty(foo, 'bar', { get: function (){} });",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expected", data: { name: "method 'get'" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expected", data: {name: "method 'get'"}}],
 		},
 		{
 			code: "(Object?.defineProperty)(foo, 'bar', { get: function (){} });",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expected", data: { name: "method 'get'" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expected", data: {name: "method 'get'"}}],
 		},
 		{
 			code: "Object?.defineProperty(foo, 'bar', { get: function (){} });",
 			options,
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expected", data: { name: "method 'get'" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expected", data: {name: "method 'get'"}}],
 		},
 		{
 			code: "(Object?.defineProperty)(foo, 'bar', { get: function (){} });",
 			options,
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expected", data: { name: "method 'get'" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expected", data: {name: "method 'get'"}}],
 		},
 		{
 			code: "(Object?.create)(foo, { bar: { get: function (){} } });",
 			options,
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expected", data: { name: "method 'get'" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expected", data: {name: "method 'get'"}}],
 		},
 	],
 });

@@ -21,17 +21,17 @@ ruleTester.run("max-lines", rule, {
 	valid: [
 		"var x;",
 		"var xy;\nvar xy;",
-		{ code: "A", options: [1] },
-		{ code: "A\n", options: [1] },
-		{ code: "A\r", options: [1] },
-		{ code: "A\r\n", options: [1] },
-		{ code: "var xy;\nvar xy;", options: [2] },
-		{ code: "var xy;\nvar xy;\n", options: [2] },
-		{ code: "var xy;\nvar xy;", options: [{ max: 2 }] },
-		{ code: "// comment\n", options: [{ max: 0, skipComments: true }] },
+		{code: "A", options: [1]},
+		{code: "A\n", options: [1]},
+		{code: "A\r", options: [1]},
+		{code: "A\r\n", options: [1]},
+		{code: "var xy;\nvar xy;", options: [2]},
+		{code: "var xy;\nvar xy;\n", options: [2]},
+		{code: "var xy;\nvar xy;", options: [{max: 2}]},
+		{code: "// comment\n", options: [{max: 0, skipComments: true}]},
 		{
 			code: "foo;\n /* comment */\n",
-			options: [{ max: 1, skipComments: true }],
+			options: [{max: 1, skipComments: true}],
 		},
 		{
 			code: [
@@ -42,14 +42,14 @@ ruleTester.run("max-lines", rule, {
 				" really really",
 				" long comment*/ ",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 		},
 		{
 			code: [
 				"var x; /* inline comment",
 				" spanning multiple lines */ var z;",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 		},
 		{
 			code: [
@@ -57,11 +57,11 @@ ruleTester.run("max-lines", rule, {
 				" spanning multiple lines */",
 				"var z;",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 		},
 		{
 			code: ["var x;", "", "\t", "\t  ", "var y;"].join("\n"),
-			options: [{ max: 2, skipBlankLines: true }],
+			options: [{max: 2, skipBlankLines: true}],
 		},
 		{
 			code: [
@@ -74,7 +74,7 @@ ruleTester.run("max-lines", rule, {
 				" really really",
 				" long comment*/",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true, skipBlankLines: true }],
+			options: [{max: 2, skipComments: true, skipBlankLines: true}],
 		},
 	],
 	invalid: [
@@ -84,7 +84,7 @@ ruleTester.run("max-lines", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -98,7 +98,7 @@ ruleTester.run("max-lines", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 3,
 					column: 1,
 					endLine: 4,
@@ -112,7 +112,7 @@ ruleTester.run("max-lines", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -122,11 +122,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: ["var x;", "", "", "", "var y;"].join("\n"),
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 5 },
+					data: {max: 2, actual: 5},
 					line: 3,
 					column: 1,
 					endLine: 5,
@@ -145,11 +145,11 @@ ruleTester.run("max-lines", rule, {
 				" really really",
 				" long comment*/",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 4,
 					column: 1,
 					endLine: 8,
@@ -159,11 +159,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: ["var x; // inline comment", "var y;", "var z;"].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -178,11 +178,11 @@ ruleTester.run("max-lines", rule, {
 				"var y;",
 				"var z;",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 4,
 					column: 1,
 					endLine: 4,
@@ -201,11 +201,11 @@ ruleTester.run("max-lines", rule, {
 				" really really",
 				" long comment*/",
 			].join("\n"),
-			options: [{ max: 2, skipBlankLines: true }],
+			options: [{max: 2, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 6 },
+					data: {max: 2, actual: 6},
 					line: 4,
 					column: 1,
 					endLine: 8,
@@ -219,7 +219,7 @@ ruleTester.run("max-lines", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 300, actual: 301 },
+					data: {max: 300, actual: 301},
 					line: 301,
 					column: 1,
 					endLine: 301,
@@ -230,11 +230,11 @@ ruleTester.run("max-lines", rule, {
 		{
 			// Questionable. Makes sense to report this, and makes sense to not report this.
 			code: "",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 0, actual: 1 },
+					data: {max: 0, actual: 1},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -244,11 +244,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: " ",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 0, actual: 1 },
+					data: {max: 0, actual: 1},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -258,11 +258,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "\n",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 0, actual: 1 },
+					data: {max: 0, actual: 1},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -272,11 +272,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "A",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 0, actual: 1 },
+					data: {max: 0, actual: 1},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -286,11 +286,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "A\n",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 0, actual: 1 },
+					data: {max: 0, actual: 1},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -300,11 +300,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "A\n ",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 0, actual: 2 },
+					data: {max: 0, actual: 2},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -314,11 +314,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "A\n ",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 1, actual: 2 },
+					data: {max: 1, actual: 2},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -328,11 +328,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "A\n\n",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 1, actual: 2 },
+					data: {max: 1, actual: 2},
 					line: 2,
 					column: 1,
 					endLine: 3,
@@ -344,11 +344,11 @@ ruleTester.run("max-lines", rule, {
 			code: ["var a = 'a'; ", "var x", "var c;", "console.log"].join(
 				"\n",
 			),
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 3,
 					column: 1,
 					endLine: 4,
@@ -358,11 +358,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "var a = 'a',\nc,\nx;\r",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 3,
 					column: 1,
 					endLine: 4,
@@ -372,11 +372,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "var a = 'a',\nc,\nx;\n",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 3,
 					column: 1,
 					endLine: 4,
@@ -386,11 +386,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: "\n\nvar a = 'a',\nc,\nx;\n",
-			options: [{ max: 2, skipBlankLines: true }],
+			options: [{max: 2, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 5,
 					column: 1,
 					endLine: 6,
@@ -407,11 +407,11 @@ ruleTester.run("max-lines", rule, {
 				"// some block ",
 				"// comments",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 3,
 					column: 1,
 					endLine: 6,
@@ -427,11 +427,11 @@ ruleTester.run("max-lines", rule, {
 				"console.log",
 				"/* block comments */",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 3,
 					column: 1,
 					endLine: 5,
@@ -447,11 +447,11 @@ ruleTester.run("max-lines", rule, {
 				"console.log",
 				"/* block comments */\n",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 3,
 					column: 1,
 					endLine: 6,
@@ -467,11 +467,11 @@ ruleTester.run("max-lines", rule, {
 				"console.log",
 				"/** block \n\n comments */",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 3,
 					column: 1,
 					endLine: 7,
@@ -481,11 +481,11 @@ ruleTester.run("max-lines", rule, {
 		},
 		{
 			code: ["var a = 'a'; ", "", "", "// comment"].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 3 },
+					data: {max: 2, actual: 3},
 					line: 3,
 					column: 1,
 					endLine: 4,
@@ -502,11 +502,11 @@ ruleTester.run("max-lines", rule, {
 				"console.log",
 				"\n",
 			].join("\n"),
-			options: [{ max: 2, skipBlankLines: true }],
+			options: [{max: 2, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 5,
 					column: 1,
 					endLine: 8,
@@ -523,11 +523,11 @@ ruleTester.run("max-lines", rule, {
 				"console.log",
 				"\n",
 			].join("\n"),
-			options: [{ max: 2, skipBlankLines: true }],
+			options: [{max: 2, skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 5,
 					column: 1,
 					endLine: 8,
@@ -544,11 +544,11 @@ ruleTester.run("max-lines", rule, {
 				"console.log",
 				"//",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { max: 2, actual: 4 },
+					data: {max: 2, actual: 4},
 					line: 4,
 					column: 1,
 					endLine: 6,
@@ -568,10 +568,10 @@ ruleTester.run("max-lines", rule, {
 				"e,",
 				"f;",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true }],
+			options: [{max: 2, skipComments: true}],
 			errors: [
 				{
-					data: { max: 2, actual: 5 },
+					data: {max: 2, actual: 5},
 					messageId: "exceed",
 					line: 7,
 					column: 1,
@@ -594,10 +594,10 @@ ruleTester.run("max-lines", rule, {
 				"",
 				"// comment",
 			].join("\n"),
-			options: [{ max: 2, skipComments: true, skipBlankLines: true }],
+			options: [{max: 2, skipComments: true, skipBlankLines: true}],
 			errors: [
 				{
-					data: { max: 2, actual: 5 },
+					data: {max: 2, actual: 5},
 					messageId: "exceed",
 					line: 7,
 					column: 1,

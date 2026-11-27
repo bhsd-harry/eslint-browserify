@@ -21,19 +21,19 @@ ruleTester.run("no-restricted-syntax", rule, {
 	valid: [
 		// string format
 		"doSomething();",
-		{ code: "var foo = 42;", options: ["ConditionalExpression"] },
+		{code: "var foo = 42;", options: ["ConditionalExpression"]},
 		{
 			code: "foo += 42;",
 			options: ["VariableDeclaration", "FunctionExpression"],
 		},
-		{ code: "foo;", options: ['Identifier[name="bar"]'] },
+		{code: "foo;", options: ['Identifier[name="bar"]']},
 		{
 			code: "() => 5",
 			options: ["ArrowFunctionExpression > BlockStatement"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "({ foo: 1, bar: 2 })", options: ["Property > Literal.key"] },
-		{ code: "A: for (;;) break;", options: ["BreakStatement[label]"] },
+		{code: "({ foo: 1, bar: 2 })", options: ["Property > Literal.key"]},
+		{code: "A: for (;;) break;", options: ["BreakStatement[label]"]},
 		{
 			code: "function foo(bar, baz) {}",
 			options: ["FunctionDeclaration[params.length>2]"],
@@ -42,11 +42,11 @@ ruleTester.run("no-restricted-syntax", rule, {
 		//  object format
 		{
 			code: "var foo = 42;",
-			options: [{ selector: "ConditionalExpression" }],
+			options: [{selector: "ConditionalExpression"}],
 		},
 		{
 			code: "({ foo: 1, bar: 2 })",
-			options: [{ selector: "Property > Literal.key" }],
+			options: [{selector: "Property > Literal.key"}],
 		},
 		{
 			code: "({ foo: 1, bar: 2 })",
@@ -59,7 +59,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 		},
 
 		// https://github.com/eslint/eslint/issues/8733
-		{ code: "console.log(/a/);", options: ["Literal[regex.flags=/./]"] },
+		{code: "console.log(/a/);", options: ["Literal[regex.flags=/./]"]},
 	],
 	invalid: [
 		// string format
@@ -81,7 +81,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using 'EmptyStatement' is not allowed." },
+					data: {message: "Using 'EmptyStatement' is not allowed."},
 				},
 			],
 		},
@@ -91,19 +91,19 @@ ruleTester.run("no-restricted-syntax", rule, {
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using 'TryStatement' is not allowed." },
+					data: {message: "Using 'TryStatement' is not allowed."},
 				},
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using 'CallExpression' is not allowed." },
+					data: {message: "Using 'CallExpression' is not allowed."},
 				},
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using 'CatchClause' is not allowed." },
+					data: {message: "Using 'CatchClause' is not allowed."},
 				},
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using 'CallExpression' is not allowed." },
+					data: {message: "Using 'CallExpression' is not allowed."},
 				},
 			],
 		},
@@ -126,7 +126,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using 'Identifier' is not allowed." },
+					data: {message: "Using 'Identifier' is not allowed."},
 				},
 				{
 					messageId: "restrictedSyntax",
@@ -140,7 +140,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 		{
 			code: "() => {}",
 			options: ["ArrowFunctionExpression > BlockStatement"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedSyntax",
@@ -194,7 +194,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 		// object format
 		{
 			code: "var foo = 41;",
-			options: [{ selector: "VariableDeclaration" }],
+			options: [{selector: "VariableDeclaration"}],
 			errors: [
 				{
 					messageId: "restrictedSyntax",
@@ -206,7 +206,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 		},
 		{
 			code: "function foo(bar, baz, qux) {}",
-			options: [{ selector: "FunctionDeclaration[params.length>2]" }],
+			options: [{selector: "FunctionDeclaration[params.length>2]"}],
 			errors: [
 				{
 					messageId: "restrictedSyntax",
@@ -228,7 +228,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "custom error message." },
+					data: {message: "custom error message."},
 				},
 			],
 		},
@@ -245,7 +245,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "custom message with {{selector}}" },
+					data: {message: "custom message with {{selector}}"},
 				},
 			],
 		},
@@ -269,7 +269,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 		{
 			code: "var foo = foo?.bar?.();",
 			options: ["ChainExpression"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "restrictedSyntax",
@@ -282,7 +282,7 @@ ruleTester.run("no-restricted-syntax", rule, {
 		{
 			code: "var foo = foo?.bar?.();",
 			options: ["[optional=true]"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "restrictedSyntax",
@@ -303,11 +303,11 @@ ruleTester.run("no-restricted-syntax", rule, {
 		{
 			code: "a?.b",
 			options: [":nth-child(1)"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using ':nth-child(1)' is not allowed." },
+					data: {message: "Using ':nth-child(1)' is not allowed."},
 				},
 			],
 		},
@@ -318,12 +318,12 @@ ruleTester.run("no-restricted-syntax", rule, {
 			options: ["* ~ *"],
 			languageOptions: {
 				ecmaVersion: 2020,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 			errors: [
 				{
 					messageId: "restrictedSyntax",
-					data: { message: "Using '* ~ *' is not allowed." },
+					data: {message: "Using '* ~ *' is not allowed."},
 				},
 			],
 		},

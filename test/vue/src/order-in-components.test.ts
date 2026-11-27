@@ -2,16 +2,16 @@
  * @fileoverview Keep order of properties in components
  * @author Michał Sajnóg
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const languageOptions: Linter.LanguageOptions = {
   ecmaVersion: 2020,
   sourceType: 'module',
 };
-const ruleTester = new RuleTester({ languageOptions });
+const ruleTester = new RuleTester({languageOptions});
 
 ruleTester.run('order-in-components', rule, {
   valid: [
@@ -136,14 +136,14 @@ ruleTester.run('order-in-components', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
       code: `
         Vue.component('example')
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
@@ -159,7 +159,7 @@ ruleTester.run('order-in-components', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
@@ -175,14 +175,14 @@ ruleTester.run('order-in-components', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
       code: `
         new Vue()
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'example.vue',
@@ -194,7 +194,7 @@ ruleTester.run('order-in-components', rule, {
         })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
   ],
 
@@ -349,7 +349,7 @@ ruleTester.run('order-in-components', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -387,7 +387,7 @@ ruleTester.run('order-in-components', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -427,7 +427,7 @@ ruleTester.run('order-in-components', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -467,7 +467,7 @@ ruleTester.run('order-in-components', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -555,7 +555,7 @@ ruleTester.run('order-in-components', rule, {
           name: 'burger'
         };
       `,
-      options: [{ order: ['data', 'test', 'name'] }],
+      options: [{order: ['data', 'test', 'name']}],
       languageOptions,
       errors: [
         {
@@ -1304,7 +1304,7 @@ ruleTester.run('order-in-components', rule, {
         })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:

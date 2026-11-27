@@ -15,7 +15,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const languageOptions = { ecmaVersion: 6 };
+const languageOptions = {ecmaVersion: 6};
 
 const ruleTester = new RuleTester();
 
@@ -49,32 +49,32 @@ ruleTester.run("max-len", rule, {
 		"\n// Blank line on top\nvar foo = module.exports = {};\n",
 		{
 			code: "var foo = module.exports = {}; // really long trailing comment",
-			options: [40, 4, { ignoreComments: true }],
+			options: [40, 4, {ignoreComments: true}],
 		},
 		{
 			code: "foo(); \t// strips entire comment *and* trailing whitespace",
-			options: [6, 4, { ignoreComments: true }],
+			options: [6, 4, {ignoreComments: true}],
 		},
 		{
 			code: "// really long comment on its own line sitting here",
-			options: [40, 4, { ignoreComments: true }],
+			options: [40, 4, {ignoreComments: true}],
 		},
 		{
 			code: "var foo = module.exports = {}; /* inline some other comments */ //more",
-			options: [40, 4, { ignoreComments: true }],
+			options: [40, 4, {ignoreComments: true}],
 		},
 		"var /*inline-comment*/ i = 1;",
 		{
 			code: "var /*inline-comment*/ i = 1; // with really long trailing comment",
-			options: [40, 4, { ignoreComments: true }],
+			options: [40, 4, {ignoreComments: true}],
 		},
 		{
 			code: "foo('http://example.com/this/is/?a=longish&url=in#here');",
-			options: [40, 4, { ignoreUrls: true }],
+			options: [40, 4, {ignoreUrls: true}],
 		},
 		{
 			code: "foo(bar(bazz('this is a long'), 'line of'), 'stuff');",
-			options: [40, 4, { ignorePattern: "foo.+bazz\\(" }],
+			options: [40, 4, {ignorePattern: "foo.+bazz\\("}],
 		},
 		{
 			code:
@@ -82,19 +82,19 @@ ruleTester.run("max-len", rule, {
 				"   comment with longish lines in various places\n" +
 				"   but\n" +
 				"   with a short line-length */",
-			options: [10, 4, { ignoreComments: true }],
+			options: [10, 4, {ignoreComments: true}],
 		},
 		{
 			code:
 				"// I like short comments\n" +
 				"function butLongSourceLines() { weird(eh()) }",
-			options: [80, { tabWidth: 4, comments: 30 }],
+			options: [80, {tabWidth: 4, comments: 30}],
 		},
 		{
 			code:
 				"// I like longer comments and shorter code\n" +
 				"function see() { odd(eh()) }",
-			options: [30, { tabWidth: 4, comments: 80 }],
+			options: [30, {tabWidth: 4, comments: 80}],
 		},
 		{
 			code:
@@ -111,75 +111,75 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "var foo = module.exports = {}; // really long trailing comment",
-			options: [40, 4, { ignoreTrailingComments: true }],
+			options: [40, 4, {ignoreTrailingComments: true}],
 		},
 		{
 			code: "var foo = module.exports = {}; /* inline some other comments */ //more",
-			options: [40, 4, { ignoreTrailingComments: true }],
+			options: [40, 4, {ignoreTrailingComments: true}],
 		},
 		{
 			code: "var foo = module.exports = {}; // really long trailing comment",
 			options: [
 				40,
 				4,
-				{ ignoreComments: true, ignoreTrailingComments: false },
+				{ignoreComments: true, ignoreTrailingComments: false},
 			],
 		},
 
 		// ignoreStrings, ignoreTemplateLiterals and ignoreRegExpLiterals options
 		{
 			code: "var foo = veryLongIdentifier;\nvar bar = 'this is a very long string';",
-			options: [29, 4, { ignoreStrings: true }],
+			options: [29, 4, {ignoreStrings: true}],
 		},
 		{
 			code: 'var foo = veryLongIdentifier;\nvar bar = "this is a very long string";',
-			options: [29, 4, { ignoreStrings: true }],
+			options: [29, 4, {ignoreStrings: true}],
 		},
 		{
 			code: 'var str = "this is a very long string\\\nwith continuation";',
-			options: [29, 4, { ignoreStrings: true }],
+			options: [29, 4, {ignoreStrings: true}],
 		},
 		{
 			code: 'var str = "this is a very long string\\\nwith continuation\\\nand with another very very long continuation\\\nand ending";',
-			options: [29, 4, { ignoreStrings: true }],
+			options: [29, 4, {ignoreStrings: true}],
 		},
 		{
 			code: 'var foo = <div className="this is a very long string"></div>;',
-			options: [29, 4, { ignoreStrings: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [29, 4, {ignoreStrings: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code: "var foo = veryLongIdentifier;\nvar bar = `this is a very long string`;",
-			options: [29, 4, { ignoreTemplateLiterals: true }],
+			options: [29, 4, {ignoreTemplateLiterals: true}],
 			languageOptions,
 		},
 		{
 			code: "var foo = veryLongIdentifier;\nvar bar = `this is a very long string\nand this is another line that is very long`;",
-			options: [29, 4, { ignoreTemplateLiterals: true }],
+			options: [29, 4, {ignoreTemplateLiterals: true}],
 			languageOptions,
 		},
 		{
 			code: "var foo = veryLongIdentifier;\nvar bar = `this is a very long string\nand this is another line that is very long\nand here is another\n and another!`;",
-			options: [29, 4, { ignoreTemplateLiterals: true }],
+			options: [29, 4, {ignoreTemplateLiterals: true}],
 			languageOptions,
 		},
 		{
 			code: "var foo = /this is a very long pattern/;",
-			options: [29, 4, { ignoreRegExpLiterals: true }],
+			options: [29, 4, {ignoreRegExpLiterals: true}],
 		},
 
 		// check indented comment lines - https://github.com/eslint/eslint/issues/6322
 		{
 			code:
 				'function foo() {\n//this line has 29 characters\n}',
-			options: [40, 4, { comments: 29 }],
+			options: [40, 4, {comments: 29}],
 		},
 		{
 			code:
 				"function foo() {\n" +
 				"    //this line has 33 characters\n" +
 				"}",
-			options: [40, 4, { comments: 33 }],
+			options: [40, 4, {comments: 33}],
 		},
 		{
 			code:
@@ -187,7 +187,7 @@ ruleTester.run("max-len", rule, {
 				"/*this line has 29 characters\n" +
 				"and this one has 21*/\n" +
 				"}",
-			options: [40, 4, { comments: 29 }],
+			options: [40, 4, {comments: 29}],
 		},
 		{
 			code:
@@ -195,7 +195,7 @@ ruleTester.run("max-len", rule, {
 				"    /*this line has 33 characters\n" +
 				"    and this one has 25*/\n" +
 				"}",
-			options: [40, 4, { comments: 33 }],
+			options: [40, 4, {comments: 33}],
 		},
 		{
 			code:
@@ -203,7 +203,7 @@ ruleTester.run("max-len", rule, {
 				"    var a; /*this line has 40 characters\n" +
 				"    and this one has 36 characters*/\n" +
 				"}",
-			options: [40, 4, { comments: 36 }],
+			options: [40, 4, {comments: 36}],
 		},
 		{
 			code:
@@ -211,7 +211,7 @@ ruleTester.run("max-len", rule, {
 				"    /*this line has 33 characters\n" +
 				"    and this one has 43 characters*/ var a;\n" +
 				"}",
-			options: [43, 4, { comments: 33 }],
+			options: [43, 4, {comments: 33}],
 		},
 
 		// blank line
@@ -226,12 +226,12 @@ ruleTester.run("max-len", rule, {
 		// Astral symbols in pattern (only matched by unicode regexes)
 		{
 			code: "var longNameLongName = '𝌆𝌆'",
-			options: [5, { ignorePattern: "𝌆{2}" }],
+			options: [5, {ignorePattern: "𝌆{2}"}],
 		},
 
 		{
 			code: "\tfoo",
-			options: [4, { tabWidth: 0 }],
+			options: [4, {tabWidth: 0}],
 		},
 
 		// https://github.com/eslint/eslint/issues/12213
@@ -240,24 +240,24 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"  { /* this line has 38 characters */}\n" +
 				"</>)",
-			options: [15, { comments: 38 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [15, {comments: 38}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
 				"var jsx = (<>\n" +
 				"\t\t{ /* this line has 40 characters */}\n" +
 				"</>)",
-			options: [15, 4, { comments: 44 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [15, 4, {comments: 44}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
 				"var jsx = (<>\n" +
 				"  <> text </>{ /* this line has 49 characters */}\n" +
 				"</>)",
-			options: [13, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [13, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -265,8 +265,8 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line has 44 characters */}\n" +
 				"</>)",
-			options: [44, { comments: 37 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [44, {comments: 37}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -274,8 +274,8 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line has 44 characters */}\n" +
 				"</>)",
-			options: [37, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -283,7 +283,7 @@ ruleTester.run("max-len", rule, {
 				"         attr = {a && b/* this line has 57 characters */}\n" +
 				"></Foo>;",
 			options: [57],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -291,7 +291,7 @@ ruleTester.run("max-len", rule, {
 				"         attr = {/* this line has 57 characters */a && b}\n" +
 				"></Foo>;",
 			options: [57],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -300,7 +300,7 @@ ruleTester.run("max-len", rule, {
 				"          {a & b/* this line has 50 characters */}\n" +
 				"></Foo>;",
 			options: [50],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -308,7 +308,7 @@ ruleTester.run("max-len", rule, {
 				"  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n" +
 				"</>)",
 			options: [80],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -316,8 +316,8 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n" +
 				"</>)",
-			options: [37, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -325,8 +325,8 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n" +
 				"</>)",
-			options: [37, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -334,8 +334,8 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line with two separate comments */} {/* have > 80 characters */ /* another comment in same braces */}\n" +
 				"</>)",
-			options: [37, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -343,8 +343,8 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line with two separate comments */} {/* have > 80 characters */ /* another comment in same braces */}\n" +
 				"</>)",
-			options: [37, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -353,8 +353,8 @@ ruleTester.run("max-len", rule, {
 				"       this line has 34 characters\n" +
 				"   */}\n" +
 				"</>)",
-			options: [33, { comments: 34 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [33, {comments: 34}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -363,8 +363,8 @@ ruleTester.run("max-len", rule, {
 				"       this line has 34 characters\n" +
 				"   */}\n" +
 				"</>)",
-			options: [33, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [33, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -372,8 +372,8 @@ ruleTester.run("max-len", rule, {
 				"  {a & b /* this line has 34 characters\n" +
 				"   */}\n" +
 				"</>)",
-			options: [33, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [33, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 		{
 			code:
@@ -381,8 +381,8 @@ ruleTester.run("max-len", rule, {
 				"  {a & b /* this line has 34 characters\n" +
 				"   */}\n" +
 				"</>)",
-			options: [33, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [33, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 		},
 	],
 
@@ -392,7 +392,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 86, maxLength: 80 },
+					data: {lineLength: 86, maxLength: 80},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -406,7 +406,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 24, maxLength: 10 },
+					data: {lineLength: 24, maxLength: 10},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -420,7 +420,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 22, maxLength: 15 },
+					data: {lineLength: 22, maxLength: 15},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -434,7 +434,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 22, maxLength: 15 },
+					data: {lineLength: 22, maxLength: 15},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -442,7 +442,7 @@ ruleTester.run("max-len", rule, {
 				},
 				{
 					messageId: "max",
-					data: { lineLength: 22, maxLength: 15 },
+					data: {lineLength: 22, maxLength: 15},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -452,11 +452,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "var /*this is a long non-removed inline comment*/ i = 1;",
-			options: [20, 4, { ignoreComments: true }],
+			options: [20, 4, {ignoreComments: true}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 56, maxLength: 20 },
+					data: {lineLength: 56, maxLength: 20},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -468,11 +468,11 @@ ruleTester.run("max-len", rule, {
 			code:
 				"var foobar = 'this line isn\\'t matched by the regexp';\n" +
 				"var fizzbuzz = 'but this one is matched by the regexp';\n",
-			options: [20, 4, { ignorePattern: "fizzbuzz" }],
+			options: [20, 4, {ignorePattern: "fizzbuzz"}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 54, maxLength: 20 },
+					data: {lineLength: 54, maxLength: 20},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -482,11 +482,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "var longLine = 'will trigger'; // even with a comment",
-			options: [10, 4, { ignoreComments: true }],
+			options: [10, 4, {ignoreComments: true}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 30, maxLength: 10 },
+					data: {lineLength: 30, maxLength: 10},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -500,7 +500,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 62, maxLength: 40 },
+					data: {lineLength: 62, maxLength: 40},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -514,7 +514,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 57, maxLength: 40 },
+					data: {lineLength: 57, maxLength: 40},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -528,7 +528,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 53, maxLength: 40 },
+					data: {lineLength: 53, maxLength: 40},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -538,11 +538,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "// A comment that exceeds the max comment length.",
-			options: [80, 4, { comments: 20 }],
+			options: [80, 4, {comments: 20}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 49, maxCommentLength: 20 },
+					data: {lineLength: 49, maxCommentLength: 20},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -552,11 +552,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "// A comment that exceeds the max comment length and the max code length, but will fail for being too long of a comment",
-			options: [40, 4, { comments: 80 }],
+			options: [40, 4, {comments: 80}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 119, maxCommentLength: 80 },
+					data: {lineLength: 119, maxCommentLength: 80},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -566,11 +566,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "// A comment that exceeds the max comment length.",
-			options: [{ code: 20 }],
+			options: [{code: 20}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 49, maxLength: 20 },
+					data: {lineLength: 49, maxLength: 20},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -580,11 +580,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "//This is very long comment with more than 40 characters which is invalid",
-			options: [40, 4, { ignoreTrailingComments: true }],
+			options: [40, 4, {ignoreTrailingComments: true}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 73, maxLength: 40 },
+					data: {lineLength: 73, maxLength: 40},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -597,11 +597,11 @@ ruleTester.run("max-len", rule, {
 		{
 			code:
 				'function foo() {\n//this line has 29 characters\n}',
-			options: [40, 4, { comments: 28 }],
+			options: [40, 4, {comments: 28}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 29, maxCommentLength: 28 },
+					data: {lineLength: 29, maxCommentLength: 28},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -614,11 +614,11 @@ ruleTester.run("max-len", rule, {
 				"function foo() {\n" +
 				"    //this line has 33 characters\n" +
 				"}",
-			options: [40, 4, { comments: 32 }],
+			options: [40, 4, {comments: 32}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 33, maxCommentLength: 32 },
+					data: {lineLength: 33, maxCommentLength: 32},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -632,11 +632,11 @@ ruleTester.run("max-len", rule, {
 				"/*this line has 29 characters\n" +
 				"and this one has 32 characters*/\n" +
 				"}",
-			options: [40, 4, { comments: 28 }],
+			options: [40, 4, {comments: 28}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 29, maxCommentLength: 28 },
+					data: {lineLength: 29, maxCommentLength: 28},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -644,7 +644,7 @@ ruleTester.run("max-len", rule, {
 				},
 				{
 					messageId: "maxComment",
-					data: { lineLength: 32, maxCommentLength: 28 },
+					data: {lineLength: 32, maxCommentLength: 28},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -658,11 +658,11 @@ ruleTester.run("max-len", rule, {
 				"    /*this line has 33 characters\n" +
 				"    and this one has 36 characters*/\n" +
 				"}",
-			options: [40, 4, { comments: 32 }],
+			options: [40, 4, {comments: 32}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 33, maxCommentLength: 32 },
+					data: {lineLength: 33, maxCommentLength: 32},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -670,7 +670,7 @@ ruleTester.run("max-len", rule, {
 				},
 				{
 					messageId: "maxComment",
-					data: { lineLength: 36, maxCommentLength: 32 },
+					data: {lineLength: 36, maxCommentLength: 32},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -684,11 +684,11 @@ ruleTester.run("max-len", rule, {
 				"    var a; /*this line has 40 characters\n" +
 				"    and this one has 36 characters*/\n" +
 				"}",
-			options: [39, 4, { comments: 35 }],
+			options: [39, 4, {comments: 35}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 40, maxLength: 39 },
+					data: {lineLength: 40, maxLength: 39},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -696,7 +696,7 @@ ruleTester.run("max-len", rule, {
 				},
 				{
 					messageId: "maxComment",
-					data: { lineLength: 36, maxCommentLength: 35 },
+					data: {lineLength: 36, maxCommentLength: 35},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -710,11 +710,11 @@ ruleTester.run("max-len", rule, {
 				"    /*this line has 33 characters\n" +
 				"    and this one has 43 characters*/ var a;\n" +
 				"}",
-			options: [42, 4, { comments: 32 }],
+			options: [42, 4, {comments: 32}],
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 33, maxCommentLength: 32 },
+					data: {lineLength: 33, maxCommentLength: 32},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -722,7 +722,7 @@ ruleTester.run("max-len", rule, {
 				},
 				{
 					messageId: "max",
-					data: { lineLength: 43, maxLength: 42 },
+					data: {lineLength: 43, maxLength: 42},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -736,11 +736,11 @@ ruleTester.run("max-len", rule, {
 			code:
 				"// This commented line has precisely 51 characters.\n" +
 				"var x = 'This line also has exactly 51 characters';",
-			options: [20, { ignoreComments: true }],
+			options: [20, {ignoreComments: true}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 51, maxLength: 20 },
+					data: {lineLength: 51, maxLength: 20},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -754,12 +754,12 @@ ruleTester.run("max-len", rule, {
 			code: "var foo = veryLongIdentifier;\nvar bar = 'this is a very long string';",
 			options: [
 				29,
-				{ ignoreStrings: false, ignoreTemplateLiterals: true },
+				{ignoreStrings: false, ignoreTemplateLiterals: true},
 			],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 39, maxLength: 29 },
+					data: {lineLength: 39, maxLength: 29},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -771,12 +771,12 @@ ruleTester.run("max-len", rule, {
 			code: "var foo = veryLongIdentifier;\nvar bar = /this is a very very long pattern/;",
 			options: [
 				29,
-				{ ignoreStrings: false, ignoreRegExpLiterals: false },
+				{ignoreStrings: false, ignoreRegExpLiterals: false},
 			],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 45, maxLength: 29 },
+					data: {lineLength: 45, maxLength: 29},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -786,11 +786,11 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "var foo = veryLongIdentifier;\nvar bar = new RegExp('this is a very very long pattern');",
-			options: [29, { ignoreStrings: false, ignoreRegExpLiterals: true }],
+			options: [29, {ignoreStrings: false, ignoreRegExpLiterals: true}],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 57, maxLength: 29 },
+					data: {lineLength: 57, maxLength: 29},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -802,12 +802,12 @@ ruleTester.run("max-len", rule, {
 			code: 'var foo = veryLongIdentifier;\nvar bar = "this is a very long string";',
 			options: [
 				29,
-				{ ignoreStrings: false, ignoreTemplateLiterals: true },
+				{ignoreStrings: false, ignoreTemplateLiterals: true},
 			],
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 39, maxLength: 29 },
+					data: {lineLength: 39, maxLength: 29},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -819,13 +819,13 @@ ruleTester.run("max-len", rule, {
 			code: "var foo = veryLongIdentifier;\nvar bar = `this is a very long string`;",
 			options: [
 				29,
-				{ ignoreStrings: false, ignoreTemplateLiterals: false },
+				{ignoreStrings: false, ignoreTemplateLiterals: false},
 			],
 			languageOptions,
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 39, maxLength: 29 },
+					data: {lineLength: 39, maxLength: 29},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -837,13 +837,13 @@ ruleTester.run("max-len", rule, {
 			code: "var foo = veryLongIdentifier;\nvar bar = `this is a very long string\nand this is another line that is very long`;",
 			options: [
 				29,
-				{ ignoreStrings: false, ignoreTemplateLiterals: false },
+				{ignoreStrings: false, ignoreTemplateLiterals: false},
 			],
 			languageOptions,
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 37, maxLength: 29 },
+					data: {lineLength: 37, maxLength: 29},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -851,7 +851,7 @@ ruleTester.run("max-len", rule, {
 				},
 				{
 					messageId: "max",
-					data: { lineLength: 44, maxLength: 29 },
+					data: {lineLength: 44, maxLength: 29},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -861,12 +861,12 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: "var foo = <div>this is a very very very long string</div>;",
-			options: [29, 4, { ignoreStrings: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [29, 4, {ignoreStrings: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 58, maxLength: 29 },
+					data: {lineLength: 58, maxLength: 29},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -882,7 +882,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 12, maxLength: 10 },
+					data: {lineLength: 12, maxLength: 10},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -897,7 +897,7 @@ ruleTester.run("max-len", rule, {
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 1, maxLength: 0 },
+					data: {lineLength: 1, maxLength: 0},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -912,12 +912,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"  { /* this line has 38 characters */}\n" +
 				"</>)",
-			options: [15, { comments: 37 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [15, {comments: 37}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 38, maxCommentLength: 37 },
+					data: {lineLength: 38, maxCommentLength: 37},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -930,12 +930,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"\t\t{ /* this line has 40 characters */}\n" +
 				"</>)",
-			options: [15, 4, { comments: 40 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [15, 4, {comments: 40}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "maxComment",
-					data: { lineLength: 44, maxCommentLength: 40 },
+					data: {lineLength: 44, maxCommentLength: 40},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -948,12 +948,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"{ 38/* this line has 38 characters */}\n" +
 				"</>)",
-			options: [15, { comments: 38 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [15, {comments: 38}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 38, maxLength: 15 },
+					data: {lineLength: 38, maxLength: 15},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -966,12 +966,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"{ 38/* this line has 38 characters */}\n" +
 				"</>)",
-			options: [37, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 38, maxLength: 37 },
+					data: {lineLength: 38, maxLength: 37},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -984,12 +984,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"{ 38/* this line has 38 characters */}\n" +
 				"</>)",
-			options: [37, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 38, maxLength: 37 },
+					data: {lineLength: 38, maxLength: 37},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1002,12 +1002,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"   <> 50 </>{ 50/* this line has 50 characters */}\n" +
 				"</>)",
-			options: [49, { comments: 100 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [49, {comments: 100}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 50, maxLength: 49 },
+					data: {lineLength: 50, maxLength: 49},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1021,12 +1021,12 @@ ruleTester.run("max-len", rule, {
 				"         {/* this line has 44 characters */}\n" +
 				"  <> </> {/* this line has 44 characters */}\n" +
 				"</>)",
-			options: [37, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 44, maxLength: 37 },
+					data: {lineLength: 44, maxLength: 37},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1040,11 +1040,11 @@ ruleTester.run("max-len", rule, {
 				"         attr = {a && b/* this line has 57 characters */}\n" +
 				"></Foo>;",
 			options: [56],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 57, maxLength: 56 },
+					data: {lineLength: 57, maxLength: 56},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1058,11 +1058,11 @@ ruleTester.run("max-len", rule, {
 				"         attr = {/* this line has 57 characters */a && b}\n" +
 				"></Foo>;",
 			options: [56],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 57, maxLength: 56 },
+					data: {lineLength: 57, maxLength: 56},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1075,12 +1075,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = <Foo\n" +
 				"         attr = {a & b/* this line has 56 characters */}\n" +
 				"></Foo>;",
-			options: [55, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [55, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 56, maxLength: 55 },
+					data: {lineLength: 56, maxLength: 55},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1094,12 +1094,12 @@ ruleTester.run("max-len", rule, {
 				"         attr = \n" +
 				"          {a & b /* this line has 51 characters */}\n" +
 				"></Foo>;",
-			options: [30, { comments: 44 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [30, {comments: 44}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 51, maxLength: 30 },
+					data: {lineLength: 51, maxLength: 30},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -1114,11 +1114,11 @@ ruleTester.run("max-len", rule, {
 				"  <> </> {/* this line with two separate comments */} {/* have 80 characters */}\n" +
 				"</>)",
 			options: [79],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 80, maxLength: 79 },
+					data: {lineLength: 80, maxLength: 79},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -1131,12 +1131,12 @@ ruleTester.run("max-len", rule, {
 				"var jsx = (<>\n" +
 				"  <> </> {/* this line with two separate comments */} {/* have 87 characters */} <> </>\n" +
 				"</>)",
-			options: [85, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [85, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 87, maxLength: 85 },
+					data: {lineLength: 87, maxLength: 85},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1150,12 +1150,12 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this line with two separate comments */} {/* have 87 characters */} <> </>\n" +
 				"</>)",
-			options: [37, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 87, maxLength: 37 },
+					data: {lineLength: 87, maxLength: 37},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -1170,11 +1170,11 @@ ruleTester.run("max-len", rule, {
 				"  <> </> {/* this line with two separate comments */} {/* have > 80 characters */ /* another comment in same braces */}\n" +
 				"</>)",
 			options: [37],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 119, maxLength: 37 },
+					data: {lineLength: 119, maxLength: 37},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -1188,12 +1188,12 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this is not treated as a comment */ a & b} {/* trailing */ /* comments */}\n" +
 				"</>)",
-			options: [37, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 55, maxLength: 37 },
+					data: {lineLength: 55, maxLength: 37},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -1207,12 +1207,12 @@ ruleTester.run("max-len", rule, {
 				"  {/* this line has 37 characters */}\n" +
 				"  <> </> {/* this is not treated as a comment */ a & b} {/* trailing */ /* comments */}\n" +
 				"</>)",
-			options: [37, { ignoreComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [37, {ignoreComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 55, maxLength: 37 },
+					data: {lineLength: 55, maxLength: 37},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -1222,12 +1222,12 @@ ruleTester.run("max-len", rule, {
 		},
 		{
 			code: 'var jsx = (<>\n12345678901234{/*\n*/}\n</>)',
-			options: [14, { ignoreTrailingComments: true }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [14, {ignoreTrailingComments: true}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 15, maxLength: 14 },
+					data: {lineLength: 15, maxLength: 14},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1241,12 +1241,12 @@ ruleTester.run("max-len", rule, {
 				"{/*\n" +
 				"this line has 31 characters */}\n" +
 				"</>)",
-			options: [30, { comments: 100 }],
-			languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
+			options: [30, {comments: 100}],
+			languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}},
 			errors: [
 				{
 					messageId: "max",
-					data: { lineLength: 31, maxLength: 30 },
+					data: {lineLength: 31, maxLength: 30},
 					line: 3,
 					column: 1,
 					endLine: 3,

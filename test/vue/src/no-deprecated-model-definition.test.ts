@@ -2,7 +2,7 @@
  * @author Flo Edelmann
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -36,7 +36,7 @@ tester.run('no-deprecated-model-definition', rule, {
         }
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
     },
     {
       filename: 'test.vue',
@@ -50,7 +50,7 @@ tester.run('no-deprecated-model-definition', rule, {
         })
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
     },
     {
       filename: 'test.vue',
@@ -64,7 +64,7 @@ tester.run('no-deprecated-model-definition', rule, {
         })
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
     },
   ],
   invalid: [
@@ -143,7 +143,7 @@ tester.run('no-deprecated-model-definition', rule, {
         }
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
       errors: [
         {
           message:
@@ -166,7 +166,7 @@ tester.run('no-deprecated-model-definition', rule, {
         })
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
       errors: [
         {
           message:
@@ -190,7 +190,7 @@ tester.run('no-deprecated-model-definition', rule, {
         })
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
       errors: [
         {
           message:
@@ -242,7 +242,7 @@ tester.run('no-deprecated-model-definition', rule, {
         }
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
       errors: [
         {
           message:
@@ -294,7 +294,7 @@ tester.run('no-deprecated-model-definition', rule, {
         })
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
       errors: [
         {
           message:
@@ -346,7 +346,7 @@ tester.run('no-deprecated-model-definition', rule, {
         })
         </script>
       `,
-      options: [{ allowVue3Compat: true }],
+      options: [{allowVue3Compat: true}],
       errors: [
         {
           message:

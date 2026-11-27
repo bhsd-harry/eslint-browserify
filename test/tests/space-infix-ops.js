@@ -39,16 +39,16 @@ ruleTester.run("space-infix-ops", rule, {
 		"var a = b",
 		{
 			code: "const my_object = {key: 'value'};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "var {a = 0} = bar;", languageOptions: { ecmaVersion: 6 } },
+		{code: "var {a = 0} = bar;", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "function foo(a = 0) { }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "a ** b", languageOptions: { ecmaVersion: 7 } },
-		{ code: "a|0", options: [{ int32Hint: true }] },
-		{ code: "a |0", options: [{ int32Hint: true }] },
+		{code: "a ** b", languageOptions: {ecmaVersion: 7}},
+		{code: "a|0", options: [{int32Hint: true}]},
+		{code: "a |0", options: [{int32Hint: true}]},
 
 		// Type Annotations
 		{
@@ -104,22 +104,22 @@ ruleTester.run("space-infix-ops", rule, {
 		},
 
 		// Logical Assignments
-		{ code: "a &&= b", languageOptions: { ecmaVersion: 2021 } },
-		{ code: "a ||= b", languageOptions: { ecmaVersion: 2021 } },
-		{ code: "a ??= b", languageOptions: { ecmaVersion: 2021 } },
+		{code: "a &&= b", languageOptions: {ecmaVersion: 2021}},
+		{code: "a ||= b", languageOptions: {ecmaVersion: 2021}},
+		{code: "a ??= b", languageOptions: {ecmaVersion: 2021}},
 
 		// Class Fields
-		{ code: "class C { a; }", languageOptions: { ecmaVersion: 2022 } },
-		{ code: "class C { a = b; }", languageOptions: { ecmaVersion: 2022 } },
+		{code: "class C { a; }", languageOptions: {ecmaVersion: 2022}},
+		{code: "class C { a = b; }", languageOptions: {ecmaVersion: 2022}},
 		{
 			code: "class C { 'a' = b; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [a] = b; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
-		{ code: "class C { #a = b; }", languageOptions: { ecmaVersion: 2022 } },
+		{code: "class C { #a = b; }", languageOptions: {ecmaVersion: 2022}},
 	],
 	invalid: [
 		{
@@ -128,7 +128,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 2,
 					endColumn: 3,
@@ -141,7 +141,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 3,
 					endColumn: 4,
@@ -154,7 +154,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 2,
 					endColumn: 3,
@@ -167,7 +167,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 2,
 					endColumn: 4,
@@ -180,7 +180,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 3,
 					endColumn: 5,
@@ -193,7 +193,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 2,
 					endColumn: 4,
@@ -206,7 +206,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 2,
 				},
@@ -218,7 +218,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 2,
 				},
@@ -230,7 +230,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 3,
 				},
@@ -242,14 +242,14 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 2,
 					endColumn: 3,
 				},
 				{
 					messageId: "missingSpace",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 1,
 					column: 4,
 					endColumn: 5,
@@ -262,14 +262,14 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 2,
 					endColumn: 3,
 				},
 				{
 					messageId: "missingSpace",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 1,
 					column: 6,
 					endColumn: 7,
@@ -282,14 +282,14 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 3,
 					endColumn: 4,
 				},
 				{
 					messageId: "missingSpace",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 1,
 					column: 5,
 					endColumn: 6,
@@ -302,7 +302,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 2,
 					endColumn: 3,
@@ -315,7 +315,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 1,
 					column: 6,
 					endColumn: 7,
@@ -328,7 +328,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 2,
 					endColumn: 3,
@@ -341,7 +341,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 3,
 					endColumn: 4,
@@ -354,7 +354,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 1,
 					column: 6,
 					endColumn: 7,
@@ -367,7 +367,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 1,
 					column: 7,
 					endColumn: 8,
@@ -380,7 +380,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 6,
 				},
@@ -392,7 +392,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 6,
 				},
@@ -404,7 +404,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 7,
 				},
@@ -416,7 +416,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 13,
 				},
@@ -433,7 +433,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "|" },
+					data: {operator: "|"},
 					line: 1,
 					column: 2,
 				},
@@ -445,7 +445,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 43,
 				},
@@ -457,7 +457,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 16,
 				},
@@ -469,7 +469,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 15,
 				},
@@ -478,11 +478,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "const my_object={key: 'value'}",
 			output: "const my_object = {key: 'value'}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 16,
 				},
@@ -491,17 +491,17 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "var {a=0}=bar;",
 			output: "var {a = 0} = bar;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 7,
 				},
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 10,
 				},
@@ -510,11 +510,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "function foo(a=0) { }",
 			output: "function foo(a = 0) { }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 15,
 				},
@@ -523,11 +523,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "a**b",
 			output: "a ** b",
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "**" },
+					data: {operator: "**"},
 					line: 1,
 					column: 2,
 				},
@@ -539,7 +539,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "in" },
+					data: {operator: "in"},
 					line: 1,
 					column: 6,
 				},
@@ -551,7 +551,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "instanceof" },
+					data: {operator: "instanceof"},
 					line: 1,
 					column: 6,
 				},
@@ -572,7 +572,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 11,
 				},
@@ -592,7 +592,7 @@ ruleTester.run("space-infix-ops", rule, {
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 23,
 				},
@@ -603,11 +603,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "a&&=b",
 			output: "a &&= b",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "&&=" },
+					data: {operator: "&&="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -618,11 +618,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "a ||=b",
 			output: "a ||= b",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "||=" },
+					data: {operator: "||="},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -633,11 +633,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "a??= b",
 			output: "a ??= b",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "??=" },
+					data: {operator: "??="},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -650,11 +650,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "class C { a=b; }",
 			output: "class C { a = b; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -665,11 +665,11 @@ ruleTester.run("space-infix-ops", rule, {
 		{
 			code: "class C { [a ]= b; }",
 			output: "class C { [a ] = b; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingSpace",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 15,
 					endLine: 1,

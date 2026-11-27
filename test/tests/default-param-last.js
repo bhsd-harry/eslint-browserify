@@ -18,7 +18,7 @@ const RuleTester = require("../rule-tester");
 const SHOULD_BE_LAST = "shouldBeLast";
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 8 },
+	languageOptions: {ecmaVersion: 8},
 });
 
 const cannedError = {

@@ -38,75 +38,75 @@ const ruleTester = new RuleTester();
 
 ruleTester.run("array-bracket-spacing", rule, {
 	valid: [
-		{ code: "var foo = obj[ 1 ]", options: ["always"] },
-		{ code: "var foo = obj[ 'foo' ];", options: ["always"] },
-		{ code: "var foo = obj[ [ 1, 1 ] ];", options: ["always"] },
+		{code: "var foo = obj[ 1 ]", options: ["always"]},
+		{code: "var foo = obj[ 'foo' ];", options: ["always"]},
+		{code: "var foo = obj[ [ 1, 1 ] ];", options: ["always"]},
 
 		// always - singleValue
 		{
 			code: "var foo = ['foo']",
-			options: ["always", { singleValue: false }],
+			options: ["always", {singleValue: false}],
 		},
-		{ code: "var foo = [2]", options: ["always", { singleValue: false }] },
+		{code: "var foo = [2]", options: ["always", {singleValue: false}]},
 		{
 			code: "var foo = [[ 1, 1 ]]",
-			options: ["always", { singleValue: false }],
+			options: ["always", {singleValue: false}],
 		},
 		{
 			code: "var foo = [{ 'foo': 'bar' }]",
-			options: ["always", { singleValue: false }],
+			options: ["always", {singleValue: false}],
 		},
 		{
 			code: "var foo = [bar]",
-			options: ["always", { singleValue: false }],
+			options: ["always", {singleValue: false}],
 		},
 
 		// always - objectsInArrays
 		{
 			code: "var foo = [{ 'bar': 'baz' }, 1,  5 ];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [ 1, 5, { 'bar': 'baz' }];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [{\n'bar': 'baz', \n'qux': [{ 'bar': 'baz' }], \n'quxx': 1 \n}]",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [{ 'bar': 'baz' }]",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [{ 'bar': 'baz' }, 1, { 'bar': 'baz' }];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [ 1, { 'bar': 'baz' }, 5 ];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [ 1, { 'bar': 'baz' }, [{ 'bar': 'baz' }] ];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 		{
 			code: "var foo = [ function(){} ];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 		},
 
 		// always - arraysInArrays
 		{
 			code: "var arr = [[ 1, 2 ], 2, 3, 4 ];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 		},
 		{
 			code: "var arr = [[ 1, 2 ], [[[ 1 ]]], 3, 4 ];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 		},
 		{
 			code: "var foo = [ arr[i], arr[j] ];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 		},
 
 		// always - arraysInArrays, objectsInArrays
@@ -114,7 +114,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var arr = [[ 1, 2 ], 2, 3, { 'foo': 'bar' }];",
 			options: [
 				"always",
-				{ arraysInArrays: false, objectsInArrays: false },
+				{arraysInArrays: false, objectsInArrays: false},
 			],
 		},
 
@@ -132,11 +132,11 @@ ruleTester.run("array-bracket-spacing", rule, {
 		},
 
 		// always
-		{ code: "obj[ foo ]", options: ["always"] },
-		{ code: "obj[\nfoo\n]", options: ["always"] },
-		{ code: "obj[ 'foo' ]", options: ["always"] },
-		{ code: "obj[ 'foo' + 'bar' ]", options: ["always"] },
-		{ code: "obj[ obj2[ foo ] ]", options: ["always"] },
+		{code: "obj[ foo ]", options: ["always"]},
+		{code: "obj[\nfoo\n]", options: ["always"]},
+		{code: "obj[ 'foo' ]", options: ["always"]},
+		{code: "obj[ 'foo' + 'bar' ]", options: ["always"]},
+		{code: "obj[ obj2[ foo ] ]", options: ["always"]},
 		{
 			code: "obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["always"],
@@ -150,10 +150,10 @@ ruleTester.run("array-bracket-spacing", rule, {
 			options: ["always"],
 		},
 
-		{ code: "var arr = [ 1, 2, 3, 4 ];", options: ["always"] },
-		{ code: "var arr = [ [ 1, 2 ], 2, 3, 4 ];", options: ["always"] },
-		{ code: "var arr = [\n1, 2, 3, 4\n];", options: ["always"] },
-		{ code: "var foo = [];", options: ["always"] },
+		{code: "var arr = [ 1, 2, 3, 4 ];", options: ["always"]},
+		{code: "var arr = [ [ 1, 2 ], 2, 3, 4 ];", options: ["always"]},
+		{code: "var arr = [\n1, 2, 3, 4\n];", options: ["always"]},
+		{code: "var foo = [];", options: ["always"]},
 
 		// singleValue: false, objectsInArrays: true, arraysInArrays
 		{
@@ -172,75 +172,75 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var [ x, y ] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ x,y ] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ x, y\n] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, y ] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, y\n] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx,,,\n] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ ,x, ] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, ...y\n] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, ...y ] = z",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [[ x, y ], z ] = arr;",
-			options: ["always", { arraysInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {arraysInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ x, [ y, z ]] = arr;",
-			options: ["always", { arraysInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {arraysInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[{ x, y }, z ] = arr;",
-			options: ["always", { objectsInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {objectsInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[ x, { y, z }] = arr;",
-			options: ["always", { objectsInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {objectsInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// never
-		{ code: "obj[foo]", options: ["never"] },
-		{ code: "obj['foo']", options: ["never"] },
-		{ code: "obj['foo' + 'bar']", options: ["never"] },
-		{ code: "obj['foo'+'bar']", options: ["never"] },
-		{ code: "obj[obj2[foo]]", options: ["never"] },
+		{code: "obj[foo]", options: ["never"]},
+		{code: "obj['foo']", options: ["never"]},
+		{code: "obj['foo' + 'bar']", options: ["never"]},
+		{code: "obj['foo'+'bar']", options: ["never"]},
+		{code: "obj[obj2[foo]]", options: ["never"]},
 		{
 			code: "obj.map(function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["never"],
@@ -253,178 +253,178 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "obj['for' + 'Each'](function(item) { return [\n1,\n2,\n3,\n4\n]; })",
 			options: ["never"],
 		},
-		{ code: "var arr = [1, 2, 3, 4];", options: ["never"] },
-		{ code: "var arr = [[1, 2], 2, 3, 4];", options: ["never"] },
-		{ code: "var arr = [\n1, 2, 3, 4\n];", options: ["never"] },
-		{ code: "obj[\nfoo]", options: ["never"] },
-		{ code: "obj[foo\n]", options: ["never"] },
-		{ code: "var arr = [1,\n2,\n3,\n4\n];", options: ["never"] },
-		{ code: "var arr = [\n1,\n2,\n3,\n4];", options: ["never"] },
+		{code: "var arr = [1, 2, 3, 4];", options: ["never"]},
+		{code: "var arr = [[1, 2], 2, 3, 4];", options: ["never"]},
+		{code: "var arr = [\n1, 2, 3, 4\n];", options: ["never"]},
+		{code: "obj[\nfoo]", options: ["never"]},
+		{code: "obj[foo\n]", options: ["never"]},
+		{code: "var arr = [1,\n2,\n3,\n4\n];", options: ["never"]},
+		{code: "var arr = [\n1,\n2,\n3,\n4];", options: ["never"]},
 
 		// never - destructuring assignment
 		{
 			code: "var [x, y] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [x,y] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [x, y\n] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, y] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, y\n] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx,,,\n] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [,x,] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, ...y\n] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\nx, ...y] = z",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ [x, y], z] = arr;",
-			options: ["never", { arraysInArrays: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {arraysInArrays: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [x, [y, z] ] = arr;",
-			options: ["never", { arraysInArrays: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {arraysInArrays: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[ { x, y }, z] = arr;",
-			options: ["never", { objectsInArrays: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {objectsInArrays: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[x, { y, z } ] = arr;",
-			options: ["never", { objectsInArrays: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {objectsInArrays: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// never - singleValue
 		{
 			code: "var foo = [ 'foo' ]",
-			options: ["never", { singleValue: true }],
+			options: ["never", {singleValue: true}],
 		},
-		{ code: "var foo = [ 2 ]", options: ["never", { singleValue: true }] },
+		{code: "var foo = [ 2 ]", options: ["never", {singleValue: true}]},
 		{
 			code: "var foo = [ [1, 1] ]",
-			options: ["never", { singleValue: true }],
+			options: ["never", {singleValue: true}],
 		},
 		{
 			code: "var foo = [ {'foo': 'bar'} ]",
-			options: ["never", { singleValue: true }],
+			options: ["never", {singleValue: true}],
 		},
 		{
 			code: "var foo = [ bar ]",
-			options: ["never", { singleValue: true }],
+			options: ["never", {singleValue: true}],
 		},
 
 		// never - objectsInArrays
 		{
 			code: "var foo = [ {'bar': 'baz'}, 1, 5];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [1, 5, {'bar': 'baz'} ];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [ {\n'bar': 'baz', \n'qux': [ {'bar': 'baz'} ], \n'quxx': 1 \n} ]",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [ {'bar': 'baz'} ]",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [ {'bar': 'baz'}, 1, {'bar': 'baz'} ];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [1, {'bar': 'baz'} , 5];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [1, {'bar': 'baz'}, [ {'bar': 'baz'} ]];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [function(){}];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 		{
 			code: "var foo = [];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 		},
 
 		// never - arraysInArrays
 		{
 			code: "var arr = [ [1, 2], 2, 3, 4];",
-			options: ["never", { arraysInArrays: true }],
+			options: ["never", {arraysInArrays: true}],
 		},
 		{
 			code: "var foo = [arr[i], arr[j]];",
-			options: ["never", { arraysInArrays: true }],
+			options: ["never", {arraysInArrays: true}],
 		},
-		{ code: "var foo = [];", options: ["never", { arraysInArrays: true }] },
+		{code: "var foo = [];", options: ["never", {arraysInArrays: true}]},
 
 		// never - arraysInArrays, singleValue
 		{
 			code: "var arr = [ [1, 2], [ [ [ 1 ] ] ], 3, 4];",
-			options: ["never", { arraysInArrays: true, singleValue: true }],
+			options: ["never", {arraysInArrays: true, singleValue: true}],
 		},
 
 		// never - arraysInArrays, objectsInArrays
 		{
 			code: "var arr = [ [1, 2], 2, 3, {'foo': 'bar'} ];",
-			options: ["never", { arraysInArrays: true, objectsInArrays: true }],
+			options: ["never", {arraysInArrays: true, objectsInArrays: true}],
 		},
 
 		// should not warn
-		{ code: "var foo = {};", options: ["never"] },
-		{ code: "var foo = [];", options: ["never"] },
+		{code: "var foo = {};", options: ["never"]},
+		{code: "var foo = [];", options: ["never"]},
 
 		{
 			code: "var foo = [{'bar':'baz'}, 1, {'bar': 'baz'}];",
 			options: ["never"],
 		},
-		{ code: "var foo = [{'bar': 'baz'}];", options: ["never"] },
+		{code: "var foo = [{'bar': 'baz'}];", options: ["never"]},
 		{
 			code: "var foo = [{\n'bar': 'baz', \n'qux': [{'bar': 'baz'}], \n'quxx': 1 \n}]",
 			options: ["never"],
 		},
-		{ code: "var foo = [1, {'bar': 'baz'}, 5];", options: ["never"] },
-		{ code: "var foo = [{'bar': 'baz'}, 1,  5];", options: ["never"] },
-		{ code: "var foo = [1, 5, {'bar': 'baz'}];", options: ["never"] },
-		{ code: "var obj = {'foo': [1, 2]}", options: ["never"] },
+		{code: "var foo = [1, {'bar': 'baz'}, 5];", options: ["never"]},
+		{code: "var foo = [{'bar': 'baz'}, 1,  5];", options: ["never"]},
+		{code: "var foo = [1, 5, {'bar': 'baz'}];", options: ["never"]},
+		{code: "var obj = {'foo': [1, 2]}", options: ["never"]},
 
 		// destructuring with type annotation
 		{
@@ -468,7 +468,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var foo = [ { 'bar': 'baz' }, 1,  5];",
 			output: "var foo = [{ 'bar': 'baz' }, 1,  5 ];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -495,7 +495,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var foo = [1, 5, { 'bar': 'baz' } ];",
 			output: "var foo = [ 1, 5, { 'bar': 'baz' }];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -522,7 +522,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var foo = [ { 'bar':'baz' }, 1, { 'bar': 'baz' } ];",
 			output: "var foo = [{ 'bar':'baz' }, 1, { 'bar': 'baz' }];",
-			options: ["always", { objectsInArrays: false }],
+			options: ["always", {objectsInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -551,7 +551,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var obj = [ 'foo' ];",
 			output: "var obj = ['foo'];",
-			options: ["always", { singleValue: false }],
+			options: ["always", {singleValue: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -578,7 +578,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var obj = ['foo' ];",
 			output: "var obj = ['foo'];",
-			options: ["always", { singleValue: false }],
+			options: ["always", {singleValue: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
@@ -595,7 +595,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var obj = ['foo'];",
 			output: "var obj = [ 'foo' ];",
-			options: ["never", { singleValue: true }],
+			options: ["never", {singleValue: true}],
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -624,7 +624,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [ [ 1, 2 ], 2, 3, 4 ];",
 			output: "var arr = [[ 1, 2 ], 2, 3, 4 ];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -641,7 +641,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [ 1, 2, 2, [ 3, 4 ] ];",
 			output: "var arr = [ 1, 2, 2, [ 3, 4 ]];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
@@ -658,7 +658,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [[ 1, 2 ], 2, [ 3, 4 ] ];",
 			output: "var arr = [[ 1, 2 ], 2, [ 3, 4 ]];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
@@ -675,7 +675,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [ [ 1, 2 ], 2, [ 3, 4 ]];",
 			output: "var arr = [[ 1, 2 ], 2, [ 3, 4 ]];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -692,7 +692,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [ [ 1, 2 ], 2, [ 3, 4 ] ];",
 			output: "var arr = [[ 1, 2 ], 2, [ 3, 4 ]];",
-			options: ["always", { arraysInArrays: false }],
+			options: ["always", {arraysInArrays: false}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -722,7 +722,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var [x,y] = y",
 			output: "var [ x,y ] = y",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -750,7 +750,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var [x,y ] = y",
 			output: "var [ x,y ] = y",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -768,7 +768,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var [,,,x,,] = y",
 			output: "var [ ,,,x,, ] = y",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -796,7 +796,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var [ ,,,x,,] = y",
 			output: "var [ ,,,x,, ] = y",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceBefore",
@@ -814,7 +814,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var [...horse] = y",
 			output: "var [ ...horse ] = y",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -842,7 +842,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 			code: "var [...horse ] = y",
 			output: "var [ ...horse ] = y",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -859,8 +859,8 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var [ [ x, y ], z ] = arr;",
 			output: "var [[ x, y ], z ] = arr;",
-			options: ["always", { arraysInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {arraysInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -877,8 +877,8 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "[ { x, y }, z ] = arr;",
 			output: "[{ x, y }, z ] = arr;",
-			options: ["always", { objectsInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {objectsInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -895,8 +895,8 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "[ x, { y, z } ] = arr;",
 			output: "[ x, { y, z }] = arr;",
-			options: ["always", { objectsInArrays: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {objectsInArrays: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
@@ -915,7 +915,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [[1, 2], 2, [3, 4]];",
 			output: "var arr = [ [1, 2], 2, [3, 4] ];",
-			options: ["never", { arraysInArrays: true }],
+			options: ["never", {arraysInArrays: true}],
 			errors: [
 				{
 					messageId: "missingSpaceAfter",
@@ -942,7 +942,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [ ];",
 			output: "var arr = [];",
-			options: ["never", { arraysInArrays: true }],
+			options: ["never", {arraysInArrays: true}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
@@ -961,7 +961,7 @@ ruleTester.run("array-bracket-spacing", rule, {
 		{
 			code: "var arr = [ ];",
 			output: "var arr = [];",
-			options: ["never", { objectsInArrays: true }],
+			options: ["never", {objectsInArrays: true}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",

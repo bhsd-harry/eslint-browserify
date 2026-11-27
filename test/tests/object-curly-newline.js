@@ -18,7 +18,7 @@ const resolvePath = require("node:path").resolve,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 6, sourceType: "module" },
+	languageOptions: {ecmaVersion: 6, sourceType: "module"},
 });
 
 ruleTester.run("object-curly-newline", rule, {
@@ -140,19 +140,19 @@ ruleTester.run("object-curly-newline", rule, {
 		// "multiline" ---------------------------------------------------------
 		{
 			code: ["var a = {};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 		{
 			code: ["var b = {a: 1};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 		{
 			code: ["var c = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 		{
 			code: ["var d = {", "    a: 1,", "    b: 2", "};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 		{
 			code: [
@@ -162,35 +162,35 @@ ruleTester.run("object-curly-newline", rule, {
 				"    }",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 		{
 			code: ["var obj = {", "    // comment", "    a: 1", "};"].join(
 				"\n",
 			),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 		{
 			code: ["var obj = { // comment", "    a: 1", "};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 		},
 
 		// "minProperties" ----------------------------------------------------------
 		{
 			code: ["var a = {};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 		},
 		{
 			code: ["var b = {a: 1};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 		},
 		{
 			code: ["var c = {", "    a: 1, b: 2", "};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 		},
 		{
 			code: ["var d = {", "    a: 1,", "    b: 2", "};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 		},
 		{
 			code: [
@@ -198,25 +198,25 @@ ruleTester.run("object-curly-newline", rule, {
 				"    dosomething();",
 				"}};",
 			].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 		},
 
 		// "multiline" and "minProperties" ------------------------------------------
 		{
 			code: ["var a = {};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 		},
 		{
 			code: ["var b = {a: 1};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 		},
 		{
 			code: ["var c = {", "    a: 1, b: 2", "};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 		},
 		{
 			code: ["var d = {", "    a: 1, ", "    b: 2", "};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 		},
 		{
 			code: [
@@ -226,26 +226,26 @@ ruleTester.run("object-curly-newline", rule, {
 				"    }",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 		},
 
 		// "consistent" ------------------------------------------
 		{
 			code: ["var b = {", "    a: 1", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 		},
 		{
 			code: ["var c = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 		},
 		{
 			code: ["var c = {", "    a: 1,", "    b: 2", "};"].join("\n"),
 
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 		},
 		{
 			code: ["var e = {a: function() { dosomething();}};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 		},
 		{
 			code: [
@@ -253,42 +253,42 @@ ruleTester.run("object-curly-newline", rule, {
 				"    a: function() { dosomething();}",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 		},
 		{
 			code: ["let {} = {a: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {a} = {a: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {", "} = {a: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {", "    a", "} = {a: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {a, b} = {a: 1, b: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {", "    a, b", "} = {a: 1, b: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {k = function() {dosomething();}} = obj;"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -298,88 +298,88 @@ ruleTester.run("object-curly-newline", rule, {
 				"    }",
 				"} = obj;",
 			].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["var c = {a: 1,", "b: 2};"].join("\n"),
-			options: [{ multiline: false, consistent: true }],
+			options: [{multiline: false, consistent: true}],
 		},
 		{
 			code: ["let {a,", "b} = {a: 1, b: 1};"].join("\n"),
-			options: [{ multiline: false, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: false, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// "consistent" and "minProperties" ------------------------------------------
 		{
 			code: ["var c = { a: 1 };"].join("\n"),
-			options: [{ multiline: true, consistent: true, minProperties: 2 }],
+			options: [{multiline: true, consistent: true, minProperties: 2}],
 		},
 		{
 			code: ["var c = {", "a: 1", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true, minProperties: 2 }],
+			options: [{multiline: true, consistent: true, minProperties: 2}],
 		},
 		{
 			code: ["let {a} = {", "a: 1", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true, minProperties: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true, minProperties: 2}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: ["let {", "a", "} = {", "a: 1", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true, minProperties: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true, minProperties: 2}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// "ObjectExpression" and "ObjectPattern" ---------------------------------------------
 		{
 			code: ["let {a, b} = {", "    a: 1, b: 2", "};"].join("\n"),
-			options: [{ ObjectExpression: "always", ObjectPattern: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ObjectExpression: "always", ObjectPattern: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// "ImportDeclaration" ---------------------------------------------
 		{
 			code: ["import {", "    a,", " b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: "always" }],
+			options: [{ImportDeclaration: "always"}],
 		},
 		{
 			code: ["import {a as a, b} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: "never" }],
+			options: [{ImportDeclaration: "never"}],
 		},
 		{
 			code: ["import { a, } from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { multiline: true } }],
+			options: [{ImportDeclaration: {multiline: true}}],
 		},
 		{
 			code: ["import {", "a, ", "b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { multiline: true } }],
+			options: [{ImportDeclaration: {multiline: true}}],
 		},
 		{
 			code: ["import {", " a,", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { consistent: true } }],
+			options: [{ImportDeclaration: {consistent: true}}],
 		},
 		{
 			code: ["import { a } from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { consistent: true } }],
+			options: [{ImportDeclaration: {consistent: true}}],
 		},
 		{
 			code: ["import {", "a, b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { minProperties: 2 } }],
+			options: [{ImportDeclaration: {minProperties: 2}}],
 		},
 		{
 			code: ["import {a, b} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { minProperties: 3 } }],
+			options: [{ImportDeclaration: {minProperties: 3}}],
 		},
 		{
 			code: "import DefaultExport, {a} from 'module';",
-			options: [{ ImportDeclaration: { minProperties: 2 } }],
+			options: [{ImportDeclaration: {minProperties: 2}}],
 		},
 
 		// "ExportDeclaration" ---------------------------------------------
 		{
 			code: ["var a = 0, b = 0;", "export {a,", "b};"].join("\n"),
-			options: [{ ExportDeclaration: "never" }],
+			options: [{ExportDeclaration: "never"}],
 		},
 		{
 			code: [
@@ -388,27 +388,27 @@ ruleTester.run("object-curly-newline", rule, {
 				"a as a, b",
 				"} from 'module';",
 			].join("\n"),
-			options: [{ ExportDeclaration: "always" }],
+			options: [{ExportDeclaration: "always"}],
 		},
 		{
 			code: ["export { a } from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { multiline: true } }],
+			options: [{ExportDeclaration: {multiline: true}}],
 		},
 		{
 			code: ["export {", "a, ", "b", "} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { multiline: true } }],
+			options: [{ExportDeclaration: {multiline: true}}],
 		},
 		{
 			code: ["export {a, ", "b} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { consistent: true } }],
+			options: [{ExportDeclaration: {consistent: true}}],
 		},
 		{
 			code: ["export {", "a, b", "} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { minProperties: 2 } }],
+			options: [{ExportDeclaration: {minProperties: 2}}],
 		},
 		{
 			code: ["export {a, b} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { minProperties: 3 } }],
+			options: [{ExportDeclaration: {minProperties: 3}}],
 		},
 	],
 	invalid: [
@@ -743,7 +743,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var a = {", "};"].join("\n"),
 			output: ["var a = {};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -760,7 +760,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var a = {", " /* comment */ ", "};"].join("\n"),
 			output: null,
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -777,7 +777,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var a = { // comment", "};"].join("\n"),
 			output: null,
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -794,7 +794,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var b = {", "    a: 1", "};"].join("\n"),
 			output: ["var b = {a: 1};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -811,7 +811,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var b = {", "   a: 1 // comment", "};"].join("\n"),
 			output: ["var b = {a: 1 // comment", "};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -828,7 +828,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {", "    a: 1, b: 2", "};"].join("\n"),
 			output: ["var c = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -845,7 +845,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {", "    a: 1, b: 2 // comment", "};"].join("\n"),
 			output: ["var c = {a: 1, b: 2 // comment", "};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -862,7 +862,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var d = {a: 1,", "    b: 2};"].join("\n"),
 			output: ["var d = {", "a: 1,", "    b: 2", "};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -881,7 +881,7 @@ ruleTester.run("object-curly-newline", rule, {
 			output: ["var d = {", "a: 1, // comment", "    b: 2", "};"].join(
 				"\n",
 			),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -908,7 +908,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"}",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -935,7 +935,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"}",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -961,7 +961,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"    b: 2, // another comment",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -973,7 +973,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var f = { /* comment */ a:", "2", "};"].join("\n"),
 			output: null,
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 1,
@@ -985,7 +985,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var f = {", "/* comment */", "a: 1};"].join("\n"),
 			output: ["var f = {", "/* comment */", "a: 1", "};"].join("\n"),
-			options: [{ multiline: true }],
+			options: [{multiline: true}],
 			errors: [
 				{
 					line: 3,
@@ -999,7 +999,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var a = {", "};"].join("\n"),
 			output: ["var a = {};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1016,7 +1016,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var b = {", "    a: 1", "};"].join("\n"),
 			output: ["var b = {a: 1};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1033,7 +1033,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {a: 1, b: 2};"].join("\n"),
 			output: ["var c = {", "a: 1, b: 2", "};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1050,7 +1050,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var d = {a: 1,", "    b: 2};"].join("\n"),
 			output: ["var d = {", "a: 1,", "    b: 2", "};"].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1077,7 +1077,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"        dosomething();",
 				"    }};",
 			].join("\n"),
-			options: [{ minProperties: 2 }],
+			options: [{minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1096,7 +1096,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var a = {", "};"].join("\n"),
 			output: ["var a = {};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1113,7 +1113,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var b = {", "    a: 1", "};"].join("\n"),
 			output: ["var b = {a: 1};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1130,7 +1130,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {a: 1, b: 2};"].join("\n"),
 			output: ["var c = {", "a: 1, b: 2", "};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1147,7 +1147,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var d = {a: 1, ", "    b: 2};"].join("\n"),
 			output: ["var d = {", "a: 1, ", "    b: 2", "};"].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1174,7 +1174,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"}",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true, minProperties: 2 }],
+			options: [{multiline: true, minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1193,7 +1193,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var b = {a: 1", "};"].join("\n"),
 			output: ["var b = {a: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 			errors: [
 				{
 					line: 2,
@@ -1205,7 +1205,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var b = {", "a: 1};"].join("\n"),
 			output: ["var b = {a: 1};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 			errors: [
 				{
 					line: 1,
@@ -1217,7 +1217,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {a: 1, b: 2", "};"].join("\n"),
 			output: ["var c = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 			errors: [
 				{
 					line: 2,
@@ -1229,7 +1229,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {", "a: 1, b: 2};"].join("\n"),
 			output: ["var c = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 			errors: [
 				{
 					line: 1,
@@ -1241,7 +1241,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {a: 1,", "b: 2};"].join("\n"),
 			output: ["var c = {", "a: 1,", "b: 2", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 			errors: [
 				{
 					line: 1,
@@ -1266,7 +1266,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"}",
 				"};",
 			].join("\n"),
-			options: [{ multiline: true, consistent: true }],
+			options: [{multiline: true, consistent: true}],
 			errors: [
 				{
 					line: 1,
@@ -1283,8 +1283,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {a", "} = {a: 1}"].join("\n"),
 			output: ["let {a} = {a: 1}"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 2,
@@ -1296,8 +1296,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {", "a} = {a: 1}"].join("\n"),
 			output: ["let {a} = {a: 1}"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1309,8 +1309,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {a, b", "} = {a: 1, b: 2}"].join("\n"),
 			output: ["let {a, b} = {a: 1, b: 2}"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 2,
@@ -1322,8 +1322,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {", "a, b} = {a: 1, b: 2}"].join("\n"),
 			output: ["let {a, b} = {a: 1, b: 2}"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1335,8 +1335,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {a,", "b} = {a: 1, b: 2}"].join("\n"),
 			output: ["let {", "a,", "b", "} = {a: 1, b: 2}"].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1361,8 +1361,8 @@ ruleTester.run("object-curly-newline", rule, {
 				"}",
 				"} = a;",
 			].join("\n"),
-			options: [{ multiline: true, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1379,7 +1379,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {", "a: 1,", "b: 2};"].join("\n"),
 			output: ["var c = {a: 1,", "b: 2};"].join("\n"),
-			options: [{ multiline: false, consistent: true }],
+			options: [{multiline: false, consistent: true}],
 			errors: [
 				{
 					line: 1,
@@ -1391,7 +1391,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {a: 1,", "b: 2", "};"].join("\n"),
 			output: ["var c = {a: 1,", "b: 2};"].join("\n"),
-			options: [{ multiline: false, consistent: true }],
+			options: [{multiline: false, consistent: true}],
 			errors: [
 				{
 					line: 3,
@@ -1403,8 +1403,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {", "a,", "b} = {a: 1, b: 2};"].join("\n"),
 			output: ["let {a,", "b} = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: false, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: false, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1416,8 +1416,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {a,", "b", "} = {a: 1, b: 2};"].join("\n"),
 			output: ["let {a,", "b} = {a: 1, b: 2};"].join("\n"),
-			options: [{ multiline: false, consistent: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: false, consistent: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 3,
@@ -1431,7 +1431,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["var c = {a: 1, b: 2};"].join("\n"),
 			output: ["var c = {", "a: 1, b: 2", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true, minProperties: 2 }],
+			options: [{multiline: true, consistent: true, minProperties: 2}],
 			errors: [
 				{
 					line: 1,
@@ -1448,8 +1448,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {a, b} = {", "a: 1, b: 2", "};"].join("\n"),
 			output: ["let {", "a, b", "} = {", "a: 1, b: 2", "};"].join("\n"),
-			options: [{ multiline: true, consistent: true, minProperties: 2 }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{multiline: true, consistent: true, minProperties: 2}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1468,8 +1468,8 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["let {", "    a, b", "} = {a: 1, b: 2};"].join("\n"),
 			output: ["let {a, b} = {", "a: 1, b: 2", "};"].join("\n"),
-			options: [{ ObjectExpression: "always", ObjectPattern: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ObjectExpression: "always", ObjectPattern: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
@@ -1498,7 +1498,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {", "    a,", " b", "} from 'module';"].join("\n"),
 			output: ["import {a,", " b} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: "never" }],
+			options: [{ImportDeclaration: "never"}],
 			errors: [
 				{
 					line: 1,
@@ -1515,7 +1515,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {a, b} from 'module';"].join("\n"),
 			output: ["import {", "a, b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: "always" }],
+			options: [{ImportDeclaration: "always"}],
 			errors: [
 				{
 					line: 1,
@@ -1532,7 +1532,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {a as c, b} from 'module';"].join("\n"),
 			output: ["import {", "a as c, b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: "always" }],
+			options: [{ImportDeclaration: "always"}],
 			errors: [
 				{
 					line: 1,
@@ -1549,7 +1549,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {a, ", "b} from 'module';"].join("\n"),
 			output: ["import {", "a, ", "b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { multiline: true } }],
+			options: [{ImportDeclaration: {multiline: true}}],
 			errors: [
 				{
 					line: 1,
@@ -1566,7 +1566,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {a, ", "b", "} from 'module';"].join("\n"),
 			output: ["import {a, ", "b} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { consistent: true } }],
+			options: [{ImportDeclaration: {consistent: true}}],
 			errors: [
 				{
 					line: 3,
@@ -1578,7 +1578,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {a, b", "} from 'module';"].join("\n"),
 			output: ["import {a, b} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { consistent: true } }],
+			options: [{ImportDeclaration: {consistent: true}}],
 			errors: [
 				{
 					line: 2,
@@ -1590,7 +1590,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {a, b} from 'module';"].join("\n"),
 			output: ["import {", "a, b", "} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { minProperties: 2 } }],
+			options: [{ImportDeclaration: {minProperties: 2}}],
 			errors: [
 				{
 					line: 1,
@@ -1607,7 +1607,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["import {", "a, b", "} from 'module';"].join("\n"),
 			output: ["import {a, b} from 'module';"].join("\n"),
-			options: [{ ImportDeclaration: { minProperties: 3 } }],
+			options: [{ImportDeclaration: {minProperties: 3}}],
 			errors: [
 				{
 					line: 1,
@@ -1628,7 +1628,7 @@ ruleTester.run("object-curly-newline", rule, {
 				"a, b",
 				"} from 'module';",
 			].join("\n"),
-			options: [{ ImportDeclaration: { minProperties: 2 } }],
+			options: [{ImportDeclaration: {minProperties: 2}}],
 			errors: [
 				{
 					line: 1,
@@ -1655,7 +1655,7 @@ ruleTester.run("object-curly-newline", rule, {
 			output: ["var a = 0; var b = 0;", "export {a,", "    b};"].join(
 				"\n",
 			),
-			options: [{ ExportDeclaration: "never" }],
+			options: [{ExportDeclaration: "never"}],
 			errors: [
 				{
 					line: 2,
@@ -1672,7 +1672,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["export {a as a, b} from 'module';"].join("\n"),
 			output: ["export {", "a as a, b", "} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: "always" }],
+			options: [{ExportDeclaration: "always"}],
 			errors: [
 				{
 					line: 1,
@@ -1689,7 +1689,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["export {a, ", "b} from 'module';"].join("\n"),
 			output: ["export {", "a, ", "b", "} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { multiline: true } }],
+			options: [{ExportDeclaration: {multiline: true}}],
 			errors: [
 				{
 					line: 1,
@@ -1706,7 +1706,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["export {a, ", "b,", "} from 'module';"].join("\n"),
 			output: ["export {a, ", "b,} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { consistent: true } }],
+			options: [{ExportDeclaration: {consistent: true}}],
 			errors: [
 				{
 					line: 3,
@@ -1718,7 +1718,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["export {a, b", "} from 'module';"].join("\n"),
 			output: ["export {a, b} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { consistent: true } }],
+			options: [{ExportDeclaration: {consistent: true}}],
 			errors: [
 				{
 					line: 2,
@@ -1730,7 +1730,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["export {a, b,} from 'module';"].join("\n"),
 			output: ["export {", "a, b,", "} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { minProperties: 2 } }],
+			options: [{ExportDeclaration: {minProperties: 2}}],
 			errors: [
 				{
 					line: 1,
@@ -1747,7 +1747,7 @@ ruleTester.run("object-curly-newline", rule, {
 		{
 			code: ["export {", "a, b", "} from 'module';"].join("\n"),
 			output: ["export {a, b} from 'module';"].join("\n"),
-			options: [{ ExportDeclaration: { minProperties: 3 } }],
+			options: [{ExportDeclaration: {minProperties: 3}}],
 			errors: [
 				{
 					line: 1,

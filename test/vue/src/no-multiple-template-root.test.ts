@@ -3,11 +3,11 @@
  * @author Przemyslaw Falowski (@przemkow)
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 ruleTester.run('no-multiple-template-root', rule, {
   valid: [
@@ -70,7 +70,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         <!-- comments -->
       </template>
       `,
-      options: [{ disallowComments: false }],
+      options: [{disallowComments: false}],
     },
     {
       filename: 'test.vue',
@@ -83,7 +83,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         </div>
       </template>
       `,
-      options: [{ disallowComments: false }],
+      options: [{disallowComments: false}],
     },
     {
       filename: 'test.vue',
@@ -99,7 +99,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         </div>
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
     },
     {
       filename: 'test.vue',
@@ -119,7 +119,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         </div>
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
     },
 
     // https://github.com/vuejs/eslint-plugin-vue/issues/2948
@@ -130,7 +130,7 @@ ruleTester.run('no-multiple-template-root', rule, {
           <div>abc</div>
         </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
     },
   ],
   invalid: [
@@ -246,7 +246,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         <!-- comments -->
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
       errors: [
         {
           message: 'The template root disallows comments.',
@@ -274,7 +274,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         </div>
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
       errors: [
         {
           message: 'The template root disallows comments.',
@@ -305,7 +305,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         <!-- comments -->
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
       errors: [
         {
           message: 'The template root disallows comments.',
@@ -340,7 +340,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         <!-- comments -->
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
       errors: [
         {
           message: 'The template root disallows comments.',
@@ -359,7 +359,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         <div />
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
       errors: [
         {
           message: 'The template root disallows comments.',
@@ -388,7 +388,7 @@ ruleTester.run('no-multiple-template-root', rule, {
         </div>
       </template>
       `,
-      options: [{ disallowComments: true }],
+      options: [{disallowComments: true}],
       errors: [
         {
           message: 'The template root disallows comments.',

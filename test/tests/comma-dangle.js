@@ -10,7 +10,7 @@
 //------------------------------------------------------------------------------
 
 const path = require("node:path"),
-	{ unIndent } = require("../utils"),
+	{unIndent} = require("../utils"),
 	rule = __filename,
 	RuleTester = require("../rule-tester");
 
@@ -95,55 +95,55 @@ ruleTester.run("comma-dangle", rule, {
 			code: "var foo = [\n      (bar ? baz : qux),\n    ];",
 			options: ["always-multiline"],
 		},
-		{ code: "var foo = { bar: 'baz' }", options: ["never"] },
-		{ code: "var foo = {\nbar: 'baz'\n}", options: ["never"] },
-		{ code: "var foo = [ 'baz' ]", options: ["never"] },
+		{code: "var foo = { bar: 'baz' }", options: ["never"]},
+		{code: "var foo = {\nbar: 'baz'\n}", options: ["never"]},
+		{code: "var foo = [ 'baz' ]", options: ["never"]},
 		{
 			code: "var { a, b } = foo;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ a, b ] = foo;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var { a,\n b, \n} = foo;",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [ a,\n b, \n] = foo;",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
-		{ code: "[(1),]", options: ["always"] },
-		{ code: "var x = { foo: (1),};", options: ["always"] },
-		{ code: "var foo = { bar: 'baz', }", options: ["always"] },
-		{ code: "var foo = {\nbar: 'baz',\n}", options: ["always"] },
-		{ code: "var foo = {\nbar: 'baz'\n,}", options: ["always"] },
-		{ code: "var foo = [ 'baz', ]", options: ["always"] },
-		{ code: "var foo = [\n'baz',\n]", options: ["always"] },
-		{ code: "var foo = [\n'baz'\n,]", options: ["always"] },
-		{ code: "[,,]", options: ["always"] },
-		{ code: "[\n,\n,\n]", options: ["always"] },
-		{ code: "[,]", options: ["always"] },
-		{ code: "[\n,\n]", options: ["always"] },
-		{ code: "[]", options: ["always"] },
-		{ code: "[\n]", options: ["always"] },
+		{code: "[(1),]", options: ["always"]},
+		{code: "var x = { foo: (1),};", options: ["always"]},
+		{code: "var foo = { bar: 'baz', }", options: ["always"]},
+		{code: "var foo = {\nbar: 'baz',\n}", options: ["always"]},
+		{code: "var foo = {\nbar: 'baz'\n,}", options: ["always"]},
+		{code: "var foo = [ 'baz', ]", options: ["always"]},
+		{code: "var foo = [\n'baz',\n]", options: ["always"]},
+		{code: "var foo = [\n'baz'\n,]", options: ["always"]},
+		{code: "[,,]", options: ["always"]},
+		{code: "[\n,\n,\n]", options: ["always"]},
+		{code: "[,]", options: ["always"]},
+		{code: "[\n,\n]", options: ["always"]},
+		{code: "[]", options: ["always"]},
+		{code: "[\n]", options: ["always"]},
 
-		{ code: "var foo = { bar: 'baz' }", options: ["always-multiline"] },
-		{ code: "var foo = { bar: 'baz' }", options: ["only-multiline"] },
-		{ code: "var foo = {\nbar: 'baz',\n}", options: ["always-multiline"] },
-		{ code: "var foo = {\nbar: 'baz',\n}", options: ["only-multiline"] },
-		{ code: "var foo = [ 'baz' ]", options: ["always-multiline"] },
-		{ code: "var foo = [ 'baz' ]", options: ["only-multiline"] },
-		{ code: "var foo = [\n'baz',\n]", options: ["always-multiline"] },
-		{ code: "var foo = [\n'baz',\n]", options: ["only-multiline"] },
-		{ code: "var foo = { bar:\n\n'bar' }", options: ["always-multiline"] },
-		{ code: "var foo = { bar:\n\n'bar' }", options: ["only-multiline"] },
+		{code: "var foo = { bar: 'baz' }", options: ["always-multiline"]},
+		{code: "var foo = { bar: 'baz' }", options: ["only-multiline"]},
+		{code: "var foo = {\nbar: 'baz',\n}", options: ["always-multiline"]},
+		{code: "var foo = {\nbar: 'baz',\n}", options: ["only-multiline"]},
+		{code: "var foo = [ 'baz' ]", options: ["always-multiline"]},
+		{code: "var foo = [ 'baz' ]", options: ["only-multiline"]},
+		{code: "var foo = [\n'baz',\n]", options: ["always-multiline"]},
+		{code: "var foo = [\n'baz',\n]", options: ["only-multiline"]},
+		{code: "var foo = { bar:\n\n'bar' }", options: ["always-multiline"]},
+		{code: "var foo = { bar:\n\n'bar' }", options: ["only-multiline"]},
 		{
 			code: "var foo = {a: 1, b: 2, c: 3, d: 4}",
 			options: ["always-multiline"],
@@ -181,146 +181,146 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "var [a, ...rest] = [];",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\n    a,\n    ...rest\n] = [];",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\n    a,\n    ...rest\n] = [];",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [\n    a,\n    ...rest\n] = [];",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[a, ...rest] = [];",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for ([a, ...rest] of []);",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var a = [b, ...spread,];",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/7297
 		{
 			code: "var {foo, ...bar} = baz",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// https://github.com/eslint/eslint/issues/3794
 		{
 			code: "import {foo,} from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import foo from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import foo, {abc,} from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import * as foo from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export {foo,} from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {foo} from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import foo from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import foo, {abc} from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import * as foo from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export {foo} from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {foo} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {foo} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export {foo} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export {foo} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {\n  foo,\n} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {\n  foo,\n} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export {\n  foo,\n} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export {\n  foo,\n} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {foo} from \n'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import {foo} from \n'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo(a) {}",
@@ -365,209 +365,209 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "function foo(a) {}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "foo(a)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "function foo(a) {}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "foo(a)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "function foo(a,\nb) {}",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "foo(a,\nb)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "function foo(a,\nb\n) {}",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "foo(a,\nb\n)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "function foo(a,\nb) {}",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "foo(a,\nb)",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 7 },
+			languageOptions: {ecmaVersion: 7},
 		},
 		{
 			code: "function foo(a) {}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a,) {}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a,)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(\na,\nb,\n) {}",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(\na,b)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a,b) {}",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a,b)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a,b) {}",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a,b)",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 
 		// trailing comma in functions
 		{
 			code: "function foo(a) {} ",
 			options: [{}],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a)",
 			options: [{}],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a) {} ",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a)",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a,) {}",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function bar(a, ...b) {}",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a,)",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a,)",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 9 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 9},
 		},
 		{
 			code: "bar(...a,)",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a) {} ",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(\na,\nb,\n) {} ",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(\na,\n...b\n) {} ",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(\na,\nb,\n)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(\na,\n...b,\n)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(a) {} ",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(a)",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(\na,\nb,\n) {} ",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(\na,\nb,\n)",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "function foo(\na,\nb\n) {} ",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo(\na,\nb\n)",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 
 		// https://github.com/eslint/eslint/issues/7370
@@ -587,14 +587,14 @@ ruleTester.run("comma-dangle", rule, {
 		},
 		{
 			code: "function foo(a): {b: boolean,} {}",
-			options: [{ functions: "never" }],
+			options: [{functions: "never"}],
 			languageOptions: {
 				parser: parser("return-type-1"),
 			},
 		},
 		{
 			code: "function foo(a,): {b: boolean} {}",
-			options: [{ functions: "always" }],
+			options: [{functions: "always"}],
 			languageOptions: {
 				parser: parser("return-type-2"),
 			},
@@ -1103,7 +1103,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "var { a, b, } = foo;",
 			output: "var { a, b } = foo;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1116,7 +1116,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "var { a, b, } = foo;",
 			output: "var { a, b } = foo;",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1129,7 +1129,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "var [ a, b, ] = foo;",
 			output: "var [ a, b ] = foo;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1142,7 +1142,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "var [ a, b, ] = foo;",
 			output: "var [ a, b ] = foo;",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1205,7 +1205,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import {foo} from 'foo';",
 			output: "import {foo,} from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "missing",
@@ -1216,7 +1216,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import foo, {abc} from 'foo';",
 			output: "import foo, {abc,} from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "missing",
@@ -1227,7 +1227,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "export {foo} from 'foo';",
 			output: "export {foo,} from 'foo';",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "missing",
@@ -1238,7 +1238,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import {foo,} from 'foo';",
 			output: "import {foo} from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1249,7 +1249,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import {foo,} from 'foo';",
 			output: "import {foo} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1260,7 +1260,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import foo, {abc,} from 'foo';",
 			output: "import foo, {abc} from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1271,7 +1271,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import foo, {abc,} from 'foo';",
 			output: "import foo, {abc} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1282,7 +1282,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "export {foo,} from 'foo';",
 			output: "export {foo} from 'foo';",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1293,7 +1293,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "export {foo,} from 'foo';",
 			output: "export {foo} from 'foo';",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1304,7 +1304,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import {foo,} from 'foo';",
 			output: "import {foo} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1315,7 +1315,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "export {foo,} from 'foo';",
 			output: "export {foo} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1326,7 +1326,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "import {\n  foo\n} from 'foo';",
 			output: "import {\n  foo,\n} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "missing",
@@ -1337,7 +1337,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "export {\n  foo\n} from 'foo';",
 			output: "export {\n  foo,\n} from 'foo';",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "missing",
@@ -1381,8 +1381,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "function foo(a,) {}",
 			output: "function foo(a) {}",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1392,8 +1392,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(function foo(a,) {})",
 			output: "(function foo(a) {})",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1403,8 +1403,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(a,) => a",
 			output: "(a) => a",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1414,8 +1414,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(a,) => (a)",
 			output: "(a) => (a)",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1425,8 +1425,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "({foo(a,) {}})",
 			output: "({foo(a) {}})",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1436,8 +1436,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "class A {foo(a,) {}}",
 			output: "class A {foo(a) {}}",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1447,8 +1447,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(a,)",
 			output: "foo(a)",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1458,8 +1458,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(...a,)",
 			output: "foo(...a)",
-			options: [{ functions: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1470,8 +1470,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "function foo(a) {}",
 			output: "function foo(a,) {}",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1481,8 +1481,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(function foo(a) {})",
 			output: "(function foo(a,) {})",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1492,8 +1492,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(a) => a",
 			output: "(a,) => a",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1503,8 +1503,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(a) => (a)",
 			output: "(a,) => (a)",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1514,8 +1514,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "({foo(a) {}})",
 			output: "({foo(a,) {}})",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1525,8 +1525,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "class A {foo(a) {}}",
 			output: "class A {foo(a,) {}}",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1536,8 +1536,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(a)",
 			output: "foo(a,)",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1547,8 +1547,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(...a)",
 			output: "foo(...a,)",
-			options: [{ functions: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1559,8 +1559,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "function foo(a,) {}",
 			output: "function foo(a) {}",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1570,8 +1570,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(function foo(a,) {})",
 			output: "(function foo(a) {})",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1581,8 +1581,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(a,)",
 			output: "foo(a)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1592,8 +1592,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(...a,)",
 			output: "foo(...a)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1603,8 +1603,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "function foo(\na,\nb\n) {}",
 			output: "function foo(\na,\nb,\n) {}",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1614,8 +1614,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(\na,\nb\n)",
 			output: "foo(\na,\nb,\n)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1625,8 +1625,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(\n...a,\n...b\n)",
 			output: "foo(\n...a,\n...b,\n)",
-			options: [{ functions: "always-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "always-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1637,8 +1637,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "function foo(a,) {}",
 			output: "function foo(a) {}",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1648,8 +1648,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "(function foo(a,) {})",
 			output: "(function foo(a) {})",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1659,8 +1659,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(a,)",
 			output: "foo(a)",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1670,8 +1670,8 @@ ruleTester.run("comma-dangle", rule, {
 		{
 			code: "foo(...a,)",
 			output: "foo(...a)",
-			options: [{ functions: "only-multiline" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{functions: "only-multiline"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1682,7 +1682,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "function foo(a,) {}",
 			output: "function foo(a) {}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1693,7 +1693,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(function foo(a,) {})",
 			output: "(function foo(a) {})",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1704,7 +1704,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(a,) => a",
 			output: "(a) => a",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1715,7 +1715,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(a,) => (a)",
 			output: "(a) => (a)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1726,7 +1726,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "({foo(a,) {}})",
 			output: "({foo(a) {}})",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1737,7 +1737,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "class A {foo(a,) {}}",
 			output: "class A {foo(a) {}}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1748,7 +1748,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(a,)",
 			output: "foo(a)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1759,7 +1759,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(...a,)",
 			output: "foo(...a)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1771,7 +1771,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "function foo(a) {}",
 			output: "function foo(a,) {}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1782,7 +1782,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(function foo(a) {})",
 			output: "(function foo(a,) {})",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1793,7 +1793,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(a) => a",
 			output: "(a,) => a",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1804,7 +1804,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(a) => (a)",
 			output: "(a,) => (a)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1815,7 +1815,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "({foo(a) {}})",
 			output: "({foo(a,) {},})",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1829,7 +1829,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "class A {foo(a) {}}",
 			output: "class A {foo(a,) {}}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1840,7 +1840,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(a)",
 			output: "foo(a,)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1851,7 +1851,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(...a)",
 			output: "foo(...a,)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1863,7 +1863,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "function foo(a,) {}",
 			output: "function foo(a) {}",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1874,7 +1874,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(function foo(a,) {})",
 			output: "(function foo(a) {})",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1885,7 +1885,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(a,)",
 			output: "foo(a)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1896,7 +1896,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(...a,)",
 			output: "foo(...a)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1907,7 +1907,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "function foo(\na,\nb\n) {}",
 			output: "function foo(\na,\nb,\n) {}",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1918,7 +1918,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(\na,\nb\n)",
 			output: "foo(\na,\nb,\n)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1929,7 +1929,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(\n...a,\n...b\n)",
 			output: "foo(\n...a,\n...b,\n)",
 			options: ["always-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missing",
@@ -1941,7 +1941,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "function foo(a,) {}",
 			output: "function foo(a) {}",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1952,7 +1952,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "(function foo(a,) {})",
 			output: "(function foo(a) {})",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1963,7 +1963,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(a,)",
 			output: "foo(a)",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1974,7 +1974,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "foo(...a,)",
 			output: "foo(...a)",
 			options: ["only-multiline"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1985,7 +1985,7 @@ ruleTester.run("comma-dangle", rule, {
 			code: "function foo(a) {}",
 			output: "function foo(a,) {}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 			errors: [
 				{
 					messageId: "missing",
@@ -2014,10 +2014,10 @@ let d = 0;export {d,};
 					functions: "ignore",
 				},
 			],
-			languageOptions: { ecmaVersion: 8, sourceType: "module" },
+			languageOptions: {ecmaVersion: 8, sourceType: "module"},
 			errors: [
-				{ messageId: "unexpected", line: 1 },
-				{ messageId: "unexpected", line: 1 },
+				{messageId: "unexpected", line: 1},
+				{messageId: "unexpected", line: 1},
 			],
 		},
 		{
@@ -2040,10 +2040,10 @@ let d = 0;export {d,};
 					functions: "ignore",
 				},
 			],
-			languageOptions: { ecmaVersion: 8, sourceType: "module" },
+			languageOptions: {ecmaVersion: 8, sourceType: "module"},
 			errors: [
-				{ messageId: "unexpected", line: 2 },
-				{ messageId: "unexpected", line: 2 },
+				{messageId: "unexpected", line: 2},
+				{messageId: "unexpected", line: 2},
 			],
 		},
 		{
@@ -2066,8 +2066,8 @@ let d = 0;export {d,};
 					functions: "ignore",
 				},
 			],
-			languageOptions: { ecmaVersion: 8, sourceType: "module" },
-			errors: [{ messageId: "unexpected", line: 3 }],
+			languageOptions: {ecmaVersion: 8, sourceType: "module"},
+			errors: [{messageId: "unexpected", line: 3}],
 		},
 		{
 			code: `let {a,} = {a: 1,};
@@ -2089,8 +2089,8 @@ let d = 0;export {d};
 					functions: "ignore",
 				},
 			],
-			languageOptions: { ecmaVersion: 8, sourceType: "module" },
-			errors: [{ messageId: "unexpected", line: 4 }],
+			languageOptions: {ecmaVersion: 8, sourceType: "module"},
+			errors: [{messageId: "unexpected", line: 4}],
 		},
 		{
 			code: `let {a,} = {a: 1,};
@@ -2112,10 +2112,10 @@ let d = 0;export {d,};
 					functions: "never",
 				},
 			],
-			languageOptions: { ecmaVersion: 8, sourceType: "module" },
+			languageOptions: {ecmaVersion: 8, sourceType: "module"},
 			errors: [
-				{ messageId: "unexpected", line: 5 },
-				{ messageId: "unexpected", line: 5 },
+				{messageId: "unexpected", line: 5},
+				{messageId: "unexpected", line: 5},
 			],
 		},
 
@@ -2127,7 +2127,7 @@ let d = 0;export {d,};
 			languageOptions: {
 				parser: parser("object-pattern-1"),
 			},
-			errors: [{ messageId: "missing" }],
+			errors: [{messageId: "missing"}],
 		},
 		{
 			code: "function foo({a,}: {a: string}) {}",
@@ -2136,33 +2136,33 @@ let d = 0;export {d,};
 			languageOptions: {
 				parser: parser("object-pattern-2"),
 			},
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "function foo(a): {b: boolean,} {}",
 			output: "function foo(a,): {b: boolean,} {}",
-			options: [{ functions: "always" }],
+			options: [{functions: "always"}],
 			languageOptions: {
 				parser: parser("return-type-1"),
 			},
-			errors: [{ messageId: "missing" }],
+			errors: [{messageId: "missing"}],
 		},
 		{
 			code: "function foo(a,): {b: boolean} {}",
 			output: "function foo(a): {b: boolean} {}",
-			options: [{ functions: "never" }],
+			options: [{functions: "never"}],
 			languageOptions: {
 				parser: parser("return-type-2"),
 			},
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/11502
 		{
 			code: "foo(a,)",
 			output: "foo(a)",
-			languageOptions: { ecmaVersion: 8 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 8},
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/15660
@@ -2191,8 +2191,8 @@ let d = 0;export {d,};
                     SafeAreaView,
                 } from 'react-native';
             `,
-			options: [{ imports: "always-multiline" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{imports: "always-multiline"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: 2,
 		},
 		{
@@ -2220,8 +2220,8 @@ let d = 0;export {d,};
                     SafeAreaView
                 } from 'react-native';
             `,
-			options: [{ imports: "never" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{imports: "never"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: 2,
 		},
 

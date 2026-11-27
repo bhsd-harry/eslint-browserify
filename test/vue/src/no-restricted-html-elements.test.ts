@@ -1,12 +1,12 @@
 /**
  * @author Doug Wade
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-restricted-html-elements', rule as RuleModule, {
@@ -34,7 +34,7 @@ tester.run('no-restricted-html-elements', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><main><article></article></main></template>',
-      options: [{ element: ['div', 'span'] }],
+      options: [{element: ['div', 'span']}],
     },
     // SVG
     {
@@ -81,7 +81,7 @@ tester.run('no-restricted-html-elements', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><marquee>foo</marquee></template>',
-      options: [{ element: 'marquee', message: 'Custom error' }],
+      options: [{element: 'marquee', message: 'Custom error'}],
       errors: [
         {
           message: 'Custom error',
@@ -137,7 +137,7 @@ tester.run('no-restricted-html-elements', rule as RuleModule, {
       filename: 'test.vue',
       code: '<template><svg><rect width="100" height="100"></rect><path d="M10,10 L20,20"></path></svg></template>',
       options: [
-        { element: ['rect', 'path'], message: 'Use simplified shapes instead' },
+        {element: ['rect', 'path'], message: 'Use simplified shapes instead'},
       ],
       errors: [
         {
@@ -174,7 +174,7 @@ tester.run('no-restricted-html-elements', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><math><mi>x</mi><mo>=</mo><mn>5</mn></math></template>',
-      options: [{ element: 'mo', message: 'Avoid using operators directly' }],
+      options: [{element: 'mo', message: 'Avoid using operators directly'}],
       errors: [
         {
           message: 'Avoid using operators directly',

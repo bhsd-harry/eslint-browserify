@@ -3,12 +3,12 @@
  * @copyright 2017 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-duplicate-attributes', rule, {
@@ -36,12 +36,12 @@ tester.run('no-duplicate-attributes', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div :class="a" class="b"></div></div></template>',
-      options: [{ allowCoexistStyle: true }],
+      options: [{allowCoexistStyle: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div><div :style="a" style="b"></div></div></template>',
-      options: [{ allowCoexistStyle: true }],
+      options: [{allowCoexistStyle: true}],
     },
     {
       filename: 'test.vue',
@@ -87,7 +87,7 @@ tester.run('no-duplicate-attributes', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div style :style></div></div></template>',
-      options: [{ allowCoexistStyle: false }],
+      options: [{allowCoexistStyle: false}],
       errors: [
         {
           message: "Duplicate attribute 'style'.",
@@ -101,7 +101,7 @@ tester.run('no-duplicate-attributes', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div class :class></div></div></template>',
-      options: [{ allowCoexistClass: false }],
+      options: [{allowCoexistClass: false}],
       errors: [
         {
           message: "Duplicate attribute 'class'.",
@@ -115,7 +115,7 @@ tester.run('no-duplicate-attributes', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div :style style></div></div></template>',
-      options: [{ allowCoexistStyle: false }],
+      options: [{allowCoexistStyle: false}],
       errors: [
         {
           message: "Duplicate attribute 'style'.",
@@ -129,7 +129,7 @@ tester.run('no-duplicate-attributes', rule, {
     {
       filename: 'test.vue',
       code: '<template><div><div :class class></div></div></template>',
-      options: [{ allowCoexistClass: false }],
+      options: [{allowCoexistClass: false}],
       errors: [
         {
           message: "Duplicate attribute 'class'.",

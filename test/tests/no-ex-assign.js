@@ -23,7 +23,7 @@ ruleTester.run("no-ex-assign", rule, {
 		"try { } catch (e) { three = 2 + 1; }",
 		{
 			code: "try { } catch ({e}) { this.something = 2; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo() { try { } catch (e) { return false; } }",
 	],
@@ -54,7 +54,7 @@ ruleTester.run("no-ex-assign", rule, {
 		},
 		{
 			code: "try { } catch (ex) { [ex] = []; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -67,7 +67,7 @@ ruleTester.run("no-ex-assign", rule, {
 		},
 		{
 			code: "try { } catch (ex) { ({x: ex = 0} = {}); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -80,7 +80,7 @@ ruleTester.run("no-ex-assign", rule, {
 		},
 		{
 			code: "try { } catch ({message}) { message = 10; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",

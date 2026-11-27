@@ -274,163 +274,163 @@ ruleTester.run("no-extra-parens", rule, {
 		"a => ({b: c}.d.e)",
 
 		// "functions" enables reports for function nodes only
-		{ code: "(0)", options: ["functions"] },
-		{ code: "((0))", options: ["functions"] },
-		{ code: "a + (b * c)", options: ["functions"] },
-		{ code: "a + ((b * c))", options: ["functions"] },
-		{ code: "(a)(b)", options: ["functions"] },
-		{ code: "((a))(b)", options: ["functions"] },
-		{ code: "a, (b = c)", options: ["functions"] },
-		{ code: "a, ((b = c))", options: ["functions"] },
-		{ code: "for(a in (0));", options: ["functions"] },
-		{ code: "for(a in ((0)));", options: ["functions"] },
-		{ code: "var a = (b = c)", options: ["functions"] },
-		{ code: "var a = ((b = c))", options: ["functions"] },
-		{ code: "_ => (a = 0)", options: ["functions"] },
-		{ code: "_ => ((a = 0))", options: ["functions"] },
+		{code: "(0)", options: ["functions"]},
+		{code: "((0))", options: ["functions"]},
+		{code: "a + (b * c)", options: ["functions"]},
+		{code: "a + ((b * c))", options: ["functions"]},
+		{code: "(a)(b)", options: ["functions"]},
+		{code: "((a))(b)", options: ["functions"]},
+		{code: "a, (b = c)", options: ["functions"]},
+		{code: "a, ((b = c))", options: ["functions"]},
+		{code: "for(a in (0));", options: ["functions"]},
+		{code: "for(a in ((0)));", options: ["functions"]},
+		{code: "var a = (b = c)", options: ["functions"]},
+		{code: "var a = ((b = c))", options: ["functions"]},
+		{code: "_ => (a = 0)", options: ["functions"]},
+		{code: "_ => ((a = 0))", options: ["functions"]},
 
 		// ["all", { conditionalAssign: false }] enables extra parens around conditional assignments
 		{
 			code: "while ((foo = bar())) {}",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 		{
 			code: "if ((foo = bar())) {}",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 		{
 			code: "do; while ((foo = bar()))",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 		{
 			code: "for (;(a = b););",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 		{
 			code: "var a = ((b = c)) ? foo : bar;",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 		{
 			code: "while (((foo = bar()))) {}",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 		{
 			code: "var a = (((b = c))) ? foo : bar;",
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		},
 
 		// ["all", { ternaryOperandBinaryExpressions: false }] enables extra parens around conditional ternary
 		{
 			code: "(a && b) ? foo : bar",
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		},
 		{
 			code: "(a - b > a) ? foo : bar",
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		},
 		{
 			code: "foo ? (bar || baz) : qux",
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		},
 		{
 			code: "foo ? bar : (baz || qux)",
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		},
 		{
 			code: "(a, b) ? (c, d) : (e, f)",
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		},
 		{
 			code: "(a = b) ? c : d",
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		},
 
 		// ["all", { nestedBinaryExpressions: false }] enables extra parens around conditional assignments
 		{
 			code: "a + (b * c)",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "(a * b) + c",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "(a * b) / c",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "a || (b && c)",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "a + ((b * c))",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "((a * b)) + c",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "((a * b)) / c",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "a || ((b && c))",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 
 		// ["all", { returnAssign: false }] enables extra parens around expressions returned by return statements
 		{
 			code: "function a(b) { return b || c; }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "function a(b) { return; }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "function a(b) { return (b = 1); }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "function a(b) { return (b = c) || (b = d); }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "function a(b) { return c ? (d = b) : (e = b); }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
-		{ code: "b => b || c;", options: ["all", { returnAssign: false }] },
-		{ code: "b => (b = 1);", options: ["all", { returnAssign: false }] },
+		{code: "b => b || c;", options: ["all", {returnAssign: false}]},
+		{code: "b => (b = 1);", options: ["all", {returnAssign: false}]},
 		{
 			code: "b => (b = c) || (b = d);",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "b => c ? (d = b) : (e = b);",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "b => { return b || c };",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "b => { return (b = 1) };",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "b => { return (b = c) || (b = d) };",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "b => { return c ? (d = b) : (e = b) };",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
 		{
 			code: "function a(b) { return ((b = 1)); }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 		},
-		{ code: "b => ((b = 1));", options: ["all", { returnAssign: false }] },
+		{code: "b => ((b = 1));", options: ["all", {returnAssign: false}]},
 
 		// https://github.com/eslint/eslint/issues/3653
 		"(function(){}).foo(), 1, 2;",
@@ -487,43 +487,43 @@ ruleTester.run("no-extra-parens", rule, {
 
 		{
 			code: "(foo instanceof bar) instanceof baz",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "(foo in bar) in baz",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "(foo + bar) + baz",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "(foo && bar) && baz",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "foo instanceof (bar instanceof baz)",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "foo in (bar in baz)",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "foo + (bar + baz)",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "foo && (bar && baz)",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "((foo instanceof bar)) instanceof baz",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 		{
 			code: "((foo in bar)) in baz",
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		},
 
 		// https://github.com/eslint/eslint/issues/9019
@@ -533,166 +533,166 @@ ruleTester.run("no-extra-parens", rule, {
 		// ["all", { enforceForArrowConditionals: false }]
 		{
 			code: "var a = b => 1 ? 2 : 3",
-			options: ["all", { enforceForArrowConditionals: false }],
+			options: ["all", {enforceForArrowConditionals: false}],
 		},
 		{
 			code: "var a = (b) => (1 ? 2 : 3)",
-			options: ["all", { enforceForArrowConditionals: false }],
+			options: ["all", {enforceForArrowConditionals: false}],
 		},
 		{
 			code: "var a = (b) => ((1 ? 2 : 3))",
-			options: ["all", { enforceForArrowConditionals: false }],
+			options: ["all", {enforceForArrowConditionals: false}],
 		},
 
 		// ["all", { enforceForSequenceExpressions: false }]
 		{
 			code: "(a, b)",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 		{
 			code: "((a, b))",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 		{
 			code: "(foo(), bar());",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 		{
 			code: "((foo(), bar()));",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 		{
 			code: "if((a, b)){}",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 		{
 			code: "if(((a, b))){}",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 		{
 			code: "while ((val = foo(), val < 10));",
-			options: ["all", { enforceForSequenceExpressions: false }],
+			options: ["all", {enforceForSequenceExpressions: false}],
 		},
 
 		// ["all", { enforceForNewInMemberExpressions: false }]
 		{
 			code: "(new foo()).bar",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 		{
 			code: "(new foo())[bar]",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 		{
 			code: "(new foo()).bar()",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 		{
 			code: "(new foo(bar)).baz",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 		{
 			code: "(new foo.bar()).baz",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 		{
 			code: "(new foo.bar()).baz()",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 		{
 			code: "((new foo.bar())).baz()",
-			options: ["all", { enforceForNewInMemberExpressions: false }],
+			options: ["all", {enforceForNewInMemberExpressions: false}],
 		},
 
 		// ["all", { enforceForFunctionPrototypeMethods: false }]
 		{
 			code: "var foo = (function(){}).call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){}).apply()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){}.call())",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){}.apply())",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){}).call(arg)",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){}.apply(arg))",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){}['call']())",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = (function(){})[`apply`]()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = ((function(){})).call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = ((function(){}).apply())",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = ((function(){}.call()))",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = ((((function(){})).apply()))",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "foo((function(){}).call().bar)",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "foo = (function(){}).call()()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "foo = (function(){}.call())()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = { bar: (function(){}.call()) }",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "var foo = { [(function(){}.call())]: bar  }",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "if((function(){}).call()){}",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 		{
 			code: "while((function(){}.apply())){}",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 		},
 
 		"let a = [ ...b ]",
 		"let a = { ...b }",
 		{
 			code: "let a = { ...b }",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		"let a = [ ...(b, c) ]",
 		"let a = { ...(b, c) }",
 		{
 			code: "let a = { ...(b, c) }",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		"var [x = (1, foo)] = bar",
 		"class A extends B {}",
@@ -706,15 +706,15 @@ ruleTester.run("no-extra-parens", rule, {
 		"() => ({ foo: 1 }.foo().bar + baz)",
 		{
 			code: "export default (a, b)",
-			languageOptions: { sourceType: "module" },
+			languageOptions: {sourceType: "module"},
 		},
 		{
 			code: "export default (function(){}).foo",
-			languageOptions: { sourceType: "module" },
+			languageOptions: {sourceType: "module"},
 		},
 		{
 			code: "export default (class{}).foo",
-			languageOptions: { sourceType: "module" },
+			languageOptions: {sourceType: "module"},
 		},
 		"({}).hasOwnProperty.call(foo, bar)",
 		"({}) ? foo() : bar()",
@@ -810,93 +810,93 @@ ruleTester.run("no-extra-parens", rule, {
 		// Nullish coalescing
 		{
 			code: "var v = (a ?? b) || c",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = a ?? (b || c)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (a ?? b) && c",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = a ?? (b && c)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (a || b) ?? c",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = a || (b ?? c)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (a && b) ?? c",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = a && (b ?? c)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// Optional chaining
 		{
 			code: "var v = (obj?.aaa).bbb",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (obj?.aaa)()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = new (obj?.aaa)()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = new (obj?.aaa)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (obj?.aaa)`template`",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (obj?.()).bbb",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
-		{ code: "var v = (obj?.())()", languageOptions: { ecmaVersion: 2020 } },
+		{code: "var v = (obj?.())()", languageOptions: {ecmaVersion: 2020}},
 		{
 			code: "var v = new (obj?.())()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = new (obj?.())",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var v = (obj?.())`template`",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
-		{ code: "(obj?.aaa).bbb = 0", languageOptions: { ecmaVersion: 2020 } },
+		{code: "(obj?.aaa).bbb = 0", languageOptions: {ecmaVersion: 2020}},
 		{
 			code: "var foo = (function(){})?.()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var foo = (function(){}?.())",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var foo = (function(){})?.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var foo = (function(){}?.call())",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(Object.prototype.toString.call())",
@@ -906,11 +906,11 @@ ruleTester.run("no-extra-parens", rule, {
 		// "allowParensAfterCommentPattern" option
 		{
 			code: "const span = /**@type {HTMLSpanElement}*/(event.currentTarget);",
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
 		},
 		{
 			code: "if (/** @type {Compiler | MultiCompiler} */(options).hooks) console.log('good');",
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
 		},
 		{
 			code: `
@@ -919,7 +919,7 @@ ruleTester.run("no-extra-parens", rule, {
                     baseDataPath: "options",
                 });
             `,
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
 		},
 		{
 			code: `
@@ -928,11 +928,11 @@ ruleTester.run("no-extra-parens", rule, {
                     (options.server.options).requestCert = false;
                 }
             `,
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
 		},
 		{
 			code: "const net = ipaddr.parseCIDR(/** @type {string} */ (cidr));",
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/16850
@@ -1359,34 +1359,34 @@ ruleTester.run("no-extra-parens", rule, {
 		invalid("a ? (b = c) : d", "a ? b = c : d", "AssignmentExpression"),
 		invalid("a ? b : (c = d)", "a ? b : c = d", "AssignmentExpression"),
 		invalid("(c = d) ? (b) : c", "(c = d) ? b : c", "Identifier", null, {
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		}),
 		invalid("(c = d) ? b : (c)", "(c = d) ? b : c", "Identifier", null, {
-			options: ["all", { conditionalAssign: false }],
+			options: ["all", {conditionalAssign: false}],
 		}),
 		invalid("(a) ? foo : bar", "a ? foo : bar", "Identifier", null, {
-			options: ["all", { ternaryOperandBinaryExpressions: false }],
+			options: ["all", {ternaryOperandBinaryExpressions: false}],
 		}),
 		invalid(
 			"(a()) ? foo : bar",
 			"a() ? foo : bar",
 			"CallExpression",
 			null,
-			{ options: ["all", { ternaryOperandBinaryExpressions: false }] },
+			{options: ["all", {ternaryOperandBinaryExpressions: false}]},
 		),
 		invalid(
 			"(a.b) ? foo : bar",
 			"a.b ? foo : bar",
 			"MemberExpression",
 			null,
-			{ options: ["all", { ternaryOperandBinaryExpressions: false }] },
+			{options: ["all", {ternaryOperandBinaryExpressions: false}]},
 		),
 		invalid(
 			"(a || b) ? foo : (bar)",
 			"(a || b) ? foo : bar",
 			"Identifier",
 			null,
-			{ options: ["all", { ternaryOperandBinaryExpressions: false }] },
+			{options: ["all", {ternaryOperandBinaryExpressions: false}]},
 		),
 		invalid("f((a = b))", "f(a = b)", "AssignmentExpression"),
 		invalid("a, (b = c)", "a, b = c", "AssignmentExpression"),
@@ -1409,10 +1409,10 @@ ruleTester.run("no-extra-parens", rule, {
 		invalid("((-2)) ** 3", "(-2) ** 3", "UnaryExpression", null),
 
 		invalid("a = (b * c)", "a = b * c", "BinaryExpression", null, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("(b * c)", "b * c", "BinaryExpression", null, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 
 		invalid("a = (b = c)", "a = b = c", "AssignmentExpression"),
@@ -1504,28 +1504,28 @@ ruleTester.run("no-extra-parens", rule, {
 			"new function(){}",
 			"FunctionExpression",
 			null,
-			{ options: ["functions"] },
+			{options: ["functions"]},
 		),
 		invalid(
 			"new (\nfunction(){}\n)",
 			"new \nfunction(){}\n",
 			"FunctionExpression",
 			1,
-			{ options: ["functions"] },
+			{options: ["functions"]},
 		),
 		invalid(
 			"((function foo() {return 1;}))()",
 			"(function foo() {return 1;})()",
 			"FunctionExpression",
 			null,
-			{ options: ["functions"] },
+			{options: ["functions"]},
 		),
 		invalid(
 			"a[(function() {})]",
 			"a[function() {}]",
 			"FunctionExpression",
 			null,
-			{ options: ["functions"] },
+			{options: ["functions"]},
 		),
 		invalid("0, (_ => 0)", "0, _ => 0", "ArrowFunctionExpression", 1, {
 			options: ["functions"],
@@ -1547,7 +1547,7 @@ ruleTester.run("no-extra-parens", rule, {
 			"while (foo = bar()) {}",
 			"AssignmentExpression",
 			1,
-			{ options: ["all", { conditionalAssign: true }] },
+			{options: ["all", {conditionalAssign: true}]},
 		),
 		invalid(
 			"if ((foo = bar())) {}",
@@ -1790,7 +1790,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "function a(b) { return (b || c); }",
 			output: "function a(b) { return b || c; }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1830,7 +1830,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "b => (b || c);",
 			output: "b => b || c;",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 
 			errors: [
 				{
@@ -1871,7 +1871,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "b => { return (b || c); }",
 			output: "b => { return b || c; }",
-			options: ["all", { returnAssign: false }],
+			options: ["all", {returnAssign: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1960,35 +1960,35 @@ ruleTester.run("no-extra-parens", rule, {
 		),
 
 		invalid("(foo) instanceof bar", "foo instanceof bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("(foo) in bar", "foo in bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("(foo) + bar", "foo + bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("(foo) && bar", "foo && bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("foo instanceof (bar)", "foo instanceof bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("foo in (bar)", "foo in bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("foo + (bar)", "foo + bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 		invalid("foo && (bar)", "foo && bar", "Identifier", 1, {
-			options: ["all", { nestedBinaryExpressions: false }],
+			options: ["all", {nestedBinaryExpressions: false}],
 		}),
 
 		// ["all", { enforceForArrowConditionals: true }]
 		{
 			code: "var a = (b) => (1 ? 2 : 3)",
 			output: "var a = (b) => 1 ? 2 : 3",
-			options: ["all", { enforceForArrowConditionals: true }],
+			options: ["all", {enforceForArrowConditionals: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -1998,7 +1998,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var a = (b) => ((1 ? 2 : 3))",
 			output: "var a = (b) => (1 ? 2 : 3)",
-			options: ["all", { enforceForArrowConditionals: true }],
+			options: ["all", {enforceForArrowConditionals: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2030,7 +2030,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "(a, b)",
 			output: "a, b",
-			options: ["all", { enforceForSequenceExpressions: true }],
+			options: ["all", {enforceForSequenceExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2040,7 +2040,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "(foo(), bar());",
 			output: "foo(), bar();",
-			options: ["all", { enforceForSequenceExpressions: true }],
+			options: ["all", {enforceForSequenceExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2050,7 +2050,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "if((a, b)){}",
 			output: "if(a, b){}",
-			options: ["all", { enforceForSequenceExpressions: true }],
+			options: ["all", {enforceForSequenceExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2060,7 +2060,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "while ((val = foo(), val < 10));",
 			output: "while (val = foo(), val < 10);",
-			options: ["all", { enforceForSequenceExpressions: true }],
+			options: ["all", {enforceForSequenceExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2092,7 +2092,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "(new foo()).bar",
 			output: "new foo().bar",
-			options: ["all", { enforceForNewInMemberExpressions: true }],
+			options: ["all", {enforceForNewInMemberExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2102,7 +2102,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "(new foo())[bar]",
 			output: "new foo()[bar]",
-			options: ["all", { enforceForNewInMemberExpressions: true }],
+			options: ["all", {enforceForNewInMemberExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2112,7 +2112,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "(new foo.bar()).baz",
 			output: "new foo.bar().baz",
-			options: ["all", { enforceForNewInMemberExpressions: true }],
+			options: ["all", {enforceForNewInMemberExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2164,7 +2164,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}).call()",
 			output: "var foo = function(){}.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: true }],
+			options: ["all", {enforceForFunctionPrototypeMethods: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2174,7 +2174,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}).apply()",
 			output: "var foo = function(){}.apply()",
-			options: ["all", { enforceForFunctionPrototypeMethods: true }],
+			options: ["all", {enforceForFunctionPrototypeMethods: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2184,7 +2184,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.call())",
 			output: "var foo = function(){}.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: true }],
+			options: ["all", {enforceForFunctionPrototypeMethods: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2194,7 +2194,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.apply())",
 			output: "var foo = function(){}.apply()",
-			options: ["all", { enforceForFunctionPrototypeMethods: true }],
+			options: ["all", {enforceForFunctionPrototypeMethods: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2204,7 +2204,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.call)()", // removing these parens does not cause any conflicts with wrap-iife
 			output: "var foo = function(){}.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2214,7 +2214,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.apply)()", // removing these parens does not cause any conflicts with wrap-iife
 			output: "var foo = function(){}.apply()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2224,7 +2224,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}).call",
 			output: "var foo = function(){}.call",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2234,7 +2234,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.call)",
 			output: "var foo = function(){}.call",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2244,7 +2244,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = new (function(){}).call()",
 			output: "var foo = new function(){}.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2254,7 +2254,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (new function(){}.call())",
 			output: "var foo = new function(){}.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2264,7 +2264,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){})[call]()",
 			output: "var foo = function(){}[call]()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2274,7 +2274,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}[apply]())",
 			output: "var foo = function(){}[apply]()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2284,7 +2284,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}).bar()",
 			output: "var foo = function(){}.bar()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2294,7 +2294,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.bar())",
 			output: "var foo = function(){}.bar()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2304,7 +2304,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}).call.call()",
 			output: "var foo = function(){}.call.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2314,7 +2314,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (function(){}.call.call())",
 			output: "var foo = function(){}.call.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2324,7 +2324,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (call())",
 			output: "var foo = call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2334,7 +2334,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (apply())",
 			output: "var foo = apply()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2344,7 +2344,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (bar).call()",
 			output: "var foo = bar.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2354,7 +2354,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = (bar.call())",
 			output: "var foo = bar.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2364,7 +2364,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "((() => {}).call())",
 			output: "(() => {}).call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2374,7 +2374,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = function(){}.call((a.b))",
 			output: "var foo = function(){}.call(a.b)",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2384,7 +2384,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = function(){}.call((a).b)",
 			output: "var foo = function(){}.call(a.b)",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2394,7 +2394,7 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var foo = function(){}[('call')]()",
 			output: "var foo = function(){}['call']()",
-			options: ["all", { enforceForFunctionPrototypeMethods: false }],
+			options: ["all", {enforceForFunctionPrototypeMethods: false}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -2406,7 +2406,7 @@ ruleTester.run("no-extra-parens", rule, {
 		invalid("let a = [...(b)]", "let a = [...b]", "Identifier", 1),
 		invalid("let a = {...(b)}", "let a = {...b}", "Identifier", 1),
 		invalid("let a = {...(b)}", "let a = {...b}", "Identifier", 1, {
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		}),
 		invalid(
 			"let a = [...((b, c))]",
@@ -2425,7 +2425,7 @@ ruleTester.run("no-extra-parens", rule, {
 			"let a = {...(b, c)}",
 			"SequenceExpression",
 			1,
-			{ languageOptions: { ecmaVersion: 2018 } },
+			{languageOptions: {ecmaVersion: 2018}},
 		),
 		invalid(
 			"class A extends (B) {}",
@@ -2462,45 +2462,45 @@ ruleTester.run("no-extra-parens", rule, {
 			"export default (a, b)",
 			"SequenceExpression",
 			1,
-			{ languageOptions: { sourceType: "module" } },
+			{languageOptions: {sourceType: "module"}},
 		),
 		invalid(
 			"export default (() => {})",
 			"export default () => {}",
 			"ArrowFunctionExpression",
 			1,
-			{ languageOptions: { sourceType: "module" } },
+			{languageOptions: {sourceType: "module"}},
 		),
 		invalid(
 			"export default ((a, b) => a + b)",
 			"export default (a, b) => a + b",
 			"ArrowFunctionExpression",
 			1,
-			{ languageOptions: { sourceType: "module" } },
+			{languageOptions: {sourceType: "module"}},
 		),
 		invalid(
 			"export default (a => a)",
 			"export default a => a",
 			"ArrowFunctionExpression",
 			1,
-			{ languageOptions: { sourceType: "module" } },
+			{languageOptions: {sourceType: "module"}},
 		),
 		invalid(
 			"export default (a = b)",
 			"export default a = b",
 			"AssignmentExpression",
 			1,
-			{ languageOptions: { sourceType: "module" } },
+			{languageOptions: {sourceType: "module"}},
 		),
 		invalid(
 			"export default (a ? b : c)",
 			"export default a ? b : c",
 			"ConditionalExpression",
 			1,
-			{ languageOptions: { sourceType: "module" } },
+			{languageOptions: {sourceType: "module"}},
 		),
 		invalid("export default (a)", "export default a", "Identifier", 1, {
-			languageOptions: { sourceType: "module" },
+			languageOptions: {sourceType: "module"},
 		}),
 		invalid("for (foo of(bar));", "for (foo of bar);", "Identifier", 1),
 		invalid("for ((foo) of bar);", "for (foo of bar);", "Identifier", 1),
@@ -3451,109 +3451,109 @@ ruleTester.run("no-extra-parens", rule, {
 
 		// import expressions
 		invalid("import((source))", "import(source)", "Identifier", 1, {
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		}),
 		invalid(
 			"import((source = 'foo.js'))",
 			"import(source = 'foo.js')",
 			"AssignmentExpression",
 			1,
-			{ languageOptions: { ecmaVersion: 2020 } },
+			{languageOptions: {ecmaVersion: 2020}},
 		),
 		invalid("import(((s,t)))", "import((s,t))", "SequenceExpression", 1, {
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		}),
 
 		// https://github.com/eslint/eslint/issues/12127
 		{
 			code: "[1, ((2, 3))];",
 			output: "[1, (2, 3)];",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "const foo = () => ((bar, baz));",
 			output: "const foo = () => (bar, baz);",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "foo = ((bar, baz));",
 			output: "foo = (bar, baz);",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "foo + ((bar + baz));",
 			output: "foo + (bar + baz);",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "((foo + bar)) + baz;",
 			output: "(foo + bar) + baz;",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "foo * ((bar + baz));",
 			output: "foo * (bar + baz);",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "((foo + bar)) * baz;",
 			output: "(foo + bar) * baz;",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "new A(((foo, bar)))",
 			output: "new A((foo, bar))",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "class A{ [((foo, bar))]() {} }",
 			output: "class A{ [(foo, bar)]() {} }",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "new ((A, B))()",
 			output: "new (A, B)()",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "((foo, bar)) ? bar : baz;",
 			output: "(foo, bar) ? bar : baz;",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "((f ? o : o)) ? bar : baz;",
 			output: "(f ? o : o) ? bar : baz;",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "((f = oo)) ? bar : baz;",
 			output: "(f = oo) ? bar : baz;",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "foo ? ((bar, baz)) : baz;",
 			output: "foo ? (bar, baz) : baz;",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "foo ? bar : ((bar, baz));",
 			output: "foo ? bar : (bar, baz);",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "function foo(bar = ((baz1, baz2))) {}",
 			output: "function foo(bar = (baz1, baz2)) {}",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var foo = { bar: ((baz1, baz2)) };",
 			output: "var foo = { bar: (baz1, baz2) };",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var foo = { [((bar1, bar2))]: baz };",
 			output: "var foo = { [(bar1, bar2)]: baz };",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// adjacent tokens tests for division operator, comments and regular expressions
@@ -3574,68 +3574,68 @@ ruleTester.run("no-extra-parens", rule, {
 		{
 			code: "var v = ((a ?? b)) || c",
 			output: "var v = (a ?? b) || c",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = a ?? ((b || c))",
 			output: "var v = a ?? (b || c)",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = ((a ?? b)) && c",
 			output: "var v = (a ?? b) && c",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = a ?? ((b && c))",
 			output: "var v = a ?? (b && c)",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = ((a || b)) ?? c",
 			output: "var v = (a || b) ?? c",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = a || ((b ?? c))",
 			output: "var v = a || (b ?? c)",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = ((a && b)) ?? c",
 			output: "var v = (a && b) ?? c",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = a && ((b ?? c))",
 			output: "var v = a && (b ?? c)",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = (a ?? b) ? b : c",
 			output: "var v = a ?? b ? b : c",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = (a | b) ?? c | d",
 			output: "var v = a | b ?? c | d",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = a | b ?? (c | d)",
 			output: "var v = a | b ?? c | d",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// "allowParensAfterCommentPattern" option (off by default)
@@ -3643,13 +3643,13 @@ ruleTester.run("no-extra-parens", rule, {
 			code: "const span = /**@type {HTMLSpanElement}*/(event.currentTarget);",
 			output: "const span = /**@type {HTMLSpanElement}*/event.currentTarget;",
 			options: ["all"],
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "if (/** @type {Compiler | MultiCompiler} */(options).hooks) console.log('good');",
 			output: "if (/** @type {Compiler | MultiCompiler} */options.hooks) console.log('good');",
 			options: ["all"],
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3665,7 +3665,7 @@ ruleTester.run("no-extra-parens", rule, {
                 });
             `,
 			options: ["all"],
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3681,25 +3681,25 @@ ruleTester.run("no-extra-parens", rule, {
                 }
             `,
 			options: ["all"],
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "const net = ipaddr.parseCIDR(/** @type {string} */ (cidr));",
 			output: "const net = ipaddr.parseCIDR(/** @type {string} */ cidr);",
 			options: ["all"],
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "const span = /**@type {HTMLSpanElement}*/(event.currentTarget);",
 			output: "const span = /**@type {HTMLSpanElement}*/event.currentTarget;",
-			options: ["all", { allowParensAfterCommentPattern: "invalid" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "invalid"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "if (/** @type {Compiler | MultiCompiler} */(options).hooks) console.log('good');",
 			output: "if (/** @type {Compiler | MultiCompiler} */options.hooks) console.log('good');",
-			options: ["all", { allowParensAfterCommentPattern: "invalid" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "invalid"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3714,8 +3714,8 @@ ruleTester.run("no-extra-parens", rule, {
                     baseDataPath: "options",
                 });
             `,
-			options: ["all", { allowParensAfterCommentPattern: "invalid" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "invalid"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3730,8 +3730,8 @@ ruleTester.run("no-extra-parens", rule, {
                     options.server.options.requestCert = false;
                 }
             `,
-			options: ["all", { allowParensAfterCommentPattern: "invalid" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "invalid"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3748,8 +3748,8 @@ ruleTester.run("no-extra-parens", rule, {
                     options.server.options.requestCert = false;
                 }
             `,
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3764,8 +3764,8 @@ ruleTester.run("no-extra-parens", rule, {
                     (options.server.options).requestCert = false;
                 }
             `,
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: `
@@ -3782,49 +3782,49 @@ ruleTester.run("no-extra-parens", rule, {
                     options.server.options.requestCert = false;
                 }
             `,
-			options: ["all", { allowParensAfterCommentPattern: "@type" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "@type"}],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "const net = ipaddr.parseCIDR(/** @type {string} */ (cidr));",
 			output: "const net = ipaddr.parseCIDR(/** @type {string} */ cidr);",
-			options: ["all", { allowParensAfterCommentPattern: "invalid" }],
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {allowParensAfterCommentPattern: "invalid"}],
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// Optional chaining
 		{
 			code: "var v = (obj?.aaa)?.aaa",
 			output: "var v = obj?.aaa?.aaa",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var v = (obj.aaa)?.aaa",
 			output: "var v = obj.aaa?.aaa",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var foo = (function(){})?.call()",
 			output: "var foo = function(){}?.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {enforceForFunctionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "var foo = (function(){}?.call())",
 			output: "var foo = function(){}?.call()",
-			options: ["all", { enforceForFunctionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			options: ["all", {enforceForFunctionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "(Object.prototype.toString.call())",
 			output: "Object.prototype.toString.call()",
 			options: ["all"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/16850
@@ -3875,8 +3875,7 @@ ruleTester.run("no-extra-parens", rule, {
 				`(a) ${operator} function () {};`,
 				`a ${operator} function () {};`,
 				"Identifier",
-			),
-		),
+			)),
 
 		// Potential directives (no autofix)
 		invalid("('use strict');", null),

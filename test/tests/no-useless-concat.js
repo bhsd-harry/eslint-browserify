@@ -30,9 +30,9 @@ ruleTester.run("no-useless-concat", rule, {
 		"var string = (number + 1) + 'px';",
 		"'a' + 1",
 		"1 + '1'",
-		{ code: "1 + `1`", languageOptions: { ecmaVersion: 6 } },
-		{ code: "`1` + 1", languageOptions: { ecmaVersion: 6 } },
-		{ code: "(1 + +2) + `b`", languageOptions: { ecmaVersion: 6 } },
+		{code: "1 + `1`", languageOptions: {ecmaVersion: 6}},
+		{code: "`1` + 1", languageOptions: {ecmaVersion: 6}},
+		{code: "(1 + +2) + `b`", languageOptions: {ecmaVersion: 6}},
 	],
 
 	invalid: [
@@ -112,7 +112,7 @@ ruleTester.run("no-useless-concat", rule, {
 		},
 		{
 			code: "`a` + 'b'",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedConcat",
@@ -125,7 +125,7 @@ ruleTester.run("no-useless-concat", rule, {
 		},
 		{
 			code: "`a` + `b`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedConcat",
@@ -138,7 +138,7 @@ ruleTester.run("no-useless-concat", rule, {
 		},
 		{
 			code: "foo + `a` + `b`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedConcat",

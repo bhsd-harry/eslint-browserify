@@ -2,9 +2,9 @@
  * @fileoverview Check if there are no side effects inside computed properties
  * @author 2017 Armano
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import parser from 'vue-eslint-parser';
 
 const languageOptions: Linter.LanguageOptions = {
@@ -338,7 +338,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
           }
         }
       `,
-      options: [{ ignoredObjectNames: ['z'] }],
+      options: [{ignoredObjectNames: ['z']}],
       languageOptions,
     },
     {
@@ -349,7 +349,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
 
       const numberWithCatch = computed(() => z.number().catch(42))
       </script>`,
-      options: [{ ignoredObjectNames: ['z'] }],
+      options: [{ignoredObjectNames: ['z']}],
       languageOptions: {
         parser,
         sourceType: 'module',
@@ -367,7 +367,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
           }
         }
       `,
-      options: [{ ignoredObjectNames: ['z'] }],
+      options: [{ignoredObjectNames: ['z']}],
       languageOptions: {
         parser,
         sourceType: 'module',
@@ -383,7 +383,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
 
       const foo = computed(() => z.a?.['b'].c!.d.method().catch(err => err).finally(() => {}))
       </script>`,
-      options: [{ ignoredObjectNames: ['z'] }],
+      options: [{ignoredObjectNames: ['z']}],
       languageOptions: {
         parser,
         parserOptions: {},
@@ -709,7 +709,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
         }
       })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: 'Unexpected asynchronous action in "foo" computed property.',
@@ -733,7 +733,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
         }
       })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: 'Unexpected asynchronous action in "foo" computed property.',
@@ -1662,7 +1662,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
           }
         }
       `,
-      options: [{ ignoredObjectNames: ['z'] }],
+      options: [{ignoredObjectNames: ['z']}],
       languageOptions,
       errors: [
         {
@@ -1683,7 +1683,7 @@ ruleTester.run('no-async-in-computed-properties', rule, {
         const deepCall = computed(() => z.a.b.c.d().e().f().catch())
         </script>
       `,
-      options: [{ ignoredObjectNames: ['a'] }],
+      options: [{ignoredObjectNames: ['a']}],
       languageOptions: {
         parser,
         sourceType: 'module',

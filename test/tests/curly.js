@@ -33,7 +33,7 @@ ruleTester.run("curly", rule, {
 		"for (var foo in bar) { console.log(foo) }",
 		{
 			code: "for (var foo of bar) { console.log(foo) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (;foo;) bar()",
@@ -58,12 +58,12 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (var foo of bar) console.log(foo)",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (var foo of bar) { console.log(1); console.log(2) }",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) bar()",
@@ -104,12 +104,12 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (var foo of bar) console.log(foo)",
 			options: ["multi-line"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (var foo of bar) { \n console.log(1); \n console.log(2); \n }",
 			options: ["multi-line"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { \n bar(); \n baz(); \n }",
@@ -162,17 +162,17 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (var foo of bar) \n console.log(foo)",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (var foo of bar) { \n if (foo) console.log(1); \n else console.log(2) \n }",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { const bar = 'baz'; }",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { using bar = 'baz'; }",
@@ -193,7 +193,7 @@ ruleTester.run("curly", rule, {
 		{
 			code: "while (foo) { let bar = 'baz'; }",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for(;;) { function foo() {} }",
@@ -202,37 +202,37 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (foo in bar) { class Baz {} }",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { let bar; } else { baz(); }",
 			options: ["multi", "consistent"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { bar(); } else { const baz = 'quux'; }",
 			options: ["multi", "consistent"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { \n const bar = 'baz'; \n }",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { \n let bar = 'baz'; \n }",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { \n function bar() {} \n }",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { \n class bar {} \n }",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/12370
@@ -263,7 +263,7 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (var foo of bar) console.log(foo) \n ;",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "while (foo) doSomething() \n ;",
@@ -300,7 +300,7 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (var foo of bar)\n;",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "while (foo)\n;",
@@ -414,7 +414,7 @@ ruleTester.run("curly", rule, {
 		{
 			code: "if (a) { for (elem of arr) if (b) foo(); } else bar();",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "if (a) { with (obj) if (b) foo(); } else bar();",
@@ -448,7 +448,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -462,7 +462,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -476,7 +476,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -486,7 +486,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -496,7 +496,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -510,7 +510,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -524,7 +524,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 					line: 1,
 					column: 4,
 					endLine: 1,
@@ -538,7 +538,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -552,7 +552,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 				},
 			],
 		},
@@ -562,18 +562,18 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 				},
 			],
 		},
 		{
 			code: "for (var foo of bar) console.log(foo)",
 			output: "for (var foo of bar) {console.log(foo)}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 					line: 1,
 					column: 22,
 					endLine: 1,
@@ -584,11 +584,11 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (var foo of bar) \n console.log(foo)",
 			output: "for (var foo of bar) \n {console.log(foo)}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -599,11 +599,11 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (a;;) console.log(foo)",
 			output: "for (a;;) {console.log(foo)}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -614,11 +614,11 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for (a;;) \n console.log(foo)",
 			output: "for (a;;) \n {console.log(foo)}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -630,11 +630,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) {console.log(foo)}",
 			output: "for (var foo of bar) console.log(foo)",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 					line: 1,
 					column: 22,
 					endLine: 1,
@@ -646,11 +646,11 @@ ruleTester.run("curly", rule, {
 			code: "do{foo();} while(bar);",
 			output: "do foo(); while(bar);",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -665,7 +665,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -678,7 +678,7 @@ ruleTester.run("curly", rule, {
 			output: "for (;foo;) \n {bar()}",
 			errors: [
 				{
-					data: { name: "for" },
+					data: {name: "for"},
 					messageId: "missingCurlyAfterCondition",
 					line: 2,
 					column: 2,
@@ -694,7 +694,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -709,7 +709,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -720,7 +720,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -731,7 +731,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -746,7 +746,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -757,7 +757,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -768,7 +768,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -779,7 +779,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -814,7 +814,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 					line: 6,
 					column: 8,
 					endLine: 11,
@@ -829,7 +829,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 					line: 1,
 					column: 22,
 					endLine: 1,
@@ -841,11 +841,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) { console.log(foo) }",
 			output: "for (var foo of bar)  console.log(foo) ",
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 				},
 			],
 		},
@@ -856,7 +856,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -870,7 +870,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -885,7 +885,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -896,7 +896,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 				},
 			],
 		},
@@ -907,7 +907,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -918,7 +918,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -929,7 +929,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 					line: 1,
 					column: 4,
 					endLine: 1,
@@ -944,7 +944,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -959,7 +959,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 					line: 1,
 					column: 22,
 					endLine: 1,
@@ -974,7 +974,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 				},
 			],
 		},
@@ -985,7 +985,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 				},
 			],
 		},
@@ -993,11 +993,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) \n console.log(foo)",
 			output: "for (var foo of bar) \n {console.log(foo)}",
 			options: ["multi-line"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -1009,11 +1009,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) \n console.log(1); \n console.log(2)",
 			output: "for (var foo of bar) \n {console.log(1);} \n console.log(2)",
 			options: ["multi-line"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 				},
 			],
 		},
@@ -1024,7 +1024,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1035,7 +1035,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1046,7 +1046,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1057,7 +1057,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1065,11 +1065,11 @@ ruleTester.run("curly", rule, {
 			code: "if (foo) { let bar; } else baz();",
 			output: "if (foo) { let bar; } else {baz();}",
 			options: ["multi", "consistent"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -1077,11 +1077,11 @@ ruleTester.run("curly", rule, {
 			code: "if (foo) bar(); else { const baz = 'quux' }",
 			output: "if (foo) {bar();} else { const baz = 'quux' }",
 			options: ["multi", "consistent"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1092,7 +1092,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1103,7 +1103,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1114,7 +1114,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 					line: 1,
 					column: 27,
 					endLine: 3,
@@ -1129,7 +1129,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 					line: 1,
 					column: 22,
 					endLine: 1,
@@ -1137,7 +1137,7 @@ ruleTester.run("curly", rule, {
 				},
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 1,
 					column: 31,
 					endLine: 1,
@@ -1145,7 +1145,7 @@ ruleTester.run("curly", rule, {
 				},
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 					line: 1,
 					column: 52,
 					endLine: 1,
@@ -1160,7 +1160,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 					line: 2,
 					column: 2,
 					endLine: 3,
@@ -1175,7 +1175,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 				},
 			],
 		},
@@ -1183,11 +1183,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) \n if (foo) console.log(1); \n else console.log(2);",
 			output: "for (var foo of bar) \n {if (foo) console.log(1); \n else console.log(2);}",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 				},
 			],
 		},
@@ -1195,11 +1195,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) { if (foo) console.log(1) }",
 			output: "for (var foo of bar)  if (foo) console.log(1) ",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 				},
 			],
 		},
@@ -1210,7 +1210,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1221,7 +1221,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -1232,7 +1232,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -1247,11 +1247,11 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1262,7 +1262,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1273,7 +1273,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 				},
 			],
 		},
@@ -1284,7 +1284,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -1299,7 +1299,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -1314,7 +1314,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 					line: 2,
 					column: 1,
 					endLine: 3,
@@ -1329,7 +1329,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -1344,7 +1344,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 				},
 			],
 		},
@@ -1355,7 +1355,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -1366,7 +1366,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -1377,7 +1377,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1388,7 +1388,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 				},
 			],
 		},
@@ -1401,7 +1401,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1412,7 +1412,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1423,7 +1423,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1434,7 +1434,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1445,7 +1445,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1453,11 +1453,11 @@ ruleTester.run("curly", rule, {
 			code: "if (foo) { bar }\n/regex/.test('foo');",
 			output: null,
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1468,7 +1468,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1491,7 +1491,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1502,7 +1502,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1510,11 +1510,11 @@ ruleTester.run("curly", rule, {
 			code: "if (foo) { var foo = () => {} } else {}",
 			output: null,
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1525,7 +1525,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1533,11 +1533,11 @@ ruleTester.run("curly", rule, {
 			code: "if (foo) { var foo = function*() {} } else {}",
 			output: null,
 			options: ["multi"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1548,7 +1548,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1561,7 +1561,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1572,7 +1572,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1583,7 +1583,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 				},
 			],
 		},
@@ -1594,7 +1594,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "for" },
+					data: {name: "for"},
 				},
 			],
 		},
@@ -1605,7 +1605,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 				},
 			],
 		},
@@ -1613,11 +1613,11 @@ ruleTester.run("curly", rule, {
 			code: "for (var foo of bar) {\ndoSomething()\n;\n}",
 			output: "for (var foo of bar) \ndoSomething()\n;\n",
 			options: ["multi-or-nest"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 				},
 			],
 		},
@@ -1628,7 +1628,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1639,7 +1639,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 				},
 			],
 		},
@@ -1652,7 +1652,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1663,7 +1663,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1674,7 +1674,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1685,7 +1685,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1696,7 +1696,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1707,7 +1707,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1718,7 +1718,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1729,7 +1729,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1740,7 +1740,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1751,7 +1751,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1762,7 +1762,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "do" },
+					data: {name: "do"},
 				},
 			],
 		},
@@ -1773,7 +1773,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1784,7 +1784,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1795,7 +1795,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 			],
 		},
@@ -1806,7 +1806,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "missingCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 					line: 1,
 					column: 43,
 					endLine: 1,
@@ -1821,7 +1821,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfter",
-					data: { name: "else" },
+					data: {name: "else"},
 					line: 3,
 					column: 2,
 					endLine: 3,
@@ -1856,7 +1856,7 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 					line: 1,
 					column: 8,
 					endLine: 1,
@@ -1870,7 +1870,7 @@ ruleTester.run("curly", rule, {
 			options: ["multi-or-nest"],
 			errors: [
 				{
-					data: { name: "if" },
+					data: {name: "if"},
 					messageId: "unexpectedCurlyAfterCondition",
 					line: 1,
 					column: 7,
@@ -1878,7 +1878,7 @@ ruleTester.run("curly", rule, {
 					endColumn: 24,
 				},
 				{
-					data: { name: "if" },
+					data: {name: "if"},
 					messageId: "unexpectedCurlyAfterCondition",
 					line: 1,
 					column: 51,
@@ -1893,7 +1893,7 @@ ruleTester.run("curly", rule, {
 			options: ["multi-line"],
 			errors: [
 				{
-					data: { name: "if" },
+					data: {name: "if"},
 					messageId: "missingCurlyAfterCondition",
 					line: 1,
 					column: 11,
@@ -1908,7 +1908,7 @@ ruleTester.run("curly", rule, {
 			options: ["multi"],
 			errors: [
 				{
-					data: { name: "for" },
+					data: {name: "for"},
 					messageId: "unexpectedCurlyAfterCondition",
 					line: 4,
 					column: 3,
@@ -1923,7 +1923,7 @@ ruleTester.run("curly", rule, {
 			options: ["multi-line"],
 			errors: [
 				{
-					data: { name: "for" },
+					data: {name: "for"},
 					messageId: "missingCurlyAfterCondition",
 					line: 5,
 					column: 1,
@@ -1945,11 +1945,11 @@ ruleTester.run("curly", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "if" },
+					data: {name: "if"},
 				},
 				{
 					messageId: "unexpectedCurlyAfterCondition",
-					data: { name: "while" },
+					data: {name: "while"},
 				},
 			],
 		},
@@ -1958,7 +1958,7 @@ ruleTester.run("curly", rule, {
 			output: "for(;;){foo()}\n",
 			errors: [
 				{
-					data: { name: "for" },
+					data: {name: "for"},
 					messageId: "missingCurlyAfterCondition",
 					line: 1,
 					column: 8,
@@ -1972,7 +1972,7 @@ ruleTester.run("curly", rule, {
 			output: "for(var \ni \n in \n z){foo()}\n",
 			errors: [
 				{
-					data: { name: "for-in" },
+					data: {name: "for-in"},
 					messageId: "missingCurlyAfter",
 					line: 4,
 					column: 4,
@@ -1984,10 +1984,10 @@ ruleTester.run("curly", rule, {
 		{
 			code: "for(var i of \n z)\nfoo()\n",
 			output: "for(var i of \n z)\n{foo()}\n",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
-					data: { name: "for-of" },
+					data: {name: "for-of"},
 					messageId: "missingCurlyAfter",
 					line: 3,
 					column: 1,

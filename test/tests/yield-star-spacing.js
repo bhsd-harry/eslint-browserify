@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 const missingBeforeError = {
 	messageId: "missingBefore",
@@ -148,19 +148,19 @@ ruleTester.run("yield-star-spacing", rule, {
 		// object option
 		{
 			code: "function *foo(){ yield* foo; }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "function *foo(){ yield *foo; }",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "function *foo(){ yield * foo; }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "function *foo(){ yield*foo; }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 	],
 
@@ -256,25 +256,25 @@ ruleTester.run("yield-star-spacing", rule, {
 		{
 			code: "function *foo(){ yield*foo; }",
 			output: "function *foo(){ yield* foo; }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "function *foo(){ yield * foo; }",
 			output: "function *foo(){ yield *foo; }",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [unexpectedAfterError],
 		},
 		{
 			code: "function *foo(){ yield*foo; }",
 			output: "function *foo(){ yield * foo; }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "function *foo(){ yield * foo; }",
 			output: "function *foo(){ yield*foo; }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 	],

@@ -3,7 +3,7 @@
  * @author 2018 Armano
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
@@ -209,7 +209,7 @@ ruleTester.run('no-mutating-props', rule, {
           }
         </script>
       `,
-      options: [{ shallowOnly: true }],
+      options: [{shallowOnly: true}],
     },
 
     // setup
@@ -369,7 +369,7 @@ ruleTester.run('no-mutating-props', rule, {
           }
         </script>
       `,
-      options: [{ shallowOnly: true }],
+      options: [{shallowOnly: true}],
     },
     {
       filename: 'test.vue',
@@ -389,7 +389,7 @@ ruleTester.run('no-mutating-props', rule, {
           }
         </script>
       `,
-      options: [{ shallowOnly: true }],
+      options: [{shallowOnly: true}],
     },
 
     {
@@ -865,7 +865,7 @@ ruleTester.run('no-mutating-props', rule, {
           }
         </script>
       `,
-      options: [{ shallowOnly: true }],
+      options: [{shallowOnly: true}],
       errors: [
         {
           message: 'Unexpected mutation of "prop1" prop.',
@@ -1295,7 +1295,7 @@ ruleTester.run('no-mutating-props', rule, {
         </script>
 
       `,
-      options: [{ shallowOnly: true }],
+      options: [{shallowOnly: true}],
       errors: [
         {
           message: 'Unexpected mutation of "a" prop.',
@@ -1402,7 +1402,7 @@ ruleTester.run('no-mutating-props', rule, {
           props.a ++
         </script>
       `,
-      options: [{ shallowOnly: true }],
+      options: [{shallowOnly: true}],
       errors: [
         {
           message: 'Unexpected mutation of "a" prop.',

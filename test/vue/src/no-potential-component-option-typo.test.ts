@@ -3,7 +3,7 @@
  * @author IWANABETHATGUY
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -27,7 +27,7 @@ tester.run('no-potential-component-option-typo', rule, {
       </script>
       `,
       // because vue preset is include by default, set the presets to empty
-      options: [{ presets: [] }],
+      options: [{presets: []}],
     },
     {
       filename: 'test.vue',
@@ -37,7 +37,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>
       `,
-      options: [{ presets: ['vue'] }],
+      options: [{presets: ['vue']}],
     },
     // test if give preset and the potentialTypoList length is zero, just for 100% test cover
     {
@@ -49,7 +49,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>
       `,
-      options: [{ presets: ['vue'] }],
+      options: [{presets: ['vue']}],
     },
     // multi preset that won't report
     {
@@ -62,7 +62,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>
       `,
-      options: [{ presets: ['vue', 'vue-router'] }],
+      options: [{presets: ['vue', 'vue-router']}],
     },
     //  test custom option that is not available in the presets
     {
@@ -75,7 +75,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>
       `,
-      options: [{ custom: ['custom', 'foo'] }],
+      options: [{custom: ['custom', 'foo']}],
     },
     {
       filename: 'test.vue',
@@ -87,7 +87,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>
       `,
-      options: [{ custom: ['abcde', 'abcd'] }],
+      options: [{custom: ['abcde', 'abcd']}],
     },
     // valid test case set custom and threshold
     {
@@ -100,7 +100,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>
       `,
-      options: [{ custom: ['custom', 'foo'], threshold: 2 }],
+      options: [{custom: ['custom', 'foo'], threshold: 2}],
     },
     // test all valid vue options
     {
@@ -162,7 +162,7 @@ tester.run('no-potential-component-option-typo', rule, {
       };
       </script>
       `,
-      options: [{ presets: ['all'] }],
+      options: [{presets: ['all']}],
     },
   ],
   invalid: [
@@ -175,7 +175,7 @@ tester.run('no-potential-component-option-typo', rule, {
         method: {}
       }
       </script>`,
-      options: [{ custom: ['data', 'methods'] }],
+      options: [{custom: ['data', 'methods']}],
       errors: [
         {
           message: "'dat' may be a typo, which is similar to option [data].",
@@ -230,7 +230,7 @@ tester.run('no-potential-component-option-typo', rule, {
       }
       </script>`,
       options: [
-        { custom: ['data', 'methods', 'custom', 'foo'], presets: ['all'] },
+        {custom: ['data', 'methods', 'custom', 'foo'], presets: ['all']},
       ],
       errors: [
         {
@@ -305,7 +305,7 @@ tester.run('no-potential-component-option-typo', rule, {
         method: {}
       }
       </script>`,
-      options: [{ presets: ['vue'] }],
+      options: [{presets: ['vue']}],
       errors: [
         {
           message: "'dat' may be a typo, which is similar to option [data].",
@@ -358,7 +358,7 @@ tester.run('no-potential-component-option-typo', rule, {
         method: {}
       }
       </script>`,
-      options: [{ presets: ['vue', 'vue-router'] }],
+      options: [{presets: ['vue', 'vue-router']}],
       errors: [
         {
           message: "'dat' may be a typo, which is similar to option [data].",
@@ -432,7 +432,7 @@ tester.run('no-potential-component-option-typo', rule, {
         method: {}
       }
       </script>`,
-      options: [{ custom: ['data', 'methods'], threshold: 10, presets: [] }],
+      options: [{custom: ['data', 'methods'], threshold: 10, presets: []}],
       errors: [
         {
           message: `'method' may be a typo, which is similar to option [methods,data].`,

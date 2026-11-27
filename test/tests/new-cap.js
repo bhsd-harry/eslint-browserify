@@ -48,130 +48,130 @@ ruleTester.run("new-cap", rule, {
 		"var x = BigInt('1n')",
 		"var x = _();",
 		"var x = $();",
-		{ code: "var x = Foo(42)", options: [{ capIsNew: false }] },
-		{ code: "var x = bar.Foo(42)", options: [{ capIsNew: false }] },
-		{ code: "var x = Foo.bar(42)", options: [{ capIsNew: false }] },
+		{code: "var x = Foo(42)", options: [{capIsNew: false}]},
+		{code: "var x = bar.Foo(42)", options: [{capIsNew: false}]},
+		{code: "var x = Foo.bar(42)", options: [{capIsNew: false}]},
 		"var x = bar[Foo](42)",
-		{ code: "var x = bar['Foo'](42)", options: [{ capIsNew: false }] },
+		{code: "var x = bar['Foo'](42)", options: [{capIsNew: false}]},
 		"var x = Foo.bar(42)",
-		{ code: "var x = new foo(42)", options: [{ newIsCap: false }] },
+		{code: "var x = new foo(42)", options: [{newIsCap: false}]},
 		"var o = { 1: function() {} }; o[1]();",
 		"var o = { 1: function() {} }; new o[1]();",
 		{
 			code: "var x = Foo(42);",
-			options: [{ capIsNew: true, capIsNewExceptions: ["Foo"] }],
+			options: [{capIsNew: true, capIsNewExceptions: ["Foo"]}],
 		},
 		{
 			code: "var x = Foo(42);",
-			options: [{ capIsNewExceptionPattern: "^Foo" }],
+			options: [{capIsNewExceptionPattern: "^Foo"}],
 		},
 		{
 			code: "var x = new foo(42);",
-			options: [{ newIsCap: true, newIsCapExceptions: ["foo"] }],
+			options: [{newIsCap: true, newIsCapExceptions: ["foo"]}],
 		},
 		{
 			code: "var x = new foo(42);",
-			options: [{ newIsCapExceptionPattern: "^foo" }],
+			options: [{newIsCapExceptionPattern: "^foo"}],
 		},
 		{
 			code: "var x = Object(42);",
-			options: [{ capIsNewExceptions: ["Foo"] }],
+			options: [{capIsNewExceptions: ["Foo"]}],
 		},
 
 		{
 			code: "var x = Foo.Bar(42);",
-			options: [{ capIsNewExceptions: ["Bar"] }],
+			options: [{capIsNewExceptions: ["Bar"]}],
 		},
 		{
 			code: "var x = Foo.Bar(42);",
-			options: [{ capIsNewExceptions: ["Foo.Bar"] }],
+			options: [{capIsNewExceptions: ["Foo.Bar"]}],
 		},
 
 		{
 			code: "var x = Foo.Bar(42);",
-			options: [{ capIsNewExceptionPattern: "^Foo\\.." }],
+			options: [{capIsNewExceptionPattern: "^Foo\\.."}],
 		},
 		{
 			code: "var x = new foo.bar(42);",
-			options: [{ newIsCapExceptions: ["bar"] }],
+			options: [{newIsCapExceptions: ["bar"]}],
 		},
 		{
 			code: "var x = new foo.bar(42);",
-			options: [{ newIsCapExceptions: ["foo.bar"] }],
+			options: [{newIsCapExceptions: ["foo.bar"]}],
 		},
 
 		{
 			code: "var x = new foo.bar(42);",
-			options: [{ newIsCapExceptionPattern: "^foo\\.." }],
+			options: [{newIsCapExceptionPattern: "^foo\\.."}],
 		},
-		{ code: "var x = new foo.bar(42);", options: [{ properties: false }] },
-		{ code: "var x = Foo.bar(42);", options: [{ properties: false }] },
+		{code: "var x = new foo.bar(42);", options: [{properties: false}]},
+		{code: "var x = Foo.bar(42);", options: [{properties: false}]},
 		{
 			code: "var x = foo.Bar(42);",
-			options: [{ capIsNew: false, properties: false }],
+			options: [{capIsNew: false, properties: false}],
 		},
-		{ code: "foo.UTC();", options: [{ properties: false }] },
-		{ code: "foo?.UTC();", options: [{ properties: false }] },
-		{ code: "const b = a.Date.UTC();", options: [{ properties: false }] },
+		{code: "foo.UTC();", options: [{properties: false}]},
+		{code: "foo?.UTC();", options: [{properties: false}]},
+		{code: "const b = a.Date.UTC();", options: [{properties: false}]},
 
 		// Optional chaining
 		{
 			code: "foo?.bar();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(foo?.bar)();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "new (foo?.Bar)();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(foo?.Bar)();",
-			options: [{ properties: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{properties: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "new (foo?.bar)();",
-			options: [{ properties: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{properties: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "Date?.UTC();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(Date?.UTC)();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "const x = new toString();",
-			options: [{ newIsCapExceptions: ["toString"] }],
+			options: [{newIsCapExceptions: ["toString"]}],
 		},
 		{
 			code: "const x = new constructor();",
-			options: [{ newIsCapExceptions: ["constructor"] }],
+			options: [{newIsCapExceptions: ["constructor"]}],
 		},
 		{
 			code: "const x = new hasOwnProperty();",
-			options: [{ newIsCapExceptions: ["hasOwnProperty"] }],
+			options: [{newIsCapExceptions: ["hasOwnProperty"]}],
 		},
 		{
 			code: "const x = new isPrototypeOf();",
-			options: [{ newIsCapExceptions: ["isPrototypeOf"] }],
+			options: [{newIsCapExceptions: ["isPrototypeOf"]}],
 		},
 		{
 			code: "const x = new propertyIsEnumerable();",
-			options: [{ newIsCapExceptions: ["propertyIsEnumerable"] }],
+			options: [{newIsCapExceptions: ["propertyIsEnumerable"]}],
 		},
 		{
 			code: "const x = new valueOf();",
-			options: [{ newIsCapExceptions: ["valueOf"] }],
+			options: [{newIsCapExceptions: ["valueOf"]}],
 		},
 		{
 			code: "const x = new toLocaleString();",
-			options: [{ newIsCapExceptions: ["toLocaleString"] }],
+			options: [{newIsCapExceptions: ["toLocaleString"]}],
 		},
 		"globalThis.Array(42);",
 		"globalThis.String(42);",
@@ -180,40 +180,40 @@ ruleTester.run("new-cap", rule, {
 		"(globalThis?.String)(42);",
 		{
 			code: "window.String(42);",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "self.String(42);",
-			languageOptions: { globals: { self: "readonly" } },
+			languageOptions: {globals: {self: "readonly"}},
 		},
 		{
 			code: "global.String(42);",
-			languageOptions: { globals: { global: "readonly" } },
+			languageOptions: {globals: {global: "readonly"}},
 		},
 		{
 			code: "function String(x) { return x; } String(42);",
-			options: [{ capIsNew: false }],
+			options: [{capIsNew: false}],
 		},
 		{
 			code: "function String(x) { return x; } String(42);",
-			options: [{ capIsNewExceptions: ["String"] }],
+			options: [{capIsNewExceptions: ["String"]}],
 		},
 		{
 			code: "function String(x) { return x; } String(42);",
-			options: [{ capIsNewExceptionPattern: "^String$" }],
+			options: [{capIsNewExceptionPattern: "^String$"}],
 		},
-		{ code: "obj.String(42);", options: [{ properties: false }] },
+		{code: "obj.String(42);", options: [{properties: false}]},
 		{
 			code: "obj.String(42);",
-			options: [{ capIsNewExceptions: ["String"] }],
-		},
-		{
-			code: "obj.String(42);",
-			options: [{ capIsNewExceptions: ["obj.String"] }],
+			options: [{capIsNewExceptions: ["String"]}],
 		},
 		{
 			code: "obj.String(42);",
-			options: [{ capIsNewExceptionPattern: "^obj\\." }],
+			options: [{capIsNewExceptions: ["obj.String"]}],
+		},
+		{
+			code: "obj.String(42);",
+			options: [{capIsNewExceptionPattern: "^obj\\."}],
 		},
 		"globalThis.Date.UTC(2000, 0);",
 		"globalThis['Date'].UTC(2000, 0);",
@@ -221,23 +221,23 @@ ruleTester.run("new-cap", rule, {
 		"globalThis.Date?.UTC(2000, 0);",
 		{
 			code: "window.Date.UTC(2000, 0);",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "self.Date.UTC(2000, 0);",
-			languageOptions: { globals: { self: "readonly" } },
+			languageOptions: {globals: {self: "readonly"}},
 		},
 		{
 			code: "global.Date.UTC(2000, 0);",
-			languageOptions: { globals: { global: "readonly" } },
+			languageOptions: {globals: {global: "readonly"}},
 		},
 		{
 			code: "const Date = { UTC() {} }; Date.UTC(2000, 0);",
-			options: [{ properties: false }],
+			options: [{properties: false}],
 		},
 		{
 			code: "const Date = { UTC() {} }; Date.UTC(2000, 0);",
-			options: [{ capIsNewExceptions: ["UTC"] }],
+			options: [{capIsNewExceptions: ["UTC"]}],
 		},
 	],
 	invalid: [
@@ -459,7 +459,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "var a = new b[ ( 'foo' ) ]();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "lower",
@@ -472,7 +472,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "var a = new b[`foo`];",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "lower",
@@ -485,7 +485,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "var a = b[`\\\nFoo`]();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "upper",
@@ -499,7 +499,7 @@ ruleTester.run("new-cap", rule, {
 
 		{
 			code: "var x = Foo.Bar(42);",
-			options: [{ capIsNewExceptions: ["Foo"] }],
+			options: [{capIsNewExceptions: ["Foo"]}],
 			errors: [
 				{
 					messageId: "upper",
@@ -509,7 +509,7 @@ ruleTester.run("new-cap", rule, {
 		{
 			code: "var x = Bar.Foo(42);",
 
-			options: [{ capIsNewExceptionPattern: "^Foo\\.." }],
+			options: [{capIsNewExceptionPattern: "^Foo\\.."}],
 			errors: [
 				{
 					messageId: "upper",
@@ -518,7 +518,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "var x = new foo.bar(42);",
-			options: [{ newIsCapExceptions: ["foo"] }],
+			options: [{newIsCapExceptions: ["foo"]}],
 			errors: [
 				{
 					messageId: "lower",
@@ -528,7 +528,7 @@ ruleTester.run("new-cap", rule, {
 		{
 			code: "var x = new bar.foo(42);",
 
-			options: [{ newIsCapExceptionPattern: "^foo\\.." }],
+			options: [{newIsCapExceptionPattern: "^foo\\.."}],
 			errors: [
 				{
 					messageId: "lower",
@@ -539,18 +539,18 @@ ruleTester.run("new-cap", rule, {
 		// Optional chaining
 		{
 			code: "new (foo?.bar)();",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "lower", column: 11, endColumn: 14 }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "lower", column: 11, endColumn: 14}],
 		},
 		{
 			code: "foo?.Bar();",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "upper", column: 6, endColumn: 9 }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "upper", column: 6, endColumn: 9}],
 		},
 		{
 			code: "(foo?.Bar)();",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "upper", column: 7, endColumn: 10 }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "upper", column: 7, endColumn: 10}],
 		},
 		{
 			code: "const x = new toString();",
@@ -674,7 +674,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "import { String } from 'foo'; String(42);",
-			languageOptions: { sourceType: "module" },
+			languageOptions: {sourceType: "module"},
 			errors: [
 				{
 					messageId: "upper",
@@ -687,7 +687,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "String(42);",
-			languageOptions: { globals: { String: "off" } },
+			languageOptions: {globals: {String: "off"}},
 			errors: [
 				{
 					messageId: "upper",
@@ -700,7 +700,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "function String(x) { return x; } String(42);",
-			options: [{ properties: false }],
+			options: [{properties: false}],
 			errors: [
 				{
 					messageId: "upper",
@@ -773,7 +773,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "const window = {}; window.String(42);",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 			errors: [
 				{
 					messageId: "upper",
@@ -798,7 +798,7 @@ ruleTester.run("new-cap", rule, {
 		},
 		{
 			code: "obj.String(42);",
-			options: [{ capIsNewExceptions: ["Foo"] }],
+			options: [{capIsNewExceptions: ["Foo"]}],
 			errors: [
 				{
 					messageId: "upper",

@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("no-class-assign", rule, {
 	valid: [
@@ -40,7 +40,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -53,7 +53,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -66,7 +66,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -79,7 +79,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -92,7 +92,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -105,7 +105,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 25,
 					endLine: 1,
@@ -118,7 +118,7 @@ ruleTester.run("no-class-assign", rule, {
 			errors: [
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -126,7 +126,7 @@ ruleTester.run("no-class-assign", rule, {
 				},
 				{
 					messageId: "class",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 20,
 					endLine: 1,

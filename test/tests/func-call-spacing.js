@@ -39,7 +39,7 @@ ruleTester.run("func-call-spacing", rule, {
 		"new (foo())",
 		{
 			code: "import(source)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// "never"
@@ -110,7 +110,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "import(source)",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// "always"
@@ -165,80 +165,80 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "import (source)",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// "always", "allowNewlines": true
 		{
 			code: "f\n();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f.b \n ();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f\n() ().b \n()\n ()",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "var f = new Foo\n();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f// comment\n()",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f // comment\n ()",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f\n/*\n*/\n()",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f\r();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f\u2028();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f\u2029();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "f\r\n();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 		},
 		{
 			code: "import\n(source)",
-			options: ["always", { allowNewlines: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["always", {allowNewlines: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// Optional chaining
 		{
 			code: "func?.()",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "func ?.()",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "func?. ()",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "func ?. ()",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 	],
 	invalid: [
@@ -356,7 +356,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "import (source);",
 			output: "import(source);",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedWhitespace",
@@ -413,7 +413,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "import\n(source);",
 			output: null,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedWhitespace",
@@ -547,7 +547,7 @@ ruleTester.run("func-call-spacing", rule, {
 			code: "import (source);",
 			output: "import(source);",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedWhitespace",
@@ -838,7 +838,7 @@ ruleTester.run("func-call-spacing", rule, {
 			code: "import(source);",
 			output: "import (source);",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "missing",
@@ -903,7 +903,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f();",
 			output: "f ();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -913,7 +913,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f(a, b);",
 			output: "f (a, b);",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -923,7 +923,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f.b();",
 			output: "f.b ();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -934,7 +934,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f.b().c ();",
 			output: "f.b ().c ();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -945,7 +945,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f() ()",
 			output: "f () ()",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -955,7 +955,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "(function() {}())",
 			output: "(function() {} ())",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -965,7 +965,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "var f = new Foo()",
 			output: "var f = new Foo ()",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -975,7 +975,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f( (0) )",
 			output: "f ( (0) )",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -985,7 +985,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f(0) (1)",
 			output: "f (0) (1)",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -995,7 +995,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "(f)(0)",
 			output: "(f) (0)",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -1005,7 +1005,7 @@ ruleTester.run("func-call-spacing", rule, {
 		{
 			code: "f();\n t();",
 			output: "f ();\n t ();",
-			options: ["always", { allowNewlines: true }],
+			options: ["always", {allowNewlines: true}],
 			errors: [
 				{
 					messageId: "missing",
@@ -1073,19 +1073,19 @@ ruleTester.run("func-call-spacing", rule, {
 			code: "f /*comment*/ ()",
 			output: null, // Don't remove comments
 			options: ["never"],
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "f /*\n*/ ()",
 			output: null, // Don't remove comments
 			options: ["never"],
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "f/*comment*/()",
 			output: "f/*comment*/ ()",
 			options: ["always"],
-			errors: [{ messageId: "missing" }],
+			errors: [{messageId: "missing"}],
 		},
 
 		// Optional chaining
@@ -1093,71 +1093,71 @@ ruleTester.run("func-call-spacing", rule, {
 			code: "func ?.()",
 			output: "func?.()",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "func?. ()",
 			output: "func?.()",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "func ?. ()",
 			output: "func?.()",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "func\n?.()",
 			output: "func?.()",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "func\n//comment\n?.()",
 			output: null, // Don't remove comments
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedWhitespace" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedWhitespace"}],
 		},
 		{
 			code: "func?.()",
 			output: null, // Not sure inserting a space into either before/after `?.`.
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "missing" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "missing"}],
 		},
 		{
 			code: "func\n  ?.()",
 			output: "func ?.()",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedNewline" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedNewline"}],
 		},
 		{
 			code: "func?.\n  ()",
 			output: "func?. ()",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedNewline" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedNewline"}],
 		},
 		{
 			code: "func  ?.\n  ()",
 			output: "func ?. ()",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedNewline" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedNewline"}],
 		},
 		{
 			code: "func\n /*comment*/ ?.()",
 			output: null, // Don't remove comments
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpectedNewline" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpectedNewline"}],
 		},
 	],
 });

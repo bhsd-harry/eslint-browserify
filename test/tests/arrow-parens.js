@@ -26,7 +26,7 @@ function parser(name) {
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 const valid = [
 	// "always" (by default)
@@ -44,130 +44,130 @@ const valid = [
 	"const f = (/** @type {number} */a/**hello*/) => a + a;",
 	{
 		code: "a.then(async (foo) => { if (true) {}; });",
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 	},
 
 	// "always" (explicit)
-	{ code: "() => {}", options: ["always"] },
-	{ code: "(a) => {}", options: ["always"] },
-	{ code: "(a) => a", options: ["always"] },
-	{ code: "(a) => {\n}", options: ["always"] },
-	{ code: "a.then((foo) => {});", options: ["always"] },
-	{ code: "a.then((foo) => { if (true) {}; });", options: ["always"] },
+	{code: "() => {}", options: ["always"]},
+	{code: "(a) => {}", options: ["always"]},
+	{code: "(a) => a", options: ["always"]},
+	{code: "(a) => {\n}", options: ["always"]},
+	{code: "a.then((foo) => {});", options: ["always"]},
+	{code: "a.then((foo) => { if (true) {}; });", options: ["always"]},
 	{
 		code: "a.then(async (foo) => { if (true) {}; });",
 		options: ["always"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 	},
 	{
 		code: "(a: T) => a",
 		options: ["always"],
-		languageOptions: { parser: parser("identifier-type") },
+		languageOptions: {parser: parser("identifier-type")},
 	},
 	{
 		code: "(a): T => a",
 		options: ["always"],
-		languageOptions: { parser: parser("return-type") },
+		languageOptions: {parser: parser("return-type")},
 	},
 
 	// "as-needed"
-	{ code: "() => {}", options: ["as-needed"] },
-	{ code: "a => {}", options: ["as-needed"] },
-	{ code: "a => a", options: ["as-needed"] },
-	{ code: "a => (a)", options: ["as-needed"] },
-	{ code: "(a => a)", options: ["as-needed"] },
-	{ code: "((a => a))", options: ["as-needed"] },
-	{ code: "([a, b]) => {}", options: ["as-needed"] },
-	{ code: "({ a, b }) => {}", options: ["as-needed"] },
-	{ code: "(a = 10) => {}", options: ["as-needed"] },
-	{ code: "(...a) => a[0]", options: ["as-needed"] },
-	{ code: "(a, b) => {}", options: ["as-needed"] },
+	{code: "() => {}", options: ["as-needed"]},
+	{code: "a => {}", options: ["as-needed"]},
+	{code: "a => a", options: ["as-needed"]},
+	{code: "a => (a)", options: ["as-needed"]},
+	{code: "(a => a)", options: ["as-needed"]},
+	{code: "((a => a))", options: ["as-needed"]},
+	{code: "([a, b]) => {}", options: ["as-needed"]},
+	{code: "({ a, b }) => {}", options: ["as-needed"]},
+	{code: "(a = 10) => {}", options: ["as-needed"]},
+	{code: "(...a) => a[0]", options: ["as-needed"]},
+	{code: "(a, b) => {}", options: ["as-needed"]},
 	{
 		code: "async a => a",
 		options: ["as-needed"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 	},
 	{
 		code: "async ([a, b]) => {}",
 		options: ["as-needed"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 	},
 	{
 		code: "async (a, b) => {}",
 		options: ["as-needed"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 	},
 	{
 		code: "(a: T) => a",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("identifier-type") },
+		languageOptions: {parser: parser("identifier-type")},
 	},
 	{
 		code: "(a): T => a",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("return-type") },
+		languageOptions: {parser: parser("return-type")},
 	},
 
 	// "as-needed", { "requireForBlockBody": true }
-	{ code: "() => {}", options: ["as-needed", { requireForBlockBody: true }] },
-	{ code: "a => a", options: ["as-needed", { requireForBlockBody: true }] },
-	{ code: "a => (a)", options: ["as-needed", { requireForBlockBody: true }] },
-	{ code: "(a => a)", options: ["as-needed", { requireForBlockBody: true }] },
+	{code: "() => {}", options: ["as-needed", {requireForBlockBody: true}]},
+	{code: "a => a", options: ["as-needed", {requireForBlockBody: true}]},
+	{code: "a => (a)", options: ["as-needed", {requireForBlockBody: true}]},
+	{code: "(a => a)", options: ["as-needed", {requireForBlockBody: true}]},
 	{
 		code: "((a => a))",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "([a, b]) => {}",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "([a, b]) => a",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "({ a, b }) => {}",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "({ a, b }) => a + b",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "(a = 10) => {}",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "(...a) => a[0]",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "(a, b) => {}",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "a => ({})",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 	},
 	{
 		code: "async a => ({})",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { ecmaVersion: 8 },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {ecmaVersion: 8},
 	},
 	{
 		code: "async a => a",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { ecmaVersion: 8 },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {ecmaVersion: 8},
 	},
 	{
 		code: "(a: T) => a",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("identifier-type") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("identifier-type")},
 	},
 	{
 		code: "(a): T => a",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("return-type") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("return-type")},
 	},
 	{
 		code: "const f = (/** @type {number} */a/**hello*/) => a + a;",
@@ -195,32 +195,32 @@ const valid = [
 	},
 	{
 		code: "var foo = (a,/**/) => b;",
-		languageOptions: { ecmaVersion: 2017 },
+		languageOptions: {ecmaVersion: 2017},
 		options: ["as-needed"],
 	},
 	{
 		code: "var foo = (a , /**/) => b;",
-		languageOptions: { ecmaVersion: 2017 },
+		languageOptions: {ecmaVersion: 2017},
 		options: ["as-needed"],
 	},
 	{
 		code: "var foo = (a\n,\n/**/) => b;",
-		languageOptions: { ecmaVersion: 2017 },
+		languageOptions: {ecmaVersion: 2017},
 		options: ["as-needed"],
 	},
 	{
 		code: "var foo = (a,//\n) => b;",
-		languageOptions: { ecmaVersion: 2017 },
+		languageOptions: {ecmaVersion: 2017},
 		options: ["as-needed"],
 	},
 	{
 		code: "const i = (a/**/,) => a + a;",
-		languageOptions: { ecmaVersion: 2017 },
+		languageOptions: {ecmaVersion: 2017},
 		options: ["as-needed"],
 	},
 	{
 		code: "const i = (a \n /**/,) => a + a;",
-		languageOptions: { ecmaVersion: 2017 },
+		languageOptions: {ecmaVersion: 2017},
 		options: ["as-needed"],
 	},
 	{
@@ -236,77 +236,77 @@ const valid = [
 	{
 		code: "<T>(a) => b",
 		options: ["always"],
-		languageOptions: { parser: parser("generics-simple") },
+		languageOptions: {parser: parser("generics-simple")},
 	},
 	{
 		code: "<T>(a) => b",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("generics-simple") },
+		languageOptions: {parser: parser("generics-simple")},
 	},
 	{
 		code: "<T>(a) => b",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("generics-simple") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("generics-simple")},
 	},
 	{
 		code: "async <T>(a) => b",
 		options: ["always"],
-		languageOptions: { parser: parser("generics-simple-async") },
+		languageOptions: {parser: parser("generics-simple-async")},
 	},
 	{
 		code: "async <T>(a) => b",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("generics-simple-async") },
+		languageOptions: {parser: parser("generics-simple-async")},
 	},
 	{
 		code: "async <T>(a) => b",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("generics-simple-async") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("generics-simple-async")},
 	},
 	{
 		code: "<T>() => b",
 		options: ["always"],
-		languageOptions: { parser: parser("generics-simple-no-params") },
+		languageOptions: {parser: parser("generics-simple-no-params")},
 	},
 	{
 		code: "<T>() => b",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("generics-simple-no-params") },
+		languageOptions: {parser: parser("generics-simple-no-params")},
 	},
 	{
 		code: "<T>() => b",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("generics-simple-no-params") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("generics-simple-no-params")},
 	},
 	{
 		code: "<T extends A>(a) => b",
 		options: ["always"],
-		languageOptions: { parser: parser("generics-extends") },
+		languageOptions: {parser: parser("generics-extends")},
 	},
 	{
 		code: "<T extends A>(a) => b",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("generics-extends") },
+		languageOptions: {parser: parser("generics-extends")},
 	},
 	{
 		code: "<T extends A>(a) => b",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("generics-extends") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("generics-extends")},
 	},
 	{
 		code: "<T extends (A | B) & C>(a) => b",
 		options: ["always"],
-		languageOptions: { parser: parser("generics-extends-complex") },
+		languageOptions: {parser: parser("generics-extends-complex")},
 	},
 	{
 		code: "<T extends (A | B) & C>(a) => b",
 		options: ["as-needed"],
-		languageOptions: { parser: parser("generics-extends-complex") },
+		languageOptions: {parser: parser("generics-extends-complex")},
 	},
 	{
 		code: "<T extends (A | B) & C>(a) => b",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { parser: parser("generics-extends-complex") },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {parser: parser("generics-extends-complex")},
 	},
 ];
 
@@ -387,7 +387,7 @@ const invalid = [
 	{
 		code: "a(async foo => { if (true) {}; });",
 		output: "a(async (foo) => { if (true) {}; });",
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,
@@ -442,7 +442,7 @@ const invalid = [
 		code: "(a,) => a",
 		output: "a => a",
 		options: ["as-needed"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,
@@ -456,7 +456,7 @@ const invalid = [
 		code: "async (a) => a",
 		output: "async a => a",
 		options: ["as-needed"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,
@@ -470,7 +470,7 @@ const invalid = [
 		code: "async(a) => a",
 		output: "async a => a",
 		options: ["as-needed"],
-		languageOptions: { ecmaVersion: 8 },
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,
@@ -511,7 +511,7 @@ const invalid = [
 	{
 		code: "a => {}",
 		output: "(a) => {}",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 		errors: [
 			{
 				line: 1,
@@ -524,7 +524,7 @@ const invalid = [
 	{
 		code: "(a) => a",
 		output: "a => a",
-		options: ["as-needed", { requireForBlockBody: true }],
+		options: ["as-needed", {requireForBlockBody: true}],
 		errors: [
 			{
 				line: 1,
@@ -537,8 +537,8 @@ const invalid = [
 	{
 		code: "async a => {}",
 		output: "async (a) => {}",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { ecmaVersion: 8 },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,
@@ -551,8 +551,8 @@ const invalid = [
 	{
 		code: "async (a) => a",
 		output: "async a => a",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { ecmaVersion: 8 },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,
@@ -565,8 +565,8 @@ const invalid = [
 	{
 		code: "async(a) => a",
 		output: "async a => a",
-		options: ["as-needed", { requireForBlockBody: true }],
-		languageOptions: { ecmaVersion: 8 },
+		options: ["as-needed", {requireForBlockBody: true}],
+		languageOptions: {ecmaVersion: 8},
 		errors: [
 			{
 				line: 1,

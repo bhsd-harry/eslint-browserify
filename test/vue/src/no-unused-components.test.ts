@@ -2,7 +2,7 @@
  * @fileoverview Report used components
  * @author Michał Sajnóg
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -361,7 +361,7 @@ tester.run('no-unused-components', rule, {
           }
         }
       </script>`,
-      options: [{ ignoreWhenBindingPresent: true }],
+      options: [{ignoreWhenBindingPresent: true}],
     },
 
     // Ignore when `render` is used instead of template
@@ -596,7 +596,7 @@ tester.run('no-unused-components', rule, {
           }
         }
       </script>`,
-      options: [{ ignoreWhenBindingPresent: false }],
+      options: [{ignoreWhenBindingPresent: false}],
       errors: [
         {
           message: 'The "Foo" component has been registered but not used.',

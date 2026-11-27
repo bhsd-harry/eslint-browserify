@@ -2,9 +2,9 @@
  * @fileoverview Require component name property to match its file name
  * @author Rodrigo Pedra Brum <rodrigo.pedra@gmail.com>
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const languageOptions: Linter.LanguageOptions = {
@@ -42,7 +42,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['jsx'] }], // missing jsx in options
+      options: [{extensions: ['jsx']}], // missing jsx in options
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -57,7 +57,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -70,7 +70,7 @@ ruleTester.run('match-component-file-name', rule, {
           <div />
         </template>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -86,7 +86,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -102,7 +102,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -118,7 +118,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -134,7 +134,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -150,7 +150,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -192,7 +192,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['vue'] }], // missing 'js' in options
+      options: [{extensions: ['vue']}], // missing 'js' in options
       languageOptions,
     },
     {
@@ -200,7 +200,7 @@ ruleTester.run('match-component-file-name', rule, {
       code: `
         Vue.mixin({})
       `,
-      options: [{ extensions: ['vue'] }], // missing 'js' in options
+      options: [{extensions: ['vue']}], // missing 'js' in options
       languageOptions,
     },
     {
@@ -210,7 +210,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['vue'] }], // missing 'js' in options
+      options: [{extensions: ['vue']}], // missing 'js' in options
       languageOptions,
     },
     {
@@ -220,7 +220,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -231,7 +231,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -242,7 +242,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -253,7 +253,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -264,7 +264,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -275,7 +275,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -283,7 +283,7 @@ ruleTester.run('match-component-file-name', rule, {
       code: `
         Vue.mixin({})
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -293,7 +293,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: 'MyComponent',
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -303,7 +303,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: myComponent,
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -313,7 +313,7 @@ ruleTester.run('match-component-file-name', rule, {
           name
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -323,7 +323,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: \`MyComponent\`,
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -333,7 +333,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: \`My\${foo}\`,
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -343,7 +343,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -353,7 +353,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -363,7 +363,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -373,7 +373,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -383,7 +383,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
     {
@@ -402,7 +402,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
     },
 
@@ -416,7 +416,7 @@ ruleTester.run('match-component-file-name', rule, {
     {
       filename: 'MyComponent.vue',
       code: `<script setup> defineOptions({name: 'MyComponent'}) </script>`,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -436,7 +436,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -475,7 +475,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -514,7 +514,7 @@ ruleTester.run('match-component-file-name', rule, {
           }
         </script>
       `,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,
@@ -553,7 +553,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -585,7 +585,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -617,7 +617,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -648,7 +648,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: 'MComponent',
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -678,7 +678,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: "MComponent",
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -708,7 +708,7 @@ ruleTester.run('match-component-file-name', rule, {
           name: \`MComponent\`,
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -738,7 +738,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -768,7 +768,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -798,7 +798,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -828,7 +828,7 @@ ruleTester.run('match-component-file-name', rule, {
           template: '<div />'
         })
       `,
-      options: [{ extensions: ['js'] }],
+      options: [{extensions: ['js']}],
       languageOptions,
       errors: [
         {
@@ -856,7 +856,7 @@ ruleTester.run('match-component-file-name', rule, {
     {
       filename: 'MyComponent.vue',
       code: `<script setup> defineOptions({name: 'CoolComponent'}) </script>`,
-      options: [{ extensions: ['vue'] }],
+      options: [{extensions: ['vue']}],
       languageOptions: {
         parser: vueEslintParser,
         ...languageOptions,

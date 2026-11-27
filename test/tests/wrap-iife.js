@@ -118,7 +118,7 @@ ruleTester.run("wrap-iife", rule, {
 		{
 			code: "import(function (){}());",
 			options: ["any"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "if ((function (){})()) {}",
@@ -159,7 +159,7 @@ ruleTester.run("wrap-iife", rule, {
 		{
 			code: "import(function (){}());",
 			options: ["outside"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "if ((function (){})()) {}",
@@ -200,7 +200,7 @@ ruleTester.run("wrap-iife", rule, {
 		{
 			code: "import((function (){})());",
 			options: ["inside"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "while (((function (){})())) {}",
@@ -208,19 +208,19 @@ ruleTester.run("wrap-iife", rule, {
 		},
 		{
 			code: "window.bar = (function() { return 3; }.call(this, arg1));",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "window.bar = (function() { return 3; }).call(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "window.bar = (function() { return 3; }.apply(this, arg1));",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "window.bar = (function() { return 3; }).apply(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "window.bar = function() { return 3; }.call(this, arg1);",
@@ -232,158 +232,158 @@ ruleTester.run("wrap-iife", rule, {
 		},
 		{
 			code: "window.bar = function() { return 3; }.call(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: false }],
+			options: ["inside", {functionPrototypeMethods: false}],
 		},
 		{
 			code: "window.bar = function() { return 3; }[call](this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "window.bar = function() { return 3; }[apply](this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "window.bar = function() { return 3; }[foo](this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "var a = function(){return 1;}.bind(this);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "var a = function(){return 1;}.bind(this).apply(that);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "var a = ((function(){return 1;}).call());", // always allows existing extra parens (parens both inside and outside)
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "var a = ((function(){return 1;}).call());", // always allows existing extra parens (parens both inside and outside)
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "var a = ((function(){return 1;}).call());", // always allows existing extra parens (parens both inside and outside)
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "if (function (){}.call()) {}",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "while (function (){}.call()) {}",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "do {} while (function (){}.call())",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "switch (function (){}.call()) {}",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "with (function (){}.call()) {}",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "foo(function (){}.call())",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "new foo(function (){}.call())",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "import(function (){}.call())",
-			options: ["any", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["any", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "if ((function (){}).call()) {}",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "while (((function (){}).call())) {}",
-			options: ["any", { functionPrototypeMethods: true }],
+			options: ["any", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "if (function (){}.call()) {}",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "while (function (){}.call()) {}",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "do {} while (function (){}.call())",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "switch (function (){}.call()) {}",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "with (function (){}.call()) {}",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "foo(function (){}.call())",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "new foo(function (){}.call())",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "import(function (){}.call())",
-			options: ["outside", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["outside", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "if ((function (){}).call()) {}",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "while (((function (){}).call())) {}",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "if ((function (){}).call()) {}",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "while ((function (){}).call()) {}",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "do {} while ((function (){}).call())",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "switch ((function (){}).call()) {}",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "with ((function (){}).call()) {}",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "foo((function (){}).call())",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "new foo((function (){}).call())",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 		{
 			code: "import((function (){}).call())",
-			options: ["inside", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["inside", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "if (((function (){}).call())) {}",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 		},
 	],
 	invalid: [
@@ -489,7 +489,7 @@ ruleTester.run("wrap-iife", rule, {
 			code: "import(function (){}())",
 			output: "import((function (){})())", // wrap function expression, but don't remove mandatory parens
 			options: ["inside"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [wrapExpressionError],
 		},
 		{
@@ -520,98 +520,98 @@ ruleTester.run("wrap-iife", rule, {
 		{
 			code: "window.bar = function() { return 3; }.call(this, arg1);",
 			output: "window.bar = (function() { return 3; }).call(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapInvocationError],
 		},
 		{
 			code: "window.bar = function() { return 3; }['call'](this, arg1);",
 			output: "window.bar = (function() { return 3; })['call'](this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapInvocationError],
 		},
 		{
 			code: "window.bar = function() { return 3; }.call(this, arg1);",
 			output: "window.bar = (function() { return 3; }.call(this, arg1));",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 			errors: [wrapInvocationError],
 		},
 		{
 			code: "window.bar = (function() { return 3; }.call(this, arg1));",
 			output: "window.bar = (function() { return 3; }).call(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "window.bar = (function() { return 3; }).call(this, arg1);",
 			output: "window.bar = (function() { return 3; }.call(this, arg1));",
-			options: ["outside", { functionPrototypeMethods: true }],
+			options: ["outside", {functionPrototypeMethods: true}],
 			errors: [moveInvocationError],
 		},
 		{
 			code: "new (function (){}.call())",
 			output: "new ((function (){}).call())", // wrap function expression, but don't remove necessary grouping parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "new (function (){}.call())()",
 			output: "new ((function (){}).call())()", // wrap function expression, but don't remove necessary grouping parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "if (function (){}.call()) {}",
 			output: "if ((function (){}).call()) {}", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "if ((function (){}.call())) {}",
 			output: "if ((function (){}).call()) {}", // wrap function expression and remove unnecessary grouping parens around the call expression
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "while (function (){}.call()) {}",
 			output: "while ((function (){}).call()) {}", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "do {} while (function (){}.call())",
 			output: "do {} while ((function (){}).call())", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "switch (function (){}.call()) {}",
 			output: "switch ((function (){}).call()) {}", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "with (function (){}.call()) {}",
 			output: "with ((function (){}).call()) {}", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "foo(function (){}.call())",
 			output: "foo((function (){}).call())", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "new foo(function (){}.call())",
 			output: "new foo((function (){}).call())", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
+			options: ["inside", {functionPrototypeMethods: true}],
 			errors: [wrapExpressionError],
 		},
 		{
 			code: "import(function (){}.call())",
 			output: "import((function (){}).call())", // wrap function expression, but don't remove mandatory parens
-			options: ["inside", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["inside", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [wrapExpressionError],
 		},
 
@@ -619,29 +619,29 @@ ruleTester.run("wrap-iife", rule, {
 		{
 			code: "window.bar = function() { return 3; }.call?.(this, arg1);",
 			output: "window.bar = (function() { return 3; }).call?.(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["inside", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [wrapInvocationError],
 		},
 		{
 			code: "window.bar = function() { return 3; }?.call(this, arg1);",
 			output: "window.bar = (function() { return 3; })?.call(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["inside", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [wrapInvocationError],
 		},
 		{
 			code: "window.bar = (function() { return 3; }?.call)(this, arg1);",
 			output: "window.bar = ((function() { return 3; })?.call)(this, arg1);",
-			options: ["inside", { functionPrototypeMethods: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["inside", {functionPrototypeMethods: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [wrapInvocationError],
 		},
 		{
 			code: "new (function () {} ?.());",
 			output: "new ((function () {}) ?.());",
 			options: ["inside"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [wrapExpressionError],
 		},
 	],

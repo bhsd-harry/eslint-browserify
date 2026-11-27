@@ -10,7 +10,7 @@
 
 const rule = __filename,
 	RuleTester = require("../rule-tester"),
-	{ unIndent } = require("../utils");
+	{unIndent} = require("../utils");
 
 //------------------------------------------------------------------------------
 // Tests
@@ -30,61 +30,61 @@ ruleTester.run("lines-around-comment", rule, {
 		// line comments
 		{
 			code: "bar()\n// line line line\n\nvar a = 1;",
-			options: [{ afterLineComment: true }],
+			options: [{afterLineComment: true}],
 		},
 		{
 			code: "foo()\n\n// line line line\nvar a = 1;",
-			options: [{ beforeLineComment: true }],
+			options: [{beforeLineComment: true}],
 		},
 		{
 			code: "foo()\n\n// line line line\n\nvar a = 1;",
-			options: [{ beforeLineComment: true, afterLineComment: true }],
+			options: [{beforeLineComment: true, afterLineComment: true}],
 		},
 		{
 			code: "foo()\n\n// line line line\n// line line\n\nvar a = 1;",
-			options: [{ beforeLineComment: true, afterLineComment: true }],
+			options: [{beforeLineComment: true, afterLineComment: true}],
 		},
 		{
 			code: "// line line line\n// line line",
-			options: [{ beforeLineComment: true, afterLineComment: true }],
+			options: [{beforeLineComment: true, afterLineComment: true}],
 		},
 
 		// block comments
 		{
 			code: "bar()\n\n/** A Block comment with an empty line after\n *\n */\nvar a = 1;",
-			options: [{ afterBlockComment: false, beforeBlockComment: true }],
+			options: [{afterBlockComment: false, beforeBlockComment: true}],
 		},
 		{
 			code: "bar()\n\n/** block block block\n * block \n */\nvar a = 1;",
-			options: [{ afterBlockComment: false }],
+			options: [{afterBlockComment: false}],
 		},
 		{
 			code: "/** \nblock \nblock block\n */\n/* block \n block \n */",
-			options: [{ afterBlockComment: true, beforeBlockComment: true }],
+			options: [{afterBlockComment: true, beforeBlockComment: true}],
 		},
 		{
 			code: "bar()\n\n/** block block block\n * block \n */\n\nvar a = 1;",
-			options: [{ afterBlockComment: true, beforeBlockComment: true }],
+			options: [{afterBlockComment: true, beforeBlockComment: true}],
 		},
 
 		// inline comments (should not ever warn)
 		{
 			code: "foo() // An inline comment with an empty line after\nvar a = 1;",
-			options: [{ afterLineComment: true, beforeLineComment: true }],
+			options: [{afterLineComment: true, beforeLineComment: true}],
 		},
 		{
 			code: "foo();\nbar() /* An inline block comment with an empty line after\n *\n */\nvar a = 1;",
-			options: [{ beforeBlockComment: true }],
+			options: [{beforeBlockComment: true}],
 		},
 
 		// mixed comment (some block & some line)
 		{
 			code: "bar()\n\n/** block block block\n * block \n */\n//line line line\nvar a = 1;",
-			options: [{ afterBlockComment: true }],
+			options: [{afterBlockComment: true}],
 		},
 		{
 			code: "bar()\n\n/** block block block\n * block \n */\n//line line line\nvar a = 1;",
-			options: [{ beforeLineComment: true }],
+			options: [{beforeLineComment: true}],
 		},
 
 		// check for block start comments
@@ -260,7 +260,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A {\n/**\n* hi\n */\nconstructor() {}\n}",
@@ -269,7 +269,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A {\n/**\n* hi\n */\nconstructor() {}\n}",
@@ -279,7 +279,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "switch ('foo'){\ncase 'foo':\n/* block comment at switch case start */\nbreak;\n}",
@@ -331,7 +331,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -353,7 +353,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -384,7 +384,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -419,7 +419,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// https://github.com/eslint/eslint/issues/16131
@@ -688,7 +688,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class B {\nconstructor() {}\n\n/**\n* hi\n */\n}",
@@ -698,7 +698,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class B {\nconstructor() {}\n\n/**\n* hi\n */\n}",
@@ -709,7 +709,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "switch ('foo'){\ncase 'foo':\nvar g = 1;\n\n/* block comment at switch case end */\n}",
@@ -765,7 +765,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: unIndent`
@@ -797,7 +797,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// check for object start comments
@@ -882,7 +882,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -896,7 +896,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -910,7 +910,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -924,7 +924,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// check for object end comments
@@ -1011,7 +1011,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1022,7 +1022,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1037,7 +1037,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1052,7 +1052,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowObjectEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// check for array start comments
@@ -1100,7 +1100,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowArrayStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1114,7 +1114,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowArrayStart: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// check for array end comments
@@ -1159,7 +1159,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowArrayEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code:
@@ -1174,7 +1174,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowArrayEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// ignorePattern
@@ -1203,19 +1203,19 @@ ruleTester.run("lines-around-comment", rule, {
 		"foo;\n/* jscs */",
 		{
 			code: "foo\n/* this is pragmatic */",
-			options: [{ ignorePattern: "pragma" }],
+			options: [{ignorePattern: "pragma"}],
 		},
 		{
 			code: "foo\n/* this is pragmatic */",
 			options: [
-				{ applyDefaultIgnorePatterns: false, ignorePattern: "pragma" },
+				{applyDefaultIgnorePatterns: false, ignorePattern: "pragma"},
 			],
 		},
 
 		// Hashbang comment
 		{
 			code: "#!comment\n\nvar a = 1;",
-			options: [{ afterHashbangComment: true }],
+			options: [{afterHashbangComment: true}],
 		},
 		"#!comment\nvar a = 1;",
 		{
@@ -1224,11 +1224,11 @@ ruleTester.run("lines-around-comment", rule, {
 		},
 		{
 			code: "#!comment\nvar a = 1;",
-			options: [{ afterHashbangComment: false }],
+			options: [{afterHashbangComment: false}],
 		},
 		{
 			code: "#!comment\nvar a = 1;",
-			options: [{ afterLineComment: true, afterBlockComment: true }],
+			options: [{afterLineComment: true, afterBlockComment: true}],
 		},
 	],
 
@@ -1248,7 +1248,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "baz()\n// A line comment with no empty line after\nvar a = 1;",
 			output: "baz()\n// A line comment with no empty line after\n\nvar a = 1;",
-			options: [{ afterLineComment: true }],
+			options: [{afterLineComment: true}],
 			errors: [
 				{
 					messageId: "after",
@@ -1258,7 +1258,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "baz()\n// A line comment with no empty line after\nvar a = 1;",
 			output: "baz()\n\n// A line comment with no empty line after\nvar a = 1;",
-			options: [{ beforeLineComment: true, afterLineComment: false }],
+			options: [{beforeLineComment: true, afterLineComment: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -1268,7 +1268,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "// A line comment with no empty line after\nvar a = 1;",
 			output: "// A line comment with no empty line after\n\nvar a = 1;",
-			options: [{ beforeLineComment: true, afterLineComment: true }],
+			options: [{beforeLineComment: true, afterLineComment: true}],
 			errors: [
 				{
 					messageId: "after",
@@ -1280,7 +1280,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "baz()\n// A line comment with no empty line after\nvar a = 1;",
 			output: "baz()\n\n// A line comment with no empty line after\n\nvar a = 1;",
-			options: [{ beforeLineComment: true, afterLineComment: true }],
+			options: [{beforeLineComment: true, afterLineComment: true}],
 			errors: [
 				{
 					messageId: "before",
@@ -1297,7 +1297,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "bar()\n/**\n * block block block\n */\nvar a = 1;",
 			output: "bar()\n\n/**\n * block block block\n */\n\nvar a = 1;",
-			options: [{ afterBlockComment: true, beforeBlockComment: true }],
+			options: [{afterBlockComment: true, beforeBlockComment: true}],
 			errors: [
 				{
 					messageId: "before",
@@ -1312,7 +1312,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "bar()\n/* first block comment */ /* second block comment */\nvar a = 1;",
 			output: "bar()\n\n/* first block comment */ /* second block comment */\n\nvar a = 1;",
-			options: [{ afterBlockComment: true, beforeBlockComment: true }],
+			options: [{afterBlockComment: true, beforeBlockComment: true}],
 			errors: [
 				{
 					messageId: "before",
@@ -1327,7 +1327,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "bar()\n/* first block comment */ /* second block\n comment */\nvar a = 1;",
 			output: "bar()\n\n/* first block comment */ /* second block\n comment */\n\nvar a = 1;",
-			options: [{ afterBlockComment: true, beforeBlockComment: true }],
+			options: [{afterBlockComment: true, beforeBlockComment: true}],
 			errors: [
 				{
 					messageId: "before",
@@ -1342,7 +1342,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "bar()\n/**\n * block block block\n */\nvar a = 1;",
 			output: "bar()\n/**\n * block block block\n */\n\nvar a = 1;",
-			options: [{ afterBlockComment: true, beforeBlockComment: false }],
+			options: [{afterBlockComment: true, beforeBlockComment: false}],
 			errors: [
 				{
 					messageId: "after",
@@ -1353,7 +1353,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "bar()\n/**\n * block block block\n */\nvar a = 1;",
 			output: "bar()\n\n/**\n * block block block\n */\nvar a = 1;",
-			options: [{ afterBlockComment: false, beforeBlockComment: true }],
+			options: [{afterBlockComment: false, beforeBlockComment: true}],
 			errors: [
 				{
 					messageId: "before",
@@ -1495,7 +1495,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -1513,7 +1513,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -1529,7 +1529,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -1547,7 +1547,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: false,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -1607,7 +1607,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "after",
@@ -1639,7 +1639,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "after",
@@ -1672,7 +1672,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1711,7 +1711,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1747,7 +1747,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "after",
@@ -1781,7 +1781,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "after",
@@ -1813,7 +1813,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1847,7 +1847,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1882,7 +1882,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1923,7 +1923,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowBlockEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1957,7 +1957,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -1989,7 +1989,7 @@ ruleTester.run("lines-around-comment", rule, {
 					allowClassEnd: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "before",
@@ -2128,7 +2128,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -2153,7 +2153,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -2178,7 +2178,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeBlockComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -2203,7 +2203,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeBlockComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -2346,7 +2346,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -2368,7 +2368,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -2395,7 +2395,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterBlockComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -2422,7 +2422,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterBlockComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -2494,7 +2494,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -2519,7 +2519,7 @@ ruleTester.run("lines-around-comment", rule, {
 					beforeBlockComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "before",
@@ -2589,7 +2589,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterLineComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -2616,7 +2616,7 @@ ruleTester.run("lines-around-comment", rule, {
 					afterBlockComment: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "after",
@@ -2664,7 +2664,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* eslint */",
 			output: "foo;\n\n/* eslint */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2674,7 +2674,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* jshint */",
 			output: "foo;\n\n/* jshint */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2684,7 +2684,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* jslint */",
 			output: "foo;\n\n/* jslint */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2694,7 +2694,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* istanbul */",
 			output: "foo;\n\n/* istanbul */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2704,7 +2704,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* global */",
 			output: "foo;\n\n/* global */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2714,7 +2714,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* globals */",
 			output: "foo;\n\n/* globals */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2724,7 +2724,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* exported */",
 			output: "foo;\n\n/* exported */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2734,7 +2734,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo;\n/* jscs */",
 			output: "foo;\n\n/* jscs */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2744,7 +2744,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo\n/* something else */",
 			output: "foo\n\n/* something else */",
-			options: [{ ignorePattern: "pragma" }],
+			options: [{ignorePattern: "pragma"}],
 			errors: [
 				{
 					messageId: "before",
@@ -2754,7 +2754,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "foo\n/* eslint */",
 			output: "foo\n\n/* eslint */",
-			options: [{ applyDefaultIgnorePatterns: false }],
+			options: [{applyDefaultIgnorePatterns: false}],
 			errors: [
 				{
 					messageId: "before",
@@ -2817,7 +2817,7 @@ ruleTester.run("lines-around-comment", rule, {
 		{
 			code: "#!foo\nvar a = 1;",
 			output: "#!foo\n\nvar a = 1;",
-			options: [{ afterHashbangComment: true }],
+			options: [{afterHashbangComment: true}],
 			errors: [
 				{
 					messageId: "after",

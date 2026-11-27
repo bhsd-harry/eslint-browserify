@@ -3,10 +3,10 @@
  * @copyright 2016 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import type { RuleTester as ESLintRuleTester } from 'eslint';
+import type {RuleTester as ESLintRuleTester} from 'eslint';
 import fs from 'node:fs';
 import path from 'node:path';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -44,7 +44,7 @@ function loadPatterns(
           baseObj.parserOptions.parser,
         );
       }
-      return Object.assign(baseObj, { code, filename });
+      return Object.assign(baseObj, {code, filename});
     });
   const invalid: ESLintRuleTester.InvalidTestCase[] = valid
     .map(pattern => {
@@ -70,10 +70,9 @@ function loadPatterns(
               column: 1,
               endLine: line.number + 1,
               endColumn: 1,
-            },
-      );
+            });
 
-      return Object.assign({}, pattern, { code, output, errors });
+      return Object.assign({}, pattern, {code, output, errors});
     })
     .filter(invalid => invalid.errors.length > 0) // Empty errors cannot be verified with eslint 7.3.
     .filter(Boolean);
@@ -1054,7 +1053,7 @@ tester.run(
         \t\t attr2/>
         </template>
       `,
-        options: ['tab', { ignores: ['VAttribute'] }],
+        options: ['tab', {ignores: ['VAttribute']}],
         errors: [
           {
             message: String.raw`Expected "\t" character, but found " " character.`,

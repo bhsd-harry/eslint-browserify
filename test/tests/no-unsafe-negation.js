@@ -40,23 +40,23 @@ ruleTester.run("no-unsafe-negation", rule, {
 		},
 		{
 			code: "foo = ! a >= b;",
-			options: [{ enforceForOrderingRelations: false }],
+			options: [{enforceForOrderingRelations: false}],
 		},
 		{
 			code: "foo = (!a) >= b;",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 		},
 		{
 			code: "a <= b",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 		},
 		{
 			code: "!(a < b)",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 		},
 		{
 			code: "foo = a > b;",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 		},
 	],
 	invalid: [
@@ -65,7 +65,7 @@ ruleTester.run("no-unsafe-negation", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "in" },
+					data: {operator: "in"},
 					suggestions: [
 						{
 							desc: "Negate 'in' expression instead of its left operand. This changes the current behavior.",
@@ -84,7 +84,7 @@ ruleTester.run("no-unsafe-negation", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "in" },
+					data: {operator: "in"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -103,7 +103,7 @@ ruleTester.run("no-unsafe-negation", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "in" },
+					data: {operator: "in"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -122,7 +122,7 @@ ruleTester.run("no-unsafe-negation", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "instanceof" },
+					data: {operator: "instanceof"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -141,7 +141,7 @@ ruleTester.run("no-unsafe-negation", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "instanceof" },
+					data: {operator: "instanceof"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -160,7 +160,7 @@ ruleTester.run("no-unsafe-negation", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "instanceof" },
+					data: {operator: "instanceof"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -176,11 +176,11 @@ ruleTester.run("no-unsafe-negation", rule, {
 		},
 		{
 			code: "if (! a < b) {}",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -196,11 +196,11 @@ ruleTester.run("no-unsafe-negation", rule, {
 		},
 		{
 			code: "while (! a > b) {}",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">" },
+					data: {operator: ">"},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -216,11 +216,11 @@ ruleTester.run("no-unsafe-negation", rule, {
 		},
 		{
 			code: "foo = ! a <= b;",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<=" },
+					data: {operator: "<="},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -236,11 +236,11 @@ ruleTester.run("no-unsafe-negation", rule, {
 		},
 		{
 			code: "foo = ! a >= b;",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",
@@ -256,11 +256,11 @@ ruleTester.run("no-unsafe-negation", rule, {
 		},
 		{
 			code: "! a <= b",
-			options: [{ enforceForOrderingRelations: true }],
+			options: [{enforceForOrderingRelations: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<=" },
+					data: {operator: "<="},
 					suggestions: [
 						{
 							messageId: "suggestNegatedExpression",

@@ -16,56 +16,56 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 const valid = [
 	{
 		code: "a => a",
-		options: [{ after: true, before: true }],
+		options: [{after: true, before: true}],
 	},
 	{
 		code: "() => {}",
-		options: [{ after: true, before: true }],
+		options: [{after: true, before: true}],
 	},
 	{
 		code: "(a) => {}",
-		options: [{ after: true, before: true }],
+		options: [{after: true, before: true}],
 	},
 	{
 		code: "a=> a",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 	},
 	{
 		code: "()=> {}",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 	},
 	{
 		code: "(a)=> {}",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 	},
 	{
 		code: "a =>a",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 	},
 	{
 		code: "() =>{}",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 	},
 	{
 		code: "(a) =>{}",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 	},
 	{
 		code: "a=>a",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 	},
 	{
 		code: "()=>{}",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 	},
 	{
 		code: "(a)=>{}",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 	},
 	{
 		code: "a => a",
@@ -88,7 +88,7 @@ const invalid = [
 	{
 		code: "a=>a",
 		output: "a => a",
-		options: [{ after: true, before: true }],
+		options: [{after: true, before: true}],
 		errors: [
 			{
 				column: 1,
@@ -105,7 +105,7 @@ const invalid = [
 	{
 		code: "()=>{}",
 		output: "() => {}",
-		options: [{ after: true, before: true }],
+		options: [{after: true, before: true}],
 		errors: [
 			{
 				column: 2,
@@ -122,7 +122,7 @@ const invalid = [
 	{
 		code: "(a)=>{}",
 		output: "(a) => {}",
-		options: [{ after: true, before: true }],
+		options: [{after: true, before: true}],
 		errors: [
 			{
 				column: 3,
@@ -139,7 +139,7 @@ const invalid = [
 	{
 		code: "a=> a",
 		output: "a =>a",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 		errors: [
 			{
 				column: 1,
@@ -156,7 +156,7 @@ const invalid = [
 	{
 		code: "()=> {}",
 		output: "() =>{}",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 		errors: [
 			{
 				column: 2,
@@ -173,7 +173,7 @@ const invalid = [
 	{
 		code: "(a)=> {}",
 		output: "(a) =>{}",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 		errors: [
 			{
 				column: 3,
@@ -190,7 +190,7 @@ const invalid = [
 	{
 		code: "a=>  a",
 		output: "a =>a",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 		errors: [
 			{
 				column: 1,
@@ -207,7 +207,7 @@ const invalid = [
 	{
 		code: "()=>  {}",
 		output: "() =>{}",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 		errors: [
 			{
 				column: 2,
@@ -224,7 +224,7 @@ const invalid = [
 	{
 		code: "(a)=>  {}",
 		output: "(a) =>{}",
-		options: [{ after: false, before: true }],
+		options: [{after: false, before: true}],
 		errors: [
 			{
 				column: 3,
@@ -241,7 +241,7 @@ const invalid = [
 	{
 		code: "a =>a",
 		output: "a=> a",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 		errors: [
 			{
 				column: 1,
@@ -258,7 +258,7 @@ const invalid = [
 	{
 		code: "() =>{}",
 		output: "()=> {}",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 		errors: [
 			{
 				column: 2,
@@ -275,7 +275,7 @@ const invalid = [
 	{
 		code: "(a) =>{}",
 		output: "(a)=> {}",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 		errors: [
 			{
 				column: 3,
@@ -292,7 +292,7 @@ const invalid = [
 	{
 		code: "a  =>a",
 		output: "a=> a",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 		errors: [
 			{
 				column: 1,
@@ -309,7 +309,7 @@ const invalid = [
 	{
 		code: "()  =>{}",
 		output: "()=> {}",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 		errors: [
 			{
 				column: 2,
@@ -326,7 +326,7 @@ const invalid = [
 	{
 		code: "(a)  =>{}",
 		output: "(a)=> {}",
-		options: [{ after: true, before: false }],
+		options: [{after: true, before: false}],
 		errors: [
 			{
 				column: 3,
@@ -343,7 +343,7 @@ const invalid = [
 	{
 		code: "a => a",
 		output: "a=>a",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 		errors: [
 			{
 				column: 1,
@@ -360,7 +360,7 @@ const invalid = [
 	{
 		code: "() => {}",
 		output: "()=>{}",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 		errors: [
 			{
 				column: 2,
@@ -377,7 +377,7 @@ const invalid = [
 	{
 		code: "(a) => {}",
 		output: "(a)=>{}",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 		errors: [
 			{
 				column: 3,
@@ -394,7 +394,7 @@ const invalid = [
 	{
 		code: "a  =>  a",
 		output: "a=>a",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 		errors: [
 			{
 				column: 1,
@@ -411,7 +411,7 @@ const invalid = [
 	{
 		code: "()  =>  {}",
 		output: "()=>{}",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 		errors: [
 			{
 				column: 2,
@@ -428,7 +428,7 @@ const invalid = [
 	{
 		code: "(a)  =>  {}",
 		output: "(a)=>{}",
-		options: [{ after: false, before: false }],
+		options: [{after: false, before: false}],
 		errors: [
 			{
 				column: 3,
@@ -445,7 +445,7 @@ const invalid = [
 	{
 		code: "(a)  =>\n{}",
 		output: "(a)  =>{}",
-		options: [{ after: false }],
+		options: [{after: false}],
 		errors: [
 			{
 				column: 1,
@@ -460,20 +460,20 @@ const invalid = [
 		code: "(a = ()=>0)=>1",
 		output: "(a = () => 0) => 1",
 		errors: [
-			{ column: 7, line: 1, messageId: "expectedBefore" },
-			{ column: 10, line: 1, messageId: "expectedAfter" },
-			{ column: 11, line: 1, messageId: "expectedBefore" },
-			{ column: 14, line: 1, messageId: "expectedAfter" },
+			{column: 7, line: 1, messageId: "expectedBefore"},
+			{column: 10, line: 1, messageId: "expectedAfter"},
+			{column: 11, line: 1, messageId: "expectedBefore"},
+			{column: 14, line: 1, messageId: "expectedAfter"},
 		],
 	},
 	{
 		code: "(a = ()=>0)=>(1)",
 		output: "(a = () => 0) => (1)",
 		errors: [
-			{ column: 7, line: 1, messageId: "expectedBefore" },
-			{ column: 10, line: 1, messageId: "expectedAfter" },
-			{ column: 11, line: 1, messageId: "expectedBefore" },
-			{ column: 14, line: 1, messageId: "expectedAfter" },
+			{column: 7, line: 1, messageId: "expectedBefore"},
+			{column: 10, line: 1, messageId: "expectedAfter"},
+			{column: 11, line: 1, messageId: "expectedBefore"},
+			{column: 14, line: 1, messageId: "expectedAfter"},
 		],
 	},
 ];

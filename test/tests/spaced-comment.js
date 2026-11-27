@@ -48,7 +48,7 @@ ruleTester.run("spaced-comment", rule, {
 			options: [
 				"always",
 				{
-					line: { exceptions: ["-", "=", "*", "#", "!@#"] },
+					line: {exceptions: ["-", "=", "*", "#", "!@#"]},
 				},
 			],
 		},
@@ -95,7 +95,7 @@ ruleTester.run("spaced-comment", rule, {
 			options: [
 				"always",
 				{
-					block: { exceptions: ["-", "=", "*", "#", "!@#"] },
+					block: {exceptions: ["-", "=", "*", "#", "!@#"]},
 				},
 			],
 		},
@@ -142,7 +142,7 @@ ruleTester.run("spaced-comment", rule, {
 			options: [
 				"always",
 				{
-					line: { markers: ["/", "!<"] },
+					line: {markers: ["/", "!<"]},
 				},
 			],
 		},
@@ -187,33 +187,33 @@ ruleTester.run("spaced-comment", rule, {
 		},
 		{
 			code: "/*!\n *comment\n */",
-			options: ["always", { markers: ["!"] }],
+			options: ["always", {markers: ["!"]}],
 		},
 		{
 			code: "/*!\n *comment\n */",
-			options: ["always", { block: { markers: ["!"] } }],
+			options: ["always", {block: {markers: ["!"]}}],
 		},
 		{
 			code: "/**\n *jsdoc\n */",
-			options: ["always", { markers: ["*"] }],
+			options: ["always", {markers: ["*"]}],
 		},
 		{
 			code: "/*global ABC*/",
-			options: ["always", { markers: ["global"] }],
+			options: ["always", {markers: ["global"]}],
 		},
 		{
 			code: "/*eslint-disable-line unicode-bom*/",
-			options: ["always", { markers: ["eslint-disable-line"] }],
+			options: ["always", {markers: ["eslint-disable-line"]}],
 		},
 		{
 			code: "/*eslint eqeqeq:0, curly: 2*/",
-			options: ["always", { markers: ["eslint"] }],
+			options: ["always", {markers: ["eslint"]}],
 		},
 		{
 			code: "/*eslint-disable no-alert, no-console */\nalert()\nconsole.log()\n/*eslint-enable no-alert */",
 			options: [
 				"always",
-				{ markers: ["eslint-enable", "eslint-disable"] },
+				{markers: ["eslint-enable", "eslint-disable"]},
 			],
 		},
 
@@ -236,11 +236,11 @@ ruleTester.run("spaced-comment", rule, {
 		},
 		{
 			code: "// space only at start; valid since balanced doesn't apply to line comments",
-			options: ["always", { block: { balanced: true } }],
+			options: ["always", {block: {balanced: true}}],
 		},
 		{
 			code: "//space only at end; valid since balanced doesn't apply to line comments ",
-			options: ["never", { block: { balanced: true } }],
+			options: ["never", {block: {balanced: true}}],
 		},
 
 		// block comments
@@ -304,19 +304,19 @@ ruleTester.run("spaced-comment", rule, {
 		// balanced block comments
 		{
 			code: "var a = 1; /* comment */",
-			options: ["always", { block: { balanced: true } }],
+			options: ["always", {block: {balanced: true}}],
 		},
 		{
 			code: "var a = 1; /*comment*/",
-			options: ["never", { block: { balanced: true } }],
+			options: ["never", {block: {balanced: true}}],
 		},
 		{
 			code: "function foo(/* height */a) { \n }",
-			options: ["always", { block: { balanced: true } }],
+			options: ["always", {block: {balanced: true}}],
 		},
 		{
 			code: "function foo(/*height*/a) { \n }",
-			options: ["never", { block: { balanced: true } }],
+			options: ["never", {block: {balanced: true}}],
 		},
 		{
 			code: "var a = 1; /*######*/",
@@ -324,7 +324,7 @@ ruleTester.run("spaced-comment", rule, {
 				"always",
 				{
 					exceptions: ["-", "=", "*", "#", "!@#"],
-					block: { balanced: true },
+					block: {balanced: true},
 				},
 			],
 		},
@@ -334,78 +334,78 @@ ruleTester.run("spaced-comment", rule, {
 				"always",
 				{
 					exceptions: ["*"],
-					block: { balanced: true },
+					block: {balanced: true},
 				},
 			],
 		},
 		{
 			code: "/*! comment */",
-			options: ["always", { markers: ["!"], block: { balanced: true } }],
+			options: ["always", {markers: ["!"], block: {balanced: true}}],
 		},
 		{
 			code: "/*!comment*/",
-			options: ["never", { markers: ["!"], block: { balanced: true } }],
+			options: ["never", {markers: ["!"], block: {balanced: true}}],
 		},
 		{
 			code: "/*!\n *comment\n */",
-			options: ["always", { markers: ["!"], block: { balanced: true } }],
+			options: ["always", {markers: ["!"], block: {balanced: true}}],
 		},
 		{
 			code: "/*global ABC */",
 			options: [
 				"always",
-				{ markers: ["global"], block: { balanced: true } },
+				{markers: ["global"], block: {balanced: true}},
 			],
 		},
 
 		// markers & exceptions
 		{
 			code: "///--------\r\n/// test\r\n///--------",
-			options: ["always", { markers: ["/"], exceptions: ["-"] }],
+			options: ["always", {markers: ["/"], exceptions: ["-"]}],
 		},
 		{
 			code: "///--------\r\n/// test\r\n///--------\r\n/* blah */",
 			options: [
 				"always",
-				{ markers: ["/"], exceptions: ["-"], block: { markers: [] } },
+				{markers: ["/"], exceptions: ["-"], block: {markers: []}},
 			],
 		},
 		{
 			code: "/***\u2028*/",
-			options: ["always", { exceptions: ["*"] }],
+			options: ["always", {exceptions: ["*"]}],
 		},
 
 		// ignore marker-only comments, https://github.com/eslint/eslint/issues/12036
 		{
 			code: "//#endregion",
-			options: ["always", { line: { markers: ["#endregion"] } }],
+			options: ["always", {line: {markers: ["#endregion"]}}],
 		},
 		{
 			code: "/*foo*/",
-			options: ["always", { block: { markers: ["foo"] } }],
+			options: ["always", {block: {markers: ["foo"]}}],
 		},
 		{
 			code: "/*foo*/",
 			options: [
 				"always",
-				{ block: { markers: ["foo"], balanced: true } },
+				{block: {markers: ["foo"], balanced: true}},
 			],
 		},
 		{
 			code: "/*foo*/ /*bar*/",
-			options: ["always", { markers: ["foo", "bar"] }],
+			options: ["always", {markers: ["foo", "bar"]}],
 		},
 		{
 			code: "//foo\n//bar",
-			options: ["always", { markers: ["foo", "bar"] }],
+			options: ["always", {markers: ["foo", "bar"]}],
 		},
 		{
 			code: "/* foo */",
-			options: ["never", { markers: [" foo "] }],
+			options: ["never", {markers: [" foo "]}],
 		},
 		{
 			code: "// foo ",
-			options: ["never", { markers: [" foo "] }],
+			options: ["never", {markers: [" foo "]}],
 		},
 		{
 			code: "//*", // "*" is a marker by default
@@ -425,7 +425,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 			],
 		},
@@ -436,7 +436,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 			],
 		},
@@ -447,7 +447,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 			],
 		},
@@ -468,7 +468,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedExceptionAfter",
-					data: { refChar: "//*" },
+					data: {refChar: "//*"},
 				},
 			],
 		},
@@ -484,11 +484,11 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedExceptionAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 				{
 					messageId: "expectedExceptionAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 			],
 		},
@@ -521,7 +521,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -537,7 +537,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedExceptionAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -548,7 +548,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -559,7 +559,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -570,7 +570,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -581,7 +581,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -592,7 +592,7 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -602,17 +602,17 @@ ruleTester.run("spaced-comment", rule, {
 			options: [
 				"always",
 				{
-					block: { exceptions: ["-", "=", "*", "#", "!@#"] },
+					block: {exceptions: ["-", "=", "*", "#", "!@#"]},
 				},
 			],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 			],
 		},
@@ -622,13 +622,13 @@ ruleTester.run("spaced-comment", rule, {
 			options: [
 				"always",
 				{
-					line: { exceptions: ["-", "=", "*", "#", "!@#"] },
+					line: {exceptions: ["-", "=", "*", "#", "!@#"]},
 				},
 			],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -638,24 +638,24 @@ ruleTester.run("spaced-comment", rule, {
 			options: [
 				"always",
 				{
-					block: { markers: ["/", "!<"] },
+					block: {markers: ["/", "!<"]},
 				},
 			],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "//" },
+					data: {refChar: "//"},
 				},
 			],
 		},
 		{
 			code: "/*!\n *comment\n */",
 			output: "/* !\n *comment\n */",
-			options: ["always", { line: { markers: ["!"] } }],
+			options: ["always", {line: {markers: ["!"]}}],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -664,12 +664,12 @@ ruleTester.run("spaced-comment", rule, {
 			output: "///--------\r\n/// test\r\n///--------\r\n/* / blah *//*-----*/",
 			options: [
 				"always",
-				{ markers: ["/"], exceptions: ["-"], block: { markers: [] } },
+				{markers: ["/"], exceptions: ["-"], block: {markers: []}},
 			],
 			errors: [
 				{
 					messageId: "expectedExceptionAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -678,18 +678,18 @@ ruleTester.run("spaced-comment", rule, {
 			output: "///--------\r\n/// test\r\n///--------\r\n/* / blah */ /* -----*/",
 			options: [
 				"always",
-				{ line: { markers: ["/"], exceptions: ["-"] } },
+				{line: {markers: ["/"], exceptions: ["-"]}},
 			],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 					line: 4,
 					column: 1,
 				},
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 					line: 4,
 					column: 13,
 				},
@@ -700,66 +700,66 @@ ruleTester.run("spaced-comment", rule, {
 		{
 			code: "var a = 1; /* A balanced comment starting with space*/",
 			output: "var a = 1; /* A balanced comment starting with space */",
-			options: ["always", { block: { balanced: true } }],
+			options: ["always", {block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "expectedSpaceBefore",
-					data: { refChar: "/**" },
+					data: {refChar: "/**"},
 				},
 			],
 		},
 		{
 			code: "var a = 1; /*A balanced comment NOT starting with space */",
 			output: "var a = 1; /*A balanced comment NOT starting with space*/",
-			options: ["never", { block: { balanced: true } }],
+			options: ["never", {block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { refChar: "*/" },
+					data: {refChar: "*/"},
 				},
 			],
 		},
 		{
 			code: "function foo(/* height*/a) { \n }",
 			output: "function foo(/* height */a) { \n }",
-			options: ["always", { block: { balanced: true } }],
+			options: ["always", {block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "expectedSpaceBefore",
-					data: { refChar: "/**" },
+					data: {refChar: "/**"},
 				},
 			],
 		},
 		{
 			code: "function foo(/*height */a) { \n }",
 			output: "function foo(/*height*/a) { \n }",
-			options: ["never", { block: { balanced: true } }],
+			options: ["never", {block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { refChar: "*/" },
+					data: {refChar: "*/"},
 				},
 			],
 		},
 		{
 			code: "/*! comment*/",
 			output: "/*! comment */",
-			options: ["always", { markers: ["!"], block: { balanced: true } }],
+			options: ["always", {markers: ["!"], block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "expectedSpaceBefore",
-					data: { refChar: "/**" },
+					data: {refChar: "/**"},
 				},
 			],
 		},
 		{
 			code: "/*!comment */",
 			output: "/*!comment*/",
-			options: ["never", { markers: ["!"], block: { balanced: true } }],
+			options: ["never", {markers: ["!"], block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { refChar: "*/" },
+					data: {refChar: "*/"},
 				},
 			],
 		},
@@ -768,22 +768,22 @@ ruleTester.run("spaced-comment", rule, {
 		{
 			code: "//#endregionfoo",
 			output: "//#endregion foo",
-			options: ["always", { line: { markers: ["#endregion"] } }],
+			options: ["always", {line: {markers: ["#endregion"]}}],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "//#endregion" },
+					data: {refChar: "//#endregion"},
 				},
 			],
 		},
 		{
 			code: "/*#endregion*/",
 			output: "/* #endregion*/", // not an allowed marker for block comments
-			options: ["always", { line: { markers: ["#endregion"] } }],
+			options: ["always", {line: {markers: ["#endregion"]}}],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 			],
 		},
@@ -794,37 +794,37 @@ ruleTester.run("spaced-comment", rule, {
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/**" },
+					data: {refChar: "/**"},
 				},
 			],
 		},
 		{
 			code: "/****/",
 			output: "/** * */",
-			options: ["always", { block: { balanced: true } }],
+			options: ["always", {block: {balanced: true}}],
 			errors: [
 				{
 					messageId: "expectedSpaceAfter",
-					data: { refChar: "/**" },
+					data: {refChar: "/**"},
 				},
 				{
 					messageId: "expectedSpaceBefore",
-					data: { refChar: "*/" },
+					data: {refChar: "*/"},
 				},
 			],
 		},
 		{
 			code: "/* foo */",
 			output: "/*foo*/",
-			options: ["never", { block: { markers: ["foo"], balanced: true } }], // not " foo "
+			options: ["never", {block: {markers: ["foo"], balanced: true}}], // not " foo "
 			errors: [
 				{
 					messageId: "unexpectedSpaceAfter",
-					data: { refChar: "/*" },
+					data: {refChar: "/*"},
 				},
 				{
 					messageId: "unexpectedSpaceBefore",
-					data: { refChar: "*/" },
+					data: {refChar: "*/"},
 				},
 			],
 		},

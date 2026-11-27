@@ -26,7 +26,7 @@ ruleTester.run("no-empty", rule, {
 		"try { foo() } catch (ex) { foo() }",
 		"switch(foo) {case 'foo': break;}",
 		"(function() { }())",
-		{ code: "var foo = () => {};", languageOptions: { ecmaVersion: 6 } },
+		{code: "var foo = () => {};", languageOptions: {ecmaVersion: 6}},
 		"function foo() { }",
 		"if (foo) {/* empty */}",
 		"while (foo) {/* empty */}",
@@ -43,11 +43,11 @@ ruleTester.run("no-empty", rule, {
 		"if (foo) { bar() } else { // \n}",
 		{
 			code: "try { foo(); } catch (ex) {}",
-			options: [{ allowEmptyCatch: true }],
+			options: [{allowEmptyCatch: true}],
 		},
 		{
 			code: "try { foo(); } catch (ex) {} finally { bar(); }",
-			options: [{ allowEmptyCatch: true }],
+			options: [{allowEmptyCatch: true}],
 		},
 	],
 	invalid: [
@@ -56,11 +56,11 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { /* empty */ } catch (ex) {throw ex}",
 						},
 					],
@@ -72,11 +72,11 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { foo() } catch (ex) { /* empty */ }",
 						},
 					],
@@ -88,11 +88,11 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { foo() } catch (ex) {throw ex} finally { /* empty */ }",
 						},
 					],
@@ -104,11 +104,11 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "if (foo) { /* empty */ }",
 						},
 					],
@@ -120,11 +120,11 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "while (foo) { /* empty */ }",
 						},
 					],
@@ -136,11 +136,11 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "for (;foo;) { /* empty */ }",
 						},
 					],
@@ -152,7 +152,7 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "switch" },
+					data: {type: "switch"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -160,7 +160,7 @@ ruleTester.run("no-empty", rule, {
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "switch" },
+							data: {type: "switch"},
 							output: "switch(foo) { /* empty */ }",
 						},
 					],
@@ -172,7 +172,7 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "switch" },
+					data: {type: "switch"},
 					line: 1,
 					column: 62,
 					endLine: 1,
@@ -180,7 +180,7 @@ ruleTester.run("no-empty", rule, {
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "switch" },
+							data: {type: "switch"},
 							output: "switch /* empty */ (/* empty */ foo /* empty */) /* empty */ { /* empty */ } /* empty */",
 						},
 					],
@@ -189,15 +189,15 @@ ruleTester.run("no-empty", rule, {
 		},
 		{
 			code: "try {} catch (ex) {}",
-			options: [{ allowEmptyCatch: true }],
+			options: [{allowEmptyCatch: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { /* empty */ } catch (ex) {}",
 						},
 					],
@@ -206,15 +206,15 @@ ruleTester.run("no-empty", rule, {
 		},
 		{
 			code: "try { foo(); } catch (ex) {} finally {}",
-			options: [{ allowEmptyCatch: true }],
+			options: [{allowEmptyCatch: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { foo(); } catch (ex) {} finally { /* empty */ }",
 						},
 					],
@@ -223,26 +223,26 @@ ruleTester.run("no-empty", rule, {
 		},
 		{
 			code: "try {} catch (ex) {} finally {}",
-			options: [{ allowEmptyCatch: true }],
+			options: [{allowEmptyCatch: true}],
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { /* empty */ } catch (ex) {} finally {}",
 						},
 					],
 				},
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try {} catch (ex) {} finally { /* empty */ }",
 						},
 					],
@@ -254,22 +254,22 @@ ruleTester.run("no-empty", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { foo(); } catch (ex) { /* empty */ } finally {}",
 						},
 					],
 				},
 				{
 					messageId: "unexpected",
-					data: { type: "block" },
+					data: {type: "block"},
 					suggestions: [
 						{
 							messageId: "suggestComment",
-							data: { type: "block" },
+							data: {type: "block"},
 							output: "try { foo(); } catch (ex) {} finally { /* empty */ }",
 						},
 					],

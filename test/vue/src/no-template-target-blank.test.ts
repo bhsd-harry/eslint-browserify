@@ -3,11 +3,11 @@
  * @author Sosukesuzuki
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 ruleTester.run('no-template-target-blank', rule, {
@@ -21,7 +21,7 @@ ruleTester.run('no-template-target-blank', rule, {
     '<template><a href="https://eslint.vuejs.org" target="_blank" rel="noopener noreferrer">link</a></template>',
     {
       code: '<template><a href="https://eslint.vuejs.org" target="_blank" rel="noopener">link</a></template>',
-      options: [{ allowReferrer: true }],
+      options: [{allowReferrer: true}],
     },
     '<template><a href="/foo" target="_blank">link</a></template>',
     '<template><a href="/foo" target="_blank" rel="noopener noreferrer">link</a></template>',
@@ -29,7 +29,7 @@ ruleTester.run('no-template-target-blank', rule, {
     '<template><a href="foo/bar" target="_blank" rel="noopener noreferrer">link</a></template>',
     {
       code: '<template><a :href="link" target="_blank">link</a></template>',
-      options: [{ enforceDynamicLinks: 'never' }],
+      options: [{enforceDynamicLinks: 'never'}],
     },
   ],
   invalid: [

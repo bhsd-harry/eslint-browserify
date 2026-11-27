@@ -2,7 +2,7 @@
  * @author neferqiqi
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -248,7 +248,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -284,7 +284,7 @@ tester.run('no-required-prop-with-default', rule, {
           const props = withDefaults(defineProps<TestPropType>(), defaults);
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -328,7 +328,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -372,7 +372,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -418,7 +418,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -460,7 +460,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -504,7 +504,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -548,7 +548,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -592,7 +592,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -636,7 +636,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -680,7 +680,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -724,7 +724,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -768,7 +768,7 @@ tester.run('no-required-prop-with-default', rule, {
           );
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -808,7 +808,7 @@ tester.run('no-required-prop-with-default', rule, {
         }
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       errors: [
         {
           message: 'Prop "name" should be optional.',
@@ -845,7 +845,7 @@ tester.run('no-required-prop-with-default', rule, {
         }
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       errors: [
         {
           message: 'Prop "name" should be optional.',
@@ -884,7 +884,7 @@ tester.run('no-required-prop-with-default', rule, {
         })
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       errors: [
         {
           message: 'Prop "name" should be optional.',
@@ -923,7 +923,7 @@ tester.run('no-required-prop-with-default', rule, {
         })
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       errors: [
         {
           message: 'Prop "name" should be optional.',
@@ -1000,7 +1000,7 @@ tester.run('no-required-prop-with-default', rule, {
           })
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       errors: [
         {
           message: 'Prop "name" should be optional.',
@@ -1029,7 +1029,7 @@ tester.run('no-required-prop-with-default', rule, {
           const {name="World"} = defineProps<TestPropType>();
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -1059,7 +1059,7 @@ tester.run('no-required-prop-with-default', rule, {
           }>();
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       languageOptions: {
         parserOptions: {},
       },
@@ -1093,7 +1093,7 @@ tester.run('no-required-prop-with-default', rule, {
           });
         </script>
       `,
-      options: [{ autofix: true }],
+      options: [{autofix: true}],
       errors: [
         {
           message: 'Prop "name" should be optional.',

@@ -11,6 +11,7 @@ const shim = [
 		'indent-ts',
 		'selector',
 		'ts-ast',
+		'ts-types',
 		'ts-utils/index',
 	],
 	shimSet = new Set(shim),
@@ -113,9 +114,9 @@ const /** @type {esbuild.Plugin} */ plugin = {
 					case 'dist':
 						contents
 							.replaceAll(
-								/^([ \t]*)(?:defineCustomBlocksVisitor\(.+?^\1\},|if \((?:generic|options\.eslintScopeManager)\) \{$.+?^\1\}|const NATIVE_TAGS = .+?;)$/gmsu,
+								/^([ \t]*)(?:(?:defineCustomBlocksVisitor|processTemplateText)\([\s\S]+?^\1\},?|if \((?:isEcmaVersion5\(.+|(?:generic|options\.eslintScopeManager)\) \{$[\s\S]+?^\1\})|const NATIVE_TAGS = [\s\S]+?;)$/gmu,
 								'',
-								6,
+								8,
 							)
 							.replaceAll(
 								/(?<=^function (?:extractGeneric|parseGenericExpression)\().+?^\}$/gmsu,
@@ -166,7 +167,7 @@ const /** @type {esbuild.Plugin} */ plugin = {
 								'require("eslint-scope")',
 							)
 							.replaceAll(
-								/(?<=^([ \t]*)function (?:withinTypeNode|getStylisticRule)\().+?^\1\}$/gmsu,
+								/(?<=^([ \t]*)function (?:isWithinTypeNode|getStylisticRule)\().+?^\1\}$/gmsu,
 								') {}',
 								2,
 							)

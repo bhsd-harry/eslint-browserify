@@ -3,7 +3,7 @@
  * @author Michał Sajnóg
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 import tsEslintParser from '@typescript-eslint/parser';
 
@@ -427,7 +427,7 @@ ruleTester.run('no-side-effects-in-computed-properties', rule, {
           }
         });
       `,
-      languageOptions: { parser: tsEslintParser },
+      languageOptions: {parser: tsEslintParser},
       errors: [
         {
           message: 'Unexpected side effect in "test1" computed property.',

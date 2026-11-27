@@ -2,7 +2,7 @@
  * @author Kamogelo Moalusi <github.com/thesheppard>
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -50,12 +50,12 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div @foo="foo"></div></template>',
-      options: [{ argument: 'foo', modifiers: ['prevent'] }],
+      options: [{argument: 'foo', modifiers: ['prevent']}],
     },
     {
       filename: 'test.vue',
       code: '<template><div @foo="foo"></div></template>',
-      options: [{ argument: 'foo', element: 'input' }],
+      options: [{argument: 'foo', element: 'input'}],
     },
   ],
   invalid: [
@@ -111,7 +111,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div @foo="bar" @bar="foo"></div></template>',
-      options: [{ argument: '/^(foo|bar)$/' }],
+      options: [{argument: '/^(foo|bar)$/'}],
       errors: [
         {
           message: 'Using `@foo` is not allowed on this element.',
@@ -132,7 +132,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div @foo.once="foo" /><div @foo="foo" /></template>',
-      options: [{ argument: 'foo', modifiers: ['once'] }],
+      options: [{argument: 'foo', modifiers: ['once']}],
       errors: [
         {
           message: 'Using `@foo.once` is not allowed on this element.',
@@ -146,7 +146,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div @v-on="foo" @foo.prevent="bar" /><div @foo="foo" v-on="listener" /></template>',
-      options: ['/^v-/', { argument: 'foo', modifiers: ['prevent'] }, null],
+      options: ['/^v-/', {argument: 'foo', modifiers: ['prevent']}, null],
       errors: [
         {
           message: 'Using `@v-on` is not allowed on this element.',
@@ -192,7 +192,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
         <div @v-on @foo.once="bar" />
         <MyButton @foo="foo" @bar="bar" />
       </template>`,
-      options: ['/^v-/', { argument: 'foo', element: `/^My/` }],
+      options: ['/^v-/', {argument: 'foo', element: `/^My/`}],
       errors: [
         {
           message: 'Using `@v-on` is not allowed on this element.',
@@ -216,7 +216,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
       <template>
         <div @foo="x" />
       </template>`,
-      options: ['/^f/', { argument: 'foo' }],
+      options: ['/^f/', {argument: 'foo'}],
       errors: [
         {
           message: 'Using `@foo` is not allowed on this element.',
@@ -233,7 +233,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
       <template>
         <div @foo="x" />
       </template>`,
-      options: [{ argument: 'foo', message: 'foo' }],
+      options: [{argument: 'foo', message: 'foo'}],
       errors: [
         {
           message: 'foo',
@@ -247,7 +247,7 @@ tester.run('no-restricted-v-on', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div @foo="foo"></div></template>',
-      options: [{ argument: 'foo', element: 'div' }],
+      options: [{argument: 'foo', element: 'div'}],
       errors: [
         {
           message: 'Using `@foo` is not allowed on this <div>.',

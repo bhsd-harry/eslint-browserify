@@ -35,7 +35,7 @@ const ruleTester = new RuleTester({
 			},
 		},
 	},
-	languageOptions: { ecmaVersion: 6, sourceType: "script" },
+	languageOptions: {ecmaVersion: 6, sourceType: "script"},
 });
 
 ruleTester.run("prefer-const", rule, {
@@ -125,22 +125,22 @@ ruleTester.run("prefer-const", rule, {
 
 		{
 			code: "let {a, b} = obj; b = 0;",
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 		},
 		{
 			code: "let a, b; ({a, b} = obj); b++;",
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/8187
 		{
 			code: "let { name, ...otherStuff } = obj; otherStuff = {};",
-			options: [{ destructuring: "all" }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{destructuring: "all"}],
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let { name, ...otherStuff } = obj; otherStuff = {};",
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 			languageOptions: {
 				parser: require(
 					fixtureParser("babel-eslint5/destructuring-object-spread"),
@@ -151,54 +151,54 @@ ruleTester.run("prefer-const", rule, {
 		// https://github.com/eslint/eslint/issues/8308
 		{
 			code: "let predicate; [typeNode.returnType, predicate] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [typeNode.returnType, ...predicate] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			// intentionally testing empty slot in destructuring assignment
 			code: "let predicate; [typeNode.returnType,, predicate] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [typeNode.returnType=5, predicate] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [[typeNode.returnType=5], predicate] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [[typeNode.returnType, predicate]] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [typeNode.returnType, [predicate]] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [, [typeNode.returnType, predicate]] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [, {foo:typeNode.returnType, predicate}] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let predicate; [, {foo:typeNode.returnType, ...predicate}] = foo();",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let a; const b = {}; ({ a, c: b.c } = func());",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// ignoreReadBeforeAssign
 		{
 			code: "let x; function foo() { bar(x); } x = 0;",
-			options: [{ ignoreReadBeforeAssign: true }],
+			options: [{ignoreReadBeforeAssign: true}],
 		},
 
 		// https://github.com/eslint/eslint/issues/10520
@@ -207,41 +207,41 @@ ruleTester.run("prefer-const", rule, {
 
 		{
 			code: "class C { static { let a = 1; a = 2; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let a; a = 1; a = 2; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "let a; class C { static { a = 1; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let a; if (foo) { a = 1; } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let a; if (foo) a = 1; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let a, b; if (foo) { ({ a, b } = foo); } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let a, b; if (foo) ({ a, b } = foo); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a; } } let a = 1; ",
-			options: [{ ignoreReadBeforeAssign: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{ignoreReadBeforeAssign: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { () => a; let a = 1; } };",
-			options: [{ ignoreReadBeforeAssign: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{ignoreReadBeforeAssign: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -251,7 +251,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -261,7 +261,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "i" },
+					data: {name: "i"},
 				},
 			],
 		},
@@ -271,7 +271,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -281,7 +281,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -291,7 +291,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -301,7 +301,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -311,7 +311,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "i" },
+					data: {name: "i"},
 				},
 			],
 		},
@@ -321,7 +321,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -331,7 +331,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -341,7 +341,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "g" },
+					data: {name: "g"},
 				},
 			],
 		},
@@ -351,7 +351,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -361,7 +361,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -371,7 +371,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -381,11 +381,11 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "i" },
+					data: {name: "i"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -402,7 +402,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -419,7 +419,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -430,7 +430,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 					column: 8,
 				},
 			],
@@ -441,7 +441,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 					column: 29,
 				},
 			],
@@ -452,7 +452,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 					column: 22,
 				},
 			],
@@ -461,63 +461,63 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let {a = 0, b} = obj; b = 0; foo(a, b);",
 			output: null,
-			options: [{ destructuring: "any" }],
+			options: [{destructuring: "any"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "let {a: {b, c}} = {a: {b: 1, c: 2}}; b = 3;",
 			output: null,
-			options: [{ destructuring: "any" }],
+			options: [{destructuring: "any"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "c" },
+					data: {name: "c"},
 				},
 			],
 		},
 		{
 			code: "let {a: {b, c}} = {a: {b: 1, c: 2}}",
 			output: "const {a: {b, c}} = {a: {b: 1, c: 2}}",
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "c" },
+					data: {name: "c"},
 				},
 			],
 		},
 		{
 			code: "let a, b; ({a = 0, b} = obj); b = 0; foo(a, b);",
 			output: null,
-			options: [{ destructuring: "any" }],
+			options: [{destructuring: "any"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "let {a = 0, b} = obj; foo(a, b);",
 			output: "const {a = 0, b} = obj; foo(a, b);",
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
@@ -528,7 +528,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -539,48 +539,48 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "let a, b; ({a = 0, b} = obj); foo(a, b);",
 			output: null,
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "let {a = 0, b} = obj, c = a; b = a;",
 			output: null,
-			options: [{ destructuring: "any" }],
+			options: [{destructuring: "any"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "c" },
+					data: {name: "c"},
 				},
 			],
 		},
 		{
 			code: "let {a = 0, b} = obj, c = a; b = a;",
 			output: null,
-			options: [{ destructuring: "all" }],
+			options: [{destructuring: "all"}],
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "c" },
+					data: {name: "c"},
 				},
 			],
 		},
@@ -589,12 +589,12 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let { name, ...otherStuff } = obj; otherStuff = {};",
 			output: null,
-			options: [{ destructuring: "any" }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{destructuring: "any"}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "name" },
+					data: {name: "name"},
 					column: 7,
 				},
 			],
@@ -602,7 +602,7 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let { name, ...otherStuff } = obj; otherStuff = {};",
 			output: null,
-			options: [{ destructuring: "any" }],
+			options: [{destructuring: "any"}],
 			languageOptions: {
 				parser: require(
 					fixtureParser("babel-eslint5/destructuring-object-spread"),
@@ -611,7 +611,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "name" },
+					data: {name: "name"},
 					column: 7,
 				},
 			],
@@ -624,7 +624,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 					column: 5,
 				},
 			],
@@ -635,12 +635,12 @@ ruleTester.run("prefer-const", rule, {
 			code: "/*eslint custom/use-x:error*/ let x = 1",
 			output: "/*eslint custom/use-x:error*/ const x = 1",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -650,7 +650,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -660,11 +660,11 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
@@ -676,7 +676,7 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "y" },
+					data: {name: "y"},
 				},
 			],
 		},
@@ -686,11 +686,11 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "y" },
+					data: {name: "y"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "z" },
+					data: {name: "z"},
 				},
 			],
 		},
@@ -699,7 +699,7 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let predicate; [, {foo:returnType, predicate}] = foo();",
 			output: null,
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message:
@@ -710,7 +710,7 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let predicate; [, {foo:returnType, predicate}, ...bar ] = foo();",
 			output: null,
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message:
@@ -721,7 +721,7 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let predicate; [, {foo:returnType, ...predicate} ] = foo();",
 			output: null,
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					message:
@@ -830,11 +830,11 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
@@ -844,15 +844,15 @@ ruleTester.run("prefer-const", rule, {
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "c" },
+					data: {name: "c"},
 				},
 			],
 		},
@@ -890,11 +890,11 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "let a = 1; class C { static { a; } }",
 			output: "const a = 1; class C { static { a; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -902,66 +902,66 @@ ruleTester.run("prefer-const", rule, {
 			// this is a TDZ error with either `let` or `const`, but that isn't a concern of this rule
 			code: "class C { static { a; } } let a = 1;",
 			output: "class C { static { a; } } const a = 1;",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { let a = 1; } }",
 			output: "class C { static { const a = 1; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { if (foo) { let a = 1; } } }",
 			output: "class C { static { if (foo) { const a = 1; } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { let a = 1; if (foo) { a; } } }",
 			output: "class C { static { const a = 1; if (foo) { a; } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { if (foo) { let a; a = 1; } } }",
 			output: null,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { let a; a = 1; } }",
 			output: null,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 					column: 27,
 				},
 			],
@@ -969,56 +969,56 @@ ruleTester.run("prefer-const", rule, {
 		{
 			code: "class C { static { let { a, b } = foo; } }",
 			output: "class C { static { const { a, b } = foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "class C { static { let a, b; ({ a, b } = foo); } }",
 			output: null,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "class C { static { let a; let b; ({ a, b } = foo); } }",
 			output: null,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "class C { static { let a; a = 0; console.log(a); } }",
 			output: null,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -1033,20 +1033,20 @@ ruleTester.run("prefer-const", rule, {
             console.log(itemId, list, obj, total);
             `,
 			output: null,
-			options: [{ destructuring: "any", ignoreReadBeforeAssign: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{destructuring: "any", ignoreReadBeforeAssign: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "itemId" },
+					data: {name: "itemId"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "list" },
+					data: {name: "list"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "obj" },
+					data: {name: "obj"},
 				},
 			],
 		},
@@ -1061,20 +1061,20 @@ ruleTester.run("prefer-const", rule, {
             obj = [];
             console.log(itemId, list, obj);
             `,
-			options: [{ destructuring: "any", ignoreReadBeforeAssign: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{destructuring: "any", ignoreReadBeforeAssign: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "itemId" },
+					data: {name: "itemId"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "list" },
+					data: {name: "list"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "obj" },
+					data: {name: "obj"},
 				},
 			],
 		},
@@ -1086,16 +1086,16 @@ ruleTester.run("prefer-const", rule, {
             console.log(itemId, list, total);
             `,
 			output: null,
-			options: [{ destructuring: "any", ignoreReadBeforeAssign: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{destructuring: "any", ignoreReadBeforeAssign: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "itemId" },
+					data: {name: "itemId"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "list" },
+					data: {name: "list"},
 				},
 			],
 		},
@@ -1110,20 +1110,20 @@ ruleTester.run("prefer-const", rule, {
             obj = [];
             console.log(itemId, list, obj);
             `,
-			options: [{ destructuring: "any", ignoreReadBeforeAssign: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{destructuring: "any", ignoreReadBeforeAssign: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "useConst",
-					data: { name: "itemId" },
+					data: {name: "itemId"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "list" },
+					data: {name: "list"},
 				},
 				{
 					messageId: "useConst",
-					data: { name: "obj" },
+					data: {name: "obj"},
 				},
 			],
 		},

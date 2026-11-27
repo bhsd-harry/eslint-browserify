@@ -44,7 +44,7 @@ function createComplexity(complexity) {
 function makeError(name, complexity, max) {
 	return {
 		messageId: "complex",
-		data: { name, complexity, max },
+		data: {name, complexity, max},
 	};
 }
 
@@ -52,13 +52,13 @@ function makeError(name, complexity, max) {
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2021 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2021}});
 
 ruleTester.run("complexity", rule, {
 	valid: [
 		"function a(x) {}",
-		{ code: "function b(x) {}", options: [1] },
-		{ code: "function a(x) {if (true) {return x;}}", options: [2] },
+		{code: "function b(x) {}", options: [1]},
+		{code: "function a(x) {if (true) {return x;}}", options: [2]},
 		{
 			code: "function a(x) {if (true) {return x;} else {return x+1;}}",
 			options: [2],
@@ -87,25 +87,25 @@ ruleTester.run("complexity", rule, {
 			code: "function a(x) {try {x.getThis();} catch (e) {x.getThat();}}",
 			options: [2],
 		},
-		{ code: "function a(x) {return x === 4 ? 3 : 5;}", options: [2] },
+		{code: "function a(x) {return x === 4 ? 3 : 5;}", options: [2]},
 		{
 			code: "function a(x) {return x === 4 ? 3 : (x === 3 ? 2 : 1);}",
 			options: [3],
 		},
-		{ code: "function a(x) {return x || 4;}", options: [2] },
-		{ code: "function a(x) {x && 4;}", options: [2] },
-		{ code: "function a(x) {x ?? 4;}", options: [2] },
-		{ code: "function a(x) {x ||= 4;}", options: [2] },
-		{ code: "function a(x) {x &&= 4;}", options: [2] },
-		{ code: "function a(x) {x ??= 4;}", options: [2] },
-		{ code: "function a(x) {x = 4;}", options: [1] },
-		{ code: "function a(x) {x |= 4;}", options: [1] },
-		{ code: "function a(x) {x &= 4;}", options: [1] },
-		{ code: "function a(x) {x += 4;}", options: [1] },
-		{ code: "function a(x) {x >>= 4;}", options: [1] },
-		{ code: "function a(x) {x >>>= 4;}", options: [1] },
-		{ code: "function a(x) {x == 4;}", options: [1] },
-		{ code: "function a(x) {x === 4;}", options: [1] },
+		{code: "function a(x) {return x || 4;}", options: [2]},
+		{code: "function a(x) {x && 4;}", options: [2]},
+		{code: "function a(x) {x ?? 4;}", options: [2]},
+		{code: "function a(x) {x ||= 4;}", options: [2]},
+		{code: "function a(x) {x &&= 4;}", options: [2]},
+		{code: "function a(x) {x ??= 4;}", options: [2]},
+		{code: "function a(x) {x = 4;}", options: [1]},
+		{code: "function a(x) {x |= 4;}", options: [1]},
+		{code: "function a(x) {x &= 4;}", options: [1]},
+		{code: "function a(x) {x += 4;}", options: [1]},
+		{code: "function a(x) {x >>= 4;}", options: [1]},
+		{code: "function a(x) {x >>>= 4;}", options: [1]},
+		{code: "function a(x) {x == 4;}", options: [1]},
+		{code: "function a(x) {x === 4;}", options: [1]},
 		{
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: 3;}}",
 			options: [3],
@@ -114,202 +114,202 @@ ruleTester.run("complexity", rule, {
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: if(x == 'foo') {5;};}}",
 			options: [4],
 		},
-		{ code: "function a(x) {while(true) {'foo';}}", options: [2] },
-		{ code: "function a(x) {do {'foo';} while (true)}", options: [2] },
-		{ code: "if (foo) { bar(); }", options: [3] },
+		{code: "function a(x) {while(true) {'foo';}}", options: [2]},
+		{code: "function a(x) {do {'foo';} while (true)}", options: [2]},
+		{code: "if (foo) { bar(); }", options: [3]},
 		{
 			code: "var a = (x) => {do {'foo';} while (true)}",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// modified complexity
 		{
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: 3;}}",
-			options: [{ max: 2, variant: "modified" }],
+			options: [{max: 2, variant: "modified"}],
 		},
 		{
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: if(x == 'foo') {5;};}}",
-			options: [{ max: 3, variant: "modified" }],
+			options: [{max: 3, variant: "modified"}],
 		},
 
 		// class fields
 		{
 			code: "function foo() { class C { x = a || b; y = c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { class C { static x = a || b; static y = c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { class C { x = a || b; y = c || d; } e || f; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { a || b; class C { x = c || d; y = e || f; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { class C { [x || y] = a || b; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = a || b; y() { c || d; } z = e || f; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x() { a || b; } y = c || d; z() { e || f; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = (() => { a || b }) || (() => { c || d }) }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = () => { a || b }; y = () => { c || d } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = a || (() => { b || c }); }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = class { y = a || b; z = c || d; }; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = a || class { y = b || c; z = d || e; }; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x; y = a; static z; static q = b; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// class static blocks
 		{
 			code: "function foo() { class C { static { a || b; } static { c || d; } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { a || b; class C { static { c || d; } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { class C { static { a || b; } } c || d; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { class C { static { a || b; } } class D { static { c || d; } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; } static { c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; } static { c || d; } static { e || f; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { () => a || b; c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; () => c || d; } static { c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a } }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a } static { b } }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; } } class D { static { c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; } static c = d || e; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static a = b || c; static { c || d; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; } c = d || e; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { a = b || c; static { d || e; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { a || b; c || d; } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { if (a || b) c = d || e; } }",
 			options: [4],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// object property options
-		{ code: "function b(x) {}", options: [{ max: 1 }] },
+		{code: "function b(x) {}", options: [{max: 1}]},
 
 		// optional chaining
 		{
 			code: "function a(b) { b?.c; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 
 		// default function parameter values
 		{
 			code: "function a(b = '') {}",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 
 		// default destructuring values
 		{
 			code: "function a(b) { const { c = '' } = b; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 		{
 			code: "function a(b) { const [ c = '' ] = b; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 	],
 	invalid: [
@@ -337,19 +337,19 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "var obj = { a(x) {} }",
 			options: [0],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [makeError("Method 'a'", 1, 0)],
 		},
 		{
 			code: "class Test { a(x) {} }",
 			options: [0],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [makeError("Method 'a'", 1, 0)],
 		},
 		{
 			code: "var a = (x) => {if (true) {return x;}}",
 			options: [1],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: 1,
 		},
 		{
@@ -380,7 +380,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "function a(obj) {for(var i of obj) {obj[i] = 3;}}",
 			options: [1],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: 1,
 		},
 		{
@@ -408,12 +408,12 @@ ruleTester.run("complexity", rule, {
 			options: [2],
 			errors: 1,
 		},
-		{ code: "function a(x) {return x || 4;}", options: [1], errors: 1 },
-		{ code: "function a(x) {x && 4;}", options: [1], errors: 1 },
-		{ code: "function a(x) {x ?? 4;}", options: [1], errors: 1 },
-		{ code: "function a(x) {x ||= 4;}", options: [1], errors: 1 },
-		{ code: "function a(x) {x &&= 4;}", options: [1], errors: 1 },
-		{ code: "function a(x) {x ??= 4;}", options: [1], errors: 1 },
+		{code: "function a(x) {return x || 4;}", options: [1], errors: 1},
+		{code: "function a(x) {x && 4;}", options: [1], errors: 1},
+		{code: "function a(x) {x ?? 4;}", options: [1], errors: 1},
+		{code: "function a(x) {x ||= 4;}", options: [1], errors: 1},
+		{code: "function a(x) {x &&= 4;}", options: [1], errors: 1},
+		{code: "function a(x) {x ??= 4;}", options: [1], errors: 1},
 		{
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: 3;}}",
 			options: [2],
@@ -447,7 +447,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "var obj = { a(x) { return x ? 0 : 1; } };",
 			options: [1],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [makeError("Method 'a'", 2, 1)],
 		},
 		{
@@ -468,12 +468,12 @@ ruleTester.run("complexity", rule, {
 		// modified complexity
 		{
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: 3;}}",
-			options: [{ max: 1, variant: "modified" }],
+			options: [{max: 1, variant: "modified"}],
 			errors: [makeError("Function 'a'", 2, 1)],
 		},
 		{
 			code: "function a(x) {switch(x){case 1: 1; break; case 2: 2; break; default: if(x == 'foo') {5;};}}",
-			options: [{ max: 2, variant: "modified" }],
+			options: [{max: 2, variant: "modified"}],
 			errors: [makeError("Function 'a'", 3, 2)],
 		},
 
@@ -481,109 +481,109 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "function foo () { a || b; class C { x; } c || d; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { a || b; class C { x = c; } d || e; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { a || b; class C { [x || y]; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { a || b; class C { [x || y] = c; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { class C { [x || y]; } a || b; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { class C { [x || y] = a; } b || c; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { class C { [x || y]; [z || q]; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { class C { [x || y] = a; [z || q] = b; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { a || b; class C { x = c || d; } e || f; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "class C { x(){ a || b; } y = c || d || e; z() { f || g; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class field initializer", 3, 2)],
 		},
 		{
 			code: "class C { x = a || b; y() { c || d || e; } z = f || g; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Method 'y'", 3, 2)],
 		},
 		{
 			code: "class C { x; y() { c || d || e; } z; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Method 'y'", 3, 2)],
 		},
 		{
 			code: "class C { x = a || b; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class field initializer", 2, 1)],
 		},
 		{
 			code: "(class { x = a || b; })",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class field initializer", 2, 1)],
 		},
 		{
 			code: "class C { static x = a || b; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class field initializer", 2, 1)],
 		},
 		{
 			code: "(class { x = a ? b : c; })",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class field initializer", 2, 1)],
 		},
 		{
 			code: "class C { x = a || b || c; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class field initializer", 3, 2)],
 		},
 		{
 			code: "class C { x = a || b; y = b || c || d; z = e || f; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class field initializer", 3, 2),
@@ -597,7 +597,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = a || b || c; y = d || e; z = f || g || h; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class field initializer", 3, 2),
@@ -618,25 +618,25 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = () => a || b || c; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Method 'x'", 3, 2)],
 		},
 		{
 			code: "class C { x = (() => a || b || c) || d; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Arrow function", 3, 2)],
 		},
 		{
 			code: "class C { x = () => a || b || c; y = d || e; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Method 'x'", 3, 2)],
 		},
 		{
 			code: "class C { x = () => a || b || c; y = d || e || f; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				makeError("Method 'x'", 3, 2),
 				{
@@ -651,7 +651,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = function () { a || b }; y = function () { c || d }; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				makeError("Method 'x'", 2, 1),
 				makeError("Method 'y'", 2, 1),
@@ -660,7 +660,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = class { [y || z]; }; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class field initializer", 2, 1),
@@ -674,7 +674,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = class { [y || z] = a; }; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class field initializer", 2, 1),
@@ -688,7 +688,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = class { y = a || b; }; }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class field initializer", 2, 1),
@@ -704,91 +704,91 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "function foo () { a || b; class C { static {} } c || d; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "function foo () { a || b; class C { static { c || d; } } e || f; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Function 'foo'", 3, 2)],
 		},
 		{
 			code: "class C { static { a || b; }  }",
 			options: [1],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 2, 1)],
 		},
 		{
 			code: "class C { static { a || b || c; }  }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 3, 2)],
 		},
 		{
 			code: "class C { static { a || b; c || d; }  }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 3, 2)],
 		},
 		{
 			code: "class C { static { a || b; c || d; e || f; }  }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 4, 3)],
 		},
 		{
 			code: "class C { static { a || b; c || d; { e || f; } }  }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 4, 3)],
 		},
 		{
 			code: "class C { static { if (a || b) c = d || e; } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 4, 3)],
 		},
 		{
 			code: "class C { static { if (a || b) c = (d => e || f)() || (g => h || i)(); } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 4, 3)],
 		},
 		{
 			code: "class C { x(){ a || b; } static { c || d || e; } z() { f || g; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 3, 2)],
 		},
 		{
 			code: "class C { x = a || b; static { c || d || e; } y = f || g; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 3, 2)],
 		},
 		{
 			code: "class C { static x = a || b; static { c || d || e; } static y = f || g; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Class static block", 3, 2)],
 		},
 		{
 			code: "class C { static { a || b; } static(){ c || d || e; } static { f || g; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Method 'static'", 3, 2)],
 		},
 		{
 			code: "class C { static { a || b; } static static(){ c || d || e; } static { f || g; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [makeError("Static method 'static'", 3, 2)],
 		},
 		{
 			code: "class C { static { a || b; } static x = c || d || e; static { f || g; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class field initializer", 3, 2),
@@ -800,7 +800,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { static { a || b || c || d; } static { e || f || g; } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class static block", 4, 3),
@@ -812,7 +812,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { static { a || b || c; } static { d || e || f || g; } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class static block", 4, 3),
@@ -824,7 +824,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { static { a || b || c || d; } static { e || f || g || h; } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Class static block", 4, 3),
@@ -841,7 +841,7 @@ ruleTester.run("complexity", rule, {
 		{
 			code: "class C { x = () => a || b || c; y = f || g || h; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					...makeError("Method 'x'", 3, 2),
@@ -859,52 +859,52 @@ ruleTester.run("complexity", rule, {
 		// object property options
 		{
 			code: "function a(x) {}",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [makeError("Function 'a'", 1, 0)],
 		},
 		{
 			code: "const obj = { b: (a) => a?.b?.c, c: function (a) { return a?.b?.c; } };",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
-				{ ...makeError("Method 'b'", 3, 2), column: 15, endColumn: 18 },
-				{ ...makeError("Method 'c'", 3, 2), column: 34, endColumn: 46 },
+				{...makeError("Method 'b'", 3, 2), column: 15, endColumn: 18},
+				{...makeError("Method 'c'", 3, 2), column: 34, endColumn: 46},
 			],
 		},
 
 		// optional chaining
 		{
 			code: "function a(b) { b?.c; }",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [makeError("Function 'a'", 2, 1)],
 		},
 		{
 			code: "function a(b) { b?.['c']; }",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [makeError("Function 'a'", 2, 1)],
 		},
 		{
 			code: "function a(b) { b?.c; d || e; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [makeError("Function 'a'", 3, 2)],
 		},
 		{
 			code: "function a(b) { b?.c?.d; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [makeError("Function 'a'", 3, 2)],
 		},
 		{
 			code: "function a(b) { b?.['c']?.['d']; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [makeError("Function 'a'", 3, 2)],
 		},
 		{
 			code: "function a(b) { b?.c?.['d']; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [makeError("Function 'a'", 3, 2)],
 		},
 		{
 			code: "function a(b) { b?.c.d?.e; }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					...makeError("Function 'a'", 3, 2),
@@ -915,36 +915,36 @@ ruleTester.run("complexity", rule, {
 		},
 		{
 			code: "function a(b) { b?.c?.(); }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [makeError("Function 'a'", 3, 2)],
 		},
 		{
 			code: "function a(b) { b?.c?.()?.(); }",
-			options: [{ max: 3 }],
+			options: [{max: 3}],
 			errors: [makeError("Function 'a'", 4, 3)],
 		},
 
 		// default function parameter values
 		{
 			code: "function a(b = '') {}",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [makeError("Function 'a'", 2, 1)],
 		},
 
 		// default destructuring values
 		{
 			code: "function a(b) { const { c = '' } = b; }",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [makeError("Function 'a'", 2, 1)],
 		},
 		{
 			code: "function a(b) { const [ c = '' ] = b; }",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [makeError("Function 'a'", 2, 1)],
 		},
 		{
 			code: "function a(b) { const [ { c: d = '' } = {} ] = b; }",
-			options: [{ max: 1 }],
+			options: [{max: 1}],
 			errors: [makeError("Function 'a'", 3, 1)],
 		},
 	],

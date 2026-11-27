@@ -2,12 +2,12 @@
  * @author Toru Nagashima
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('v-slot-style', rule, {
@@ -58,7 +58,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ atComponent: 'shorthand' }],
+      options: [{atComponent: 'shorthand'}],
     },
     {
       code: `
@@ -71,7 +71,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ atComponent: 'longform' }],
+      options: [{atComponent: 'longform'}],
     },
     {
       code: `
@@ -84,7 +84,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ atComponent: 'v-slot' }],
+      options: [{atComponent: 'v-slot'}],
     },
 
     {
@@ -98,7 +98,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ default: 'shorthand' }],
+      options: [{default: 'shorthand'}],
     },
     {
       code: `
@@ -111,7 +111,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ default: 'longform' }],
+      options: [{default: 'longform'}],
     },
     {
       code: `
@@ -124,7 +124,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ default: 'v-slot' }],
+      options: [{default: 'v-slot'}],
     },
 
     {
@@ -138,7 +138,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ named: 'shorthand' }],
+      options: [{named: 'shorthand'}],
     },
     {
       code: `
@@ -151,7 +151,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ named: 'longform' }],
+      options: [{named: 'longform'}],
     },
     {
       code: `
@@ -163,7 +163,7 @@ tester.run('v-slot-style', rule, {
           </template>
         </template>
       `,
-      options: [{ named: 'longform' }],
+      options: [{named: 'longform'}],
     },
   ],
 
@@ -182,7 +182,7 @@ tester.run('v-slot-style', rule, {
       errors: [
         {
           messageId: 'expectedVSlot',
-          data: { actual: '#default', argument: 'default' },
+          data: {actual: '#default', argument: 'default'},
           line: 3,
           column: 25,
           endLine: 3,
@@ -204,7 +204,7 @@ tester.run('v-slot-style', rule, {
       errors: [
         {
           messageId: 'expectedVSlot',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          data: {actual: 'v-slot:default', argument: 'default'},
           line: 3,
           column: 25,
           endLine: 3,
@@ -223,11 +223,11 @@ tester.run('v-slot-style', rule, {
           <my-component #default="data"></my-component>
         </template>
       `,
-      options: [{ atComponent: 'shorthand' }],
+      options: [{atComponent: 'shorthand'}],
       errors: [
         {
           messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          data: {actual: 'v-slot:default', argument: 'default'},
           line: 3,
           column: 25,
           endLine: 3,
@@ -246,11 +246,11 @@ tester.run('v-slot-style', rule, {
           <my-component #default="data"></my-component>
         </template>
       `,
-      options: [{ atComponent: 'shorthand' }],
+      options: [{atComponent: 'shorthand'}],
       errors: [
         {
           messageId: 'expectedShorthand',
-          data: { actual: 'v-slot', argument: 'default' },
+          data: {actual: 'v-slot', argument: 'default'},
           line: 3,
           column: 25,
           endLine: 3,
@@ -269,11 +269,11 @@ tester.run('v-slot-style', rule, {
           <my-component v-slot:default="data"></my-component>
         </template>
       `,
-      options: [{ atComponent: 'longform' }],
+      options: [{atComponent: 'longform'}],
       errors: [
         {
           messageId: 'expectedLongform',
-          data: { actual: '#default', argument: 'default' },
+          data: {actual: '#default', argument: 'default'},
           line: 3,
           column: 25,
           endLine: 3,
@@ -292,11 +292,11 @@ tester.run('v-slot-style', rule, {
           <my-component v-slot:default="data"></my-component>
         </template>
       `,
-      options: [{ atComponent: 'longform' }],
+      options: [{atComponent: 'longform'}],
       errors: [
         {
           messageId: 'expectedLongform',
-          data: { actual: 'v-slot', argument: 'default' },
+          data: {actual: 'v-slot', argument: 'default'},
           line: 3,
           column: 25,
           endLine: 3,
@@ -323,7 +323,7 @@ tester.run('v-slot-style', rule, {
       errors: [
         {
           messageId: 'expectedShorthand',
-          data: { actual: 'v-slot', argument: 'default' },
+          data: {actual: 'v-slot', argument: 'default'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -349,7 +349,7 @@ tester.run('v-slot-style', rule, {
       errors: [
         {
           messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          data: {actual: 'v-slot:default', argument: 'default'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -372,11 +372,11 @@ tester.run('v-slot-style', rule, {
           </my-component>
         </template>
       `,
-      options: [{ default: 'longform' }],
+      options: [{default: 'longform'}],
       errors: [
         {
           messageId: 'expectedLongform',
-          data: { actual: '#default', argument: 'default' },
+          data: {actual: '#default', argument: 'default'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -399,11 +399,11 @@ tester.run('v-slot-style', rule, {
           </my-component>
         </template>
       `,
-      options: [{ default: 'longform' }],
+      options: [{default: 'longform'}],
       errors: [
         {
           messageId: 'expectedLongform',
-          data: { actual: 'v-slot', argument: 'default' },
+          data: {actual: 'v-slot', argument: 'default'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -426,11 +426,11 @@ tester.run('v-slot-style', rule, {
           </my-component>
         </template>
       `,
-      options: [{ default: 'v-slot' }],
+      options: [{default: 'v-slot'}],
       errors: [
         {
           messageId: 'expectedVSlot',
-          data: { actual: '#default', argument: 'default' },
+          data: {actual: '#default', argument: 'default'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -453,11 +453,11 @@ tester.run('v-slot-style', rule, {
           </my-component>
         </template>
       `,
-      options: [{ default: 'v-slot' }],
+      options: [{default: 'v-slot'}],
       errors: [
         {
           messageId: 'expectedVSlot',
-          data: { actual: 'v-slot:default', argument: 'default' },
+          data: {actual: 'v-slot:default', argument: 'default'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -484,7 +484,7 @@ tester.run('v-slot-style', rule, {
       errors: [
         {
           messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:foo', argument: 'foo' },
+          data: {actual: 'v-slot:foo', argument: 'foo'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -507,11 +507,11 @@ tester.run('v-slot-style', rule, {
           </my-component>
         </template>
       `,
-      options: [{ named: 'longform' }],
+      options: [{named: 'longform'}],
       errors: [
         {
           messageId: 'expectedLongform',
-          data: { actual: '#foo', argument: 'foo' },
+          data: {actual: '#foo', argument: 'foo'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -538,7 +538,7 @@ tester.run('v-slot-style', rule, {
       errors: [
         {
           messageId: 'expectedShorthand',
-          data: { actual: 'v-slot:[foo]', argument: '[foo]' },
+          data: {actual: 'v-slot:[foo]', argument: '[foo]'},
           line: 4,
           column: 23,
           endLine: 4,
@@ -561,11 +561,11 @@ tester.run('v-slot-style', rule, {
           </my-component>
         </template>
       `,
-      options: [{ named: 'longform' }],
+      options: [{named: 'longform'}],
       errors: [
         {
           messageId: 'expectedLongform',
-          data: { actual: '#[foo]', argument: '[foo]' },
+          data: {actual: '#[foo]', argument: '[foo]'},
           line: 4,
           column: 23,
           endLine: 4,

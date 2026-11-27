@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -165,8 +165,8 @@ tester.run('no-restricted-custom-event', rule as RuleModule, {
       </script>
       `,
       options: [
-        { event: 'foo' },
-        { event: 'bar', message: 'Use Bar instead', suggest: 'Bar' },
+        {event: 'foo'},
+        {event: 'bar', message: 'Use Bar instead', suggest: 'Bar'},
       ],
       errors: [
         {
@@ -242,7 +242,7 @@ tester.run('no-restricted-custom-event', rule as RuleModule, {
         <button @click="$emit('bad')"></button>
       </template>
       `,
-      options: [{ event: 'bad', suggest: "foo'" }],
+      options: [{event: 'bad', suggest: "foo'"}],
       errors: [
         {
           message: 'Using `bad` event is not allowed.',

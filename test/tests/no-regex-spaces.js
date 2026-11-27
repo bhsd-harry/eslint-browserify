@@ -63,10 +63,10 @@ ruleTester.run("no-regex-spaces", rule, {
 		"var foo = new RegExp(' \\[   \\] ');",
 
 		// ES2024
-		{ code: "var foo = /  {2}/v;", languageOptions: { ecmaVersion: 2024 } },
+		{code: "var foo = /  {2}/v;", languageOptions: {ecmaVersion: 2024}},
 		{
 			code: "var foo = /[\\q{    }]/v;",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 
 		// don't report invalid regex
@@ -86,7 +86,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -96,7 +96,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},
@@ -106,7 +106,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -116,7 +116,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -126,7 +126,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},
@@ -136,7 +136,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},
@@ -144,11 +144,11 @@ ruleTester.run("no-regex-spaces", rule, {
 			// `RegExp` is not shadowed in the scope where it's called
 			code: "{ let RegExp = function() {}; } var foo = RegExp('bar    baz');",
 			output: "{ let RegExp = function() {}; } var foo = RegExp('bar {4}baz');",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},
@@ -158,7 +158,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -168,7 +168,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "3" },
+					data: {length: "3"},
 				},
 			],
 		},
@@ -178,7 +178,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -188,7 +188,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -198,7 +198,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},
@@ -208,7 +208,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -218,7 +218,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -228,7 +228,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -238,7 +238,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -248,7 +248,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -258,7 +258,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -268,7 +268,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -278,7 +278,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -288,7 +288,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "3" },
+					data: {length: "3"},
 				},
 			],
 		},
@@ -298,7 +298,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -308,7 +308,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -320,7 +320,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -332,7 +332,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -342,7 +342,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "3" },
+					data: {length: "3"},
 				},
 			],
 		},
@@ -352,7 +352,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "2" },
+					data: {length: "2"},
 				},
 			],
 		},
@@ -367,7 +367,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},
@@ -377,7 +377,7 @@ ruleTester.run("no-regex-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { length: "4" },
+					data: {length: "4"},
 				},
 			],
 		},

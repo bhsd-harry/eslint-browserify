@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("no-return-assign", rule, {
 	valid: [
@@ -64,7 +64,7 @@ ruleTester.run("no-return-assign", rule, {
         }`,
 		{
 			code: "const foo = (a) => (b) => (a = b)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -181,7 +181,7 @@ ruleTester.run("no-return-assign", rule, {
 			code: `function doSomething() {
                 return foo = () => a
             }`,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "returnAssignment",
@@ -192,7 +192,7 @@ ruleTester.run("no-return-assign", rule, {
 			code: `function doSomething() {
                 return () => a = () => b
             }`,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "arrowAssignment",
@@ -213,7 +213,7 @@ ruleTester.run("no-return-assign", rule, {
 		},
 		{
 			code: "const foo = (a) => (b) => a = b",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "arrowAssignment",

@@ -2,11 +2,11 @@
  * @author Yosuke Ota
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('singleline-html-element-content-newline', rule, {
@@ -116,7 +116,7 @@ tester.run('singleline-html-element-content-newline', rule, {
           content
         </div>
       </template>`,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
     },
     {
       code: `
@@ -126,7 +126,7 @@ tester.run('singleline-html-element-content-newline', rule, {
           </div>
         </div>
       </template>`,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
     },
     {
       code: `
@@ -135,7 +135,7 @@ tester.run('singleline-html-element-content-newline', rule, {
           <!-- comment -->
         </div>
       </template>`,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
     },
     // self closing
     `
@@ -445,7 +445,7 @@ content
 </div>
         </template>
       `,
-      options: [{ ignoreWhenEmpty: false }],
+      options: [{ignoreWhenEmpty: false}],
       errors: [
         {
           message:
@@ -493,7 +493,7 @@ singleline content
 </div>
         </template>
       `,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
       errors: [
         {
           message:
@@ -530,7 +530,7 @@ children
 </tr>
         </template>
       `,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
       errors: [
         {
           message:
@@ -595,7 +595,7 @@ children
 </div>
         </template>
       `,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
       errors: [
         {
           message:
@@ -628,7 +628,7 @@ singleline element
 </div   >
         </template>
       `,
-      options: [{ ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenNoAttributes: false}],
       errors: [
         {
           message:
@@ -660,7 +660,7 @@ singleline element
 </div>
         </template>
       `,
-      options: [{ ignoreWhenEmpty: false, ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenEmpty: false, ignoreWhenNoAttributes: false}],
       errors: [
         {
           message:
@@ -684,7 +684,7 @@ singleline element
 </div>
         </template>
       `,
-      options: [{ ignoreWhenEmpty: false, ignoreWhenNoAttributes: false }],
+      options: [{ignoreWhenEmpty: false, ignoreWhenNoAttributes: false}],
       errors: [
         {
           message:

@@ -15,7 +15,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 8 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 8}});
 
 ruleTester.run("no-async-promise-executor", rule, {
 	valid: [
@@ -26,7 +26,7 @@ ruleTester.run("no-async-promise-executor", rule, {
 		{
 			code: "new Promise(async (resolve, reject) => {})",
 			languageOptions: {
-				globals: { Promise: "off" },
+				globals: {Promise: "off"},
 			},
 		},
 		"let Promise; new Promise(async (resolve, reject) => {})",

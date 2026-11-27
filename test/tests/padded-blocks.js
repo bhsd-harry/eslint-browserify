@@ -33,78 +33,78 @@ ruleTester.run("padded-blocks", rule, {
 		"{ /* comment \n */ /* another comment \n */\n\na();\n\n/* comment \n */ /* another comment \n */}",
 
 		"{\n\na();\n\n/* comment */ }",
-		{ code: "{\n\na();\n\n/* comment */ }", options: ["always"] },
+		{code: "{\n\na();\n\n/* comment */ }", options: ["always"]},
 		{
 			code: "{\n\na();\n\n/* comment */ }",
-			options: [{ blocks: "always" }],
+			options: [{blocks: "always"}],
 		},
 
-		{ code: "switch (a) {}", options: [{ switches: "always" }] },
+		{code: "switch (a) {}", options: [{switches: "always"}]},
 		{
 			code: "switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}",
 			options: ["always"],
 		},
 		{
 			code: "switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}",
-			options: [{ switches: "always" }],
+			options: [{switches: "always"}],
 		},
 		{
 			code: "switch (a) {\n\n//comment\ncase 0: foo();//comment\n\n}",
-			options: [{ switches: "always" }],
+			options: [{switches: "always"}],
 		},
 		{
 			code: "switch (a) {//comment\n\ncase 0: foo();\ncase 1: bar();\n\n/* comment */}",
-			options: [{ switches: "always" }],
+			options: [{switches: "always"}],
 		},
 
 		{
 			code: "class A{\n\nfoo(){}\n\n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A{\n\nfoo(){}\n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A{}",
-			options: [{ classes: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A{\n\n}",
-			options: [{ classes: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A{\n\nfoo(){}\n\n}",
-			options: [{ classes: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
-		{ code: "{\na();\n}", options: ["never"] },
-		{ code: "{\na();}", options: ["never"] },
-		{ code: "{a();\n}", options: ["never"] },
-		{ code: "{a();}", options: ["never"] },
+		{code: "{\na();\n}", options: ["never"]},
+		{code: "{\na();}", options: ["never"]},
+		{code: "{a();\n}", options: ["never"]},
+		{code: "{a();}", options: ["never"]},
 		{
 			code: "{a();}",
-			options: ["always", { allowSingleLineBlocks: true }],
+			options: ["always", {allowSingleLineBlocks: true}],
 		},
 		{
 			code: "{\n\na();\n\n}",
-			options: ["always", { allowSingleLineBlocks: true }],
+			options: ["always", {allowSingleLineBlocks: true}],
 		},
-		{ code: "{//comment\na();}", options: ["never"] },
-		{ code: "{\n//comment\na()\n}", options: ["never"] },
-		{ code: "{a();//comment\n}", options: ["never"] },
-		{ code: "{\na();\n//comment\n}", options: ["never"] },
-		{ code: "{\na()\n//comment\n}", options: ["never"] },
-		{ code: "{\na()\n//comment\nb()\n}", options: ["never"] },
+		{code: "{//comment\na();}", options: ["never"]},
+		{code: "{\n//comment\na()\n}", options: ["never"]},
+		{code: "{a();//comment\n}", options: ["never"]},
+		{code: "{\na();\n//comment\n}", options: ["never"]},
+		{code: "{\na()\n//comment\n}", options: ["never"]},
+		{code: "{\na()\n//comment\nb()\n}", options: ["never"]},
 		{
 			code: "function a() {\n/* comment */\nreturn;\n/* comment*/\n}",
 			options: ["never"],
 		},
-		{ code: "{\n// comment\ndebugger;\n// comment\n}", options: ["never"] },
+		{code: "{\n// comment\ndebugger;\n// comment\n}", options: ["never"]},
 		{
 			code: "{\n\n// comment\nif (\n// comment\n a) {}\n\n }",
 			options: ["always"],
@@ -115,162 +115,162 @@ ruleTester.run("padded-blocks", rule, {
 		},
 		{
 			code: "{\n// comment\nif (\n// comment\n a) {}\n }",
-			options: [{ blocks: "never" }],
+			options: [{blocks: "never"}],
 		},
 
-		{ code: "switch (a) {\ncase 0: foo();\n}", options: ["never"] },
+		{code: "switch (a) {\ncase 0: foo();\n}", options: ["never"]},
 		{
 			code: "switch (a) {\ncase 0: foo();\n}",
-			options: [{ switches: "never" }],
+			options: [{switches: "never"}],
 		},
 
 		{
 			code: "class A{\nfoo(){}\n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A{\nfoo(){}\n}",
-			options: [{ classes: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		{
 			code: "class A{\n\nfoo;\n\n}",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A{\nfoo;\n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Ignore block statements if not configured
-		{ code: "{\na();\n}", options: [{ switches: "always" }] },
-		{ code: "{\n\na();\n\n}", options: [{ switches: "never" }] },
+		{code: "{\na();\n}", options: [{switches: "always"}]},
+		{code: "{\n\na();\n\n}", options: [{switches: "never"}]},
 
 		// Ignore switch statements if not configured
 		{
 			code: "switch (a) {\ncase 0: foo();\ncase 1: bar();\n}",
-			options: [{ blocks: "always", classes: "always" }],
+			options: [{blocks: "always", classes: "always"}],
 		},
 		{
 			code: "switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}",
-			options: [{ blocks: "never", classes: "never" }],
+			options: [{blocks: "never", classes: "never"}],
 		},
 
 		// Ignore class statements if not configured
 		{
 			code: "class A{\nfoo(){}\n}",
-			options: [{ blocks: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{blocks: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A{\n\nfoo(){}\n\n}",
-			options: [{ blocks: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{blocks: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// class static blocks
 		{
 			code: "class C {\n\n static {\n\nfoo;\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static {// comment\n\nfoo;\n\n/* comment */} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static {\n\n// comment\nfoo;\n// comment\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static {\n\n// comment\n\nfoo;\n\n// comment\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static { foo; } \n\n}",
-			options: ["always", { allowSingleLineBlocks: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {allowSingleLineBlocks: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static\n { foo; } \n\n}",
-			options: ["always", { allowSingleLineBlocks: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {allowSingleLineBlocks: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static {} static {\n} static {\n\n} \n\n}", // empty blocks are ignored
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static\n\n { foo; } \n\n}",
-			options: ["always", { allowSingleLineBlocks: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["always", {allowSingleLineBlocks: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {\n\nfoo;\n\n} \n}",
-			options: [{ blocks: "always", classes: "never" }], // "blocks" applies to static blocks
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{blocks: "always", classes: "never"}], // "blocks" applies to static blocks
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {foo;} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static\n {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static\n\n {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static\n\n {foo;} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {// comment\nfoo;\n/* comment */} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {\n// comment\nfoo;\n// comment\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {} static {\n} static {\n\n} \n}", // empty blocks are ignored
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static {\nfoo;\n} \n\n}",
-			options: [{ blocks: "never", classes: "always" }], // "blocks" applies to static blocks
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{blocks: "never", classes: "always"}], // "blocks" applies to static blocks
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n\n static {\nfoo;\n} static {\n\nfoo;\n\n} \n\n}",
-			options: [{ classes: "always" }], // if there's no "blocks" in the object option, static blocks are ignored
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: "always"}], // if there's no "blocks" in the object option, static blocks are ignored
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C {\n static {\nfoo;\n} static {\n\nfoo;\n\n} \n}",
-			options: [{ classes: "never" }], // if there's no "blocks" in the object option, static blocks are ignored
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: "never"}], // if there's no "blocks" in the object option, static blocks are ignored
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -435,7 +435,7 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "{a();\n}",
 			output: "{\na();\n\n}",
-			options: [{ blocks: "always" }],
+			options: [{blocks: "always"}],
 			errors: [
 				{
 					messageId: "alwaysPadBlock",
@@ -477,7 +477,7 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "switch (a) {\ncase 0: foo();\ncase 1: bar();\n}",
 			output: "switch (a) {\n\ncase 0: foo();\ncase 1: bar();\n\n}",
-			options: [{ switches: "always" }],
+			options: [{switches: "always"}],
 			errors: [
 				{
 					messageId: "alwaysPadBlock",
@@ -498,7 +498,7 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "switch (a) {\n//comment\ncase 0: foo();//comment\n}",
 			output: "switch (a) {\n\n//comment\ncase 0: foo();//comment\n\n}",
-			options: [{ switches: "always" }],
+			options: [{switches: "always"}],
 			errors: [
 				{
 					messageId: "alwaysPadBlock",
@@ -520,7 +520,7 @@ ruleTester.run("padded-blocks", rule, {
 			code: "class A {\nconstructor(){}\n}",
 			output: "class A {\n\nconstructor(){}\n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "alwaysPadBlock",
@@ -541,8 +541,8 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "class A {\nconstructor(){}\n}",
 			output: "class A {\n\nconstructor(){}\n\n}",
-			options: [{ classes: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "alwaysPadBlock",
@@ -744,7 +744,7 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "{\n\n// comment\nif (\n// comment\n a) {}\n}",
 			output: "{\n// comment\nif (\n// comment\n a) {}\n}",
-			options: [{ blocks: "never" }],
+			options: [{blocks: "never"}],
 			errors: [
 				{
 					messageId: "neverPadBlock",
@@ -779,7 +779,7 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "switch (a) {\n\ncase 0: foo();\n}",
 			output: "switch (a) {\ncase 0: foo();\n}",
-			options: [{ switches: "never" }],
+			options: [{switches: "never"}],
 			errors: [
 				{
 					messageId: "neverPadBlock",
@@ -793,7 +793,7 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "switch (a) {\ncase 0: foo();\n\n  }",
 			output: "switch (a) {\ncase 0: foo();\n  }",
-			options: [{ switches: "never" }],
+			options: [{switches: "never"}],
 			errors: [
 				{
 					messageId: "neverPadBlock",
@@ -808,7 +808,7 @@ ruleTester.run("padded-blocks", rule, {
 			code: "class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}",
 			output: "class A {\nconstructor(){\nfoo();\n}\n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "neverPadBlock",
@@ -843,8 +843,8 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}",
 			output: "class A {\nconstructor(){\n\nfoo();\n\n}\n}",
-			options: [{ classes: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "neverPadBlock",
@@ -865,8 +865,8 @@ ruleTester.run("padded-blocks", rule, {
 		{
 			code: "class A {\n\nconstructor(){\n\nfoo();\n\n}\n\n}",
 			output: "class A {\nconstructor(){\nfoo();\n}\n}",
-			options: [{ blocks: "never", classes: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{blocks: "never", classes: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "neverPadBlock",
@@ -902,27 +902,27 @@ ruleTester.run("padded-blocks", rule, {
 			code: "function foo() { // a\n\n  b;\n}",
 			output: "function foo() { // a\n  b;\n}",
 			options: ["never"],
-			errors: [{ messageId: "neverPadBlock" }],
+			errors: [{messageId: "neverPadBlock"}],
 		},
 		{
 			code: "function foo() { /* a\n */\n\n  bar;\n}",
 			output: "function foo() { /* a\n */\n  bar;\n}",
 			options: ["never"],
-			errors: [{ messageId: "neverPadBlock" }],
+			errors: [{messageId: "neverPadBlock"}],
 		},
 		{
 			code: "function foo() {\n\n  bar;\n/* a\n */}",
 			output: "function foo() {\n\n  bar;\n\n/* a\n */}",
 			options: ["always"],
-			errors: [{ messageId: "alwaysPadBlock" }],
+			errors: [{messageId: "alwaysPadBlock"}],
 		},
 		{
 			code: "function foo() { /* a\n */\n/* b\n */\n  bar;\n}",
 			output: "function foo() { /* a\n */\n\n/* b\n */\n  bar;\n\n}",
 			options: ["always"],
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
@@ -930,8 +930,8 @@ ruleTester.run("padded-blocks", rule, {
 			output: "function foo() { /* a\n */ /* b\n */\n\n  bar;\n\n}",
 			options: ["always"],
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
@@ -939,27 +939,27 @@ ruleTester.run("padded-blocks", rule, {
 			output: "function foo() { /* a\n */ /* b\n */\n\n  bar;\n\n/* c\n *//* d\n */}",
 			options: ["always"],
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class A{\nfoo;\n}",
 			output: "class A{\n\nfoo;\n\n}",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class A{\n\nfoo;\n\n}",
 			output: "class A{\nfoo;\n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "neverPadBlock" },
-				{ messageId: "neverPadBlock" },
+				{messageId: "neverPadBlock"},
+				{messageId: "neverPadBlock"},
 			],
 		},
 
@@ -968,156 +968,156 @@ ruleTester.run("padded-blocks", rule, {
 			code: "class C {\n\n static {\nfoo;\n\n} \n\n}",
 			output: "class C {\n\n static {\n\nfoo;\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "alwaysPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "alwaysPadBlock"}],
 		},
 		{
 			code: "class C {\n\n static\n {\nfoo;\n\n} \n\n}",
 			output: "class C {\n\n static\n {\n\nfoo;\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "alwaysPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "alwaysPadBlock"}],
 		},
 		{
 			code: "class C {\n\n static\n\n {\nfoo;\n\n} \n\n}",
 			output: "class C {\n\n static\n\n {\n\nfoo;\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "alwaysPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "alwaysPadBlock"}],
 		},
 		{
 			code: "class C {\n\n static {\n\nfoo;\n} \n\n}",
 			output: "class C {\n\n static {\n\nfoo;\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "alwaysPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "alwaysPadBlock"}],
 		},
 		{
 			code: "class C {\n\n static {foo;} \n\n}",
 			output: "class C {\n\n static {\nfoo;\n} \n\n}", // this is still not padded, the subsequent fix below will add another pair of `\n`.
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n\n static {\nfoo;\n} \n\n}",
 			output: "class C {\n\n static {\n\nfoo;\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n\n static {// comment\nfoo;\n/* comment */} \n\n}",
 			output: "class C {\n\n static {// comment\n\nfoo;\n\n/* comment */} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n\n static {\n// comment\nfoo;\n// comment\n} \n\n}",
 			output: "class C {\n\n static {\n\n// comment\nfoo;\n// comment\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n\n static {\n// comment\n\nfoo;\n\n// comment\n} \n\n}",
 			output: "class C {\n\n static {\n\n// comment\n\nfoo;\n\n// comment\n\n} \n\n}",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n static {\nfoo;\n} \n}",
 			output: "class C {\n static {\n\nfoo;\n\n} \n}",
-			options: [{ blocks: "always", classes: "never" }], // "blocks" applies to static blocks
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{blocks: "always", classes: "never"}], // "blocks" applies to static blocks
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "alwaysPadBlock" },
-				{ messageId: "alwaysPadBlock" },
+				{messageId: "alwaysPadBlock"},
+				{messageId: "alwaysPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n static {\n\nfoo;\n} \n}",
 			output: "class C {\n static {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "neverPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "neverPadBlock"}],
 		},
 		{
 			code: "class C {\n static\n {\n\nfoo;\n} \n}",
 			output: "class C {\n static\n {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "neverPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "neverPadBlock"}],
 		},
 		{
 			code: "class C {\n static\n\n {\n\nfoo;\n} \n}",
 			output: "class C {\n static\n\n {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "neverPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "neverPadBlock"}],
 		},
 		{
 			code: "class C {\n static {\nfoo;\n\n} \n}",
 			output: "class C {\n static {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "neverPadBlock" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "neverPadBlock"}],
 		},
 		{
 			code: "class C {\n static {\n\nfoo;\n\n} \n}",
 			output: "class C {\n static {\nfoo;\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "neverPadBlock" },
-				{ messageId: "neverPadBlock" },
+				{messageId: "neverPadBlock"},
+				{messageId: "neverPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n static {// comment\n\nfoo;\n\n/* comment */} \n}",
 			output: "class C {\n static {// comment\nfoo;\n/* comment */} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "neverPadBlock" },
-				{ messageId: "neverPadBlock" },
+				{messageId: "neverPadBlock"},
+				{messageId: "neverPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n static {\n\n// comment\nfoo;\n// comment\n\n} \n}",
 			output: "class C {\n static {\n// comment\nfoo;\n// comment\n} \n}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "neverPadBlock" },
-				{ messageId: "neverPadBlock" },
+				{messageId: "neverPadBlock"},
+				{messageId: "neverPadBlock"},
 			],
 		},
 		{
 			code: "class C {\n\n static {\n\nfoo;\n\n} \n\n}",
 			output: "class C {\n\n static {\nfoo;\n} \n\n}",
-			options: [{ blocks: "never", classes: "always" }], // "blocks" applies to static blocks
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{blocks: "never", classes: "always"}], // "blocks" applies to static blocks
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "neverPadBlock" },
-				{ messageId: "neverPadBlock" },
+				{messageId: "neverPadBlock"},
+				{messageId: "neverPadBlock"},
 			],
 		},
 	],

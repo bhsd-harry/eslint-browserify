@@ -2,9 +2,9 @@
  * @fileoverview enforce specific casing for component definition name
  * @author Armano
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 import tsEslintParser from '@typescript-eslint/parser';
 
@@ -245,7 +245,7 @@ ruleTester.run('component-definition-name-casing', rule, {
         })
       `,
       output: null,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: 'Property name "foo!bar" is not PascalCase.',

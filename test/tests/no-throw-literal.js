@@ -33,33 +33,33 @@ ruleTester.run("no-throw-literal", rule, {
 		"throw foo[bar];", // MemberExpression
 		{
 			code: "class C { #field; foo() { throw foo.#field; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		}, // MemberExpression
 		"throw foo = new Error();", // AssignmentExpression with the `=` operator
 		{
 			code: "throw foo.bar ||= 'literal'",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		}, // AssignmentExpression with a logical operator
 		{
 			code: "throw foo[bar] ??= 'literal'",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		}, // AssignmentExpression with a logical operator
 		"throw 1, 2, new Error();", // SequenceExpression
 		"throw 'literal' && new Error();", // LogicalExpression (right)
 		"throw new Error() || 'literal';", // LogicalExpression (left)
 		"throw foo ? new Error() : 'literal';", // ConditionalExpression (consequent)
 		"throw foo ? 'literal' : new Error();", // ConditionalExpression (alternate)
-		{ code: "throw tag `${foo}`;", languageOptions: { ecmaVersion: 6 } }, // TaggedTemplateExpression
+		{code: "throw tag `${foo}`;", languageOptions: {ecmaVersion: 6}}, // TaggedTemplateExpression
 		{
 			code: "function* foo() { var index = 0; throw yield index++; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		}, // YieldExpression
 		{
 			code: "async function foo() { throw await bar; }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		}, // AwaitExpression
-		{ code: "throw obj?.foo", languageOptions: { ecmaVersion: 2020 } }, // ChainExpression
-		{ code: "throw obj?.foo()", languageOptions: { ecmaVersion: 2020 } }, // ChainExpression
+		{code: "throw obj?.foo", languageOptions: {ecmaVersion: 2020}}, // ChainExpression
+		{code: "throw obj?.foo()", languageOptions: {ecmaVersion: 2020}}, // ChainExpression
 	],
 	invalid: [
 		{
@@ -156,7 +156,7 @@ ruleTester.run("no-throw-literal", rule, {
 		},
 		{
 			code: "throw foo &&= 'literal'", // evaluates either to a falsy value of `foo` (which, then, cannot be an Error object), or to 'literal'
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "object",
@@ -205,7 +205,7 @@ ruleTester.run("no-throw-literal", rule, {
 		// TemplateLiteral
 		{
 			code: "throw `${err}`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "object",

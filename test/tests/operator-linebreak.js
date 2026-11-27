@@ -34,131 +34,131 @@ ruleTester.run("operator-linebreak", rule, {
 		"'a' +\n 'b\\\n'",
 		"(a\n) + b",
 		"answer = everything \n?  42 \n:  foo;",
-		{ code: "answer = everything ?\n  42 :\n  foo;", options: ["after"] },
+		{code: "answer = everything ?\n  42 :\n  foo;", options: ["after"]},
 
 		{
 			code: "a ? 1 + 1\n:2",
-			options: [null, { overrides: { "?": "after" } }],
+			options: [null, {overrides: {"?": "after"}}],
 		},
 		{
 			code: "a ?\n1 +\n 1\n:2",
-			options: [null, { overrides: { "?": "after" } }],
+			options: [null, {overrides: {"?": "after"}}],
 		},
 		{
 			code: "o = 1 \n+ 1 - foo",
-			options: [null, { overrides: { "+": "before" } }],
+			options: [null, {overrides: {"+": "before"}}],
 		},
 
-		{ code: "1\n+ 1", options: ["before"] },
-		{ code: "1 + 1\n+ 1", options: ["before"] },
-		{ code: "f(1\n+ 1)", options: ["before"] },
-		{ code: "1 \n|| 1", options: ["before"] },
-		{ code: "a += 1", options: ["before"] },
-		{ code: "answer = everything \n?  42 \n:  foo;", options: ["before"] },
+		{code: "1\n+ 1", options: ["before"]},
+		{code: "1 + 1\n+ 1", options: ["before"]},
+		{code: "f(1\n+ 1)", options: ["before"]},
+		{code: "1 \n|| 1", options: ["before"]},
+		{code: "a += 1", options: ["before"]},
+		{code: "answer = everything \n?  42 \n:  foo;", options: ["before"]},
 
-		{ code: "1 + 1", options: ["none"] },
-		{ code: "1 + 1 + 1", options: ["none"] },
-		{ code: "1 || 1", options: ["none"] },
-		{ code: "a += 1", options: ["none"] },
-		{ code: "var a;", options: ["none"] },
-		{ code: "\n1 + 1", options: ["none"] },
-		{ code: "1 + 1\n", options: ["none"] },
-		{ code: "answer = everything ? 42 : foo;", options: ["none"] },
-		{ code: "(a\n) + (\nb)", options: ["none"] },
+		{code: "1 + 1", options: ["none"]},
+		{code: "1 + 1 + 1", options: ["none"]},
+		{code: "1 || 1", options: ["none"]},
+		{code: "a += 1", options: ["none"]},
+		{code: "var a;", options: ["none"]},
+		{code: "\n1 + 1", options: ["none"]},
+		{code: "1 + 1\n", options: ["none"]},
+		{code: "answer = everything ? 42 : foo;", options: ["none"]},
+		{code: "(a\n) + (\nb)", options: ["none"]},
 		{
 			code: "answer = everything \n?\n 42 : foo;",
-			options: [null, { overrides: { "?": "ignore" } }],
+			options: [null, {overrides: {"?": "ignore"}}],
 		},
 		{
 			code: "answer = everything ? 42 \n:\n foo;",
-			options: [null, { overrides: { ":": "ignore" } }],
+			options: [null, {overrides: {":": "ignore"}}],
 		},
 
 		{
 			code: "a \n &&= b",
-			options: ["after", { overrides: { "&&=": "ignore" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["after", {overrides: {"&&=": "ignore"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a ??= \n b",
-			options: ["before", { overrides: { "??=": "ignore" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["before", {overrides: {"??=": "ignore"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a ||= \n b",
-			options: ["after", { overrides: { "=": "before" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["after", {overrides: {"=": "before"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a \n &&= b",
-			options: ["before", { overrides: { "&=": "after" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["before", {overrides: {"&=": "after"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a \n ||= b",
-			options: ["before", { overrides: { "|=": "after" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["before", {overrides: {"|=": "after"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a &&= \n b",
-			options: ["after", { overrides: { "&&": "before" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["after", {overrides: {"&&": "before"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a ||= \n b",
-			options: ["after", { overrides: { "||": "before" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["after", {overrides: {"||": "before"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "a ??= \n b",
-			options: ["after", { overrides: { "??": "before" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["after", {overrides: {"??": "before"}}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 
 		// class fields
 		{
 			code: "class C { foo =\n0 }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { foo\n= 0 }",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo\n]= 0 }",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo]\n= 0 }",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo\n]\n= 0 }",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo\n]= 0 }",
 			options: ["after"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo\n]=\n0 }",
 			options: ["after"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [foo\n]= 0 }",
 			options: ["none"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { foo\n=\n0 }",
-			options: ["none", { overrides: { "=": "ignore" } }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: ["none", {overrides: {"=": "ignore"}}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 
@@ -169,7 +169,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -183,7 +183,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -197,7 +197,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -211,7 +211,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -225,7 +225,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -239,7 +239,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -253,7 +253,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -267,7 +267,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -281,7 +281,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: "*" },
+					data: {operator: "*"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -295,7 +295,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -303,7 +303,7 @@ ruleTester.run("operator-linebreak", rule, {
 				},
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 2,
 					column: 6,
 					endLine: 2,
@@ -319,7 +319,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -327,7 +327,7 @@ ruleTester.run("operator-linebreak", rule, {
 				},
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -343,7 +343,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -358,7 +358,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -373,7 +373,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -388,7 +388,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -403,7 +403,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 7,
 					endLine: 1,
@@ -418,7 +418,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -426,7 +426,7 @@ ruleTester.run("operator-linebreak", rule, {
 				},
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 2,
 					column: 6,
 					endLine: 2,
@@ -442,7 +442,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -457,7 +457,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -472,7 +472,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -487,7 +487,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -502,7 +502,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -517,7 +517,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "||" },
+					data: {operator: "||"},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -532,7 +532,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -547,7 +547,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -562,7 +562,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 7,
 					endLine: 1,
@@ -577,7 +577,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 2,
 					column: 2,
 					endLine: 2,
@@ -592,7 +592,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -600,7 +600,7 @@ ruleTester.run("operator-linebreak", rule, {
 				},
 				{
 					messageId: "noLinebreak",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 3,
 					column: 1,
 					endLine: 3,
@@ -615,7 +615,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: "?" },
+					data: {operator: "?"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -623,7 +623,7 @@ ruleTester.run("operator-linebreak", rule, {
 				},
 				{
 					messageId: "badLinebreak",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 4,
 					column: 1,
 					endLine: 4,
@@ -637,7 +637,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: ">>>" },
+					data: {operator: ">>>"},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -648,11 +648,11 @@ ruleTester.run("operator-linebreak", rule, {
 		{
 			code: "foo +=\n42;\nbar -=\n12\n+ 5;",
 			output: "foo +=42;\nbar -=\n12\n+ 5;",
-			options: ["after", { overrides: { "+=": "none", "+": "before" } }],
+			options: ["after", {overrides: {"+=": "none", "+": "before"}}],
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -663,11 +663,11 @@ ruleTester.run("operator-linebreak", rule, {
 		{
 			code: "answer = everything\n?\n42\n:\nfoo;",
 			output: "answer = everything\n?\n42\n:foo;",
-			options: ["after", { overrides: { "?": "ignore", ":": "before" } }],
+			options: ["after", {overrides: {"?": "ignore", ":": "before"}}],
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: ":" },
+					data: {operator: ":"},
 					line: 4,
 					column: 1,
 					endLine: 4,
@@ -683,7 +683,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 4,
 					endLine: 1,
@@ -697,7 +697,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "&&" },
+					data: {operator: "&&"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -711,7 +711,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -726,7 +726,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "badLinebreak",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -740,7 +740,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -755,7 +755,7 @@ ruleTester.run("operator-linebreak", rule, {
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "+" },
+					data: {operator: "+"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -766,12 +766,12 @@ ruleTester.run("operator-linebreak", rule, {
 		{
 			code: "foo ??\n bar",
 			output: "foo\n ?? bar",
-			options: ["after", { overrides: { "??": "before" } }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["after", {overrides: {"??": "before"}}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "??" },
+					data: {operator: "??"},
 				},
 			],
 		},
@@ -780,11 +780,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "a \n  &&= b",
 			output: "a &&= \n  b",
 			options: ["after"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "&&=" },
+					data: {operator: "&&="},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -796,11 +796,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "a ||=\n b",
 			output: "a\n ||= b",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "||=" },
+					data: {operator: "||="},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -812,11 +812,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "a  ??=\n b",
 			output: "a  ??= b",
 			options: ["none"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "??=" },
+					data: {operator: "??="},
 					line: 1,
 					column: 4,
 					endLine: 1,
@@ -827,12 +827,12 @@ ruleTester.run("operator-linebreak", rule, {
 		{
 			code: "a \n  &&= b",
 			output: "a   &&= b",
-			options: ["before", { overrides: { "&&=": "none" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["before", {overrides: {"&&=": "none"}}],
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "&&=" },
+					data: {operator: "&&="},
 					line: 2,
 					column: 3,
 					endLine: 2,
@@ -843,12 +843,12 @@ ruleTester.run("operator-linebreak", rule, {
 		{
 			code: "a ||=\nb",
 			output: "a\n||= b",
-			options: ["after", { overrides: { "||=": "before" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["after", {overrides: {"||=": "before"}}],
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "||=" },
+					data: {operator: "||="},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -859,12 +859,12 @@ ruleTester.run("operator-linebreak", rule, {
 		{
 			code: "a\n??=b",
 			output: "a??=\nb",
-			options: ["none", { overrides: { "??=": "after" } }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["none", {overrides: {"??=": "after"}}],
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "??=" },
+					data: {operator: "??="},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -878,11 +878,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "class C { a\n= 0; }",
 			output: "class C { a =\n0; }",
 			options: ["after"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -894,11 +894,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "class C { a =\n0; }",
 			output: "class C { a\n= 0; }",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -910,11 +910,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "class C { a =\n0; }",
 			output: "class C { a =0; }",
 			options: ["none"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -926,11 +926,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "class C { [a]\n= 0; }",
 			output: "class C { [a] =\n0; }",
 			options: ["after"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "operatorAtEnd",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -942,11 +942,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "class C { [a] =\n0; }",
 			output: "class C { [a]\n= 0; }",
 			options: ["before"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "operatorAtBeginning",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -958,11 +958,11 @@ ruleTester.run("operator-linebreak", rule, {
 			code: "class C { [a]\n =0; }",
 			output: "class C { [a] =0; }",
 			options: ["none"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noLinebreak",
-					data: { operator: "=" },
+					data: {operator: "="},
 					line: 2,
 					column: 2,
 					endLine: 2,

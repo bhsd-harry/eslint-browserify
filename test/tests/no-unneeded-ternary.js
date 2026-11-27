@@ -36,15 +36,15 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		"var a = foo ? 'Yes' : foo;",
 		{
 			code: "var a = foo ? 'Yes' : foo;",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 		},
 		{
 			code: "var a = foo ? bar : foo;",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 		},
 		{
 			code: "foo ? bar : foo;",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 		},
 	],
 	invalid: [
@@ -228,7 +228,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
                 var canSet = true
                 var result = value || (canSet ? 'unset' : 'can not set')
             `,
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -242,7 +242,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "foo ? foo : (bar ? baz : qux)",
 			output: "foo || (bar ? baz : qux)",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -256,8 +256,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "function* fn() { foo ? foo : yield bar }",
 			output: "function* fn() { foo || (yield bar) }",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -271,7 +271,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = foo ? foo : 'No';",
 			output: "var a = foo || 'No';",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -285,7 +285,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = ((foo)) ? (((((foo))))) : ((((((((((((((bar))))))))))))));",
 			output: "var a = ((foo)) || ((((((((((((((bar))))))))))))));",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -299,8 +299,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : c => c;",
 			output: "var a = b || (c => c);",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -314,8 +314,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : c = 0;",
 			output: "var a = b || (c = 0);",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -329,8 +329,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : (c => c);",
 			output: "var a = b || (c => c);",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -344,8 +344,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : (c = 0);",
 			output: "var a = b || (c = 0);",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -359,8 +359,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : (c) => (c);",
 			output: "var a = b || ((c) => (c));",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -374,8 +374,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : c, d; // this is ((b ? b : c), (d))",
 			output: "var a = b || c, d; // this is ((b ? b : c), (d))",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -389,8 +389,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = b ? b : (c, d);",
 			output: "var a = b || (c, d);",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -404,7 +404,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "f(x ? x : 1);",
 			output: "f(x || 1);",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -418,7 +418,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "x ? x : 1;",
 			output: "x || 1;",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -432,7 +432,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = foo ? foo : bar;",
 			output: "var a = foo || bar;",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -446,8 +446,8 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "var a = foo ? foo : a ?? b;",
 			output: "var a = foo || (a ?? b);",
-			options: [{ defaultAssignment: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{defaultAssignment: false}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unnecessaryConditionalAssignment",
@@ -478,7 +478,7 @@ ruleTester.run("no-unneeded-ternary", rule, {
 		{
 			code: "foo ? foo : bar as any",
 			output: "foo || (bar as any)",
-			options: [{ defaultAssignment: false }],
+			options: [{defaultAssignment: false}],
 			languageOptions: {
 				parser: require(
 					parser("typescript-parsers/unneeded-ternary-2"),

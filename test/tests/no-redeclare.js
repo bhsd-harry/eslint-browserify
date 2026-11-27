@@ -99,31 +99,31 @@ ruleTester.run("no-redeclare", rule, {
 				ecmaVersion: 2022,
 			},
 		},
-		{ code: "var Object = 0;", options: [{ builtinGlobals: false }] },
+		{code: "var Object = 0;", options: [{builtinGlobals: false}]},
 		{
 			code: "var Object = 0;",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "var Object = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
-		{ code: "var top = 0;", options: [{ builtinGlobals: true }] },
+		{code: "var top = 0;", options: [{builtinGlobals: true}]},
 		{
 			code: "var top = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 				globals: globals.browser,
 			},
 		},
 		{
 			code: "var top = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
@@ -132,57 +132,57 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var self = 1",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 		},
 		{
 			code: "var globalThis = foo",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var globalThis = foo",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 2017 },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 2017},
 		},
 
 		// Comments and built-ins.
 		{
 			code: "/*globals Array */",
-			options: [{ builtinGlobals: false }],
+			options: [{builtinGlobals: false}],
 		},
 		{
 			code: "/*globals a */",
-			options: [{ builtinGlobals: false }],
+			options: [{builtinGlobals: false}],
 			languageOptions: {
-				globals: { a: "readonly" },
+				globals: {a: "readonly"},
 			},
 		},
 		{
 			code: "/*globals a */",
-			options: [{ builtinGlobals: false }],
+			options: [{builtinGlobals: false}],
 			languageOptions: {
-				globals: { a: "writable" },
+				globals: {a: "writable"},
 			},
 		},
 		{
 			code: "/*globals a:off */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
-				globals: { a: "readonly" },
+				globals: {a: "readonly"},
 			},
 		},
 		{
 			code: "/*globals a */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
-				globals: { a: "off" },
+				globals: {a: "off"},
 			},
 		},
 	],
 	invalid: [
 		{
 			code: "var a = 3; var a = 10;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -258,7 +258,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var a; var a;",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -267,7 +267,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "export var a; var a;",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -323,7 +323,7 @@ ruleTester.run("no-redeclare", rule, {
 
 		{
 			code: "var Object = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -333,8 +333,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var top = 0;",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					message:
@@ -344,8 +344,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var a; var {a = 0, b: Object = 0} = {};",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -358,8 +358,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var a; var {a = 0, b: Object = 0} = {};",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -368,10 +368,10 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var a; var {a = 0, b: Object = 0} = {};",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
@@ -381,8 +381,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var a; var {a = 0, b: Object = 0} = {};",
-			options: [{ builtinGlobals: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{builtinGlobals: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -391,8 +391,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var globalThis = 0;",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message:
@@ -402,8 +402,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var a; var {a = 0, b: globalThis = 0} = {};",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					message: "'a' is already defined.",
@@ -416,7 +416,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*global b:false*/ var b = 1;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -430,7 +430,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*global b:true*/ var b = 1;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -486,7 +486,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "var top = 0;",
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					message:
@@ -498,7 +498,7 @@ ruleTester.run("no-redeclare", rule, {
 		// Comments and built-ins.
 		{
 			code: "/*globals Array */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -512,7 +512,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals parseInt */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -526,7 +526,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals foo, Array */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -540,7 +540,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/* globals foo, Array, baz */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -554,7 +554,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*global foo, Array, baz*/",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -568,7 +568,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*global array, Array*/",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -582,7 +582,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals a,Array*/",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -596,7 +596,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals a:readonly, Array:writable */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -610,7 +610,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "\n/*globals Array */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -624,7 +624,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals\nArray */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -638,7 +638,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "\n/*globals\n\nArray*/",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -652,7 +652,7 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals foo,\n    Array */",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					message:
@@ -666,8 +666,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals a */",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: { a: "readonly" } },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: {a: "readonly"}},
 			errors: [
 				{
 					message:
@@ -681,8 +681,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals a */",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: { a: "writable" } },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: {a: "writable"}},
 			errors: [
 				{
 					message:
@@ -708,8 +708,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals a */ /*globals a */ var a = 0",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: { a: "writable" } },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: {a: "writable"}},
 			errors: [
 				{
 					message:
@@ -739,8 +739,8 @@ ruleTester.run("no-redeclare", rule, {
 		},
 		{
 			code: "/*globals a */ var a;",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: { a: "off" } },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: {a: "off"}},
 			errors: [
 				{
 					message:

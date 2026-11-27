@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -35,7 +35,7 @@ tester.run('no-useless-v-bind', rule, {
         " />
       </template>
       `,
-      options: [{ ignoreIncludesComment: true }],
+      options: [{ignoreIncludesComment: true}],
     },
     {
       code: String.raw`
@@ -43,7 +43,7 @@ tester.run('no-useless-v-bind', rule, {
         <div :id="'\n'" />
         <div :id="'\r'" />
       </template>`,
-      options: [{ ignoreStringEscape: true }],
+      options: [{ignoreStringEscape: true}],
     },
   ],
   invalid: [

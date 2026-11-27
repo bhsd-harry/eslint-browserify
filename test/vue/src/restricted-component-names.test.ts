@@ -2,7 +2,7 @@
  * @author Wayne Zhang
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -26,7 +26,7 @@ tester.run('restricted-component-names', rule, {
         <div-bar/>
       </template>
       `,
-      options: [{ allow: ['/^foo-/', '/-bar$/'] }],
+      options: [{allow: ['/^foo-/', '/-bar$/']}],
     },
   ],
   invalid: [
@@ -41,7 +41,7 @@ tester.run('restricted-component-names', rule, {
       errors: [
         {
           messageId: 'invalidName',
-          data: { name: 'Button' },
+          data: {name: 'Button'},
           line: 3,
           column: 9,
           endLine: 3,
@@ -49,7 +49,7 @@ tester.run('restricted-component-names', rule, {
         },
         {
           messageId: 'invalidName',
-          data: { name: 'foo-button' },
+          data: {name: 'foo-button'},
           line: 4,
           column: 9,
           endLine: 4,
@@ -65,11 +65,11 @@ tester.run('restricted-component-names', rule, {
         <foo/>
       </template>
       `,
-      options: [{ allow: ['/^foo-/', 'bar'] }],
+      options: [{allow: ['/^foo-/', 'bar']}],
       errors: [
         {
           messageId: 'invalidName',
-          data: { name: 'bar-button' },
+          data: {name: 'bar-button'},
           line: 3,
           column: 9,
           endLine: 3,
@@ -77,7 +77,7 @@ tester.run('restricted-component-names', rule, {
         },
         {
           messageId: 'invalidName',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 4,
           column: 9,
           endLine: 4,

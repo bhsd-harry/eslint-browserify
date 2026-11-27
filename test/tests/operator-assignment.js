@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("operator-assignment", rule, {
 	valid: [
@@ -117,7 +117,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -127,7 +127,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "-=" },
+					data: {operator: "-="},
 				},
 			],
 		},
@@ -137,7 +137,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "*=" },
+					data: {operator: "*="},
 				},
 			],
 		},
@@ -147,7 +147,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "*=" },
+					data: {operator: "*="},
 				},
 			],
 		},
@@ -157,7 +157,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "*=" },
+					data: {operator: "*="},
 				},
 			],
 		},
@@ -167,7 +167,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -177,7 +177,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "%=" },
+					data: {operator: "%="},
 				},
 			],
 		},
@@ -187,7 +187,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "<<=" },
+					data: {operator: "<<="},
 				},
 			],
 		},
@@ -197,7 +197,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: ">>=" },
+					data: {operator: ">>="},
 				},
 			],
 		},
@@ -207,7 +207,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: ">>>=" },
+					data: {operator: ">>>="},
 				},
 			],
 		},
@@ -217,7 +217,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "&=" },
+					data: {operator: "&="},
 				},
 			],
 		},
@@ -227,7 +227,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "^=" },
+					data: {operator: "^="},
 				},
 			],
 		},
@@ -237,7 +237,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "|=" },
+					data: {operator: "|="},
 				},
 			],
 		},
@@ -247,7 +247,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "-=" },
+					data: {operator: "-="},
 				},
 			],
 		},
@@ -257,7 +257,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "*=" },
+					data: {operator: "*="},
 				},
 			],
 		},
@@ -268,7 +268,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -279,7 +279,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -290,7 +290,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -301,7 +301,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -312,7 +312,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -322,7 +322,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -333,7 +333,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -343,7 +343,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -354,7 +354,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -364,7 +364,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -375,7 +375,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -385,7 +385,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -396,7 +396,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -406,7 +406,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -416,7 +416,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -427,7 +427,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">>>=" },
+					data: {operator: ">>>="},
 				},
 			],
 		},
@@ -438,7 +438,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">>>=" },
+					data: {operator: ">>>="},
 				},
 			],
 		},
@@ -448,7 +448,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -458,7 +458,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -469,7 +469,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -480,7 +480,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -491,7 +491,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -502,7 +502,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -513,7 +513,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -524,7 +524,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -535,7 +535,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -546,7 +546,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -557,7 +557,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -568,7 +568,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -579,7 +579,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -590,7 +590,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -601,7 +601,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -612,7 +612,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -623,7 +623,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -634,7 +634,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -645,7 +645,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "^=" },
+					data: {operator: "^="},
 				},
 			],
 		},
@@ -655,7 +655,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "**=" },
+					data: {operator: "**="},
 				},
 			],
 		},
@@ -666,7 +666,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "**=" },
+					data: {operator: "**="},
 				},
 			],
 		},
@@ -677,7 +677,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "*=" },
+					data: {operator: "*="},
 				},
 			],
 		},
@@ -688,7 +688,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "-=" },
+					data: {operator: "-="},
 				},
 			],
 		},
@@ -699,7 +699,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -710,7 +710,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -721,7 +721,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "*=" },
+					data: {operator: "*="},
 				},
 			],
 		},
@@ -732,7 +732,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -743,7 +743,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -754,7 +754,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -765,7 +765,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -776,7 +776,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "/=" },
+					data: {operator: "/="},
 				},
 			],
 		},
@@ -787,7 +787,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -798,7 +798,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -809,7 +809,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -820,7 +820,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -832,7 +832,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},
@@ -842,7 +842,7 @@ ruleTester.run("operator-assignment", rule, {
 			errors: [
 				{
 					messageId: "replaced",
-					data: { operator: "+=" },
+					data: {operator: "+="},
 				},
 			],
 		},

@@ -33,7 +33,7 @@ ruleTester.run("no-shadow", rule, {
 		"(function() { var doSomething = foo && function doSomething() {}; doSomething() }())",
 		{
 			code: "(function() { var doSomething = foo ?? function doSomething() {}; doSomething() }())",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		"(function() { var doSomething = foo || (bar || function doSomething() {}); doSomething() }())",
 		"(function() { var doSomething = foo || (bar && function doSomething() {}); doSomething() }())",
@@ -43,425 +43,425 @@ ruleTester.run("no-shadow", rule, {
 		"(function() { var doSomething = (foo ? bar: function doSomething() {}) || baz; doSomething() }())",
 		{
 			code: "(function() { var { doSomething = function doSomething() {} } = obj; doSomething() }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { doSomething = function doSomething() {} || foo } = obj; doSomething() }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { doSomething = foo ? function doSomething() {} : bar } = obj; doSomething() }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { doSomething = foo ? bar : function doSomething() {} } = obj; doSomething() }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { doSomething = foo || (bar ? baz : (qux || function doSomething() {})) || quux } = obj; doSomething() }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(doSomething = function doSomething() {}) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(doSomething = function doSomething() {} || foo) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(doSomething = foo ? function doSomething() {} : bar) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(doSomething = foo ? bar : function doSomething() {}) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(doSomething = foo || (bar ? baz : (qux || function doSomething() {})) || quux) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"var arguments;\nfunction bar() { }",
 		{
 			code: "var a=3; var b = (x) => { a++; return x + a; }; setTimeout(() => { b(a); }, 0);",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "class A {}", languageOptions: { ecmaVersion: 6 } },
+		{code: "class A {}", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "class A { constructor() { var a; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = class A {}; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = foo || class A {}; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = class A {} || foo; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = foo && class A {} || foo; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = foo ?? class A {}; })()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(function() { var A = foo || (bar || class A {}); })()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(function() { var A = foo || (bar && class A {}); })()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(function() { var A = foo ? class A {} : bar; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = foo ? bar : class A {}; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = foo ? bar: (baz || class A {}); })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var A = (foo ? bar: class A {}) || baz; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { A = class A {} } = obj; }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { A = class A {} || foo } = obj; }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { A = foo ? class A {} : bar } = obj; }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { A = foo ? bar : class A {} } = obj; }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { var { A = foo || (bar ? baz : (qux || class A {})) || quux } = obj; }())",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(A = class A {}) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(A = class A {} || foo) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(A = foo ? class A {} : bar) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(A = foo ? bar : class A {}) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(A = foo || (bar ? baz : (qux || class A {})) || quux) { doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "{ var a; } var a;", languageOptions: { ecmaVersion: 6 } }, // this case reports `no-redeclare`, not shadowing.
+		{code: "{ var a; } var a;", languageOptions: {ecmaVersion: 6}}, // this case reports `no-redeclare`, not shadowing.
 		{
 			code: "{ let a; } let a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "{ let a; } var a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "{ let a; } function a() {}",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "{ const a = 0; } const a = 1;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "{ const a = 0; } var a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "{ const a = 0; } function a() {}",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a; } let a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a; } var a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a; } function a() {}",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { var a; } let a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { var a; } var a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { var a; } function a() {}",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(a) { } let a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(a) { } var a;",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(a) { } function a() {}",
-			options: [{ hoist: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "{ let a; } let a;", languageOptions: { ecmaVersion: 6 } },
-		{ code: "{ let a; } var a;", languageOptions: { ecmaVersion: 6 } },
+		{code: "{ let a; } let a;", languageOptions: {ecmaVersion: 6}},
+		{code: "{ let a; } var a;", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "{ const a = 0; } const a = 1;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "{ const a = 0; } var a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a; } let a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a; } var a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { var a; } let a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { var a; } var a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(a) { } let a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo(a) { } var a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo() { var Object = 0; }",
 		{
 			code: "function foo() { var top = 0; }",
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
-		{ code: "var Object = 0;", options: [{ builtinGlobals: true }] },
+		{code: "var Object = 0;", options: [{builtinGlobals: true}]},
 		{
 			code: "var top = 0;",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "function foo(cb) { (function (cb) { cb(42); })(cb); }",
-			options: [{ allow: ["cb"] }],
+			options: [{allow: ["cb"]}],
 		},
 		{
 			code: "class C { foo; foo() { let foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { var x; } static { var x; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let x; } static { let x; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { var x; { var x; /* redeclaration */ } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { { var x; } { var x; /* redeclaration */ } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { { let x; } { let x; } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const a = [].find(a => a)",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const a = [].find(function(a) { return a; })",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const [a = [].find(a => true)] = dummy",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const { a = [].find(a => true) } = dummy",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function func(a = [].find(a => true)) {}",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (const a in [].find(a => true)) {}",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (const a of [].find(a => true)) {}",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const a = [].map(a => true).filter(a => a === 'b')",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const a = [].map(a => true).filter(a => a === 'b').find(a => a === 'c')",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const { a } = (({ a }) => ({ a }))();",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const person = people.find(item => {const person = item.name; return person === 'foo'})",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = bar || foo(y => y);",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = bar && foo(y => y);",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var z = bar(foo(z => z));",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var z = boo(bar(foo(z => z)));",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var match = function (person) { return person.name === 'foo'; };\nconst person = [].find(match);",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const a = foo(x || (a => {}))",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const { a = 1 } = foo(a => {})",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const person = {...people.find((person) => person.firstName.startsWith('s'))}",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "const person = { firstName: people.filter((person) => person.firstName.startsWith('s')).map((person) => person.firstName)[0]}",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "() => { const y = foo(y => y); }",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const x = (x => x)()",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = bar || (y => y)();",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var y = bar && (y => y)();",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = (x => x)((y => y)());",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const { a = 1 } = (a => {})()",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "() => { const y = (y => y)(); }",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const [x = y => y] = [].map(y => y)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -482,7 +482,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var a = (x) => { var b = () => { var x = 'foo'; }; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -575,7 +575,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var x = 1; { let x = 2; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -589,7 +589,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "let x = 1; { const x = 2; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -603,7 +603,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ let a; } function a() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -617,7 +617,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ const a = 0; } function a() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -631,7 +631,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { let a; } function a() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -645,7 +645,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { var a; } function a() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -659,7 +659,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(a) { } function a() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -673,8 +673,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ let a; } let a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -688,8 +688,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ let a; } var a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -703,8 +703,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ let a; } function a() {}",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -718,8 +718,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ const a = 0; } const a = 1;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -733,8 +733,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ const a = 0; } var a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -748,8 +748,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "{ const a = 0; } function a() {}",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -763,8 +763,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { let a; } let a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -778,8 +778,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { let a; } var a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -793,8 +793,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { let a; } function a() {}",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -808,8 +808,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { var a; } let a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -823,8 +823,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { var a; } var a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -838,8 +838,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { var a; } function a() {}",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -853,8 +853,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(a) { } let a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -868,8 +868,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(a) { } var a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -883,8 +883,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(a) { } function a() {}",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -911,7 +911,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "(function a() { class a{} })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -938,7 +938,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "(function a() { (class a{}); })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -978,7 +978,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "(function() { var a = function() { class a{} }; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1005,7 +1005,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "(function() { var a = function() { (class a{}); }; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1019,7 +1019,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "(function() { var a = class { constructor() { class a {} } }; })()",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1033,7 +1033,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class A { constructor() { var A; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1072,7 +1072,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { var Object = 0; }",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			errors: [
 				{
 					messageId: "noShadowGlobal",
@@ -1084,8 +1084,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo() { var top = 0; }",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{builtinGlobals: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "noShadowGlobal",
@@ -1097,8 +1097,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var Object = 0;",
-			options: [{ builtinGlobals: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{builtinGlobals: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "noShadowGlobal",
@@ -1110,7 +1110,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var top = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
@@ -1127,9 +1127,9 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var Object = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
@@ -1142,9 +1142,9 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var top = 0;",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 				globals: globals.browser,
 			},
 			errors: [
@@ -1173,7 +1173,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { let a; { let a; } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1189,7 +1189,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { var C; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1205,7 +1205,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { let C; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1221,7 +1221,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "var a; class C { static { var a; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1237,8 +1237,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { var a; } } var a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1254,8 +1254,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { let a; } } let a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1271,8 +1271,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { var a; } } let a;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1288,7 +1288,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { var a; class D { static { var a; } } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1304,7 +1304,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "class C { static { let a; class D { static { let a; } } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1320,8 +1320,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "let x = foo((x,y) => {});\nlet y;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1343,8 +1343,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const a = fn(()=>{ class C { fn () { const a = 42; return a } } return new C() })",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1360,8 +1360,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function a() {}\nfoo(a => {});",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1377,8 +1377,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const a = fn(()=>{ function C() { this.fn=function() { const a = 42; return a } } return new C() });",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1394,8 +1394,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const x = foo(() => { const bar = () => { return x => {}; }; return bar; });",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1411,8 +1411,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const x = foo(() => { return { bar(x) {} }; });",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1428,8 +1428,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const x = () => { foo(x => x); }",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1445,8 +1445,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const foo = () => { let x; bar(x => x); }",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1462,8 +1462,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "foo(() => { const x = x => x; });",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1479,8 +1479,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const foo = (x) => { bar(x => {}) }",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1496,8 +1496,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "let x = ((x,y) => {})();\nlet y;",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1519,8 +1519,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const a = (()=>{ class C { fn () { const a = 42; return a } } return new C() })()",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1536,8 +1536,8 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const x = () => { (x => x)(); }",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1555,8 +1555,8 @@ ruleTester.run("no-shadow", rule, {
 		// https://github.com/eslint/eslint/issues/20425
 		{
 			code: "let x = false; export const a = wrap(function a() { if (!x) { x = true; a(); } });",
-			options: [{ hoist: "all" }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{hoist: "all"}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1572,7 +1572,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const a = wrap(function a() {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1588,7 +1588,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const a = foo || wrap(function a() {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1604,7 +1604,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const { a = wrap(function a() {}) } = obj;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1620,7 +1620,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const { a = foo || wrap(function a() {}) } = obj;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1636,7 +1636,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const { a = foo, b = function a() {} } = {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1652,7 +1652,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const { A = Foo, B = class A {} } = {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1668,7 +1668,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(a = wrap(function a() {})) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1684,7 +1684,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(a = foo || wrap(function a() {})) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1700,7 +1700,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const A = wrap(class A {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1716,7 +1716,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const A = foo || wrap(class A {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1732,7 +1732,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const { A = wrap(class A {}) } = obj;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1748,7 +1748,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "const { A = foo || wrap(class A {}) } = obj;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1764,7 +1764,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(A = wrap(class A {})) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1780,7 +1780,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "function foo(A = foo || wrap(class A {})) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noShadow",
@@ -1829,7 +1829,7 @@ ruleTester.run("no-shadow", rule, {
 		},
 		{
 			code: "(function Array() {})",
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
@@ -1966,7 +1966,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	type x = string;
   }
 		`,
-			options: [{ ignoreTypeValueShadow: false }],
+			options: [{ignoreTypeValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2008,7 +2008,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   const test = 1;
   type Fn = (test: string) => typeof test;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2054,7 +2054,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2074,7 +2074,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	p1(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2092,7 +2092,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   
   declare function test(arg: string): typeof arg;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2110,7 +2110,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   
   declare const test: (arg: string) => typeof arg;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2130,7 +2130,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	p1(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2150,7 +2150,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	new (arg: string): typeof arg;
   };
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2168,7 +2168,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   
   type Bar = new (arg: number) => typeof arg;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2188,7 +2188,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	function test(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2205,7 +2205,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   import type { foo } from './foo';
   function doThing(foo: number) {}
 		`,
-			options: [{ ignoreTypeValueShadow: false }],
+			options: [{ignoreTypeValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2222,7 +2222,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   import { type foo } from './foo';
   function doThing(foo: number) {}
 		`,
-			options: [{ ignoreTypeValueShadow: false }],
+			options: [{ignoreTypeValueShadow: false}],
 			errors: [
 				{
 					data: {
@@ -2239,7 +2239,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   import { foo } from './foo';
   function doThing(foo: number, bar: number) {}
 		`,
-			options: [{ ignoreTypeValueShadow: true }],
+			options: [{ignoreTypeValueShadow: true}],
 			errors: [
 				{
 					data: {
@@ -2369,8 +2369,8 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   let x = foo((x, y) => {});
   let y;
 		`,
-			options: [{ hoist: "all" }],
-			languageOptions: { parserOptions: { ecmaVersion: 6 } },
+			options: [{hoist: "all"}],
+			languageOptions: {parserOptions: {ecmaVersion: 6}},
 			errors: [
 				{
 					data: {
@@ -2395,8 +2395,8 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   let x = foo((x, y) => {});
   let y;
 		`,
-			options: [{ hoist: "functions" }],
-			languageOptions: { parserOptions: { ecmaVersion: 6 } },
+			options: [{hoist: "functions"}],
+			languageOptions: {parserOptions: {ecmaVersion: 6}},
 			errors: [
 				{
 					data: {
@@ -2413,7 +2413,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   type A = 1;
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2430,7 +2430,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   interface Foo<A> {}
   type A = 1;
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2447,7 +2447,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   interface Foo<A> {}
   interface A {}
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2464,7 +2464,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   interface A {}
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2483,7 +2483,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2502,7 +2502,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2519,7 +2519,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   type A = 1;
 		`,
-			options: [{ hoist: "all" }],
+			options: [{hoist: "all"}],
 			errors: [
 				{
 					data: {
@@ -2536,7 +2536,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   interface Foo<A> {}
   type A = 1;
 		`,
-			options: [{ hoist: "all" }],
+			options: [{hoist: "all"}],
 			errors: [
 				{
 					data: {
@@ -2553,7 +2553,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   interface Foo<A> {}
   interface A {}
 		`,
-			options: [{ hoist: "all" }],
+			options: [{hoist: "all"}],
 			errors: [
 				{
 					data: {
@@ -2570,7 +2570,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   interface A {}
 		`,
-			options: [{ hoist: "all" }],
+			options: [{hoist: "all"}],
 			errors: [
 				{
 					data: {
@@ -2589,7 +2589,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "all" }],
+			options: [{hoist: "all"}],
 			errors: [
 				{
 					data: {
@@ -2608,7 +2608,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "all" }],
+			options: [{hoist: "all"}],
 			errors: [
 				{
 					data: {
@@ -2626,7 +2626,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   type A = 1;
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2646,7 +2646,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 
 	function foo() { }
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2671,7 +2671,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 
 	function b() { }
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2704,7 +2704,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 
 	function b() { }
 		`,
-			options: [{ hoist: "types" }],
+			options: [{hoist: "types"}],
 			errors: [
 				{
 					data: {
@@ -2721,7 +2721,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   interface Foo<A> {}
   type A = 1;
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2738,7 +2738,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   interface Foo<A> {}
   interface A {}
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2755,7 +2755,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   interface A {}
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2774,7 +2774,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2793,7 +2793,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "functions-and-types" }],
+			options: [{hoist: "functions-and-types"}],
 			errors: [
 				{
 					data: {
@@ -2836,7 +2836,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare const has = (environment: 'dev' | 'prod' | 'test') => boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					has: false,
@@ -2857,7 +2857,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   declare const has: (environment: 'dev' | 'prod' | 'test') => boolean;
   const fn = (has: string) => {};
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					has: false,
@@ -2980,7 +2980,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   type Foo = 1;
 		`,
-			options: [{ ignoreTypeValueShadow: true }],
+			options: [{ignoreTypeValueShadow: true}],
 			languageOptions: {
 				globals: {
 					Foo: "writable",
@@ -3016,7 +3016,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   const test = 1;
   type Fn = (test: string) => typeof test;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3043,7 +3043,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3053,7 +3053,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	p1(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3061,7 +3061,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   
   declare function test(arg: string): typeof arg;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3069,7 +3069,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   
   declare const test: (arg: string) => typeof arg;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3079,7 +3079,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	p1(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3089,7 +3089,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	new (arg: string): typeof arg;
   };
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3097,7 +3097,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   
   type Bar = new (arg: number) => typeof arg;
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		{
 			code: `
@@ -3107,7 +3107,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	function test(arg: string): typeof arg;
   }
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: true }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: true}],
 		},
 		// https://github.com/typescript-eslint/typescript-eslint/issues/2724
 		{
@@ -3117,7 +3117,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 		  }
 		  export {};
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 		},
 		`
 		declare global {
@@ -3140,7 +3140,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 		  }
 		  export {};
 		`,
-			options: [{ ignoreTypeValueShadow: false }],
+			options: [{ignoreTypeValueShadow: false}],
 		},
 		{
 			code: `
@@ -3150,7 +3150,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 		  }
 		  export {};
 		`,
-			options: [{ ignoreFunctionTypeParameterNameValueShadow: false }],
+			options: [{ignoreFunctionTypeParameterNameValueShadow: false}],
 		},
 		`
   export class Wrapper<Wrapped> {
@@ -3186,7 +3186,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   // 'bar' is fine
   function doThing(foo: number, bar: number) {}
 		`,
-			options: [{ ignoreTypeValueShadow: true }],
+			options: [{ignoreTypeValueShadow: true}],
 		},
 		{
 			code: `
@@ -3195,7 +3195,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   // 'foo' is already declared in the upper scope
   function doThing(foo: number) {}
 		`,
-			options: [{ ignoreTypeValueShadow: true }],
+			options: [{ignoreTypeValueShadow: true}],
 		},
 		`
   import { type Foo, bar } from './foo';
@@ -3211,7 +3211,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 		`,
 		{
 			code: "const a = [].find(a => a);",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
@@ -3219,37 +3219,37 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	return a;
   });
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const [a = [].find(a => true)] = dummy;",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const { a = [].find(a => true) } = dummy;",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "function func(a = [].find(a => true)) {}",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
   for (const a in [].find(a => true)) {
   }
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
   for (const a of [].find(a => true)) {
   }
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const a = [].map(a => true).filter(a => a === 'b');",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
@@ -3258,11 +3258,11 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	.filter(a => a === 'b')
 	.find(a => a === 'c');
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const { a } = (({ a }) => ({ a }))();",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
@@ -3271,23 +3271,23 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	return person === 'foo';
   });
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var y = bar || foo(y => y);",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var y = bar && foo(y => y);",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var z = bar(foo(z => z));",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var z = boo(bar(foo(z => z)));",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
@@ -3296,20 +3296,20 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   };
   const person = [].find(match);
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const a = foo(x || (a => {}));",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const { a = 1 } = foo(a => {});",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const person = { ...people.find(person => person.firstName.startsWith('s')) };",
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { parserOptions: { ecmaVersion: 2021 } },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {parserOptions: {ecmaVersion: 2021}},
 		},
 		{
 			code: `
@@ -3319,8 +3319,8 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	  .map(person => person.firstName)[0],
   };
 		`,
-			options: [{ ignoreOnInitialization: true }],
-			languageOptions: { parserOptions: { ecmaVersion: 2021 } },
+			options: [{ignoreOnInitialization: true}],
+			languageOptions: {parserOptions: {ecmaVersion: 2021}},
 		},
 		{
 			code: `
@@ -3328,27 +3328,27 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	const y = foo(y => y);
   };
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const x = (x => x)();",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var y = bar || (y => y)();",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var y = bar && (y => y)();",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "var x = (x => x)((y => y)());",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: "const { a = 1 } = (a => {})();",
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		{
 			code: `
@@ -3356,7 +3356,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	const y = (y => y)();
   };
 		`,
-			options: [{ ignoreOnInitialization: true }],
+			options: [{ignoreOnInitialization: true}],
 		},
 		"const [x = y => y] = [].map(y => y);",
 
@@ -3365,28 +3365,28 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   type A = 1;
 		`,
-			options: [{ hoist: "never" }],
+			options: [{hoist: "never"}],
 		},
 		{
 			code: `
   interface Foo<A> {}
   type A = 1;
 		`,
-			options: [{ hoist: "never" }],
+			options: [{hoist: "never"}],
 		},
 		{
 			code: `
   interface Foo<A> {}
   interface A {}
 		`,
-			options: [{ hoist: "never" }],
+			options: [{hoist: "never"}],
 		},
 		{
 			code: `
   type Foo<A> = 1;
   interface A {}
 		`,
-			options: [{ hoist: "never" }],
+			options: [{hoist: "never"}],
 		},
 		{
 			code: `
@@ -3395,7 +3395,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "never" }],
+			options: [{hoist: "never"}],
 		},
 		{
 			code: `
@@ -3404,7 +3404,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "never" }],
+			options: [{hoist: "never"}],
 		},
 
 		{
@@ -3412,28 +3412,28 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   type Foo<A> = 1;
   type A = 1;
 		`,
-			options: [{ hoist: "functions" }],
+			options: [{hoist: "functions"}],
 		},
 		{
 			code: `
   interface Foo<A> {}
   type A = 1;
 		`,
-			options: [{ hoist: "functions" }],
+			options: [{hoist: "functions"}],
 		},
 		{
 			code: `
   interface Foo<A> {}
   interface A {}
 		`,
-			options: [{ hoist: "functions" }],
+			options: [{hoist: "functions"}],
 		},
 		{
 			code: `
   type Foo<A> = 1;
   interface A {}
 		`,
-			options: [{ hoist: "functions" }],
+			options: [{hoist: "functions"}],
 		},
 		{
 			code: `
@@ -3442,7 +3442,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "functions" }],
+			options: [{hoist: "functions"}],
 		},
 		{
 			code: `
@@ -3451,7 +3451,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   }
   type A = 1;
 		`,
-			options: [{ hoist: "functions" }],
+			options: [{hoist: "functions"}],
 		},
 		`
   import type { Foo } from 'bar';
@@ -3506,7 +3506,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare const foo1: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo1: false,
@@ -3518,7 +3518,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare let foo2: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo2: false,
@@ -3530,7 +3530,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare var foo3: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo3: false,
@@ -3542,7 +3542,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   function foo4(name: string): void;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo4: false,
@@ -3556,7 +3556,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	name: string;
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy1: false,
@@ -3570,7 +3570,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	name: string;
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy2: false,
@@ -3584,7 +3584,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	x: number;
   };
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy3: false,
@@ -3598,7 +3598,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	x,
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy4: false,
@@ -3610,7 +3610,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare namespace Foopy5 {}
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy5: false,
@@ -3623,7 +3623,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   declare;
   foo5: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo5: false,
@@ -3635,7 +3635,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare const foo1: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo1: false,
@@ -3647,7 +3647,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare let foo2: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo2: false,
@@ -3659,7 +3659,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare var foo3: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo3: false,
@@ -3671,7 +3671,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   function foo4(name: string): void;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo4: false,
@@ -3685,7 +3685,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	name: string;
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy1: false,
@@ -3699,7 +3699,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	name: string;
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy2: false,
@@ -3713,7 +3713,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	x: number;
   };
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy3: false,
@@ -3727,7 +3727,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	x,
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy4: false,
@@ -3739,7 +3739,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare namespace Foopy5 {}
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy5: false,
@@ -3752,7 +3752,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   declare;
   foo5: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo5: false,
@@ -3764,7 +3764,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare const foo1: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo1: false,
@@ -3776,7 +3776,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare let foo2: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo2: false,
@@ -3788,7 +3788,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare var foo3: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo3: false,
@@ -3800,7 +3800,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   function foo4(name: string): void;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo4: false,
@@ -3814,7 +3814,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	name: string;
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy1: false,
@@ -3828,7 +3828,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	name: string;
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy2: false,
@@ -3842,7 +3842,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	x: number;
   };
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy3: false,
@@ -3856,7 +3856,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 	x,
   }
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy4: false,
@@ -3868,7 +3868,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
 			code: `
   declare namespace Foopy5 {}
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					Foopy5: false,
@@ -3881,7 +3881,7 @@ ruleTesterTypeScript.run("no-shadow", rule, {
   declare;
   foo5: boolean;
 		`,
-			options: [{ builtinGlobals: true }],
+			options: [{builtinGlobals: true}],
 			languageOptions: {
 				globals: {
 					foo5: false,

@@ -31,20 +31,20 @@ ruleTester.run("space-before-function-paren", rule, {
 		"var obj = { get foo () {}, set foo (val) {} };",
 		{
 			code: "var obj = { foo () {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "function* foo () {}", languageOptions: { ecmaVersion: 6 } },
+		{code: "function* foo () {}", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "var foo = function *() {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
-		{ code: "function foo() {}", options: ["never"] },
-		{ code: "var foo = function() {}", options: ["never"] },
-		{ code: "var foo = function/**/() {}", options: ["never"] },
-		{ code: "var foo = function/* */() {}", options: ["never"] },
-		{ code: "var foo = function/* *//*  */() {}", options: ["never"] },
-		{ code: "var bar = function foo() {}", options: ["never"] },
+		{code: "function foo() {}", options: ["never"]},
+		{code: "var foo = function() {}", options: ["never"]},
+		{code: "var foo = function/**/() {}", options: ["never"]},
+		{code: "var foo = function/* */() {}", options: ["never"]},
+		{code: "var foo = function/* *//*  */() {}", options: ["never"]},
+		{code: "var bar = function foo() {}", options: ["never"]},
 		{
 			code: "var obj = { get foo() {}, set foo(val) {} };",
 			options: ["never"],
@@ -52,17 +52,17 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var obj = { foo() {} };",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function* foo() {}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function*() {};",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		{
@@ -73,8 +73,8 @@ ruleTester.run("space-before-function-paren", rule, {
 				"var bat = function*() {};",
 				"var obj = { get foo() {}, set foo(val) {}, bar() {} };",
 			].join("\n"),
-			options: [{ named: "never", anonymous: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "never", anonymous: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -84,34 +84,34 @@ ruleTester.run("space-before-function-paren", rule, {
 				"var bat = function* () {};",
 				"var obj = { get foo () {}, set foo (val) {}, bar () {} };",
 			].join("\n"),
-			options: [{ named: "always", anonymous: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "always", anonymous: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class Foo { constructor() {} *method() {} }",
-			options: [{ named: "never", anonymous: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "never", anonymous: "always"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class Foo { constructor () {} *method () {} }",
-			options: [{ named: "always", anonymous: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "always", anonymous: "never"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function() {}",
-			options: [{ named: "always", anonymous: "ignore" }],
+			options: [{named: "always", anonymous: "ignore"}],
 		},
 		{
 			code: "var foo = function () {}",
-			options: [{ named: "always", anonymous: "ignore" }],
+			options: [{named: "always", anonymous: "ignore"}],
 		},
 		{
 			code: "var bar = function foo() {}",
-			options: [{ named: "ignore", anonymous: "always" }],
+			options: [{named: "ignore", anonymous: "always"}],
 		},
 		{
 			code: "var bar = function foo () {}",
-			options: [{ named: "ignore", anonymous: "always" }],
+			options: [{named: "ignore", anonymous: "always"}],
 		},
 		{
 			code: "type TransformFunction = (el: ASTElement, code: string) => string;",
@@ -123,48 +123,48 @@ ruleTester.run("space-before-function-paren", rule, {
 		},
 
 		// Async arrow functions
-		{ code: "() => 1", languageOptions: { ecmaVersion: 6 } },
-		{ code: "async a => a", languageOptions: { ecmaVersion: 8 } },
+		{code: "() => 1", languageOptions: {ecmaVersion: 6}},
+		{code: "async a => a", languageOptions: {ecmaVersion: 8}},
 		{
 			code: "async a => a",
-			options: [{ asyncArrow: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "always"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async a => a",
-			options: [{ asyncArrow: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "never"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async () => 1",
-			options: [{ asyncArrow: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "always"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async() => 1",
-			options: [{ asyncArrow: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "never"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async () => 1",
-			options: [{ asyncArrow: "ignore" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "ignore"}],
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async() => 1",
-			options: [{ asyncArrow: "ignore" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "ignore"}],
+			languageOptions: {ecmaVersion: 8},
 		},
-		{ code: "async () => 1", languageOptions: { ecmaVersion: 8 } },
+		{code: "async () => 1", languageOptions: {ecmaVersion: 8}},
 		{
 			code: "async () => 1",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async() => 1",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 	],
 
@@ -234,7 +234,7 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var obj = { foo() {} };",
 			output: "var obj = { foo () {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -246,7 +246,7 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "function* foo() {}",
 			output: "function* foo () {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -402,7 +402,7 @@ ruleTester.run("space-before-function-paren", rule, {
 			code: "var obj = { foo () {} };",
 			output: "var obj = { foo() {} };",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -415,7 +415,7 @@ ruleTester.run("space-before-function-paren", rule, {
 			code: "function* foo () {}",
 			output: "function* foo() {}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -436,8 +436,8 @@ ruleTester.run("space-before-function-paren", rule, {
 				"var bar = function () {}",
 				"var obj = { get foo() {}, set foo(val) {}, bar() {} };",
 			].join("\n"),
-			options: [{ named: "never", anonymous: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "never", anonymous: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -469,8 +469,8 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "class Foo { constructor () {} *method () {} }",
 			output: "class Foo { constructor() {} *method() {} }",
-			options: [{ named: "never", anonymous: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "never", anonymous: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -487,8 +487,8 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var foo = { bar () {} }",
 			output: "var foo = { bar() {} }",
-			options: [{ named: "never", anonymous: "always" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "never", anonymous: "always"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -508,8 +508,8 @@ ruleTester.run("space-before-function-paren", rule, {
 				"var bar = function() {}",
 				"var obj = { get foo () {}, set foo (val) {}, bar () {} };",
 			].join("\n"),
-			options: [{ named: "always", anonymous: "never" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{named: "always", anonymous: "never"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -541,7 +541,7 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var foo = function() {}",
 			output: "var foo = function () {}",
-			options: [{ named: "ignore", anonymous: "always" }],
+			options: [{named: "ignore", anonymous: "always"}],
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -553,7 +553,7 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var foo = function () {}",
 			output: "var foo = function() {}",
-			options: [{ named: "ignore", anonymous: "never" }],
+			options: [{named: "ignore", anonymous: "never"}],
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -565,7 +565,7 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var bar = function foo() {}",
 			output: "var bar = function foo () {}",
-			options: [{ named: "always", anonymous: "ignore" }],
+			options: [{named: "always", anonymous: "ignore"}],
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -577,7 +577,7 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "var bar = function foo () {}",
 			output: "var bar = function foo() {}",
-			options: [{ named: "never", anonymous: "ignore" }],
+			options: [{named: "never", anonymous: "ignore"}],
 			errors: [
 				{
 					messageId: "unexpectedSpace",
@@ -591,21 +591,21 @@ ruleTester.run("space-before-function-paren", rule, {
 		{
 			code: "async() => 1",
 			output: "async () => 1",
-			options: [{ asyncArrow: "always" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "always"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: ["Missing space before function parentheses."],
 		},
 		{
 			code: "async () => 1",
 			output: "async() => 1",
-			options: [{ asyncArrow: "never" }],
-			languageOptions: { ecmaVersion: 8 },
+			options: [{asyncArrow: "never"}],
+			languageOptions: {ecmaVersion: 8},
 			errors: ["Unexpected space before function parentheses."],
 		},
 		{
 			code: "async() => 1",
 			output: "async () => 1",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -616,7 +616,7 @@ ruleTester.run("space-before-function-paren", rule, {
 			code: "async() => 1",
 			output: "async () => 1",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "missingSpace",
@@ -627,7 +627,7 @@ ruleTester.run("space-before-function-paren", rule, {
 			code: "async () => 1",
 			output: "async() => 1",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unexpectedSpace",

@@ -32,7 +32,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		"let RegExp; RegExp('.', 'z');",
 		{
 			code: "RegExp('[', 'z');",
-			languageOptions: { globals: { RegExp: "off" } },
+			languageOptions: {globals: {RegExp: "off"}},
 		},
 		"new RegExp('.', y)",
 		"new RegExp('.', 'y')",
@@ -57,11 +57,11 @@ ruleTester.run("no-invalid-regexp", rule, {
 		"new RegExp('\\\\u{0}*', flags)", // valid with the "u" flag
 		{
 			code: "RegExp('{', flags)", // valid without the "u" flag
-			options: [{ allowConstructorFlags: ["u"] }],
+			options: [{allowConstructorFlags: ["u"]}],
 		},
 		{
 			code: "RegExp('\\\\u{0}*', flags)", // valid with the "u" flag
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 
 		// unknown pattern
@@ -106,51 +106,51 @@ ruleTester.run("no-invalid-regexp", rule, {
 		// allowConstructorFlags
 		{
 			code: "new RegExp('.', 'g')",
-			options: [{ allowConstructorFlags: [] }],
+			options: [{allowConstructorFlags: []}],
 		},
 		{
 			code: "new RegExp('.', 'g')",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 		{
 			code: "new RegExp('.', 'a')",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 		{
 			code: "new RegExp('.', 'ag')",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 		{
 			code: "new RegExp('.', 'ga')",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 		{
 			code: "new RegExp(pattern, 'ga')",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 		{
 			code: "new RegExp('.' + '', 'ga')",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 		},
 		{
 			code: "new RegExp('.', 'a')",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 		},
 		{
 			code: "new RegExp('.', 'z')",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 		},
 		{
 			code: "new RegExp('.', 'az')",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 		},
 		{
 			code: "new RegExp('.', 'za')",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 		},
 		{
 			code: "new RegExp('.', 'agz')",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 		},
 	],
 	invalid: [
@@ -193,7 +193,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'a');",
-			options: [{ allowConstructorFlags: [] }],
+			options: [{allowConstructorFlags: []}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -206,7 +206,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'z');",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -219,7 +219,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "RegExp('.', 'a');",
-			options: [{ allowConstructorFlags: ["A"] }],
+			options: [{allowConstructorFlags: ["A"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -232,7 +232,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "RegExp('.', 'A');",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -245,7 +245,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'az');",
-			options: [{ allowConstructorFlags: ["z"] }],
+			options: [{allowConstructorFlags: ["z"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -258,7 +258,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'aa');",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -271,7 +271,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'aA');",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -284,7 +284,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'aaz');",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -297,7 +297,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'azz');",
-			options: [{ allowConstructorFlags: ["a", "z"] }],
+			options: [{allowConstructorFlags: ["a", "z"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -310,7 +310,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'aga');",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -323,7 +323,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'uu');",
-			options: [{ allowConstructorFlags: ["u"] }],
+			options: [{allowConstructorFlags: ["u"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -336,7 +336,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.', 'ouo');",
-			options: [{ allowConstructorFlags: ["u"] }],
+			options: [{allowConstructorFlags: ["u"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -373,7 +373,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: String.raw`new RegExp('\\a', 'u');`,
-			options: [{ allowConstructorFlags: ["u"] }],
+			options: [{allowConstructorFlags: ["u"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -422,7 +422,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: String.raw`new RegExp('\\u{0}*', 'a');`,
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -435,7 +435,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: String.raw`RegExp('\\u{0}*');`,
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -476,7 +476,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp('.' + '', 'az');",
-			options: [{ allowConstructorFlags: ["z"] }],
+			options: [{allowConstructorFlags: ["z"]}],
 			errors: [
 				{
 					messageId: "regexMessage",
@@ -489,7 +489,7 @@ ruleTester.run("no-invalid-regexp", rule, {
 		},
 		{
 			code: "new RegExp(pattern, 'az');",
-			options: [{ allowConstructorFlags: ["a"] }],
+			options: [{allowConstructorFlags: ["a"]}],
 			errors: [
 				{
 					messageId: "regexMessage",

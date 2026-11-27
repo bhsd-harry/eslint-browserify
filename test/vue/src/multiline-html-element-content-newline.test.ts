@@ -2,11 +2,11 @@
  * @author Yosuke Ota
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('multiline-html-element-content-newline', rule, {
@@ -160,7 +160,7 @@ tester.run('multiline-html-element-content-newline', rule, {
 
           </div>
         </template>`,
-      options: [{ allowEmptyLines: true, ignoreWhenEmpty: false }],
+      options: [{allowEmptyLines: true, ignoreWhenEmpty: false}],
     },
     {
       code: `
@@ -172,7 +172,7 @@ tester.run('multiline-html-element-content-newline', rule, {
 
           </div>
         </template>`,
-      options: [{ allowEmptyLines: true }],
+      options: [{allowEmptyLines: true}],
     },
     {
       code: `
@@ -186,7 +186,7 @@ tester.run('multiline-html-element-content-newline', rule, {
 
           </div>
         </template>`,
-      options: [{ allowEmptyLines: true }],
+      options: [{allowEmptyLines: true}],
     },
 
     // self closing
@@ -716,7 +716,7 @@ content
             class="panel">
 </div>
         </template>`,
-      options: [{ allowEmptyLines: true, ignoreWhenEmpty: false }],
+      options: [{allowEmptyLines: true, ignoreWhenEmpty: false}],
       errors: [
         {
           message:
@@ -755,7 +755,7 @@ content
 </div>
         </template>
       `,
-      options: [{ allowEmptyLines: true }],
+      options: [{allowEmptyLines: true}],
       errors: [
         {
           message:
@@ -930,7 +930,7 @@ content
 </div>
         </template>
       `,
-      options: [{ ignoreWhenEmpty: false }],
+      options: [{ignoreWhenEmpty: false}],
       errors: [
         {
           message:

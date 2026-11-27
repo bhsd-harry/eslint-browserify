@@ -56,15 +56,15 @@ ruleTester.run("radix", rule, {
 		"Number[parseInt]();",
 		{
 			code: "class C { #parseInt; foo() { Number.#parseInt(); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #parseInt; foo() { Number.#parseInt(foo); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #parseInt; foo() { Number.#parseInt(foo, 'bar'); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Ignores if it's shadowed or disabled.
@@ -74,7 +74,7 @@ ruleTester.run("radix", rule, {
 		"/* globals parseInt:off */ parseInt(foo);",
 		{
 			code: "Number.parseInt(foo);",
-			languageOptions: { globals: { Number: "off" } },
+			languageOptions: {globals: {Number: "off"}},
 		},
 
 		// Deprecated options "always" and "as-needed" should work the same as the default behavior of this rule
@@ -129,7 +129,7 @@ ruleTester.run("radix", rule, {
 		},
 		{
 			code: 'parseInt("10",);', // Function parameter with trailing comma
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "missingRadix",
@@ -158,7 +158,7 @@ ruleTester.run("radix", rule, {
 		},
 		{
 			code: 'parseInt((0, "10"),);', // Sequence expression (with trailing comma).
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "missingRadix",
@@ -385,7 +385,7 @@ ruleTester.run("radix", rule, {
 		// Optional chaining
 		{
 			code: 'parseInt?.("10");',
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "missingRadix",
@@ -400,7 +400,7 @@ ruleTester.run("radix", rule, {
 		},
 		{
 			code: 'Number.parseInt?.("10");',
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "missingRadix",
@@ -415,7 +415,7 @@ ruleTester.run("radix", rule, {
 		},
 		{
 			code: 'Number?.parseInt("10");',
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "missingRadix",
@@ -430,7 +430,7 @@ ruleTester.run("radix", rule, {
 		},
 		{
 			code: '(Number?.parseInt)("10");',
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "missingRadix",

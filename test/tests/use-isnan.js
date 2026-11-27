@@ -61,131 +61,131 @@ ruleTester.run("use-isnan", rule, {
 
 		{
 			code: "switch(NaN) { case foo: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(foo) { case NaN: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(NaN) { case NaN: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(foo) { case bar: break; case NaN: break; default: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(foo) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case bar: NaN; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { default: NaN; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(Nan) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch('NaN') { default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo(NaN)) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo.NaN) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case Nan: break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case 'NaN': break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case foo(NaN): break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case foo.NaN: break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case bar: break; case 1: break; default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(Number.NaN) { case foo: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(foo) { case Number.NaN: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(NaN) { case Number.NaN: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(foo) { case bar: break; case Number.NaN: break; default: break; }",
-			options: [{ enforceForSwitchCase: false }],
+			options: [{enforceForSwitchCase: false}],
 		},
 		{
 			code: "switch(foo) { case bar: Number.NaN; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { default: Number.NaN; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(Number.Nan) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch('Number.NaN') { default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo(Number.NaN)) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo.Number.NaN) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case Number.Nan: break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case 'Number.NaN': break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case foo(Number.NaN): break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch(foo) { case foo.Number.NaN: break }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch((NaN, doStuff(), 1)) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "switch((Number.NaN, doStuff(), 1)) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 
 		//------------------------------------------------------------------------------
@@ -206,84 +206,84 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.indexOf(NaN)",
-			options: [{ enforceForIndexOf: false }],
+			options: [{enforceForIndexOf: false}],
 		},
 		{
 			code: "foo.lastIndexOf(NaN)",
-			options: [{ enforceForIndexOf: false }],
+			options: [{enforceForIndexOf: false}],
 		},
 		{
 			code: "indexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "lastIndexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "new foo.indexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.bar(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.IndexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo[indexOf](NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo[lastIndexOf](NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "indexOf.foo(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf()",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf()",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(a)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf(Nan)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(a, NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf(NaN, b, c)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(a, b)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf(NaN, NaN, b)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(...NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.lastIndexOf(NaN())",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(Number.NaN)",
@@ -295,84 +295,84 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.indexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: false }],
+			options: [{enforceForIndexOf: false}],
 		},
 		{
 			code: "foo.lastIndexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: false }],
+			options: [{enforceForIndexOf: false}],
 		},
 		{
 			code: "indexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "lastIndexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "new foo.indexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.bar(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.IndexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo[indexOf](Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo[lastIndexOf](Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "indexOf.foo(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf(Number.Nan)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(a, Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf(Number.NaN, b, c)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf(Number.NaN, NaN, b)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf(...Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.lastIndexOf(Number.NaN())",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf((NaN, 1))",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf((NaN, 1))",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.indexOf((Number.NaN, 1))",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "foo.lastIndexOf((Number.NaN, 1))",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 
 		//------------------------------------------------------------------------------
@@ -385,61 +385,61 @@ ruleTester.run("use-isnan", rule, {
 		"function f(Number) { return x === Number.NaN; }",
 		{
 			code: "if (x === NaN) {}",
-			languageOptions: { globals: { NaN: "off" } },
+			languageOptions: {globals: {NaN: "off"}},
 		},
 		{
 			code: "if (x === Number.NaN) {}",
-			languageOptions: { globals: { Number: "off" } },
+			languageOptions: {globals: {Number: "off"}},
 		},
 		{
 			code: "let NaN; switch (foo) { case NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "let Number; switch (foo) { case Number.NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "let NaN; switch (NaN) { case a: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "let Number; switch (Number.NaN) { case a: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "function foo(NaN) { return arr.indexOf(NaN); }",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "function foo(NaN) { return arr.lastIndexOf(NaN); }",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "function foo(Number) { return arr.indexOf(Number.NaN); }",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "function foo(Number) { return arr.lastIndexOf(Number.NaN); }",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		"let Number; if (x === Number?.NaN) {}",
 		"function f(Number) { return x === Number?.NaN; }",
 		{
 			code: "let Number; switch (foo) { case Number?.NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "let Number; switch (Number?.NaN) { case a: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 		},
 		{
 			code: "function foo(Number) { return arr.indexOf(Number?.NaN); }",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 		{
 			code: "function foo(Number) { return arr.lastIndexOf(Number?.NaN); }",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 		},
 	],
 	invalid: [
@@ -845,7 +845,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "x === Number?.NaN;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					...comparisonError,
@@ -860,7 +860,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "x !== Number?.NaN;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					...comparisonError,
@@ -998,7 +998,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(NaN) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1008,7 +1008,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(NaN) { case foo: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1018,7 +1018,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(NaN) { default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1028,7 +1028,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(NaN) { case foo: break; default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1038,7 +1038,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case NaN: }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1048,7 +1048,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1058,7 +1058,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case (NaN): break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1068,7 +1068,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case bar: break; case NaN: break; default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1078,7 +1078,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case bar: case NaN: default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1088,7 +1088,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case bar: break; case NaN: break; case baz: break; case NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1102,7 +1102,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(NaN) { case NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1154,7 +1154,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(Number.NaN) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1164,7 +1164,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(Number.NaN) { case foo: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1174,7 +1174,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(Number.NaN) { default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1184,7 +1184,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(Number.NaN) { case foo: break; default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1194,7 +1194,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case Number.NaN: }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1204,7 +1204,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case Number.NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1214,7 +1214,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case (Number.NaN): break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1224,7 +1224,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case bar: break; case Number.NaN: break; default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1234,7 +1234,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case bar: case Number.NaN: default: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1244,7 +1244,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(foo) { case bar: break; case NaN: break; case baz: break; case Number.NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "caseNaN",
@@ -1258,7 +1258,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch(Number.NaN) { case Number.NaN: break; }",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1272,7 +1272,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch((doStuff(), NaN)) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1282,7 +1282,7 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "switch((doStuff(), Number.NaN)) {}",
-			options: [{ enforceForSwitchCase: true }],
+			options: [{enforceForSwitchCase: true}],
 			errors: [
 				{
 					messageId: "switchNaN",
@@ -1297,15 +1297,15 @@ ruleTester.run("use-isnan", rule, {
 
 		{
 			code: "foo.indexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo.findIndex(Number.isNaN)",
 						},
 					],
@@ -1314,15 +1314,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.lastIndexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findLastIndex" },
+							data: {methodName: "findLastIndex"},
 							output: "foo.findLastIndex(Number.isNaN)",
 						},
 					],
@@ -1331,15 +1331,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo['indexOf'](NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: 'foo["findIndex"](Number.isNaN)',
 						},
 					],
@@ -1348,15 +1348,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo[`indexOf`](NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: 'foo["findIndex"](Number.isNaN)',
 						},
 					],
@@ -1365,15 +1365,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo['lastIndexOf'](NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findLastIndex" },
+							data: {methodName: "findLastIndex"},
 							output: 'foo["findLastIndex"](Number.isNaN)',
 						},
 					],
@@ -1382,15 +1382,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo().indexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo().findIndex(Number.isNaN)",
 						},
 					],
@@ -1399,15 +1399,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.bar.lastIndexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findLastIndex" },
+							data: {methodName: "findLastIndex"},
 							output: "foo.bar.findLastIndex(Number.isNaN)",
 						},
 					],
@@ -1416,16 +1416,16 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.indexOf?.(NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo.findIndex?.(Number.isNaN)",
 						},
 					],
@@ -1434,16 +1434,16 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo?.indexOf(NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo?.findIndex(Number.isNaN)",
 						},
 					],
@@ -1452,16 +1452,16 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "(foo?.indexOf)(NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "(foo?.findIndex)(Number.isNaN)",
 						},
 					],
@@ -1470,15 +1470,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.indexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo.findIndex(Number.isNaN)",
 						},
 					],
@@ -1487,15 +1487,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.lastIndexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findLastIndex" },
+							data: {methodName: "findLastIndex"},
 							output: "foo.findLastIndex(Number.isNaN)",
 						},
 					],
@@ -1504,15 +1504,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo['indexOf'](Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: 'foo["findIndex"](Number.isNaN)',
 						},
 					],
@@ -1521,15 +1521,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo['lastIndexOf'](Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findLastIndex" },
+							data: {methodName: "findLastIndex"},
 							output: 'foo["findLastIndex"](Number.isNaN)',
 						},
 					],
@@ -1538,15 +1538,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo().indexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo().findIndex(Number.isNaN)",
 						},
 					],
@@ -1555,15 +1555,15 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.bar.lastIndexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
+			options: [{enforceForIndexOf: true}],
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findLastIndex" },
+							data: {methodName: "findLastIndex"},
 							output: "foo.bar.findLastIndex(Number.isNaN)",
 						},
 					],
@@ -1572,16 +1572,16 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.indexOf?.(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo.findIndex?.(Number.isNaN)",
 						},
 					],
@@ -1590,16 +1590,16 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo?.indexOf(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "foo?.findIndex(Number.isNaN)",
 						},
 					],
@@ -1608,16 +1608,16 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "(foo?.indexOf)(Number.NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [
 						{
 							messageId: "replaceWithFindIndex",
-							data: { methodName: "findIndex" },
+							data: {methodName: "findIndex"},
 							output: "(foo?.findIndex)(Number.isNaN)",
 						},
 					],
@@ -1626,144 +1626,144 @@ ruleTester.run("use-isnan", rule, {
 		},
 		{
 			code: "foo.indexOf((1, NaN))",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.indexOf((1, Number.NaN))",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.lastIndexOf((1, NaN))",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.lastIndexOf((1, Number.NaN))",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.indexOf(NaN, 1)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.lastIndexOf(NaN, 1)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.indexOf(NaN, b)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.lastIndexOf(NaN, b)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.indexOf(Number.NaN, b)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.lastIndexOf(Number.NaN, b)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.lastIndexOf(NaN, NaN)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "lastIndexOf" },
+					data: {methodName: "lastIndexOf"},
 					suggestions: [],
 				},
 			],
 		},
 		{
 			code: "foo.indexOf((1, NaN), 1)",
-			options: [{ enforceForIndexOf: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForIndexOf: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "indexOfNaN",
-					data: { methodName: "indexOf" },
+					data: {methodName: "indexOf"},
 					suggestions: [],
 				},
 			],

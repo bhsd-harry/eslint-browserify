@@ -17,7 +17,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 12, sourceType: "module" },
+	languageOptions: {ecmaVersion: 12, sourceType: "module"},
 });
 
 ruleTester.run("no-duplicate-imports", rule, {
@@ -33,43 +33,43 @@ ruleTester.run("no-duplicate-imports", rule, {
 		'import foo, { bar } from "os";\nimport * as baz from "os";',
 		{
 			code: 'import os from "os";\nexport { hello } from "hello";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import os from "os";\nexport * from "hello";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import os from "os";\nexport { hello as hi } from "hello";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import os from "os";\nexport default function(){};',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import { merge } from "lodash-es";\nexport { merge as lodashMerge }',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'export { something } from "os";\nexport * as os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import { something } from "os";\nexport * as os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import * as os from "os";\nexport { something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import os from "os";\nexport * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'export { something } from "os";\nexport * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 	],
 	invalid: [
@@ -78,7 +78,7 @@ ruleTester.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "fs" },
+					data: {module: "fs"},
 				},
 			],
 		},
@@ -87,7 +87,7 @@ ruleTester.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
@@ -96,7 +96,7 @@ ruleTester.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
@@ -105,11 +105,11 @@ ruleTester.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 				{
 					messageId: "import",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
@@ -118,95 +118,95 @@ ruleTester.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
 		{
 			code: 'export { os } from "os";\nexport { something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import os from "os";\nexport { os as foobar } from "os";\nexport { something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import os from "os";\nexport { something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import os from "os";\nexport * as os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'export * as os from "os";\nimport os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "importAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import * as modns from "mod";\nexport * as  modns from "mod";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "mod" },
+					data: {module: "mod"},
 				},
 			],
 		},
 		{
 			code: 'export * from "os";\nexport * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import "os";\nexport * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
@@ -234,79 +234,79 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 		'import type { Merge } from "lodash-es";\nimport type _ from "lodash-es";',
 		{
 			code: 'import type Os from "os";\nexport { type Hello } from "hello";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import type Os from "os";\nexport type * from "hello";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import type Os from "os";\nexport { type Hello as Hi } from "hello";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import type Os from "os";\nexport default function(){};',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import { type Merge } from "lodash-es";\nexport { Merge as lodashMerge }',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'export type { Something } from "os";\nexport * as os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import { type Something } from "os";\nexport * as os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import type * as Os from "os";\nexport { something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import type Os from "os";\nexport * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import type Os from "os";\nexport type { Something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'export type { Something } from "os";\nexport * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 		},
 		{
 			code: 'import { foo, type Bar } from "module";',
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 		},
 		{
 			code: 'import { foo } from "module";\nimport type { Bar } from "module";',
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 		},
 		{
 			code: 'import { type Foo } from "module";\nimport type { Bar } from "module";',
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 		},
 		{
 			code: 'import { foo, type Bar } from "module";\nexport { type Baz } from "module2";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 		},
 		{
 			code: 'import type { Foo } from "module";\nexport { bar, type Baz } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 		},
 		{
 			code: 'import { type Foo } from "module";\nexport type { Bar } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 		},
 		{
 			code: 'import type * as Foo from "module";\nexport { type Bar } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 		},
 		{
 			code: 'import { type Foo } from "module";\nexport type * as Bar from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 		},
 	],
 	invalid: [
@@ -315,7 +315,7 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "fs" },
+					data: {module: "fs"},
 				},
 			],
 		},
@@ -324,7 +324,7 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
@@ -333,7 +333,7 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
@@ -342,7 +342,7 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
@@ -351,7 +351,7 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
@@ -360,213 +360,213 @@ ruleTesterTypeScript.run("no-duplicate-imports", rule, {
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
 		{
 			code: 'import { type Foo } from "module";\nexport type { Bar } from "module";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: 'export { os } from "os";\nexport type { Something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'export type { Os } from "os";\nexport type { Something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import type { Os } from "os";\nexport type { Os as Foobar } from "os";\nexport type { Something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import type { Os } from "os";\nexport type { Something } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import type Os from "os";\nexport type * as Os from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import type * as Modns from "mod";\nexport type * as Modns from "mod";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "mod" },
+					data: {module: "mod"},
 				},
 			],
 		},
 		{
 			code: 'export type * from "os";\nexport type * from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "export",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: 'import "os";\nexport type { Os } from "os";',
-			options: [{ includeExports: true }],
+			options: [{includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "os" },
+					data: {module: "os"},
 				},
 			],
 		},
 		{
 			code: "import { someValue } from 'module';\nimport { anotherValue } from 'module';",
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: 'import type { Merge } from "lodash-es";\nimport type { Find } from "lodash-es";',
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "lodash-es" },
+					data: {module: "lodash-es"},
 				},
 			],
 		},
 		{
 			code: "import { someValue, type Foo } from 'module';\nimport type { SomeType } from 'module';\nimport type { AnotherType } from 'module';",
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: "import { type Foo } from 'module';\nimport { type Bar } from 'module';",
-			options: [{ allowSeparateTypeImports: true }],
+			options: [{allowSeparateTypeImports: true}],
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: 'export type { Foo } from "module";\nexport type { Bar } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 			errors: [
 				{
 					messageId: "export",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: 'import { type Foo } from "module";\nexport { type Bar } from "module";\nexport { type Baz } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "export",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: 'import { type Foo } from "module";\nexport { type Bar } from "module";\nexport { regular } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 			errors: [
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "export",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},
 		{
 			code: 'import { type Foo } from "module";\nimport { regular } from "module";\nexport { type Bar } from "module";\nexport { regular as other } from "module";',
-			options: [{ allowSeparateTypeImports: true, includeExports: true }],
+			options: [{allowSeparateTypeImports: true, includeExports: true}],
 			errors: [
 				{
 					messageId: "import",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "export",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 				{
 					messageId: "exportAs",
-					data: { module: "module" },
+					data: {module: "module"},
 				},
 			],
 		},

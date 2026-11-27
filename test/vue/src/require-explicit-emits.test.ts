@@ -2,9 +2,9 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -393,7 +393,7 @@ tester.run('require-explicit-emits', rule, {
       }
       </script>
       `,
-      options: [{ allowProps: true }],
+      options: [{allowProps: true}],
     },
     // ignoreMixins
     {
@@ -415,7 +415,7 @@ tester.run('require-explicit-emits', rule, {
       }
       </script>
       `,
-      options: [{ ignoreMixins: true }],
+      options: [{ignoreMixins: true}],
     },
 
     // <script setup>
@@ -595,7 +595,7 @@ tester.run('require-explicit-emits', rule, {
       }
       </script>
       `,
-      options: [{ allowProps: true }],
+      options: [{allowProps: true}],
     },
     {
       filename: 'test.vue',
@@ -607,7 +607,7 @@ tester.run('require-explicit-emits', rule, {
       defineProps(unknown)
       </script>
       `,
-      options: [{ allowProps: true }],
+      options: [{allowProps: true}],
     },
     {
       filename: 'test.vue',
@@ -621,7 +621,7 @@ tester.run('require-explicit-emits', rule, {
       }
       </script>
       `,
-      options: [{ allowProps: true }],
+      options: [{allowProps: true}],
     },
     {
       filename: 'test.vue',
@@ -635,7 +635,7 @@ tester.run('require-explicit-emits', rule, {
       }
       </script>
       `,
-      options: [{ allowProps: true }],
+      options: [{allowProps: true}],
     },
     {
       // new syntax in Vue 3.3
@@ -677,8 +677,76 @@ tester.run('require-explicit-emits', rule, {
       </script>`,
       ...getTypeScriptFixtureTestOptions(),
     },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <input @input="$emit('update:modelValue', $event)"/>
+      </template>
+      <script setup lang="ts">
+      defineModel<string>()
+      </script>
+      `,
+      languageOptions: {
+        parserOptions: {},
+      },
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div @click="$emit('update:visible', false)"/>
+      </template>
+      <script setup lang="ts">
+      defineModel<boolean>('visible')
+      defineEmits(['foo'])
+      </script>
+      `,
+      languageOptions: {
+        parserOptions: {},
+      },
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div/>
+      </template>
+      <script setup lang="ts">
+      const emit = defineEmits(['foo'])
+      defineModel()
+      emit('update:modelValue', 'a')
+      </script>
+      `,
+      languageOptions: {
+        parserOptions: {},
+      },
+    },
   ],
   invalid: [
+    {
+      filename: 'test.vue',
+      code: `
+      <template>
+        <div @click="$emit('foo')"/>
+      </template>
+      <script setup lang="ts">
+      defineModel<string>()
+      </script>
+      `,
+      languageOptions: {
+        parserOptions: {},
+      },
+      errors: [
+        {
+          messageId: 'missing',
+          line: 3,
+          column: 28,
+          endLine: 3,
+          endColumn: 33,
+        },
+      ],
+    },
     {
       filename: 'test.vue',
       code: `
@@ -732,7 +800,7 @@ tester.run('require-explicit-emits', rule, {
       }
       </script>
       `,
-      options: [{ ignoreMixins: true }],
+      options: [{ignoreMixins: true}],
       errors: [
         {
           messageId: 'missing',
@@ -2081,7 +2149,7 @@ emits: {'bar': null},
       }
       </script>
       `,
-      options: [{ allowProps: true }],
+      options: [{allowProps: true}],
       errors: [
         {
           messageId: 'missing',

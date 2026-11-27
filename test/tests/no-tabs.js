@@ -24,11 +24,11 @@ ruleTester.run("no-tabs", rule, {
 
 		{
 			code: "\tdoSomething();",
-			options: [{ allowIndentationTabs: true }],
+			options: [{allowIndentationTabs: true}],
 		},
 		{
 			code: "\t// comment",
-			options: [{ allowIndentationTabs: true }],
+			options: [{allowIndentationTabs: true}],
 		},
 	],
 	invalid: [
@@ -101,7 +101,7 @@ ruleTester.run("no-tabs", rule, {
 		},
 		{
 			code: "\t// Comment with leading tab \t and inline tab",
-			options: [{ allowIndentationTabs: true }],
+			options: [{allowIndentationTabs: true}],
 			errors: [
 				{
 					messageId: "unexpectedTab",

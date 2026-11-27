@@ -36,7 +36,7 @@ ruleTester.run("no-extra-label", rule, {
 		"A: for (a in obj) { while (b) { break A; } }",
 		{
 			code: "A: for (a of ary) { switch (b) { case 0: break A; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -46,7 +46,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 20,
 					endLine: 1,
@@ -60,7 +60,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 30,
 					endLine: 1,
@@ -74,7 +74,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 42,
 					endLine: 1,
@@ -88,7 +88,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -102,7 +102,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -116,7 +116,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -127,11 +127,11 @@ ruleTester.run("no-extra-label", rule, {
 		{
 			code: "A: for (a of ary) { break A; }",
 			output: "A: for (a of ary) { break; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -145,7 +145,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 31,
 					endLine: 1,
@@ -159,7 +159,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 46,
 					endLine: 1,
@@ -173,7 +173,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -201,7 +201,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 2,
 					column: 27,
 					endLine: 2,
@@ -217,7 +217,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 35,
 					endLine: 1,
@@ -231,7 +231,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 28,
 					endLine: 1,
@@ -245,7 +245,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 32,
 					endLine: 1,
@@ -259,7 +259,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 28,
 					endLine: 1,
@@ -273,7 +273,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 30,
 					endLine: 1,
@@ -287,7 +287,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -301,7 +301,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -315,7 +315,7 @@ ruleTester.run("no-extra-label", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 1,
 					column: 24,
 					endLine: 1,

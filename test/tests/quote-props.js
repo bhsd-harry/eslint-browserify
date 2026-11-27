@@ -29,191 +29,191 @@ ruleTester.run("quote-props", rule, {
 		"({ 'if': 0 })",
 		"({ '@': 0 })",
 
-		{ code: "({ 'a': 0, b(){} })", languageOptions: { ecmaVersion: 6 } },
-		{ code: "({ [x]: 0 });", languageOptions: { ecmaVersion: 6 } },
-		{ code: "({ x });", languageOptions: { ecmaVersion: 6 } },
+		{code: "({ 'a': 0, b(){} })", languageOptions: {ecmaVersion: 6}},
+		{code: "({ [x]: 0 });", languageOptions: {ecmaVersion: 6}},
+		{code: "({ x });", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "({ a: 0, b(){} })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ a: 0, [x]: 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ a: 0, x })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ '@': 0, [x]: 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ '@': 0, x })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "({ a: 0, b: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, 0: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, true: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, null: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, if: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, while: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, volatile: 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, '-b': 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, '@': 0 })", options: ["as-needed"] },
-		{ code: "({ a: 0, '0x0': 0 })", options: ["as-needed"] },
-		{ code: "({ ' 0': 0, '0x0': 0 })", options: ["as-needed"] },
-		{ code: "({ '0 ': 0 })", options: ["as-needed"] },
-		{ code: "({ 'hey//meh': 0 })", options: ["as-needed"] },
-		{ code: "({ 'hey/*meh': 0 })", options: ["as-needed"] },
-		{ code: "({ 'hey/*meh*/': 0 })", options: ["as-needed"] },
-		{ code: "({ 'a': 0, '-b': 0 })", options: ["consistent"] },
-		{ code: "({ 'true': 0, 'b': 0 })", options: ["consistent"] },
-		{ code: "({ null: 0, a: 0 })", options: ["consistent"] },
-		{ code: "({ a: 0, b: 0 })", options: ["consistent"] },
+		{code: "({ a: 0, b: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, 0: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, true: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, null: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, if: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, while: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, volatile: 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, '-b': 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, '@': 0 })", options: ["as-needed"]},
+		{code: "({ a: 0, '0x0': 0 })", options: ["as-needed"]},
+		{code: "({ ' 0': 0, '0x0': 0 })", options: ["as-needed"]},
+		{code: "({ '0 ': 0 })", options: ["as-needed"]},
+		{code: "({ 'hey//meh': 0 })", options: ["as-needed"]},
+		{code: "({ 'hey/*meh': 0 })", options: ["as-needed"]},
+		{code: "({ 'hey/*meh*/': 0 })", options: ["as-needed"]},
+		{code: "({ 'a': 0, '-b': 0 })", options: ["consistent"]},
+		{code: "({ 'true': 0, 'b': 0 })", options: ["consistent"]},
+		{code: "({ null: 0, a: 0 })", options: ["consistent"]},
+		{code: "({ a: 0, b: 0 })", options: ["consistent"]},
 		{
 			code: "({ 'a': 1, [x]: 0 });",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ 'a': 1, x });",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "({ a: 0, b: 0 })", options: ["consistent-as-needed"] },
-		{ code: "({ a: 0, null: 0 })", options: ["consistent-as-needed"] },
-		{ code: "({ 'a': 0, '-b': 0 })", options: ["consistent-as-needed"] },
-		{ code: "({ '@': 0, 'B': 0 })", options: ["consistent-as-needed"] },
+		{code: "({ a: 0, b: 0 })", options: ["consistent-as-needed"]},
+		{code: "({ a: 0, null: 0 })", options: ["consistent-as-needed"]},
+		{code: "({ 'a': 0, '-b': 0 })", options: ["consistent-as-needed"]},
+		{code: "({ '@': 0, 'B': 0 })", options: ["consistent-as-needed"]},
 		{
 			code: "({ 'while': 0, 'B': 0 })",
-			options: ["consistent-as-needed", { keywords: true }],
+			options: ["consistent-as-needed", {keywords: true}],
 		},
 		{
 			code: "({ '@': 0, 'B': 0 })",
-			options: ["consistent-as-needed", { keywords: true }],
+			options: ["consistent-as-needed", {keywords: true}],
 		},
 		{
 			code: "({ '@': 1, [x]: 0 });",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ '@': 1, x });",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ a: 1, [x]: 0 });",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ a: 1, x });",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ a: 0, 'if': 0 })",
-			options: ["as-needed", { keywords: true }],
+			options: ["as-needed", {keywords: true}],
 		},
 		{
 			code: "({ a: 0, 'while': 0 })",
-			options: ["as-needed", { keywords: true }],
+			options: ["as-needed", {keywords: true}],
 		},
 		{
 			code: "({ a: 0, 'volatile': 0 })",
-			options: ["as-needed", { keywords: true }],
+			options: ["as-needed", {keywords: true}],
 		},
 		{
 			code: "({'unnecessary': 1, 'if': 0})",
-			options: ["as-needed", { keywords: true, unnecessary: false }],
+			options: ["as-needed", {keywords: true, unnecessary: false}],
 		},
-		{ code: "({'1': 1})", options: ["as-needed", { numbers: true }] },
-		{ code: "({1: 1, x: 2})", options: ["consistent", { numbers: true }] },
+		{code: "({'1': 1})", options: ["as-needed", {numbers: true}]},
+		{code: "({1: 1, x: 2})", options: ["consistent", {numbers: true}]},
 		{
 			code: "({1: 1, x: 2})",
-			options: ["consistent-as-needed", { numbers: true }],
+			options: ["consistent-as-needed", {numbers: true}],
 		},
 		{
 			code: "({ ...x })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "({ ...x })",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "({ ...x })",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "({ 1n: 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "({ 1n: 1 })",
-			options: ["as-needed", { numbers: false }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["as-needed", {numbers: false}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "({ 1n: 1 })",
 			options: ["consistent"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "({ 1n: 1 })",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "({ '99999999999999999': 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "({ '1n': 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "({ 1_0: 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "({ 1_0: 1 })",
-			options: ["as-needed", { numbers: false }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["as-needed", {numbers: false}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "({ '1_0': 1 })",
 			options: ["as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "({ '1_0': 1 })",
-			options: ["as-needed", { numbers: false }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["as-needed", {numbers: false}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "({ '1_0': 1 })",
-			options: ["as-needed", { numbers: true }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["as-needed", {numbers: true}],
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "({ 1_0: 1, 1: 1 })",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 	],
 	invalid: [
@@ -223,7 +223,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "a" },
+					data: {property: "a"},
 				},
 			],
 		},
@@ -233,7 +233,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "0" },
+					data: {property: "0"},
 				},
 			],
 		},
@@ -244,7 +244,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyQuotedProperty",
-					data: { property: "a" },
+					data: {property: "a"},
 				},
 			],
 		},
@@ -255,7 +255,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyQuotedProperty",
-					data: { property: "null" },
+					data: {property: "null"},
 				},
 			],
 		},
@@ -266,7 +266,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyQuotedProperty",
-					data: { property: "true" },
+					data: {property: "true"},
 				},
 			],
 		},
@@ -277,7 +277,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyQuotedProperty",
-					data: { property: "0" },
+					data: {property: "0"},
 				},
 			],
 		},
@@ -288,7 +288,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "inconsistentlyQuotedProperty",
-					data: { key: "b" },
+					data: {key: "b"},
 				},
 			],
 		},
@@ -299,7 +299,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "inconsistentlyQuotedProperty",
-					data: { key: "a" },
+					data: {key: "a"},
 				},
 			],
 		},
@@ -310,7 +310,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "inconsistentlyQuotedProperty",
-					data: { key: "b" },
+					data: {key: "b"},
 				},
 			],
 		},
@@ -331,7 +331,7 @@ ruleTester.run("quote-props", rule, {
 			code: "({ 'a': 0, [x]: 0 })",
 			output: "({ a: 0, [x]: 0 })",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "redundantQuoting",
@@ -342,7 +342,7 @@ ruleTester.run("quote-props", rule, {
 			code: "({ 'a': 0, x })",
 			output: "({ a: 0, x })",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "redundantQuoting",
@@ -369,14 +369,14 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "inconsistentlyQuotedProperty",
-					data: { key: "true" },
+					data: {key: "true"},
 				},
 			],
 		},
 		{
 			code: "({ 'a': 0, 'b': 0 })",
 			output: "({ a: 0, b: 0 })",
-			options: ["consistent-as-needed", { keywords: true }],
+			options: ["consistent-as-needed", {keywords: true}],
 			errors: [
 				{
 					messageId: "redundantQuoting",
@@ -389,33 +389,33 @@ ruleTester.run("quote-props", rule, {
 		{
 			code: "({ while: 0, b: 0 })",
 			output: '({ "while": 0, "b": 0 })',
-			options: ["consistent-as-needed", { keywords: true }],
+			options: ["consistent-as-needed", {keywords: true}],
 			errors: [
 				{
 					messageId: "requireQuotesDueToReservedWord",
-					data: { property: "while" },
+					data: {property: "while"},
 				},
 				{
 					messageId: "requireQuotesDueToReservedWord",
-					data: { property: "while" },
+					data: {property: "while"},
 				},
 			],
 		},
 		{
 			code: "({ while: 0, 'b': 0 })",
 			output: "({ \"while\": 0, 'b': 0 })",
-			options: ["consistent-as-needed", { keywords: true }],
+			options: ["consistent-as-needed", {keywords: true}],
 			errors: [
 				{
 					messageId: "requireQuotesDueToReservedWord",
-					data: { property: "while" },
+					data: {property: "while"},
 				},
 			],
 		},
 		{
 			code: "({ foo: 0, 'bar': 0 })",
 			output: "({ foo: 0, bar: 0 })",
-			options: ["consistent-as-needed", { keywords: true }],
+			options: ["consistent-as-needed", {keywords: true}],
 			errors: [
 				{
 					messageId: "redundantQuoting",
@@ -439,7 +439,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "inconsistentlyQuotedProperty",
-					data: { key: "prop2" },
+					data: {key: "prop2"},
 				},
 			],
 		},
@@ -476,7 +476,7 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyQuotedProperty",
-					data: { property: "if" },
+					data: {property: "if"},
 				},
 			],
 		},
@@ -487,51 +487,51 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyQuotedProperty",
-					data: { property: "synchronized" },
+					data: {property: "synchronized"},
 				},
 			],
 		},
 		{
 			code: "({while: 0})",
 			output: '({"while": 0})',
-			options: ["as-needed", { keywords: true }],
+			options: ["as-needed", {keywords: true}],
 			errors: [
 				{
 					messageId: "unquotedReservedProperty",
-					data: { property: "while" },
+					data: {property: "while"},
 				},
 			],
 		},
 		{
 			code: "({'unnecessary': 1, if: 0})",
 			output: "({'unnecessary': 1, \"if\": 0})",
-			options: ["as-needed", { keywords: true, unnecessary: false }],
+			options: ["as-needed", {keywords: true, unnecessary: false}],
 			errors: [
 				{
 					messageId: "unquotedReservedProperty",
-					data: { property: "if" },
+					data: {property: "if"},
 				},
 			],
 		},
 		{
 			code: "({1: 1})",
 			output: '({"1": 1})',
-			options: ["as-needed", { numbers: true }],
+			options: ["as-needed", {numbers: true}],
 			errors: [
 				{
 					messageId: "unquotedNumericProperty",
-					data: { property: "1" },
+					data: {property: "1"},
 				},
 			],
 		},
 		{
 			code: "({1: 1})",
 			output: '({"1": 1})',
-			options: ["always", { numbers: false }],
+			options: ["always", {numbers: false}],
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "1" },
+					data: {property: "1"},
 				},
 			],
 		},
@@ -542,29 +542,29 @@ ruleTester.run("quote-props", rule, {
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "291" },
+					data: {property: "291"},
 				},
 			],
 		},
 		{
 			code: "({1e2: 1})",
 			output: '({"100": 1})',
-			options: ["always", { numbers: false }],
+			options: ["always", {numbers: false}],
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "100" },
+					data: {property: "100"},
 				},
 			],
 		},
 		{
 			code: "({5.: 1})",
 			output: '({"5": 1})',
-			options: ["always", { numbers: false }],
+			options: ["always", {numbers: false}],
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "5" },
+					data: {property: "5"},
 				},
 			],
 		},
@@ -572,35 +572,35 @@ ruleTester.run("quote-props", rule, {
 			code: "({ 1n: 1 })",
 			output: '({ "1": 1 })',
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "1" },
+					data: {property: "1"},
 				},
 			],
 		},
 		{
 			code: "({ 1n: 1 })",
 			output: '({ "1": 1 })',
-			options: ["as-needed", { numbers: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["as-needed", {numbers: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unquotedNumericProperty",
-					data: { property: "1" },
+					data: {property: "1"},
 				},
 			],
 		},
 		{
 			code: "({ 1_0: 1 })",
 			output: '({ "10": 1 })',
-			options: ["as-needed", { numbers: true }],
-			languageOptions: { ecmaVersion: 2021 },
+			options: ["as-needed", {numbers: true}],
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unquotedNumericProperty",
-					data: { property: "10" },
+					data: {property: "10"},
 				},
 			],
 		},
@@ -608,11 +608,11 @@ ruleTester.run("quote-props", rule, {
 			code: "({ 1_2.3_4e0_2: 1 })",
 			output: '({ "1234": 1 })',
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "1234" },
+					data: {property: "1234"},
 				},
 			],
 		},
@@ -620,11 +620,11 @@ ruleTester.run("quote-props", rule, {
 			code: "({ 0b1_000: 1 })",
 			output: '({ "8": 1 })',
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unquotedPropertyFound",
-					data: { property: "8" },
+					data: {property: "8"},
 				},
 			],
 		},
@@ -632,11 +632,11 @@ ruleTester.run("quote-props", rule, {
 			code: "({ 1_000: a, '1_000': b })",
 			output: "({ \"1000\": a, '1_000': b })",
 			options: ["consistent-as-needed"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "inconsistentlyQuotedProperty",
-					data: { key: "1000" },
+					data: {key: "1000"},
 				},
 			],
 		},

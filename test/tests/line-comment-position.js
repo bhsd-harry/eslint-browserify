@@ -38,7 +38,7 @@ ruleTester.run("line-comment-position", rule, {
 		"1 + 1; // istanbul ignore next",
 		{
 			code: "1 + 1; // linter excepted comment",
-			options: [{ position: "above", ignorePattern: "linter" }],
+			options: [{position: "above", ignorePattern: "linter"}],
 		},
 		{
 			code: "// Meep\nconsole.log('Meep');",
@@ -74,15 +74,15 @@ ruleTester.run("line-comment-position", rule, {
 		},
 		{
 			code: "// pragma valid comment\n1 + 1;",
-			options: [{ position: "beside", ignorePattern: "pragma|linter" }],
+			options: [{position: "beside", ignorePattern: "pragma|linter"}],
 		},
 		{
 			code: "// above\n1 + 1; // ignored",
-			options: [{ ignorePattern: "ignored" }],
+			options: [{ignorePattern: "ignored"}],
 		},
 		{
 			code: "foo; // eslint-disable-line no-alert",
-			options: [{ position: "above" }],
+			options: [{position: "above"}],
 		},
 	],
 
@@ -110,7 +110,7 @@ ruleTester.run("line-comment-position", rule, {
 		{
 			code: "// jscs: disable\n1 + 1;",
 			options: [
-				{ position: "beside", applyDefaultIgnorePatterns: false },
+				{position: "beside", applyDefaultIgnorePatterns: false},
 			],
 			errors: [
 				{
@@ -123,7 +123,7 @@ ruleTester.run("line-comment-position", rule, {
 		{
 			// deprecated option still works
 			code: "// jscs: disable\n1 + 1;",
-			options: [{ position: "beside", applyDefaultPatterns: false }],
+			options: [{position: "beside", applyDefaultPatterns: false}],
 			errors: [
 				{
 					messageId: "beside",
@@ -173,7 +173,7 @@ ruleTester.run("line-comment-position", rule, {
 		},
 		{
 			code: "// pragma\n// invalid\n1 + 1;",
-			options: [{ position: "beside", ignorePattern: "pragma" }],
+			options: [{position: "beside", ignorePattern: "pragma"}],
 			errors: [
 				{
 					messageId: "beside",
@@ -184,7 +184,7 @@ ruleTester.run("line-comment-position", rule, {
 		},
 		{
 			code: "1 + 1; // linter\n2 + 2; // invalid comment",
-			options: [{ position: "above", ignorePattern: "linter" }],
+			options: [{position: "above", ignorePattern: "linter"}],
 			errors: [
 				{
 					messageId: "above",

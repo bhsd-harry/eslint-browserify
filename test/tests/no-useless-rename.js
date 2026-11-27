@@ -17,7 +17,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 6, sourceType: "module" },
+	languageOptions: {ecmaVersion: 6, sourceType: "module"},
 });
 
 ruleTester.run("no-useless-rename", rule, {
@@ -51,7 +51,7 @@ ruleTester.run("no-useless-rename", rule, {
 		"import {foo as bar, baz as qux} from 'foo';",
 		{
 			code: "import {'foo' as bar} from 'baz';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		"export {foo} from 'foo';",
 		"var foo = 0;export {foo as bar};",
@@ -60,97 +60,97 @@ ruleTester.run("no-useless-rename", rule, {
 		"export {foo as bar, baz as qux} from 'foo';",
 		{
 			code: "var foo = 0; export {foo as 'bar'};",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "export {foo as 'bar'} from 'baz';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "export {'foo' as bar} from 'baz';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "export {'foo' as 'bar'} from 'baz';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "export {'' as ' '} from 'baz';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "export {' ' as ''} from 'baz';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "export {'foo'} from 'bar';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const {...stuff} = myObject;",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "const {foo, ...stuff} = myObject;",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "const {foo: bar, ...stuff} = myObject;",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 
 		// { ignoreDestructuring: true }
 		{
 			code: "let {foo: foo} = obj;",
-			options: [{ ignoreDestructuring: true }],
+			options: [{ignoreDestructuring: true}],
 		},
 		{
 			code: "let {foo: foo, bar: baz} = obj;",
-			options: [{ ignoreDestructuring: true }],
+			options: [{ignoreDestructuring: true}],
 		},
 		{
 			code: "let {foo: foo, bar: bar} = obj;",
-			options: [{ ignoreDestructuring: true }],
+			options: [{ignoreDestructuring: true}],
 		},
 
 		// { ignoreImport: true }
 		{
 			code: "import {foo as foo} from 'foo';",
-			options: [{ ignoreImport: true }],
+			options: [{ignoreImport: true}],
 		},
 		{
 			code: "import {foo as foo, bar as baz} from 'foo';",
-			options: [{ ignoreImport: true }],
+			options: [{ignoreImport: true}],
 		},
 		{
 			code: "import {foo as foo, bar as bar} from 'foo';",
-			options: [{ ignoreImport: true }],
+			options: [{ignoreImport: true}],
 		},
 
 		// { ignoreExport: true }
 		{
 			code: "var foo = 0;export {foo as foo};",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 		{
 			code: "var foo = 0;var bar = 0;export {foo as foo, bar as baz};",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 		{
 			code: "var foo = 0;var bar = 0;export {foo as foo, bar as bar};",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 		{
 			code: "export {foo as foo} from 'foo';",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 		{
 			code: "export {foo as foo, bar as baz} from 'foo';",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 		{
 			code: "export {foo as foo, bar as bar} from 'foo';",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 	],
 
@@ -161,7 +161,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -171,7 +171,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -181,7 +181,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "a" },
+					data: {type: "Destructuring assignment", name: "a"},
 				},
 			],
 		},
@@ -191,7 +191,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "a" },
+					data: {type: "Destructuring assignment", name: "a"},
 				},
 			],
 		},
@@ -201,7 +201,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "a" },
+					data: {type: "Destructuring assignment", name: "a"},
 				},
 			],
 		},
@@ -211,7 +211,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -221,7 +221,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -231,7 +231,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -241,11 +241,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -255,7 +255,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -265,11 +265,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -279,7 +279,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -289,7 +289,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -299,7 +299,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -309,11 +309,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -323,7 +323,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -333,11 +333,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -347,15 +347,15 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -365,11 +365,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -379,7 +379,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -389,7 +389,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -399,7 +399,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -409,7 +409,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -419,7 +419,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -429,7 +429,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -439,7 +439,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -449,11 +449,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -463,15 +463,15 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -481,11 +481,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -495,7 +495,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -505,7 +505,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -515,7 +515,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -525,7 +525,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -535,11 +535,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -549,15 +549,15 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -567,11 +567,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "baz" },
+					data: {type: "Destructuring assignment", name: "baz"},
 				},
 			],
 		},
@@ -581,44 +581,44 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "const {foo: foo, ...stuff} = myObject;",
 			output: "const {foo, ...stuff} = myObject;",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "const {foo: foo, bar: baz, ...stuff} = myObject;",
 			output: "const {foo, bar: baz, ...stuff} = myObject;",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "const {foo: foo, bar: bar, ...stuff} = myObject;",
 			output: "const {foo, bar, ...stuff} = myObject;",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -628,18 +628,18 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "import {'foo' as foo} from 'foo';",
 			output: "import {foo} from 'foo';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -649,7 +649,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "a" },
+					data: {type: "Import", name: "a"},
 				},
 			],
 		},
@@ -659,7 +659,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "a" },
+					data: {type: "Import", name: "a"},
 				},
 			],
 		},
@@ -669,7 +669,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "a" },
+					data: {type: "Import", name: "a"},
 				},
 			],
 		},
@@ -679,7 +679,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -689,7 +689,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "baz" },
+					data: {type: "Import", name: "baz"},
 				},
 			],
 		},
@@ -699,11 +699,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "bar" },
+					data: {type: "Import", name: "bar"},
 				},
 			],
 		},
@@ -713,73 +713,73 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "var foo = 0; export {foo as 'foo'};",
 			output: "var foo = 0; export {foo};",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "export {foo as 'foo'} from 'bar';",
 			output: "export {foo} from 'bar';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "export {'foo' as foo} from 'bar';",
 			output: "export {'foo'} from 'bar';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "export {'foo' as 'foo'} from 'bar';",
 			output: "export {'foo'} from 'bar';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "export {' 👍 ' as ' 👍 '} from 'bar';",
 			output: "export {' 👍 '} from 'bar';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: " 👍 " },
+					data: {type: "Export", name: " 👍 "},
 				},
 			],
 		},
 		{
 			code: "export {'' as ''} from 'bar';",
 			output: "export {''} from 'bar';",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "" },
+					data: {type: "Export", name: ""},
 				},
 			],
 		},
@@ -789,7 +789,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "a" },
+					data: {type: "Export", name: "a"},
 				},
 			],
 		},
@@ -799,7 +799,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "a" },
+					data: {type: "Export", name: "a"},
 				},
 			],
 		},
@@ -809,7 +809,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "a" },
+					data: {type: "Export", name: "a"},
 				},
 			],
 		},
@@ -819,7 +819,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -829,7 +829,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "baz" },
+					data: {type: "Export", name: "baz"},
 				},
 			],
 		},
@@ -839,11 +839,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "bar" },
+					data: {type: "Export", name: "bar"},
 				},
 			],
 		},
@@ -853,7 +853,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -863,7 +863,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "a" },
+					data: {type: "Export", name: "a"},
 				},
 			],
 		},
@@ -873,7 +873,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "a" },
+					data: {type: "Export", name: "a"},
 				},
 			],
 		},
@@ -883,7 +883,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "a" },
+					data: {type: "Export", name: "a"},
 				},
 			],
 		},
@@ -893,7 +893,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -903,7 +903,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "baz" },
+					data: {type: "Export", name: "baz"},
 				},
 			],
 		},
@@ -913,11 +913,11 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "bar" },
+					data: {type: "Export", name: "bar"},
 				},
 			],
 		},
@@ -929,7 +929,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -939,7 +939,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -949,7 +949,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "bar" },
+					data: {type: "Destructuring assignment", name: "bar"},
 				},
 			],
 		},
@@ -959,7 +959,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -969,7 +969,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -979,7 +979,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -989,7 +989,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -999,7 +999,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1009,7 +1009,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1019,7 +1019,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1029,7 +1029,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1039,7 +1039,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1049,7 +1049,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1059,7 +1059,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1069,7 +1069,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1079,7 +1079,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1089,7 +1089,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1099,7 +1099,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1109,7 +1109,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1119,7 +1119,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1129,7 +1129,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1139,7 +1139,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Destructuring assignment", name: "foo" },
+					data: {type: "Destructuring assignment", name: "foo"},
 				},
 			],
 		},
@@ -1149,7 +1149,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1159,7 +1159,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "bar" },
+					data: {type: "Import", name: "bar"},
 				},
 			],
 		},
@@ -1169,7 +1169,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1179,7 +1179,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1189,7 +1189,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1199,7 +1199,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1209,7 +1209,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1219,7 +1219,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 				},
 			],
 		},
@@ -1229,7 +1229,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1239,7 +1239,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "bar" },
+					data: {type: "Export", name: "bar"},
 				},
 			],
 		},
@@ -1249,7 +1249,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1259,7 +1259,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1269,7 +1269,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1279,7 +1279,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1289,7 +1289,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1299,7 +1299,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1309,7 +1309,7 @@ ruleTester.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 				},
 			],
 		},
@@ -1330,11 +1330,11 @@ ruleTesterTypeScript.run("no-useless-rename", rule, {
 		"export {type foo as bar} from 'foo';",
 		{
 			code: "import {type foo as foo} from 'foo';",
-			options: [{ ignoreImport: true }],
+			options: [{ignoreImport: true}],
 		},
 		{
 			code: "export {type foo as foo} from 'foo';",
-			options: [{ ignoreExport: true }],
+			options: [{ignoreExport: true}],
 		},
 	],
 	invalid: [
@@ -1344,7 +1344,7 @@ ruleTesterTypeScript.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1358,7 +1358,7 @@ ruleTesterTypeScript.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "foo" },
+					data: {type: "Import", name: "foo"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1372,7 +1372,7 @@ ruleTesterTypeScript.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Import", name: "type" },
+					data: {type: "Import", name: "type"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1386,7 +1386,7 @@ ruleTesterTypeScript.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1400,7 +1400,7 @@ ruleTesterTypeScript.run("no-useless-rename", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyRenamed",
-					data: { type: "Export", name: "foo" },
+					data: {type: "Export", name: "foo"},
 					line: 1,
 					column: 14,
 					endLine: 1,

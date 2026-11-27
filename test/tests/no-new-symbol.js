@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("no-new-symbol", rule, {
 	valid: [
@@ -29,11 +29,11 @@ ruleTester.run("no-new-symbol", rule, {
 	invalid: [
 		{
 			code: "var foo = new Symbol('foo');",
-			errors: [{ messageId: "noNewSymbol" }],
+			errors: [{messageId: "noNewSymbol"}],
 		},
 		{
 			code: "function bar() { return function Symbol() {}; } var baz = new Symbol('baz');",
-			errors: [{ messageId: "noNewSymbol" }],
+			errors: [{messageId: "noNewSymbol"}],
 		},
 	],
 });

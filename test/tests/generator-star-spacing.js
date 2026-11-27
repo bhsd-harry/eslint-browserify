@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2018 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2018}});
 
 const missingBeforeError = {
 	messageId: "missingBefore",
@@ -250,207 +250,207 @@ ruleTester.run("generator-star-spacing", rule, {
 		// {"before": true, "after": false}
 		{
 			code: "function foo(){}",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "function *foo(){}",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "function *foo(arg1, arg2){}",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "var foo = function *foo(){};",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "var foo = function *(){};",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "var foo = { *foo(){} };",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "var foo = {*foo(){} };",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "class Foo { *foo(){} }",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "class Foo {*foo(){} }",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "class Foo { static *foo(){} }",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 
 		// {"before": false, "after": true}
 		{
 			code: "function foo(){}",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "function* foo(){}",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "function* foo(arg1, arg2){}",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "var foo = function* foo(){};",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "var foo = function* (){};",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "var foo = {* foo(){} };",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "var foo = { * foo(){} };",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "class Foo {* foo(){} }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "class Foo { * foo(){} }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 		{
 			code: "class Foo { static* foo(){} }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 		},
 
 		// {"before": true, "after": true}
 		{
 			code: "function foo(){}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "function * foo(){}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "function * foo(arg1, arg2){}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "var foo = function * foo(){};",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "var foo = function * (){};",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "var foo = { * foo(){} };",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "var foo = {* foo(){} };",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "class Foo { * foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "class Foo {* foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "class Foo { static * foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 
 		// {"before": false, "after": false}
 		{
 			code: "function foo(){}",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "function*foo(){}",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "function*foo(arg1, arg2){}",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "var foo = function*foo(){};",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "var foo = function*(){};",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "var foo = {*foo(){} };",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "var foo = { *foo(){} };",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "class Foo {*foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "class Foo { *foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "class Foo { static*foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 
 		// full configurability
 		{
 			code: "function * foo(){}",
-			options: [{ before: false, after: false, named: "both" }],
+			options: [{before: false, after: false, named: "both"}],
 		},
 		{
 			code: "var foo = function * (){};",
-			options: [{ before: false, after: false, anonymous: "both" }],
+			options: [{before: false, after: false, anonymous: "both"}],
 		},
 		{
 			code: "class Foo { * foo(){} }",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 		},
 		{
 			code: "var foo = { * foo(){} }",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 		},
 		{
 			code: "var foo = { bar: function * () {} }",
-			options: [{ before: false, after: false, anonymous: "both" }],
+			options: [{before: false, after: false, anonymous: "both"}],
 		},
 		{
 			code: "class Foo { static * foo(){} }",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 		},
 
 		// default to top level "before"
 		{
 			code: "function *foo(){}",
-			options: [{ method: "both" }],
+			options: [{method: "both"}],
 		},
 
 		// don't apply unrelated override
 		{
 			code: "function*foo(){}",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 		},
 
 		// ensure using object-type override works
@@ -460,7 +460,7 @@ ruleTester.run("generator-star-spacing", rule, {
 				{
 					before: false,
 					after: false,
-					named: { before: true, after: true },
+					named: {before: true, after: true},
 				},
 			],
 		},
@@ -468,33 +468,33 @@ ruleTester.run("generator-star-spacing", rule, {
 		// unspecified option uses default
 		{
 			code: "function *foo(){}",
-			options: [{ before: false, after: false, named: { before: true } }],
+			options: [{before: false, after: false, named: {before: true}}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7101#issuecomment-246080531
 		{
 			code: "async function foo() { }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "(async function() { })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "async () => { }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "({async foo() { }})",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "class A {async foo() { }}",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "(class {async foo() { }})",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 	],
 
@@ -758,37 +758,37 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function*foo(){}",
 			output: "function *foo(){}",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [missingBeforeError],
 		},
 		{
 			code: "function* foo(arg1, arg2){}",
 			output: "function *foo(arg1, arg2){}",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [missingBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "var foo = function*foo(){};",
 			output: "var foo = function *foo(){};",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [missingBeforeError],
 		},
 		{
 			code: "var foo = function* (){};",
 			output: "var foo = function *(){};",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [missingBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "var foo = {* foo(){} };",
 			output: "var foo = {*foo(){} };",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [unexpectedAfterError],
 		},
 		{
 			code: "class Foo {* foo(){} }",
 			output: "class Foo {*foo(){} }",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [unexpectedAfterError],
 		},
 
@@ -796,43 +796,43 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function*foo(){}",
 			output: "function* foo(){}",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "function *foo(arg1, arg2){}",
 			output: "function* foo(arg1, arg2){}",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [unexpectedBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = function *foo(){};",
 			output: "var foo = function* foo(){};",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [unexpectedBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = function *(){};",
 			output: "var foo = function* (){};",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [unexpectedBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = { *foo(){} };",
 			output: "var foo = { * foo(){} };",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "class Foo { *foo(){} }",
 			output: "class Foo { * foo(){} }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "class Foo { static *foo(){} }",
 			output: "class Foo { static* foo(){} }",
-			options: [{ before: false, after: true }],
+			options: [{before: false, after: true}],
 			errors: [unexpectedBeforeError, missingAfterError],
 		},
 
@@ -840,43 +840,43 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function*foo(){}",
 			output: "function * foo(){}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "function*foo(arg1, arg2){}",
 			output: "function * foo(arg1, arg2){}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = function*foo(){};",
 			output: "var foo = function * foo(){};",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = function*(){};",
 			output: "var foo = function * (){};",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = {*foo(){} };",
 			output: "var foo = {* foo(){} };",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "class Foo {*foo(){} }",
 			output: "class Foo {* foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "class Foo { static*foo(){} }",
 			output: "class Foo { static * foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 
@@ -884,43 +884,43 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function * foo(){}",
 			output: "function*foo(){}",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "function * foo(arg1, arg2){}",
 			output: "function*foo(arg1, arg2){}",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "var foo = function * foo(){};",
 			output: "var foo = function*foo(){};",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "var foo = function * (){};",
 			output: "var foo = function*(){};",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "var foo = { * foo(){} };",
 			output: "var foo = { *foo(){} };",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedAfterError],
 		},
 		{
 			code: "class Foo { * foo(){} }",
 			output: "class Foo { *foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedAfterError],
 		},
 		{
 			code: "class Foo { static * foo(){} }",
 			output: "class Foo { static*foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 
@@ -928,37 +928,37 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function*foo(){}",
 			output: "function * foo(){}",
-			options: [{ before: false, after: false, named: "both" }],
+			options: [{before: false, after: false, named: "both"}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "var foo = function*(){};",
 			output: "var foo = function * (){};",
-			options: [{ before: false, after: false, anonymous: "both" }],
+			options: [{before: false, after: false, anonymous: "both"}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "class Foo { *foo(){} }",
 			output: "class Foo { * foo(){} }",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "var foo = { *foo(){} }",
 			output: "var foo = { * foo(){} }",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 			errors: [missingAfterError],
 		},
 		{
 			code: "var foo = { bar: function*() {} }",
 			output: "var foo = { bar: function * () {} }",
-			options: [{ before: false, after: false, anonymous: "both" }],
+			options: [{before: false, after: false, anonymous: "both"}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "class Foo { static*foo(){} }",
 			output: "class Foo { static * foo(){} }",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 
@@ -966,7 +966,7 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function*foo(){}",
 			output: "function *foo(){}",
-			options: [{ method: "both" }],
+			options: [{method: "both"}],
 			errors: [missingBeforeError],
 		},
 
@@ -974,7 +974,7 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function * foo(){}",
 			output: "function*foo(){}",
-			options: [{ before: false, after: false, method: "both" }],
+			options: [{before: false, after: false, method: "both"}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 
@@ -986,7 +986,7 @@ ruleTester.run("generator-star-spacing", rule, {
 				{
 					before: false,
 					after: false,
-					named: { before: true, after: true },
+					named: {before: true, after: true},
 				},
 			],
 			errors: [missingBeforeError, missingAfterError],
@@ -996,7 +996,7 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "function*foo(){}",
 			output: "function *foo(){}",
-			options: [{ before: false, after: false, named: { before: true } }],
+			options: [{before: false, after: false, named: {before: true}}],
 			errors: [missingBeforeError],
 		},
 
@@ -1004,37 +1004,37 @@ ruleTester.run("generator-star-spacing", rule, {
 		{
 			code: "({ async * foo(){} })",
 			output: "({ async*foo(){} })",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "({ async*foo(){} })",
 			output: "({ async * foo(){} })",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "class Foo { async * foo(){} }",
 			output: "class Foo { async*foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "class Foo { async*foo(){} }",
 			output: "class Foo { async * foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 		{
 			code: "class Foo { static async * foo(){} }",
 			output: "class Foo { static async*foo(){} }",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [unexpectedBeforeError, unexpectedAfterError],
 		},
 		{
 			code: "class Foo { static async*foo(){} }",
 			output: "class Foo { static async * foo(){} }",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [missingBeforeError, missingAfterError],
 		},
 	],

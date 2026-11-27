@@ -23,7 +23,7 @@ const errors = [
 ];
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 6, sourceType: "script" },
+	languageOptions: {ecmaVersion: 6, sourceType: "script"},
 });
 
 ruleTester.run("prefer-template", rule, {

@@ -3,7 +3,7 @@
  * @author Hiroki Osame
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
@@ -90,7 +90,7 @@ ruleTester.run('no-duplicate-attr-inheritance', rule, {
         <div v-if="condition3" v-bind="$attrs"></div>
       </template>
       `,
-      options: [{ checkMultiRootNodes: false }],
+      options: [{checkMultiRootNodes: false}],
     },
     {
       filename: 'test.vue',
@@ -226,7 +226,7 @@ ruleTester.run('no-duplicate-attr-inheritance', rule, {
     {
       filename: 'test.vue',
       code: `<template><div v-bind="$attrs"></div><div></div></template>`,
-      options: [{ checkMultiRootNodes: true }],
+      options: [{checkMultiRootNodes: true}],
       errors: [
         {
           message: 'Set "inheritAttrs" to false.',
@@ -246,7 +246,7 @@ ruleTester.run('no-duplicate-attr-inheritance', rule, {
         <div v-if="condition2"></div>
       </template>
       `,
-      options: [{ checkMultiRootNodes: true }],
+      options: [{checkMultiRootNodes: true}],
       errors: [
         {
           message: 'Set "inheritAttrs" to false.',

@@ -2,7 +2,7 @@
  * @author Wayne Zhang
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -74,7 +74,7 @@ tester.run('define-props-destructuring', rule, {
       const props = defineProps(['foo'])
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
     },
     {
       filename: 'test.vue',
@@ -83,7 +83,7 @@ tester.run('define-props-destructuring', rule, {
       const props = withDefaults(defineProps(['foo']), { foo: 'default' })
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
     },
     {
       filename: 'test.vue',
@@ -92,7 +92,7 @@ tester.run('define-props-destructuring', rule, {
       const props = defineProps<{ foo?: string }>()
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -105,7 +105,7 @@ tester.run('define-props-destructuring', rule, {
       const props = defineProps<Props>()
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -118,7 +118,7 @@ tester.run('define-props-destructuring', rule, {
       const props = defineProps(propsObj)
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -284,7 +284,7 @@ tester.run('define-props-destructuring', rule, {
       const { foo } = defineProps(['foo'])
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       errors: [
         {
           messageId: 'avoidDestructuring',
@@ -302,7 +302,7 @@ tester.run('define-props-destructuring', rule, {
       const { foo } = withDefaults(defineProps(['foo']), { foo: 'default' })
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       errors: [
         {
           messageId: 'avoidDestructuring',
@@ -320,7 +320,7 @@ tester.run('define-props-destructuring', rule, {
       const { foo } = defineProps<{ foo?: string }>()
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -342,7 +342,7 @@ tester.run('define-props-destructuring', rule, {
       const { foo } = defineProps<Props>()
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -364,7 +364,7 @@ tester.run('define-props-destructuring', rule, {
       const { foo } = defineProps(propsObj)
       </script>
       `,
-      options: [{ destructure: 'never' }],
+      options: [{destructure: 'never'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -422,7 +422,7 @@ tester.run('define-props-destructuring', rule, {
       withDefaults(defineProps(['foo']), { foo: 'default' })
       </script>
       `,
-      options: [{ destructure: 'always' }],
+      options: [{destructure: 'always'}],
       errors: [
         {
           messageId: 'preferDestructuring',
@@ -440,7 +440,7 @@ tester.run('define-props-destructuring', rule, {
       withDefaults(defineProps<{ foo?: string }>(), { foo: 'default' })
       </script>
       `,
-      options: [{ destructure: 'always' }],
+      options: [{destructure: 'always'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -461,7 +461,7 @@ tester.run('define-props-destructuring', rule, {
       defineProps(['foo'])
       </script>
       `,
-      options: [{ destructure: 'always' }],
+      options: [{destructure: 'always'}],
       errors: [
         {
           messageId: 'preferDestructuring',
@@ -479,7 +479,7 @@ tester.run('define-props-destructuring', rule, {
       defineProps<{ foo?: string }>()
       </script>
       `,
-      options: [{ destructure: 'always' }],
+      options: [{destructure: 'always'}],
       languageOptions: {
         parserOptions: {},
       },

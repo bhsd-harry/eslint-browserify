@@ -1,7 +1,7 @@
 /**
  * @author lsdsjy
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -24,7 +24,7 @@ tester.run('max-lines-per-block', rule, {
         <div></div>
       </template>
       `,
-      options: [{ template: 1 }],
+      options: [{template: 1}],
     },
     {
       code: `
@@ -33,7 +33,7 @@ tester.run('max-lines-per-block', rule, {
         <div></div>
       </template>
       `,
-      options: [{ template: 1, skipBlankLines: true }],
+      options: [{template: 1, skipBlankLines: true}],
     },
     {
       code: `
@@ -42,7 +42,7 @@ tester.run('max-lines-per-block', rule, {
         </div>
       </template>
       `,
-      options: [{ script: 1, style: 1 }],
+      options: [{script: 1, style: 1}],
     },
   ],
   invalid: [
@@ -53,7 +53,7 @@ tester.run('max-lines-per-block', rule, {
         <div></div>
       </template>
       `,
-      options: [{ template: 1 }],
+      options: [{template: 1}],
       errors: [
         {
           message: 'Block has too many lines (2). Maximum allowed is 1.',
@@ -72,7 +72,7 @@ tester.run('max-lines-per-block', rule, {
         console.log(a)
       </script>
       `,
-      options: [{ script: 1, skipBlankLines: true }],
+      options: [{script: 1, skipBlankLines: true}],
       errors: [
         {
           message: 'Block has too many lines (2). Maximum allowed is 1.',

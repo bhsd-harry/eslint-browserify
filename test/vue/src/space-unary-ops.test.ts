@@ -1,12 +1,12 @@
 /**
  * @author Toru Nagashima
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('space-unary-ops', rule, {
@@ -16,11 +16,11 @@ tester.run('space-unary-ops', rule, {
     '<template><div :[typeof(a)]="a" /></template>',
     {
       code: '<template><div :attr="! a" /></template>',
-      options: [{ nonwords: true }],
+      options: [{nonwords: true}],
     },
     {
       code: '<template><div :[!a]="a" /></template>',
-      options: [{ nonwords: true }],
+      options: [{nonwords: true}],
     },
     // CSS vars injection
     `
@@ -75,7 +75,7 @@ tester.run('space-unary-ops', rule, {
     {
       code: '<template><div :[!a]="!a" /></template>',
       output: '<template><div :[!a]="! a" /></template>',
-      options: [{ nonwords: true }],
+      options: [{nonwords: true}],
       errors: [
         {
           message: "Unary operator '!' must be followed by whitespace.",

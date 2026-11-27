@@ -20,7 +20,7 @@ const ruleTester = new RuleTester();
 
 ruleTester.run("no-mixed-requires", rule, {
 	valid: [
-		{ code: "var a, b = 42, c = doStuff()", options: [false] },
+		{code: "var a, b = 42, c = doStuff()", options: [false]},
 		{
 			code: "var a = require(42), b = require(), c = require('y'), d = require(doStuff())",
 			options: [false],
@@ -55,16 +55,16 @@ ruleTester.run("no-mixed-requires", rule, {
 		},
 		{
 			code: "var fs = require('fs'), foo = require('./foo')",
-			options: [{ grouping: false }],
+			options: [{grouping: false}],
 		},
 		{
 			code: "var foo = require('foo'), bar = require(getName())",
 			options: [false],
 		},
-		{ code: "var a;", options: [true] },
+		{code: "var a;", options: [true]},
 		{
 			code: "var async = require('async'), debug = require('diagnostics')('my-module')",
-			options: [{ allowCall: true }],
+			options: [{allowCall: true}],
 		},
 	],
 	invalid: [
@@ -106,7 +106,7 @@ ruleTester.run("no-mixed-requires", rule, {
 		},
 		{
 			code: "var fs = require('fs'), foo = require('foo')",
-			options: [{ grouping: true }],
+			options: [{grouping: true}],
 			errors: [
 				{
 					messageId: "noMixCoreModuleFileComputed",
@@ -151,7 +151,7 @@ ruleTester.run("no-mixed-requires", rule, {
 		},
 		{
 			code: "var async = require('async'), debug = require('diagnostics').someFun('my-module')",
-			options: [{ allowCall: true }],
+			options: [{allowCall: true}],
 			errors: [
 				{
 					messageId: "noMixRequire",

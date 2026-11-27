@@ -40,7 +40,7 @@ function invalid(code, output) {
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("prefer-exponentiation-operator", rule, {
 	valid: [
@@ -59,11 +59,11 @@ ruleTester.run("prefer-exponentiation-operator", rule, {
 		"Math[pow](a, b)",
 		{
 			code: "globalThis.Object.pow(a, b)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "globalThis.Math.max(a, b)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// not the global Math
@@ -76,22 +76,22 @@ ruleTester.run("prefer-exponentiation-operator", rule, {
 
 		{
 			code: "globalThis.Math.pow(a, b)",
-			languageOptions: { ecmaVersion: 2019 },
+			languageOptions: {ecmaVersion: 2019},
 		},
 		{
 			code: "globalThis.Math.pow(a, b)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "globalThis.Math.pow(a, b)",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
                 var globalThis = bar;
                 globalThis.Math.pow(a, b)
             `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		"class C { #pow; foo() { Math.#pow(a, b); } }",
@@ -106,7 +106,7 @@ ruleTester.run("prefer-exponentiation-operator", rule, {
 		{
 			code: "globalThis.Math.pow(a, b)",
 			output: "a**b",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "useExponentiation",
@@ -120,7 +120,7 @@ ruleTester.run("prefer-exponentiation-operator", rule, {
 		{
 			code: "globalThis.Math['pow'](a, b)",
 			output: "a**b",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "useExponentiation",

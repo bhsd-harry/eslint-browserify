@@ -45,7 +45,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -58,7 +58,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -71,7 +71,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -84,7 +84,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 19,
 					endLine: 1,
@@ -97,7 +97,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -110,7 +110,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -123,7 +123,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "i" },
+					data: {name: "i"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -136,7 +136,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -144,7 +144,7 @@ ruleTester.run("no-const-assign", rule, {
 				},
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -157,7 +157,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 31,
 					endLine: 1,
@@ -170,7 +170,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 32,
 					endLine: 1,
@@ -183,7 +183,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -196,7 +196,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -209,7 +209,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -222,7 +222,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -235,7 +235,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -248,7 +248,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 19,
 					endLine: 1,
@@ -261,7 +261,7 @@ ruleTester.run("no-const-assign", rule, {
 			errors: [
 				{
 					messageId: "const",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 1,
 					column: 25,
 					endLine: 1,

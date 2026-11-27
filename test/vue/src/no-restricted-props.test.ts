@@ -1,9 +1,9 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -161,7 +161,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ name: 'bar' }, { name: 'baz', message: 'Using Baz' }],
+      options: [{name: 'bar'}, {name: 'baz', message: 'Using Baz'}],
       errors: [
         {
           message: 'Using `bar` props is not allowed.',
@@ -193,9 +193,9 @@ tester.run('no-restricted-props', rule as RuleModule, {
       </script>
       `,
       options: [
-        { name: 'foo', suggest: 'Foo' },
-        { name: 'bar', suggest: 'Bar' },
-        { name: '0', suggest: 'Zero' },
+        {name: 'foo', suggest: 'Foo'},
+        {name: 'bar', suggest: 'Bar'},
+        {name: '0', suggest: 'Zero'},
       ],
       errors: [
         {
@@ -283,9 +283,9 @@ tester.run('no-restricted-props', rule as RuleModule, {
       </script>
       `,
       options: [
-        { name: 'foo', suggest: 'Foo' },
-        { name: 'bar', suggest: 'b-a-r' },
-        { name: 'baz', suggest: 'Baz' },
+        {name: 'foo', suggest: 'Foo'},
+        {name: 'bar', suggest: 'b-a-r'},
+        {name: 'baz', suggest: 'Baz'},
       ],
       errors: [
         {
@@ -368,7 +368,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       })
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       errors: [
         {
           message: 'Using `foo` props is not allowed.',
@@ -398,7 +398,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       defineProps(['foo'])
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       errors: [
         {
           message: 'Using `foo` props is not allowed.',
@@ -428,7 +428,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       }>()
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -464,7 +464,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       defineProps<Props>()
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -505,7 +505,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       )
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -553,7 +553,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       )
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -601,7 +601,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       }
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       languageOptions: {
         parserOptions: {},
       },
@@ -639,7 +639,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
         defineProps<Props>()
         </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       errors: [
         {
           message: 'Using `foo` props is not allowed.',
@@ -659,7 +659,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       const {foo=false} = defineProps({foo:Boolean})
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       errors: [
         {
           message: 'Using `foo` props is not allowed.',
@@ -687,7 +687,7 @@ tester.run('no-restricted-props', rule as RuleModule, {
       const {foo:bar=false} = defineProps({foo:Boolean})
       </script>
       `,
-      options: [{ name: 'foo', suggest: 'Foo' }],
+      options: [{name: 'foo', suggest: 'Foo'}],
       errors: [
         {
           message: 'Using `foo` props is not allowed.',

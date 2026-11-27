@@ -20,66 +20,66 @@ const ruleTester = new RuleTester();
 
 ruleTester.run("no-restricted-modules", rule, {
 	valid: [
-		{ code: 'require("fs")', options: ["crypto"] },
-		{ code: 'require("path")', options: ["crypto", "stream", "os"] },
+		{code: 'require("fs")', options: ["crypto"]},
+		{code: 'require("path")', options: ["crypto", "stream", "os"]},
 		'require("fs ")',
-		{ code: "require(2)", options: ["crypto"] },
-		{ code: "require(foo)", options: ["crypto"] },
-		{ code: "var foo = bar('crypto');", options: ["crypto"] },
-		{ code: 'require("foo/bar");', options: ["foo"] },
+		{code: "require(2)", options: ["crypto"]},
+		{code: "require(foo)", options: ["crypto"]},
+		{code: "var foo = bar('crypto');", options: ["crypto"]},
+		{code: 'require("foo/bar");', options: ["foo"]},
 		{
 			code: 'var withPaths = require("foo/bar");',
-			options: [{ paths: ["foo", "bar"] }],
+			options: [{paths: ["foo", "bar"]}],
 		},
 		{
 			code: 'var withPatterns = require("foo/bar");',
-			options: [{ patterns: ["foo/c*"] }],
+			options: [{patterns: ["foo/c*"]}],
 		},
 		{
 			code: 'var withPatternsAndPaths = require("foo/bar");',
-			options: [{ paths: ["foo"], patterns: ["foo/c*"] }],
+			options: [{paths: ["foo"], patterns: ["foo/c*"]}],
 		},
 		{
 			code: 'var withGitignores = require("foo/bar");',
-			options: [{ paths: ["foo"], patterns: ["foo/*", "!foo/bar"] }],
+			options: [{paths: ["foo"], patterns: ["foo/*", "!foo/bar"]}],
 		},
 		{
 			code: "require(`fs`)",
 			options: ["crypto"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "require(`foo${bar}`)",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "var foo = require('foo');", options: ["../foo"] },
-		{ code: "var foo = require('foo');", options: [{ paths: ["../foo"] }] },
+		{code: "var foo = require('foo');", options: ["../foo"]},
+		{code: "var foo = require('foo');", options: [{paths: ["../foo"]}]},
 		{
 			code: "var foo = require('foo');",
-			options: [{ patterns: ["../foo"] }],
+			options: [{patterns: ["../foo"]}],
 		},
-		{ code: "var foo = require('foo');", options: ["/foo"] },
-		{ code: "var foo = require('foo');", options: [{ paths: ["/foo"] }] },
+		{code: "var foo = require('foo');", options: ["/foo"]},
+		{code: "var foo = require('foo');", options: [{paths: ["/foo"]}]},
 		"var relative = require('../foo');",
-		{ code: "var relative = require('../foo');", options: ["../notFoo"] },
+		{code: "var relative = require('../foo');", options: ["../notFoo"]},
 		{
 			code: "var relativeWithPaths = require('../foo');",
-			options: [{ paths: ["../notFoo"] }],
+			options: [{paths: ["../notFoo"]}],
 		},
 		{
 			code: "var relativeWithPatterns = require('../foo');",
-			options: [{ patterns: ["notFoo"] }],
+			options: [{patterns: ["notFoo"]}],
 		},
 		"var absolute = require('/foo');",
-		{ code: "var absolute = require('/foo');", options: ["/notFoo"] },
+		{code: "var absolute = require('/foo');", options: ["/notFoo"]},
 		{
 			code: "var absoluteWithPaths = require('/foo');",
-			options: [{ paths: ["/notFoo"] }],
+			options: [{paths: ["/notFoo"]}],
 		},
 		{
 			code: "var absoluteWithPatterns = require('/foo');",
-			options: [{ patterns: ["notFoo"] }],
+			options: [{patterns: ["notFoo"]}],
 		},
 	],
 	invalid: [
@@ -89,7 +89,7 @@ ruleTester.run("no-restricted-modules", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "fs" },
+					data: {name: "fs"},
 				},
 			],
 		},
@@ -99,7 +99,7 @@ ruleTester.run("no-restricted-modules", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "os" },
+					data: {name: "os"},
 				},
 			],
 		},
@@ -109,17 +109,17 @@ ruleTester.run("no-restricted-modules", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo/bar" },
+					data: {name: "foo/bar"},
 				},
 			],
 		},
 		{
 			code: 'var withPaths = require("foo/bar");',
-			options: [{ paths: ["foo/bar"] }],
+			options: [{paths: ["foo/bar"]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo/bar" },
+					data: {name: "foo/bar"},
 				},
 			],
 		},
@@ -186,22 +186,22 @@ ruleTester.run("no-restricted-modules", rule, {
 		{
 			code: "require(`fs`)",
 			options: ["fs"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "fs" },
+					data: {name: "fs"},
 				},
 			],
 		},
 		{
 			code: "require(`crypt\\o`);",
 			options: ["crypto"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "crypto" },
+					data: {name: "crypto"},
 				},
 			],
 		},
@@ -219,7 +219,7 @@ ruleTester.run("no-restricted-modules", rule, {
 		},
 		{
 			code: "var relativeWithPaths = require('../foo');",
-			options: [{ paths: ["../foo"] }],
+			options: [{paths: ["../foo"]}],
 			errors: [
 				{
 					message: "'../foo' module is restricted from being used.",
@@ -231,7 +231,7 @@ ruleTester.run("no-restricted-modules", rule, {
 		},
 		{
 			code: "var relativeWithPatterns = require('../foo');",
-			options: [{ patterns: ["../foo"] }],
+			options: [{patterns: ["../foo"]}],
 			errors: [
 				{
 					message:
@@ -256,7 +256,7 @@ ruleTester.run("no-restricted-modules", rule, {
 		},
 		{
 			code: "var absoluteWithPaths = require('/foo');",
-			options: [{ paths: ["/foo"] }],
+			options: [{paths: ["/foo"]}],
 			errors: [
 				{
 					message: "'/foo' module is restricted from being used.",
@@ -268,7 +268,7 @@ ruleTester.run("no-restricted-modules", rule, {
 		},
 		{
 			code: "var absoluteWithPatterns = require('/foo');",
-			options: [{ patterns: ["foo"] }],
+			options: [{patterns: ["foo"]}],
 			errors: [
 				{
 					message:

@@ -24,20 +24,20 @@ const ruleTester = new RuleTester({
 });
 
 const valid = [
-	{ code: "var x = require('y');" },
-	{ code: "if (x) { x.require('y'); }" },
-	{ code: "var x;\nx = require('y');" },
-	{ code: "var x = 1, y = require('y');" },
-	{ code: "var x = require('y'), y = require('y'), z = require('z');" },
-	{ code: "var x = require('y').foo;" },
-	{ code: "require('y').foo();" },
-	{ code: "require('y');" },
+	{code: "var x = require('y');"},
+	{code: "if (x) { x.require('y'); }"},
+	{code: "var x;\nx = require('y');"},
+	{code: "var x = 1, y = require('y');"},
+	{code: "var x = require('y'), y = require('y'), z = require('z');"},
+	{code: "var x = require('y').foo;"},
+	{code: "require('y').foo();"},
+	{code: "require('y');"},
 	{
 		code: "function x(){}\n\n\nx();\n\n\nif (x > y) {\n\tdoSomething()\n\n}\n\nvar x = require('y').foo;",
 	},
-	{ code: "var logger = require(DEBUG ? 'dev-logger' : 'logger');" },
-	{ code: "var logger = DEBUG ? require('dev-logger') : require('logger');" },
-	{ code: "function localScopedRequire(require) { require('y'); }" },
+	{code: "var logger = require(DEBUG ? 'dev-logger' : 'logger');"},
+	{code: "var logger = DEBUG ? require('dev-logger') : require('logger');"},
+	{code: "function localScopedRequire(require) { require('y'); }"},
 	{
 		code: "var someFunc = require('./someFunc'); someFunc(function(require) { return('bananas'); });",
 	},
@@ -45,7 +45,7 @@ const valid = [
 	// Optional chaining
 	{
 		code: "var x = require('y')?.foo;",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 	},
 ];
 
@@ -79,12 +79,12 @@ const invalid = [
 	// non-block statements
 	{
 		code: "var getModule = x => require(x);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors: [error],
 	},
 	{
 		code: "var x = (x => require(x))('weird')",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors: [error],
 	},
 	{

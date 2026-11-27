@@ -17,61 +17,61 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2022, sourceType: "module" },
+	languageOptions: {ecmaVersion: 2022, sourceType: "module"},
 });
 
 ruleTester.run("no-restricted-imports", rule, {
 	valid: [
 		'import os from "os";',
-		{ code: 'import os from "os";', options: ["osx"] },
-		{ code: 'import fs from "fs";', options: ["crypto"] },
+		{code: 'import os from "os";', options: ["osx"]},
+		{code: 'import fs from "fs";', options: ["crypto"]},
 		{
 			code: 'import path from "path";',
 			options: ["crypto", "stream", "os"],
 		},
 		'import async from "async";',
-		{ code: 'import "foo"', options: ["crypto"] },
-		{ code: 'import "foo/bar";', options: ["foo"] },
+		{code: 'import "foo"', options: ["crypto"]},
+		{code: 'import "foo/bar";', options: ["foo"]},
 		{
 			code: 'import withPaths from "foo/bar";',
-			options: [{ paths: ["foo", "bar"] }],
+			options: [{paths: ["foo", "bar"]}],
 		},
 		{
 			code: 'import withPatterns from "foo/bar";',
-			options: [{ patterns: ["foo/c*"] }],
+			options: [{patterns: ["foo/c*"]}],
 		},
-		{ code: "import foo from 'foo';", options: ["../foo"] },
-		{ code: "import foo from 'foo';", options: [{ paths: ["../foo"] }] },
-		{ code: "import foo from 'foo';", options: [{ patterns: ["../foo"] }] },
-		{ code: "import foo from 'foo';", options: ["/foo"] },
-		{ code: "import foo from 'foo';", options: [{ paths: ["/foo"] }] },
+		{code: "import foo from 'foo';", options: ["../foo"]},
+		{code: "import foo from 'foo';", options: [{paths: ["../foo"]}]},
+		{code: "import foo from 'foo';", options: [{patterns: ["../foo"]}]},
+		{code: "import foo from 'foo';", options: ["/foo"]},
+		{code: "import foo from 'foo';", options: [{paths: ["/foo"]}]},
 		"import relative from '../foo';",
-		{ code: "import relative from '../foo';", options: ["../notFoo"] },
+		{code: "import relative from '../foo';", options: ["../notFoo"]},
 		{
 			code: "import relativeWithPaths from '../foo';",
-			options: [{ paths: ["../notFoo"] }],
+			options: [{paths: ["../notFoo"]}],
 		},
 		{
 			code: "import relativeWithPatterns from '../foo';",
-			options: [{ patterns: ["notFoo"] }],
+			options: [{patterns: ["notFoo"]}],
 		},
 		"import absolute from '/foo';",
-		{ code: "import absolute from '/foo';", options: ["/notFoo"] },
+		{code: "import absolute from '/foo';", options: ["/notFoo"]},
 		{
 			code: "import absoluteWithPaths from '/foo';",
-			options: [{ paths: ["/notFoo"] }],
+			options: [{paths: ["/notFoo"]}],
 		},
 		{
 			code: "import absoluteWithPatterns from '/foo';",
-			options: [{ patterns: ["notFoo"] }],
+			options: [{patterns: ["notFoo"]}],
 		},
 		{
 			code: 'import withPatternsAndPaths from "foo/bar";',
-			options: [{ paths: ["foo"], patterns: ["foo/c*"] }],
+			options: [{paths: ["foo"], patterns: ["foo/c*"]}],
 		},
 		{
 			code: 'import withGitignores from "foo/bar";',
-			options: [{ patterns: ["foo/*", "!foo/bar"] }],
+			options: [{patterns: ["foo/*", "!foo/bar"]}],
 		},
 		{
 			code: 'import withPatterns from "foo/bar";',
@@ -356,7 +356,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		{
 			code: 'import {\nAllowedObject,\nDisallowedObject, // eslint-disable-line\n} from "foo";',
 			options: [
-				{ paths: [{ name: "foo", importNames: ["DisallowedObject"] }] },
+				{paths: [{name: "foo", importNames: ["DisallowedObject"]}]},
 			],
 		},
 		{
@@ -731,7 +731,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: 'import withPaths from "foo/bar";',
-			options: [{ paths: ["foo/bar"] }],
+			options: [{paths: ["foo/bar"]}],
 			errors: [
 				{
 					message: "'foo/bar' import is restricted from being used.",
@@ -743,7 +743,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: 'import withPatterns from "foo/bar";',
-			options: [{ patterns: ["foo"] }],
+			options: [{patterns: ["foo"]}],
 			errors: [
 				{
 					message:
@@ -756,7 +756,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: 'import withPatterns from "foo/bar";',
-			options: [{ patterns: ["bar"] }],
+			options: [{patterns: ["bar"]}],
 			errors: [
 				{
 					message:
@@ -791,7 +791,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: 'import withPatterns from "foo/bar";',
-			options: [{ patterns: [{ group: ["foo/bar"] }] }],
+			options: [{patterns: [{group: ["foo/bar"]}]}],
 			errors: [
 				{
 					message:
@@ -804,7 +804,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import withPatternsCaseInsensitive from 'foo';",
-			options: [{ patterns: [{ group: ["FOO"] }] }],
+			options: [{patterns: [{group: ["FOO"]}]}],
 			errors: [
 				{
 					message:
@@ -2016,7 +2016,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import relativeWithPaths from '../foo';",
-			options: [{ paths: ["../foo"] }],
+			options: [{paths: ["../foo"]}],
 			errors: [
 				{
 					message: "'../foo' import is restricted from being used.",
@@ -2028,7 +2028,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import relativeWithPatterns from '../foo';",
-			options: [{ patterns: ["../foo"] }],
+			options: [{patterns: ["../foo"]}],
 			errors: [
 				{
 					message:
@@ -2053,7 +2053,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import absoluteWithPaths from '/foo';",
-			options: [{ paths: ["/foo"] }],
+			options: [{paths: ["/foo"]}],
 			errors: [
 				{
 					message: "'/foo' import is restricted from being used.",
@@ -2065,7 +2065,7 @@ ruleTester.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import absoluteWithPatterns from '/foo';",
-			options: [{ patterns: ["foo"] }],
+			options: [{patterns: ["foo"]}],
 			errors: [
 				{
 					message:
@@ -2791,11 +2791,11 @@ ruleTesterTypeScript.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import foo from 'foo';",
-			options: [{ paths: ["import1", "import2"] }],
+			options: [{paths: ["import1", "import2"]}],
 		},
 		{
 			code: "export { foo } from 'foo';",
-			options: [{ paths: ["import1", "import2"] }],
+			options: [{paths: ["import1", "import2"]}],
 		},
 		{
 			code: "import 'foo';",
@@ -3387,7 +3387,7 @@ ruleTesterTypeScript.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "import foo from 'import1';",
-			options: [{ paths: ["import1", "import2"] }],
+			options: [{paths: ["import1", "import2"]}],
 			errors: [
 				{
 					messageId: "path",
@@ -3396,7 +3396,7 @@ ruleTesterTypeScript.run("no-restricted-imports", rule, {
 		},
 		{
 			code: "export { foo } from 'import1';",
-			options: [{ paths: ["import1", "import2"] }],
+			options: [{paths: ["import1", "import2"]}],
 			errors: [
 				{
 					messageId: "path",

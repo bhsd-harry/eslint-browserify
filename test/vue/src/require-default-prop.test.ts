@@ -2,9 +2,9 @@
  * @fileoverview Require default value for props
  * @author Michał Sajnóg <msajnog93@gmail.com> (https://github.com/michalsnik)
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import tsEslintParser from '@typescript-eslint/parser';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -13,7 +13,7 @@ const languageOptions: Linter.LanguageOptions = {
   sourceType: 'module',
 };
 
-const ruleTester = new RuleTester({ languageOptions });
+const ruleTester = new RuleTester({languageOptions});
 ruleTester.run('require-default-prop', rule, {
   valid: [
     {
@@ -657,7 +657,7 @@ ruleTester.run('require-default-prop', rule, {
           }
         });
       `,
-      languageOptions: { parser: tsEslintParser },
+      languageOptions: {parser: tsEslintParser},
       errors: [
         {
           message: `Prop 'a' requires default value to be set.`,

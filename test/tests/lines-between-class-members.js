@@ -16,14 +16,14 @@ const RuleTester = require("../rule-tester");
 // Helpers
 //------------------------------------------------------------------------------
 
-const alwaysError = { messageId: "always" };
-const neverError = { messageId: "never" };
+const alwaysError = {messageId: "always"};
+const neverError = {messageId: "never"};
 
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("lines-between-class-members", rule, {
 	valid: [
@@ -49,7 +49,7 @@ ruleTester.run("lines-between-class-members", rule, {
 
 		"class C {\naaa;\n\n#bbb;\n\nccc(){}\n\n#ddd(){}\n}",
 
-		{ code: "class foo{ bar(){}\nbaz(){}}", options: ["never"] },
+		{code: "class foo{ bar(){}\nbaz(){}}", options: ["never"]},
 		{
 			code: "class foo{ bar(){}\n/*comments*/baz(){}}",
 			options: ["never"],
@@ -71,7 +71,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: ["never"],
 		},
 
-		{ code: "class foo{ bar(){}\n\nbaz(){}}", options: ["always"] },
+		{code: "class foo{ bar(){}\n\nbaz(){}}", options: ["always"]},
 		{
 			code: "class foo{ bar(){}\n\n/*comments*/baz(){}}",
 			options: ["always"],
@@ -83,24 +83,24 @@ ruleTester.run("lines-between-class-members", rule, {
 
 		{
 			code: "class foo{ bar(){}\nbaz(){}}",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 		},
 		{
 			code: "class foo{ bar(){\n}\n\nbaz(){}}",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 		},
 		{
 			code: "class foo{\naaa;\n#bbb;\nccc(){\n}\n\n#ddd(){\n}\n}",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 		},
 
 		// semicolon-less style (semicolons are at the beginning of lines)
-		{ code: "class C { foo\n\n;bar }", options: ["always"] },
+		{code: "class C { foo\n\n;bar }", options: ["always"]},
 		{
 			code: "class C { foo\n;bar }",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 		},
-		{ code: "class C { foo\n;bar }", options: ["never"] },
+		{code: "class C { foo\n;bar }", options: ["never"]},
 
 		// enforce option with blankLine: "always"
 		{
@@ -125,7 +125,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "method" },
+						{blankLine: "always", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -154,7 +154,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "method" },
+						{blankLine: "always", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -180,7 +180,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "field" },
+						{blankLine: "always", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -209,113 +209,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "field" },
-					],
-				},
-			],
-		},
-		{
-			code: `
-              class MyClass {
-                constructor(height, width) {
-                    this.height = height;
-                    this.width = width;
-                }
-
-                fieldA = 'Field A';
-                #fieldB = 'Field B';
-
-                method1() {}
-
-                get area() {
-                    return this.method1();
-                }
-
-                method2() {}
-              }
-            `,
-			options: [
-				{
-					enforce: [
-						{ blankLine: "always", prev: "method", next: "*" },
-					],
-				},
-			],
-		},
-		{
-			code: `
-              class MyClass {
-                constructor(height, width) {
-                    this.height = height;
-                    this.width = width;
-                }
-
-                fieldA = 'Field A';
-                #fieldB = 'Field B';
-
-                method1() {}
-                get area() {
-                    return this.method1();
-                }
-                method2() {}
-              }
-            `,
-			options: [
-				{
-					enforce: [
-						{ blankLine: "always", prev: "field", next: "method" },
-					],
-				},
-			],
-		},
-
-		{
-			code: `
-              class MyClass {
-                constructor(height, width) {
-                    this.height = height;
-                    this.width = width;
-                }
-                fieldA = 'Field A';
-
-                #fieldB = 'Field B';
-                method1() {}
-                get area() {
-                    return this.method1();
-                }
-                method2() {}
-              }
-            `,
-			options: [
-				{
-					enforce: [
-						{ blankLine: "always", prev: "field", next: "field" },
-					],
-				},
-			],
-		},
-		{
-			code: `
-              class MyClass {
-                constructor(height, width) {
-                    this.height = height;
-                    this.width = width;
-                }
-                fieldA = 'Field A';
-
-                #fieldB = 'Field B';
-
-                method1() {}
-                get area() {
-                    return this.method1();
-                }
-                method2() {}
-              }
-            `,
-			options: [
-				{
-					enforce: [
-						{ blankLine: "always", prev: "field", next: "*" },
+						{blankLine: "always", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -343,7 +237,113 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
+						{blankLine: "always", prev: "method", next: "*"},
+					],
+				},
+			],
+		},
+		{
+			code: `
+              class MyClass {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+
+                fieldA = 'Field A';
+                #fieldB = 'Field B';
+
+                method1() {}
+                get area() {
+                    return this.method1();
+                }
+                method2() {}
+              }
+            `,
+			options: [
+				{
+					enforce: [
+						{blankLine: "always", prev: "field", next: "method"},
+					],
+				},
+			],
+		},
+
+		{
+			code: `
+              class MyClass {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+                fieldA = 'Field A';
+
+                #fieldB = 'Field B';
+                method1() {}
+                get area() {
+                    return this.method1();
+                }
+                method2() {}
+              }
+            `,
+			options: [
+				{
+					enforce: [
+						{blankLine: "always", prev: "field", next: "field"},
+					],
+				},
+			],
+		},
+		{
+			code: `
+              class MyClass {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+                fieldA = 'Field A';
+
+                #fieldB = 'Field B';
+
+                method1() {}
+                get area() {
+                    return this.method1();
+                }
+                method2() {}
+              }
+            `,
+			options: [
+				{
+					enforce: [
+						{blankLine: "always", prev: "field", next: "*"},
+					],
+				},
+			],
+		},
+		{
+			code: `
+              class MyClass {
+                constructor(height, width) {
+                    this.height = height;
+                    this.width = width;
+                }
+
+                fieldA = 'Field A';
+                #fieldB = 'Field B';
+
+                method1() {}
+
+                get area() {
+                    return this.method1();
+                }
+
+                method2() {}
+              }
+            `,
+			options: [
+				{
+					enforce: [
+						{blankLine: "always", prev: "*", next: "method"},
 					],
 				},
 			],
@@ -369,7 +369,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "field" },
+						{blankLine: "always", prev: "*", next: "field"},
 					],
 				},
 			],
@@ -396,7 +396,7 @@ ruleTester.run("lines-between-class-members", rule, {
               }
             `,
 			options: [
-				{ enforce: [{ blankLine: "always", prev: "*", next: "*" }] },
+				{enforce: [{blankLine: "always", prev: "*", next: "*"}]},
 			],
 		},
 
@@ -420,7 +420,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "method" },
+						{blankLine: "never", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -447,7 +447,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "method" },
+						{blankLine: "never", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -472,7 +472,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "field" },
+						{blankLine: "never", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -500,7 +500,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "field" },
+						{blankLine: "never", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -526,7 +526,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "*" },
+						{blankLine: "never", prev: "method", next: "*"},
 					],
 				},
 			],
@@ -554,7 +554,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "field", next: "method" },
+						{blankLine: "never", prev: "field", next: "method"},
 					],
 				},
 			],
@@ -583,7 +583,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "field", next: "field" },
+						{blankLine: "never", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -609,7 +609,7 @@ ruleTester.run("lines-between-class-members", rule, {
             `,
 			options: [
 				{
-					enforce: [{ blankLine: "never", prev: "field", next: "*" }],
+					enforce: [{blankLine: "never", prev: "field", next: "*"}],
 				},
 			],
 		},
@@ -634,7 +634,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "*", next: "method" },
+						{blankLine: "never", prev: "*", next: "method"},
 					],
 				},
 			],
@@ -659,7 +659,7 @@ ruleTester.run("lines-between-class-members", rule, {
             `,
 			options: [
 				{
-					enforce: [{ blankLine: "never", prev: "*", next: "field" }],
+					enforce: [{blankLine: "never", prev: "*", next: "field"}],
 				},
 			],
 		},
@@ -680,7 +680,7 @@ ruleTester.run("lines-between-class-members", rule, {
               }
             `,
 			options: [
-				{ enforce: [{ blankLine: "never", prev: "*", next: "*" }] },
+				{enforce: [{blankLine: "never", prev: "*", next: "*"}]},
 			],
 		},
 
@@ -709,9 +709,9 @@ ruleTester.run("lines-between-class-members", rule, {
 				{
 					// requires blank lines around methods, disallows blank lines between fields
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "never", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "never", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -739,9 +739,9 @@ ruleTester.run("lines-between-class-members", rule, {
 				{
 					// requires blank lines around fields, disallows blank lines between methods
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "field" },
-						{ blankLine: "always", prev: "field", next: "*" },
-						{ blankLine: "never", prev: "method", next: "method" },
+						{blankLine: "always", prev: "*", next: "field"},
+						{blankLine: "always", prev: "field", next: "*"},
+						{blankLine: "never", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -771,9 +771,9 @@ ruleTester.run("lines-between-class-members", rule, {
 				{
 					// requires blank lines around methods and fields
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -803,14 +803,14 @@ ruleTester.run("lines-between-class-members", rule, {
 				{
 					// requires blank lines around methods and fields
 					enforce: [
-						{ blankLine: "never", prev: "*", next: "method" },
-						{ blankLine: "never", prev: "method", next: "*" },
-						{ blankLine: "never", prev: "field", next: "field" },
+						{blankLine: "never", prev: "*", next: "method"},
+						{blankLine: "never", prev: "method", next: "*"},
+						{blankLine: "never", prev: "field", next: "field"},
 
 						// This should take precedence over the above
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -839,9 +839,9 @@ ruleTester.run("lines-between-class-members", rule, {
 				{
 					// requires blank lines around methods and fields
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 				{
@@ -866,13 +866,13 @@ ruleTester.run("lines-between-class-members", rule, {
 		{
 			code: "class foo{ bar(){\n}\nbaz(){}}",
 			output: "class foo{ bar(){\n}\n\nbaz(){}}",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 			errors: [alwaysError],
 		},
 		{
 			code: "class foo{ bar(){\n}\n/* comment */\nbaz(){}}",
 			output: "class foo{ bar(){\n}\n\n/* comment */\nbaz(){}}",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 			errors: [alwaysError],
 		},
 		{
@@ -968,7 +968,7 @@ ruleTester.run("lines-between-class-members", rule, {
 		{
 			code: "class C {\nfield1 = () => {\n}\nfield2\nfield3\n}",
 			output: "class C {\nfield1 = () => {\n}\n\nfield2\nfield3\n}",
-			options: ["always", { exceptAfterSingleLine: true }],
+			options: ["always", {exceptAfterSingleLine: true}],
 			errors: [alwaysError],
 		},
 		{
@@ -1049,7 +1049,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "method" },
+						{blankLine: "always", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -1108,7 +1108,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "method" },
+						{blankLine: "always", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -1162,7 +1162,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "field" },
+						{blankLine: "always", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -1209,7 +1209,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "field" },
+						{blankLine: "always", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -1260,7 +1260,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "method", next: "*" },
+						{blankLine: "always", prev: "method", next: "*"},
 					],
 				},
 			],
@@ -1317,7 +1317,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "field", next: "method" },
+						{blankLine: "always", prev: "field", next: "method"},
 					],
 				},
 			],
@@ -1364,7 +1364,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -1412,7 +1412,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "field", next: "*" },
+						{blankLine: "always", prev: "field", next: "*"},
 					],
 				},
 			],
@@ -1466,7 +1466,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
+						{blankLine: "always", prev: "*", next: "method"},
 					],
 				},
 			],
@@ -1524,7 +1524,7 @@ ruleTester.run("lines-between-class-members", rule, {
 			options: [
 				{
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "field" },
+						{blankLine: "always", prev: "*", next: "field"},
 					],
 				},
 			],
@@ -1578,7 +1578,7 @@ ruleTester.run("lines-between-class-members", rule, {
               }
             `,
 			options: [
-				{ enforce: [{ blankLine: "always", prev: "*", next: "*" }] },
+				{enforce: [{blankLine: "always", prev: "*", next: "*"}]},
 			],
 			errors: [
 				{
@@ -1646,7 +1646,7 @@ method2() {}
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "method" },
+						{blankLine: "never", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -1705,7 +1705,7 @@ method2() {}
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "method" },
+						{blankLine: "never", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -1763,7 +1763,7 @@ fieldA = 'Field A';
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "field" },
+						{blankLine: "never", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -1818,7 +1818,7 @@ fieldA = 'Field A';
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "field" },
+						{blankLine: "never", prev: "method", next: "field"},
 					],
 				},
 			],
@@ -1871,7 +1871,7 @@ method2() {}
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "method", next: "*" },
+						{blankLine: "never", prev: "method", next: "*"},
 					],
 				},
 			],
@@ -1936,7 +1936,7 @@ method1() {}
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "field", next: "method" },
+						{blankLine: "never", prev: "field", next: "method"},
 					],
 				},
 			],
@@ -1991,7 +1991,7 @@ method1() {}
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "field", next: "field" },
+						{blankLine: "never", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -2044,7 +2044,7 @@ method1() {}
             `,
 			options: [
 				{
-					enforce: [{ blankLine: "never", prev: "field", next: "*" }],
+					enforce: [{blankLine: "never", prev: "field", next: "*"}],
 				},
 			],
 			errors: [
@@ -2101,7 +2101,7 @@ method2() {}
 			options: [
 				{
 					enforce: [
-						{ blankLine: "never", prev: "*", next: "method" },
+						{blankLine: "never", prev: "*", next: "method"},
 					],
 				},
 			],
@@ -2162,7 +2162,7 @@ fieldA = 'Field A';
             `,
 			options: [
 				{
-					enforce: [{ blankLine: "never", prev: "*", next: "field" }],
+					enforce: [{blankLine: "never", prev: "*", next: "field"}],
 				},
 			],
 			errors: [
@@ -2215,7 +2215,7 @@ method2() {}
               }
             `,
 			options: [
-				{ enforce: [{ blankLine: "never", prev: "*", next: "*" }] },
+				{enforce: [{blankLine: "never", prev: "*", next: "*"}]},
 			],
 			errors: [
 				{
@@ -2287,9 +2287,9 @@ method2() {}
 				{
 					// requires blank lines around methods, disallows blank lines between fields
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "never", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "never", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -2361,9 +2361,9 @@ method2() {}
 				{
 					// requires blank lines around fields, disallows blank lines between methods
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "field" },
-						{ blankLine: "always", prev: "field", next: "*" },
-						{ blankLine: "never", prev: "method", next: "method" },
+						{blankLine: "always", prev: "*", next: "field"},
+						{blankLine: "always", prev: "field", next: "*"},
+						{blankLine: "never", prev: "method", next: "method"},
 					],
 				},
 			],
@@ -2435,9 +2435,9 @@ method2() {}
 				{
 					// requires blank lines around methods and fields
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -2509,14 +2509,14 @@ method2() {}
 				{
 					// requires blank lines around methods and fields
 					enforce: [
-						{ blankLine: "never", prev: "*", next: "method" },
-						{ blankLine: "never", prev: "method", next: "*" },
-						{ blankLine: "never", prev: "field", next: "field" },
+						{blankLine: "never", prev: "*", next: "method"},
+						{blankLine: "never", prev: "method", next: "*"},
+						{blankLine: "never", prev: "field", next: "field"},
 
 						// This should take precedence over the above
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 			],
@@ -2587,9 +2587,9 @@ method2() {}
 				{
 					// requires blank lines around methods and fields
 					enforce: [
-						{ blankLine: "always", prev: "*", next: "method" },
-						{ blankLine: "always", prev: "method", next: "*" },
-						{ blankLine: "always", prev: "field", next: "field" },
+						{blankLine: "always", prev: "*", next: "method"},
+						{blankLine: "always", prev: "method", next: "*"},
+						{blankLine: "always", prev: "field", next: "field"},
 					],
 				},
 				{

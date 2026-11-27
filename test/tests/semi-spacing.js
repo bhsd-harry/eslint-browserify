@@ -36,28 +36,28 @@ ruleTester.run("semi-spacing", rule, {
 		"for (;;) {}",
 		{
 			code: "var a = 'b' ;",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 		{
 			code: "var a = 'b';c = 'd';",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 		},
 		{
 			code: "for (var i = 0 ;i < 10 ;i++) {}",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 		},
 		{
 			code: "for (var i = 0 ; i < 10 ; i++) {}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 		},
 
 		// https://github.com/eslint/eslint/issues/3721
 		"function foo(){return 2;}",
 		"for(var i = 0; i < results.length;) {}",
-		{ code: "function foo() { return 2; }", options: [{ after: false }] },
+		{code: "function foo() { return 2; }", options: [{after: false}]},
 		{
 			code: "for ( var i = 0;i < results.length; ) {}",
-			options: [{ after: false }],
+			options: [{after: false}],
 		},
 
 		"do {} while (true); foo",
@@ -65,18 +65,18 @@ ruleTester.run("semi-spacing", rule, {
 		// Class fields
 		{
 			code: "class C { foo; bar; method() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { foo }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Empty are ignored (`no-extra-semi` rule will remove those)
 		"foo; ;;;;;;;;;",
 		{
 			code: "class C { foo; ;;;;;;;;;; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -248,7 +248,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "var a = 'b';",
 			output: "var a = 'b' ;",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [
 				{
 					messageId: "missingWhitespaceBefore",
@@ -262,7 +262,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "var a = 'b'; c = 'd';",
 			output: "var a = 'b';c = 'd';",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceAfter",
@@ -276,7 +276,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "var a = 'b';   c = 'd';",
 			output: "var a = 'b';c = 'd';",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceAfter",
@@ -310,7 +310,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "for (var i = 0; i < 10; i++) {}",
 			output: "for (var i = 0 ; i < 10 ; i++) {}",
-			options: [{ before: true, after: true }],
+			options: [{before: true, after: true}],
 			errors: [
 				{
 					messageId: "missingWhitespaceBefore",
@@ -331,7 +331,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "for (var i = 0; i < 10; i++) {}",
 			output: "for (var i = 0;i < 10;i++) {}",
-			options: [{ before: false, after: false }],
+			options: [{before: false, after: false}],
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceAfter",
@@ -348,8 +348,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "import Foo from 'bar' ;",
 			output: "import Foo from 'bar';",
-			options: [{ before: false, after: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{before: false, after: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -361,8 +361,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "import * as foo from 'bar' ;",
 			output: "import * as foo from 'bar';",
-			options: [{ before: false, after: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{before: false, after: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -374,8 +374,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "var foo = 0; export {foo} ;",
 			output: "var foo = 0; export {foo};",
-			options: [{ before: false, after: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{before: false, after: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -387,8 +387,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "export * from 'foo' ;",
 			output: "export * from 'foo';",
-			options: [{ before: false, after: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{before: false, after: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -400,8 +400,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "export default foo ;",
 			output: "export default foo;",
-			options: [{ before: false, after: true }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{before: false, after: true}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -413,8 +413,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "while(foo) {continue   ;}",
 			output: "while(foo) {continue;}",
-			options: [{ before: false, after: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{before: false, after: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -428,8 +428,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "if(foo) {throw new Error()   ;  }",
 			output: "if(foo) {throw new Error();  }",
-			options: [{ before: false, after: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{before: false, after: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -443,8 +443,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "for(a ; ; );",
 			output: "for(a;; );",
-			options: [{ before: false, after: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{before: false, after: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -465,8 +465,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "for(a ; \n ; );",
 			output: "for(a; \n ; );",
-			options: [{ before: false, after: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{before: false, after: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -506,7 +506,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "do {} while (true);  foo",
 			output: "do {} while (true) ;foo",
-			options: [{ before: true, after: false }],
+			options: [{before: true, after: false}],
 			errors: [
 				{
 					messageId: "missingWhitespaceBefore",
@@ -529,7 +529,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "class C { foo ;bar;}",
 			output: "class C { foo; bar;}",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unexpectedWhitespaceBefore",
@@ -550,8 +550,8 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "class C { foo; bar ; }",
 			output: "class C { foo ;bar ; }",
-			options: [{ before: true, after: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{before: true, after: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingWhitespaceBefore",
@@ -572,7 +572,7 @@ ruleTester.run("semi-spacing", rule, {
 		{
 			code: "class C { foo;static {}}",
 			output: "class C { foo; static {}}",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingWhitespaceAfter",

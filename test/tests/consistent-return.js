@@ -39,54 +39,54 @@ ruleTester.run("consistent-return", rule, {
 		"function Φ() { if (true) return 1; }",
 		{
 			code: "function 𐐀() { if (true) return 1; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo() { if (true) return 5; else return undefined; }",
 		"function foo() { if (true) return 5; else return void 0; }",
 		{
 			code: "function foo() { if (true) return; else return undefined; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 		},
 		{
 			code: "function foo() { if (true) return; else return void 0; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 		},
 		{
 			code: "function foo() { if (true) return undefined; else return; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 		},
 		{
 			code: "function foo() { if (true) return undefined; else return void 0; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 		},
 		{
 			code: "function foo() { if (true) return void 0; else return; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 		},
 		{
 			code: "function foo() { if (true) return void 0; else return undefined; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 		},
 		{
 			code: "var x = () => {  return {}; };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (true) { return 1; } return 0;",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 
 		// https://github.com/eslint/eslint/issues/7790
 		{
 			code: "class Foo { constructor() { if (true) return foo; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var Foo = class { constructor() { if (true) return foo; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -96,7 +96,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "missingReturnValue",
-					data: { name: "Function 'foo'" },
+					data: {name: "Function 'foo'"},
 					line: 1,
 					column: 46,
 					endLine: 1,
@@ -106,11 +106,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "var foo = () => { if (true) return true; else return; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturnValue",
-					data: { name: "Arrow function" },
+					data: {name: "Arrow function"},
 					line: 1,
 					column: 47,
 					endLine: 1,
@@ -123,7 +123,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "unexpectedReturnValue",
-					data: { name: "Function 'foo'" },
+					data: {name: "Function 'foo'"},
 					line: 1,
 					column: 41,
 					endLine: 1,
@@ -136,7 +136,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "missingReturnValue",
-					data: { name: "Function" },
+					data: {name: "Function"},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -149,7 +149,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "unexpectedReturnValue",
-					data: { name: "Function" },
+					data: {name: "Function"},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -159,11 +159,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "f(a => { if (true) return; else return false; })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedReturnValue",
-					data: { name: "Arrow function" },
+					data: {name: "Arrow function"},
 					line: 1,
 					column: 33,
 					endLine: 1,
@@ -173,11 +173,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "function foo() { if (true) return true; return undefined; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 			errors: [
 				{
 					messageId: "missingReturnValue",
-					data: { name: "Function 'foo'" },
+					data: {name: "Function 'foo'"},
 					line: 1,
 					column: 41,
 					endLine: 1,
@@ -187,11 +187,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "function foo() { if (true) return true; return void 0; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 			errors: [
 				{
 					messageId: "missingReturnValue",
-					data: { name: "Function 'foo'" },
+					data: {name: "Function 'foo'"},
 					line: 1,
 					column: 41,
 					endLine: 1,
@@ -201,11 +201,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "function foo() { if (true) return undefined; return true; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 			errors: [
 				{
 					messageId: "unexpectedReturnValue",
-					data: { name: "Function 'foo'" },
+					data: {name: "Function 'foo'"},
 					line: 1,
 					column: 46,
 					endLine: 1,
@@ -215,11 +215,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "function foo() { if (true) return void 0; return true; }",
-			options: [{ treatUndefinedAsUnspecified: true }],
+			options: [{treatUndefinedAsUnspecified: true}],
 			errors: [
 				{
 					messageId: "unexpectedReturnValue",
-					data: { name: "Function 'foo'" },
+					data: {name: "Function 'foo'"},
 					line: 1,
 					column: 43,
 					endLine: 1,
@@ -230,12 +230,12 @@ ruleTester.run("consistent-return", rule, {
 		{
 			code: "if (true) { return 1; } return;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
 					messageId: "missingReturnValue",
-					data: { name: "Program" },
+					data: {name: "Program"},
 					line: 1,
 					column: 25,
 					endLine: 1,
@@ -248,7 +248,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "function 'foo'" },
+					data: {name: "function 'foo'"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -261,7 +261,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "function '_foo'" },
+					data: {name: "function '_foo'"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -274,7 +274,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "function 'foo'" },
+					data: {name: "function 'foo'"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -287,7 +287,7 @@ ruleTester.run("consistent-return", rule, {
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "function" },
+					data: {name: "function"},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -297,11 +297,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "f(() => { if (a) return true; });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "arrow function" },
+					data: {name: "arrow function"},
 					line: 1,
 					column: 6,
 					endLine: 1,
@@ -311,11 +311,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "var obj = {foo() { if (a) return true; }};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -325,11 +325,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "class A {foo() { if (a) return true; }};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -340,12 +340,12 @@ ruleTester.run("consistent-return", rule, {
 		{
 			code: "if (a) return true;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "program" },
+					data: {name: "program"},
 					line: 1,
 					column: 1,
 					endLine: void 0,
@@ -355,11 +355,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "class A { CapitalizedFunction() { if (a) return true; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "method 'CapitalizedFunction'" },
+					data: {name: "method 'CapitalizedFunction'"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -369,11 +369,11 @@ ruleTester.run("consistent-return", rule, {
 		},
 		{
 			code: "({ constructor() { if (a) return true; } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingReturn",
-					data: { name: "method 'constructor'" },
+					data: {name: "method 'constructor'"},
 					line: 1,
 					column: 4,
 					endLine: 1,

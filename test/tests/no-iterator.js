@@ -24,11 +24,11 @@ ruleTester.run("no-iterator", rule, {
 		"var __iterator__ = null;",
 		{
 			code: "foo[`__iterator`] = null;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo[`__iterator__\n`] = null;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -58,7 +58,7 @@ ruleTester.run("no-iterator", rule, {
 		},
 		{
 			code: "var a = test[`__iterator__`];",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noIterator",
@@ -67,7 +67,7 @@ ruleTester.run("no-iterator", rule, {
 		},
 		{
 			code: "test[`__iterator__`] = function () {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "noIterator",

@@ -33,15 +33,15 @@ ruleTester.run("no-unsafe-finally", rule, {
 		"var foo = function() { try {} finally { do { break; } while (true) } }",
 		{
 			code: "var foo = function() { try { return 1; } catch(err) { return 2; } finally { var bar = () => { throw new Error(); }; } };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function() { try { return 1; } catch(err) { return 2 } finally { (x) => x } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = function() { try { return 1; } finally { class bar { constructor() {} static ehm() { return 'Hola!'; } } } };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -50,7 +50,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 7,
 					column: 2,
 				},
@@ -61,13 +61,13 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 1,
 					column: 86,
 				},
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 1,
 					column: 104,
 				},
@@ -78,7 +78,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 1,
 					column: 75,
 				},
@@ -89,7 +89,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 1,
 					column: 75,
 				},
@@ -100,7 +100,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 1,
 					column: 75,
 				},
@@ -111,7 +111,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ThrowStatement" },
+					data: {nodeType: "ThrowStatement"},
 					line: 1,
 					column: 75,
 				},
@@ -122,7 +122,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ReturnStatement" },
+					data: {nodeType: "ReturnStatement"},
 					line: 1,
 					column: 74,
 				},
@@ -133,7 +133,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "BreakStatement" },
+					data: {nodeType: "BreakStatement"},
 					line: 1,
 					column: 59,
 				},
@@ -144,7 +144,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "BreakStatement" },
+					data: {nodeType: "BreakStatement"},
 					line: 7,
 					column: 2,
 				},
@@ -155,7 +155,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "BreakStatement" },
+					data: {nodeType: "BreakStatement"},
 					line: 1,
 					column: 54,
 				},
@@ -166,7 +166,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ContinueStatement" },
+					data: {nodeType: "ContinueStatement"},
 					line: 1,
 					column: 54,
 				},
@@ -177,7 +177,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ContinueStatement" },
+					data: {nodeType: "ContinueStatement"},
 					line: 1,
 					column: 70,
 					endLine: 1,
@@ -190,7 +190,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "BreakStatement" },
+					data: {nodeType: "BreakStatement"},
 					line: 1,
 					column: 68,
 				},
@@ -201,7 +201,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "BreakStatement" },
+					data: {nodeType: "BreakStatement"},
 					line: 1,
 					column: 84,
 				},
@@ -212,7 +212,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "ContinueStatement" },
+					data: {nodeType: "ContinueStatement"},
 					line: 1,
 					column: 84,
 				},
@@ -223,7 +223,7 @@ ruleTester.run("no-unsafe-finally", rule, {
 			errors: [
 				{
 					messageId: "unsafeUsage",
-					data: { nodeType: "BreakStatement" },
+					data: {nodeType: "BreakStatement"},
 					line: 1,
 					column: 98,
 				},

@@ -2,7 +2,7 @@
  * @author rzzf
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -227,7 +227,7 @@ tester.run('no-undef-directives', rule, {
         <div v-barfoobaz></div>
       </template>
       `,
-      options: [{ ignore: ['/foo/'] }],
+      options: [{ignore: ['/foo/']}],
     },
     {
       filename: 'test.vue',
@@ -237,7 +237,7 @@ tester.run('no-undef-directives', rule, {
         <div v-foo-bar></div>
       </template>
       `,
-      options: [{ ignore: ['foo-bar'] }],
+      options: [{ignore: ['foo-bar']}],
     },
   ],
   invalid: [
@@ -466,7 +466,7 @@ tester.run('no-undef-directives', rule, {
         <div v-foo-bar></div>
       </template>
       `,
-      options: [{ ignore: ['baz'] }],
+      options: [{ignore: ['baz']}],
       errors: [
         {
           message: "The 'v-foo-bar' directive has been used, but not defined.",
@@ -484,7 +484,7 @@ tester.run('no-undef-directives', rule, {
         <div v-foo-bar></div>
       </template>
       `,
-      options: [{ ignore: ['/^bar/'] }],
+      options: [{ignore: ['/^bar/']}],
       errors: [
         {
           message: "The 'v-foo-bar' directive has been used, but not defined.",
@@ -503,7 +503,7 @@ tester.run('no-undef-directives', rule, {
         <div v-barfoobaz></div>
       </template>
       `,
-      options: [{ ignore: ['foo'] }],
+      options: [{ignore: ['foo']}],
       errors: [
         {
           message:

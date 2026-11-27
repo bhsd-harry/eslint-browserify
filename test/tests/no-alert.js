@@ -41,15 +41,15 @@ ruleTester.run("no-alert", rule, {
 		"function foo() { this.alert(); }",
 		"function foo() { var window = bar; window.alert(); }",
 		"globalThis.alert();",
-		{ code: "globalThis['alert']();", languageOptions: { ecmaVersion: 6 } },
-		{ code: "globalThis.alert();", languageOptions: { ecmaVersion: 2017 } },
+		{code: "globalThis['alert']();", languageOptions: {ecmaVersion: 6}},
+		{code: "globalThis.alert();", languageOptions: {ecmaVersion: 2017}},
 		{
 			code: "var globalThis = foo; globalThis.alert();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "function foo() { var globalThis = foo; globalThis.alert(); }",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 	],
 	invalid: [
@@ -58,7 +58,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -71,7 +71,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -84,7 +84,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -97,7 +97,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "confirm" },
+					data: {name: "confirm"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -110,7 +110,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "confirm" },
+					data: {name: "confirm"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -123,7 +123,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "confirm" },
+					data: {name: "confirm"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -136,7 +136,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "prompt" },
+					data: {name: "prompt"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -149,7 +149,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "prompt" },
+					data: {name: "prompt"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -162,7 +162,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "prompt" },
+					data: {name: "prompt"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -175,7 +175,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -188,7 +188,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -201,7 +201,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -214,7 +214,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -227,7 +227,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -240,7 +240,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -253,7 +253,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -266,7 +266,7 @@ ruleTester.run("no-alert", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -276,11 +276,11 @@ ruleTester.run("no-alert", rule, {
 		},
 		{
 			code: "globalThis['alert'](foo)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -290,11 +290,11 @@ ruleTester.run("no-alert", rule, {
 		},
 		{
 			code: "globalThis.alert();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -304,11 +304,11 @@ ruleTester.run("no-alert", rule, {
 		},
 		{
 			code: "function foo() { var globalThis = bar; globalThis.alert(); }\nglobalThis.alert();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "alert" },
+					data: {name: "alert"},
 					line: 2,
 					column: 1,
 					endLine: 2,
@@ -320,13 +320,13 @@ ruleTester.run("no-alert", rule, {
 		// Optional chaining
 		{
 			code: "window?.alert(foo)",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected", data: { name: "alert" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected", data: {name: "alert"}}],
 		},
 		{
 			code: "(window?.alert)(foo)",
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "unexpected", data: { name: "alert" } }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "unexpected", data: {name: "alert"}}],
 		},
 	],
 });

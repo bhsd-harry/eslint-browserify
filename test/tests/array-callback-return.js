@@ -18,13 +18,13 @@ const rule = __filename,
 
 const ruleTester = new RuleTester();
 
-const allowImplicitOptions = [{ allowImplicit: true }];
+const allowImplicitOptions = [{allowImplicit: true}];
 
-const checkForEachOptions = [{ checkForEach: true }];
+const checkForEachOptions = [{checkForEach: true}];
 
-const allowImplicitCheckForEach = [{ allowImplicit: true, checkForEach: true }];
+const allowImplicitCheckForEach = [{allowImplicit: true, checkForEach: true}];
 
-const checkForEachAllowVoid = [{ checkForEach: true, allowVoid: true }];
+const checkForEachAllowVoid = [{checkForEach: true, allowVoid: true}];
 
 ruleTester.run("array-callback-return", rule, {
 	valid: [
@@ -44,39 +44,39 @@ ruleTester.run("array-callback-return", rule, {
 		'["foo","bar","baz"].forEach(function(x) { return x; })',
 		{
 			code: "foo.forEach(x => { var a=0; })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach(x => { if (a === b) { return;} var a=0; })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "foo.forEach(x => x)", languageOptions: { ecmaVersion: 6 } },
+		{code: "foo.forEach(x => x)", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "foo.forEach(val => y += val)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		{
 			code: "foo.map(async function(){})",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo.map(async () => {})",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: "foo.map(function* () {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// options: { allowImplicit: false }
 		{
 			code: "Array.from(x, function() { return true; })",
-			options: [{ allowImplicit: false }],
+			options: [{allowImplicit: false}],
 		},
 		{
 			code: "Int32Array.from(x, function() { return true; })",
-			options: [{ allowImplicit: false }],
+			options: [{allowImplicit: false}],
 		},
 		"foo.every(function() { return true; })",
 		"foo.filter(function() { return true; })",
@@ -94,7 +94,7 @@ ruleTester.run("array-callback-return", rule, {
 		"foo.toSorted(function() { return 0; })",
 		{
 			code: "foo.every(() => { return true; })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"foo.every(function() { if (a) return true; else return false; })",
 		"foo.every(function() { switch (a) { case 0: bar(); default: return true; } })",
@@ -169,7 +169,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.every(() => { return; })",
 			options: allowImplicitOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.every(function() { if (a) return; else return a; })",
@@ -208,17 +208,17 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => { var a=0; })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach(x => { if (a === b) { return;} var a=0; })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach(x => { x })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach(bar || function(x) { return; })",
@@ -235,7 +235,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.every(() => { return true; })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.every(function() { if (a) return 1; else return a; })",
@@ -262,27 +262,27 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => void x)",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach((x) => void bar(x))",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach(function (x) { return void bar(x); })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach((x) => { return void bar(x); })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo.forEach((x) => { if (a === b) { return void a; } bar(x) })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		"Arrow.from(x, function() {})",
@@ -292,9 +292,9 @@ ruleTester.run("array-callback-return", rule, {
 		"var every = function() {}",
 		{
 			code: "foo[`${every}`](function() {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "foo.every(() => true)", languageOptions: { ecmaVersion: 6 } },
+		{code: "foo.every(() => true)", languageOptions: {ecmaVersion: 6}},
 
 		// Array.fromAsync
 		"Array.fromAsync(x, function() { return true; })",
@@ -314,7 +314,7 @@ ruleTester.run("array-callback-return", rule, {
 			errors: [
 				{
 					messageId: "expectedInside",
-					data: { name: "function", arrayMethodName: "Array.from" },
+					data: {name: "function", arrayMethodName: "Array.from"},
 				},
 			],
 		},
@@ -335,7 +335,7 @@ ruleTester.run("array-callback-return", rule, {
 			errors: [
 				{
 					messageId: "expectedInside",
-					data: { name: "function", arrayMethodName: "Array.from" },
+					data: {name: "function", arrayMethodName: "Array.from"},
 				},
 			],
 		},
@@ -713,7 +713,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo[`every`](function() {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -726,7 +726,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo[`every`](function foo() {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -739,7 +739,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo.every(() => {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -952,8 +952,8 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo.every(() => {})",
-			options: [{ allowImplicit: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{allowImplicit: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -963,8 +963,8 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo.every(() => {})",
-			options: [{ allowImplicit: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{allowImplicit: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					message:
@@ -980,7 +980,7 @@ ruleTester.run("array-callback-return", rule, {
 			errors: [
 				{
 					messageId: "expectedInside",
-					data: { name: "function", arrayMethodName: "Array.from" },
+					data: {name: "function", arrayMethodName: "Array.from"},
 				},
 			],
 		},
@@ -1111,7 +1111,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => x)",
 			options: allowImplicitCheckForEach,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1159,7 +1159,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => x)",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1179,7 +1179,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => (x))",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1199,7 +1199,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(val => y += val)",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1219,7 +1219,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: '["foo","bar"].forEach(x => ++x)',
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1239,7 +1239,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.bar().forEach(x => x === y)",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1337,7 +1337,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { return x;})",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1354,7 +1354,7 @@ ruleTester.run("array-callback-return", rule, {
 			errors: [
 				{
 					messageId: "expectedInside",
-					data: { name: "function", arrayMethodName: "Array.from" },
+					data: {name: "function", arrayMethodName: "Array.from"},
 				},
 			],
 		},
@@ -1407,7 +1407,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => void x)",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1427,7 +1427,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => void bar(x))",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1447,7 +1447,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { return void bar(x); })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1461,7 +1461,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { if (a === b) { return void a; } bar(x) })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1478,7 +1478,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => x)",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1502,7 +1502,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => !x)",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1526,7 +1526,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(x => (x))",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1550,7 +1550,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { return x; })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1570,7 +1570,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { return !x; })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1590,7 +1590,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { return(x); })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1610,7 +1610,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { return (x + 1); })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1630,7 +1630,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { if (a === b) { return x; } })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1650,7 +1650,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { if (a === b) { return !x; } })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1670,7 +1670,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((x) => { if (a === b) { return (x + a); } })",
 			options: checkForEachAllowVoid,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1691,7 +1691,7 @@ ruleTester.run("array-callback-return", rule, {
 		// full location tests
 		{
 			code: "foo.filter(bar => { baz(); } )",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -1708,7 +1708,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo.filter(\n() => {} )",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -1725,7 +1725,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo.filter(bar || ((baz) => {}) )",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -1742,7 +1742,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo.filter(bar => { return; })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedReturnValue",
@@ -1759,7 +1759,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "Array.from(foo, bar => { bar })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -1777,7 +1777,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach(bar => bar)",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1801,7 +1801,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((function () { return (bar) => bar; })())",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1825,7 +1825,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((() => {\n return bar => bar; })())",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1849,7 +1849,7 @@ ruleTester.run("array-callback-return", rule, {
 		{
 			code: "foo.forEach((bar) => { if (bar) { return; } else { return bar ; } })",
 			options: checkForEachOptions,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedNoReturnValue",
@@ -1981,7 +1981,7 @@ ruleTester.run("array-callback-return", rule, {
 			errors: [
 				{
 					messageId: "expectedInside",
-					data: { name: "function", arrayMethodName: "Array.from" },
+					data: {name: "function", arrayMethodName: "Array.from"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -2042,7 +2042,7 @@ ruleTester.run("array-callback-return", rule, {
 		// Optional chaining
 		{
 			code: "foo?.filter(() => { console.log('hello') })",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -2055,7 +2055,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "(foo?.filter)(() => { console.log('hello') })",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -2068,7 +2068,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "Array?.from([], () => { console.log('hello') })",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -2081,7 +2081,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "(Array?.from)([], () => { console.log('hello') })",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "expectedInside",
@@ -2094,7 +2094,7 @@ ruleTester.run("array-callback-return", rule, {
 		},
 		{
 			code: "foo?.filter((function() { return () => { console.log('hello') } })?.())",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "expectedInside",

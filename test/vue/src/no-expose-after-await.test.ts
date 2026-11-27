@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -102,7 +102,7 @@ tester.run('no-expose-after-await', rule, {
       await doSomething()
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -115,7 +115,7 @@ tester.run('no-expose-after-await', rule, {
       function defineExpose() {}
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -126,7 +126,7 @@ tester.run('no-expose-after-await', rule, {
       onMounted(() => {})
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
   ],
   invalid: [
@@ -182,7 +182,7 @@ tester.run('no-expose-after-await', rule, {
       defineExpose({ /* ... */ })
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
       errors: [
         {
           message: '`defineExpose` is forbidden after an `await` expression.',

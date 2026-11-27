@@ -141,97 +141,97 @@ ruleTester.run("no-restricted-properties", rule, {
 					property: "null",
 				},
 			],
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "let bar = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {baz: bar} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {unrelated} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {baz: {bar: qux}} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {bar} = foo.baz;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {baz: bar} = foo;",
-			options: [{ property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let baz; ({baz: bar} = foo)",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let bar;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let bar; ([bar = 5] = foo);",
-			options: [{ object: "foo", property: "1" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "1"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function qux({baz: bar} = foo) {}",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let [bar, baz] = foo;",
-			options: [{ object: "foo", property: "1" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "1"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let [, bar] = foo;",
-			options: [{ object: "foo", property: "0" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "0"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let [, bar = 5] = foo;",
-			options: [{ object: "foo", property: "1" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "1"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let bar; ([bar = 5] = foo);",
-			options: [{ object: "foo", property: "0" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "0"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function qux([bar] = foo) {}",
-			options: [{ object: "foo", property: "0" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "0"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function qux([, bar] = foo) {}",
-			options: [{ object: "foo", property: "0" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "0"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function qux([, bar] = foo) {}",
-			options: [{ object: "foo", property: "1" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "1"}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { #foo; foo() { this.#foo; } }",
-			options: [{ property: "#foo" }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{property: "#foo"}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "someObject.disallowedProperty",
@@ -271,13 +271,13 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar} = foo;",
-			options: [{ property: "bar", allowObjects: ["foo"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bar", allowObjects: ["foo"]}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {baz: bar} = foo;",
-			options: [{ property: "baz", allowObjects: ["foo"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "baz", allowObjects: ["foo"]}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "someObject.disallowedProperty",
@@ -326,7 +326,7 @@ ruleTester.run("no-restricted-properties", rule, {
 					allowProperties: ["bar"],
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let {baz: bar} = foo;",
@@ -336,7 +336,7 @@ ruleTester.run("no-restricted-properties", rule, {
 					allowProperties: ["baz"],
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -458,7 +458,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo.bar.baz;",
-			options: [{ object: "foo" }],
+			options: [{object: "foo"}],
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -473,7 +473,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo.bar();",
-			options: [{ object: "foo" }],
+			options: [{object: "foo"}],
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -488,7 +488,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo.bar.baz();",
-			options: [{ object: "foo" }],
+			options: [{object: "foo"}],
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -503,7 +503,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo.bar.baz;",
-			options: [{ property: "bar" }],
+			options: [{property: "bar"}],
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -518,7 +518,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo.bar();",
-			options: [{ property: "bar" }],
+			options: [{property: "bar"}],
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -533,7 +533,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo.bar.baz();",
-			options: [{ property: "bar" }],
+			options: [{property: "bar"}],
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -548,8 +548,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "foo[/(?<zero>0)/]",
-			options: [{ property: "/(?<zero>0)/" }],
-			languageOptions: { ecmaVersion: 2018 },
+			options: [{property: "/(?<zero>0)/"}],
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -603,8 +603,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -619,8 +619,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar: baz} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -635,8 +635,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {'bar': baz} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -651,8 +651,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar: {baz: qux}} = foo;",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -667,8 +667,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar} = foo;",
-			options: [{ object: "foo" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -683,8 +683,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar: baz} = foo;",
-			options: [{ object: "foo" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -699,8 +699,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let {bar} = foo;",
-			options: [{ property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -715,8 +715,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let bar; ({bar} = foo);",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -731,8 +731,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "let bar; ({bar: baz = 1} = foo);",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -747,8 +747,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "function qux({bar} = foo) {}",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -763,8 +763,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "function qux({bar: baz} = foo) {}",
-			options: [{ object: "foo", property: "bar" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "foo", property: "bar"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -779,8 +779,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "var {['foo']: qux, bar} = baz",
-			options: [{ object: "baz", property: "foo" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{object: "baz", property: "foo"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedObjectProperty",
@@ -795,7 +795,7 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "obj['#foo']",
-			options: [{ property: "#foo" }],
+			options: [{property: "#foo"}],
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -810,8 +810,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "const { bar: { bad } = {} } = foo;",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -825,8 +825,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "const { bar: { bad } } = foo;",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -840,8 +840,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "const { bad } = foo();",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -855,8 +855,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bad } = foo());",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -870,8 +870,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bar: { bad } } = foo);",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -885,8 +885,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bar: { bad } = {} } = foo);",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -900,8 +900,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bad }) => {};",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -915,8 +915,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bad } = {}) => {};",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -930,8 +930,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bad: bar }) => {};",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -945,8 +945,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "({ bar: { bad } = {} }) => {};",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -960,8 +960,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "[{ bad }] = foo;",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",
@@ -975,8 +975,8 @@ ruleTester.run("no-restricted-properties", rule, {
 		},
 		{
 			code: "const [{ bad }] = foo;",
-			options: [{ property: "bad" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{property: "bad"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restrictedProperty",

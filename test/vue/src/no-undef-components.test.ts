@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -87,7 +87,7 @@ tester.run('no-undef-components', rule, {
         <Foo />
       </template>
       `,
-      options: [{ ignorePatterns: ['Foo'] }],
+      options: [{ignorePatterns: ['Foo']}],
     },
     {
       filename: 'test.vue',
@@ -147,6 +147,25 @@ tester.run('no-undef-components', rule, {
         <BarFoo />
         <bar-foo />
       </template>
+      `,
+    },
+    {
+      filename: 'Subtree.vue',
+      code: `
+      <template>
+        <ul>
+          <AdminToolbarSubtree v-for="item in items" :key="item.id" :items="item.children" />
+          <admin-toolbar-subtree />
+          <component is="AdminToolbarSubtree" />
+        </ul>
+      </template>
+
+      <script setup>
+      defineOptions({
+        name: 'AdminToolbarSubtree'
+      })
+      defineProps({ items: Array })
+      </script>
       `,
     },
 
@@ -851,6 +870,71 @@ tester.run('no-undef-components', rule, {
           column: 9,
           endLine: 7,
           endColumn: 16,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      defineOptions({ name: 'tree-node' })
+      </script>
+
+      <template>
+        <tree-node />
+        <TreeNode />
+      </template>
+      `,
+      errors: [
+        {
+          message: "The '<TreeNode>' component has been used, but not defined.",
+          line: 8,
+          column: 9,
+          endLine: 8,
+          endColumn: 21,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      defineOptions()
+      </script>
+
+      <template>
+        <TreeNode />
+      </template>
+      `,
+      errors: [
+        {
+          message: "The '<TreeNode>' component has been used, but not defined.",
+          line: 7,
+          column: 9,
+          endLine: 7,
+          endColumn: 21,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup>
+      import options from './options'
+      defineOptions(options)
+      </script>
+
+      <template>
+        <TreeNode />
+      </template>
+      `,
+      errors: [
+        {
+          message: "The '<TreeNode>' component has been used, but not defined.",
+          line: 8,
+          column: 9,
+          endLine: 8,
+          endColumn: 21,
         },
       ],
     },

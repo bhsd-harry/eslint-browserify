@@ -2,12 +2,12 @@
  * @author Toru Nagashima <https://github.com/mysticatea>
  */
 
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 ruleTester.run('html-closing-bracket-spacing', rule, {
@@ -19,25 +19,25 @@ ruleTester.run('html-closing-bracket-spacing', rule, {
     '<template><div foo="a"></div><div foo="a" /></template>',
     {
       code: '<template ><div ></div><div /></template>',
-      options: [{ startTag: 'always' }],
+      options: [{startTag: 'always'}],
     },
     {
       code: '<template><div></div ><div /></template >',
-      options: [{ endTag: 'always' }],
+      options: [{endTag: 'always'}],
     },
     {
       code: '<template><div></div><div/></template>',
-      options: [{ selfClosingTag: 'never' }],
+      options: [{selfClosingTag: 'never'}],
     },
     '<template><div',
     '<template><div></div',
     {
       code: '<template><div',
-      options: [{ startTag: 'never', endTag: 'never' }],
+      options: [{startTag: 'never', endTag: 'never'}],
     },
     {
       code: '<template><div></div',
-      options: [{ startTag: 'never', endTag: 'never' }],
+      options: [{startTag: 'never', endTag: 'never'}],
     },
   ],
   invalid: [

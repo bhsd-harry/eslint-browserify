@@ -17,7 +17,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2015, sourceType: "script" },
+	languageOptions: {ecmaVersion: 2015, sourceType: "script"},
 });
 
 const errors = [
@@ -37,7 +37,7 @@ ruleTester.run("no-constructor-return", rule, {
 		{
 			code: "return 'Kumiko Oumae'",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 

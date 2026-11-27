@@ -2,9 +2,9 @@
  * @fileoverview Enforces sort-keys within components after the top level details
  * @author Loren Klingman
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 
 const ruleTester = new RuleTester();
 
@@ -103,7 +103,7 @@ ruleTester.run('sort-keys', rule, {
       code: `
         Vue.component('example')
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
@@ -119,7 +119,7 @@ ruleTester.run('sort-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
@@ -135,380 +135,380 @@ ruleTester.run('sort-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       filename: 'test.js',
       code: `
         new Vue()
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     // default (asc)
     {
       code: "var obj = {'':1, [``]:2}",
       options: [],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       code: "var obj = {[``]:1, '':2}",
       options: [],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
-    { code: "var obj = {'':1, a:2}", options: [] },
+    {code: "var obj = {'':1, a:2}", options: []},
     {
       code: 'var obj = {[``]:1, a:2}',
       options: [],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
-    { code: 'var obj = {_:2, a:1, b:3} // default', options: [] },
-    { code: 'var obj = {a:1, b:3, c:2}', options: [] },
-    { code: 'var obj = {a:2, b:3, b_:1}', options: [] },
-    { code: 'var obj = {C:3, b_:1, c:2}', options: [] },
-    { code: 'var obj = {$:1, A:3, _:2, a:4}', options: [] },
-    { code: "var obj = {1:1, '11':2, 2:4, A:3}", options: [] },
-    { code: "var obj = {'#':1, 'Z':2, À:3, è:4}", options: [] },
+    {code: 'var obj = {_:2, a:1, b:3} // default', options: []},
+    {code: 'var obj = {a:1, b:3, c:2}', options: []},
+    {code: 'var obj = {a:2, b:3, b_:1}', options: []},
+    {code: 'var obj = {C:3, b_:1, c:2}', options: []},
+    {code: 'var obj = {$:1, A:3, _:2, a:4}', options: []},
+    {code: "var obj = {1:1, '11':2, 2:4, A:3}", options: []},
+    {code: "var obj = {'#':1, 'Z':2, À:3, è:4}", options: []},
 
     // ignore non-simple computed properties.
     {
       code: 'var obj = {a:1, b:3, [a + b]: -1, c:2}',
       options: [],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       code: "var obj = {'':1, [f()]:2, a:3}",
       options: [],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
     {
       code: "var obj = {a:1, [b++]:2, '':3}",
       options: ['desc'],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
 
     // ignore properties separated by spread properties
     {
       code: 'var obj = {a:1, ...z, b:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {b:1, ...z, a:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {...a, b:1, ...c, d:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {...a, b:1, ...d, ...c, e:2, z:5}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {b:1, ...c, ...d, e:2}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: "var obj = {a:1, ...z, '':2}",
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: "var obj = {'':1, ...z, 'a':2}",
       options: ['desc'],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
 
     // not ignore properties not separated by spread properties
     {
       code: 'var obj = {...z, a:1, b:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {...z, ...c, a:1, b:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {a:1, b:1, ...z}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'var obj = {...z, ...x, a:1, ...c, ...d, f:5, e:4}',
       options: ['desc'],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
 
     // works when spread occurs somewhere other than an object literal
     {
       code: 'function fn(...args) { return [...args].length; }',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: 'function g() {}; function f(...args) { return g(...args); }',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
     },
 
     // ignore destructuring patterns.
     {
       code: 'let {a, b} = {}',
       options: [],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
     },
 
     // nested
-    { code: 'var obj = {a:1, b:{x:1, y:1}, c:1}', options: [] },
+    {code: 'var obj = {a:1, b:{x:1, y:1}, c:1}', options: []},
 
     // asc
-    { code: 'var obj = {_:2, a:1, b:3} // asc', options: ['asc'] },
-    { code: 'var obj = {a:1, b:3, c:2}', options: ['asc'] },
-    { code: 'var obj = {a:2, b:3, b_:1}', options: ['asc'] },
-    { code: 'var obj = {C:3, b_:1, c:2}', options: ['asc'] },
-    { code: 'var obj = {$:1, A:3, _:2, a:4}', options: ['asc'] },
-    { code: "var obj = {1:1, '11':2, 2:4, A:3}", options: ['asc'] },
-    { code: "var obj = {'#':1, 'Z':2, À:3, è:4}", options: ['asc'] },
+    {code: 'var obj = {_:2, a:1, b:3} // asc', options: ['asc']},
+    {code: 'var obj = {a:1, b:3, c:2}', options: ['asc']},
+    {code: 'var obj = {a:2, b:3, b_:1}', options: ['asc']},
+    {code: 'var obj = {C:3, b_:1, c:2}', options: ['asc']},
+    {code: 'var obj = {$:1, A:3, _:2, a:4}', options: ['asc']},
+    {code: "var obj = {1:1, '11':2, 2:4, A:3}", options: ['asc']},
+    {code: "var obj = {'#':1, 'Z':2, À:3, è:4}", options: ['asc']},
 
     // asc, minKeys should ignore unsorted keys when number of keys is less than minKeys
-    { code: 'var obj = {a:1, c:2, b:3}', options: ['asc', { minKeys: 4 }] },
+    {code: 'var obj = {a:1, c:2, b:3}', options: ['asc', {minKeys: 4}]},
 
     // asc, insensitive
     {
       code: 'var obj = {_:2, a:1, b:3} // asc, insensitive',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {a:1, b:3, c:2}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {a:2, b:3, b_:1}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {b_:1, C:3, c:2}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {b_:1, c:3, C:2}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: "var obj = {1:1, '11':2, 2:4, A:3}",
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
     {
       code: "var obj = {'#':1, 'Z':2, À:3, è:4}",
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
     },
 
     // asc, insensitive, minKeys should ignore unsorted keys when number of keys is less than minKeys
     {
       code: 'var obj = {$:1, A:3, _:2, a:4}',
-      options: ['asc', { caseSensitive: false, minKeys: 5 }],
+      options: ['asc', {caseSensitive: false, minKeys: 5}],
     },
 
     // asc, natural
     {
       code: 'var obj = {_:2, a:1, b:3} // asc, natural',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
     },
-    { code: 'var obj = {a:1, b:3, c:2}', options: ['asc', { natural: true }] },
-    { code: 'var obj = {a:2, b:3, b_:1}', options: ['asc', { natural: true }] },
-    { code: 'var obj = {C:3, b_:1, c:2}', options: ['asc', { natural: true }] },
+    {code: 'var obj = {a:1, b:3, c:2}', options: ['asc', {natural: true}]},
+    {code: 'var obj = {a:2, b:3, b_:1}', options: ['asc', {natural: true}]},
+    {code: 'var obj = {C:3, b_:1, c:2}', options: ['asc', {natural: true}]},
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
     },
     {
       code: "var obj = {1:1, 2:4, '11':2, A:3}",
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
     },
     {
       code: "var obj = {'#':1, 'Z':2, À:3, è:4}",
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
     },
 
     // asc, natural, minKeys should ignore unsorted keys when number of keys is less than minKeys
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['asc', { natural: true, minKeys: 4 }],
+      options: ['asc', {natural: true, minKeys: 4}],
     },
 
     // asc, natural, insensitive
     {
       code: 'var obj = {_:2, a:1, b:3} // asc, natural, insensitive',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {a:1, b:3, c:2}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {a:2, b:3, b_:1}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {b_:1, C:3, c:2}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {b_:1, c:3, C:2}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: "var obj = {1:1, 2:4, '11':2, A:3}",
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
     {
       code: "var obj = {'#':1, 'Z':2, À:3, è:4}",
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
     },
 
     // asc, natural, insensitive, minKeys should ignore unsorted keys when number of keys is less than minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['asc', { natural: true, caseSensitive: false, minKeys: 4 }],
+      options: ['asc', {natural: true, caseSensitive: false, minKeys: 4}],
     },
 
     // desc
-    { code: 'var obj = {b:3, a:1, _:2} // desc', options: ['desc'] },
-    { code: 'var obj = {c:2, b:3, a:1}', options: ['desc'] },
-    { code: 'var obj = {b_:1, b:3, a:2}', options: ['desc'] },
-    { code: 'var obj = {c:2, b_:1, C:3}', options: ['desc'] },
-    { code: 'var obj = {a:4, _:2, A:3, $:1}', options: ['desc'] },
-    { code: "var obj = {A:3, 2:4, '11':2, 1:1}", options: ['desc'] },
-    { code: "var obj = {è:4, À:3, 'Z':2, '#':1}", options: ['desc'] },
+    {code: 'var obj = {b:3, a:1, _:2} // desc', options: ['desc']},
+    {code: 'var obj = {c:2, b:3, a:1}', options: ['desc']},
+    {code: 'var obj = {b_:1, b:3, a:2}', options: ['desc']},
+    {code: 'var obj = {c:2, b_:1, C:3}', options: ['desc']},
+    {code: 'var obj = {a:4, _:2, A:3, $:1}', options: ['desc']},
+    {code: "var obj = {A:3, 2:4, '11':2, 1:1}", options: ['desc']},
+    {code: "var obj = {è:4, À:3, 'Z':2, '#':1}", options: ['desc']},
 
     // desc, minKeys should ignore unsorted keys when number of keys is less than minKeys
-    { code: 'var obj = {a:1, c:2, b:3}', options: ['desc', { minKeys: 4 }] },
+    {code: 'var obj = {a:1, c:2, b:3}', options: ['desc', {minKeys: 4}]},
 
     // desc, insensitive
     {
       code: 'var obj = {b:3, a:1, _:2} // desc, insensitive',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {c:2, b:3, a:1}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {b_:1, b:3, a:2}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {c:2, C:3, b_:1}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {C:2, c:3, b_:1}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: 'var obj = {a:4, A:3, _:2, $:1}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: "var obj = {A:3, 2:4, '11':2, 1:1}",
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
     {
       code: "var obj = {è:4, À:3, 'Z':2, '#':1}",
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
     },
 
     // desc, insensitive, minKeys should ignore unsorted keys when number of keys is less than minKeys
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['desc', { caseSensitive: false, minKeys: 5 }],
+      options: ['desc', {caseSensitive: false, minKeys: 5}],
     },
 
     // desc, natural
     {
       code: 'var obj = {b:3, a:1, _:2} // desc, natural',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
     },
-    { code: 'var obj = {c:2, b:3, a:1}', options: ['desc', { natural: true }] },
+    {code: 'var obj = {c:2, b:3, a:1}', options: ['desc', {natural: true}]},
     {
       code: 'var obj = {b_:1, b:3, a:2}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
     },
     {
       code: 'var obj = {c:2, b_:1, C:3}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
     },
     {
       code: 'var obj = {a:4, A:3, _:2, $:1}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
     },
     {
       code: "var obj = {A:3, '11':2, 2:4, 1:1}",
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
     },
     {
       code: "var obj = {è:4, À:3, 'Z':2, '#':1}",
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
     },
 
     // desc, natural, minKeys should ignore unsorted keys when number of keys is less than minKeys
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['desc', { natural: true, minKeys: 4 }],
+      options: ['desc', {natural: true, minKeys: 4}],
     },
 
     // desc, natural, insensitive
     {
       code: 'var obj = {b:3, a:1, _:2} // desc, natural, insensitive',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {c:2, b:3, a:1}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {b_:1, b:3, a:2}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {c:2, C:3, b_:1}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {C:2, c:3, b_:1}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: 'var obj = {a:4, A:3, _:2, $:1}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: "var obj = {A:3, '11':2, 2:4, 1:1}",
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
     {
       code: "var obj = {è:4, À:3, 'Z':2, '#':1}",
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
     },
 
     // desc, natural, insensitive, minKeys should ignore unsorted keys when number of keys is less than minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['desc', { natural: true, caseSensitive: false, minKeys: 4 }],
+      options: ['desc', {natural: true, caseSensitive: false, minKeys: 4}],
     },
 
     // allowLineSeparatedGroups option
@@ -524,7 +524,7 @@ ruleTester.run('sort-keys', rule, {
           c: 6
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
+      options: ['asc', {allowLineSeparatedGroups: true}],
     },
     {
       code: `
@@ -536,7 +536,7 @@ ruleTester.run('sort-keys', rule, {
           c: 3
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
+      options: ['asc', {allowLineSeparatedGroups: true}],
     },
     {
       code: `
@@ -550,7 +550,7 @@ ruleTester.run('sort-keys', rule, {
           c: 3
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
+      options: ['asc', {allowLineSeparatedGroups: true}],
     },
     {
       code: `
@@ -563,8 +563,8 @@ ruleTester.run('sort-keys', rule, {
           e: 4
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
     },
     {
       code: `
@@ -579,8 +579,8 @@ ruleTester.run('sort-keys', rule, {
           e: 4
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
     },
     {
       code: `
@@ -591,8 +591,8 @@ ruleTester.run('sort-keys', rule, {
           a
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
     },
     {
       code: `
@@ -602,7 +602,7 @@ ruleTester.run('sort-keys', rule, {
           a: "*/",
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
+      options: ['asc', {allowLineSeparatedGroups: true}],
     },
     {
       code: `
@@ -614,8 +614,8 @@ ruleTester.run('sort-keys', rule, {
           c
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 2018 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       code: `
@@ -628,8 +628,8 @@ ruleTester.run('sort-keys', rule, {
           a
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 2018 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 2018},
     },
     {
       filename: 'test.vue',
@@ -646,7 +646,7 @@ ruleTester.run('sort-keys', rule, {
           }
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
+      options: ['asc', {allowLineSeparatedGroups: true}],
       languageOptions,
     },
   ],
@@ -668,7 +668,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, [``]:2} // default',
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -776,7 +776,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {...z, c:1, b:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -791,7 +791,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {...z, ...c, d:4, b:1, ...y, ...f, e:2, a:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -814,7 +814,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {c:1, b:1, ...a}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -829,7 +829,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {...z, ...a, c:1, b:1}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -844,7 +844,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {...z, b:1, a:1, ...d, ...c}',
       options: [],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -859,7 +859,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {...z, a:2, b:0, ...x, ...c}',
       options: ['desc'],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -874,7 +874,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: 'var obj = {...z, a:2, b:0, ...x}',
       options: ['desc'],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -889,7 +889,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: "var obj = {...z, '':1, a:2}",
       options: ['desc'],
-      languageOptions: { ecmaVersion: 2018 },
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:
@@ -905,7 +905,7 @@ ruleTester.run('sort-keys', rule, {
     // ignore non-simple computed properties, but their position shouldn't affect other comparisons.
     {
       code: "var obj = {a:1, [b+c]:2, '':3}",
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -920,7 +920,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: "var obj = {'':1, [b+c]:2, a:3}",
       options: ['desc'],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -935,7 +935,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: "var obj = {b:1, [f()]:2, '':3, a:4}",
       options: ['desc'],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -951,7 +951,7 @@ ruleTester.run('sort-keys', rule, {
     // not ignore simple computed properties.
     {
       code: 'var obj = {a:1, b:3, [a]: -1, c:2}',
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -1090,7 +1090,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, minKeys should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['asc', { minKeys: 3 }],
+      options: ['asc', {minKeys: 3}],
       errors: [
         {
           message:
@@ -1106,7 +1106,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, insensitive
     {
       code: 'var obj = {a:1, _:2, b:3} // asc, insensitive',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1120,7 +1120,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, c:2, b:3}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1134,7 +1134,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1148,7 +1148,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {$:1, A:3, _:2, a:4}',
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1162,7 +1162,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {1:1, 2:4, A:3, '11':2}",
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1176,7 +1176,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {'#':1, À:3, 'Z':2, è:4}",
-      options: ['asc', { caseSensitive: false }],
+      options: ['asc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1192,7 +1192,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, insensitive, minKeys should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['asc', { caseSensitive: false, minKeys: 3 }],
+      options: ['asc', {caseSensitive: false, minKeys: 3}],
       errors: [
         {
           message:
@@ -1208,7 +1208,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, natural
     {
       code: 'var obj = {a:1, _:2, b:3} // asc, natural',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1222,7 +1222,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, c:2, b:3}',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1236,7 +1236,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1250,7 +1250,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, c:2, C:3}',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1264,7 +1264,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {$:1, A:3, _:2, a:4}',
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1278,7 +1278,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {1:1, 2:4, A:3, '11':2}",
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1292,7 +1292,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {'#':1, À:3, 'Z':2, è:4}",
-      options: ['asc', { natural: true }],
+      options: ['asc', {natural: true}],
       errors: [
         {
           message:
@@ -1308,7 +1308,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, natural, minKeys should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['asc', { natural: true, minKeys: 2 }],
+      options: ['asc', {natural: true, minKeys: 2}],
       errors: [
         {
           message:
@@ -1324,7 +1324,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, natural, insensitive
     {
       code: 'var obj = {a:1, _:2, b:3} // asc, natural, insensitive',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1338,7 +1338,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, c:2, b:3}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1352,7 +1352,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1366,7 +1366,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {$:1, A:3, _:2, a:4}',
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1380,7 +1380,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {1:1, '11':2, 2:4, A:3}",
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1394,7 +1394,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {'#':1, À:3, 'Z':2, è:4}",
-      options: ['asc', { natural: true, caseSensitive: false }],
+      options: ['asc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1410,7 +1410,7 @@ ruleTester.run('sort-keys', rule, {
     // asc, natural, insensitive, minKeys should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['asc', { natural: true, caseSensitive: false, minKeys: 3 }],
+      options: ['asc', {natural: true, caseSensitive: false, minKeys: 3}],
       errors: [
         {
           message:
@@ -1441,7 +1441,7 @@ ruleTester.run('sort-keys', rule, {
     {
       code: "var obj = {[``]:1, a:'2'} // desc",
       options: ['desc'],
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -1579,7 +1579,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, minKeys should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['desc', { minKeys: 3 }],
+      options: ['desc', {minKeys: 3}],
       errors: [
         {
           message:
@@ -1595,7 +1595,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, insensitive
     {
       code: 'var obj = {a:1, _:2, b:3} // desc, insensitive',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1609,7 +1609,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, c:2, b:3}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1623,7 +1623,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1637,7 +1637,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, c:2, C:3}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1651,7 +1651,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1673,7 +1673,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {1:1, 2:4, A:3, '11':2}",
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1695,7 +1695,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {'#':1, À:3, 'Z':2, è:4}",
-      options: ['desc', { caseSensitive: false }],
+      options: ['desc', {caseSensitive: false}],
       errors: [
         {
           message:
@@ -1719,7 +1719,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, insensitive should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['desc', { caseSensitive: false, minKeys: 2 }],
+      options: ['desc', {caseSensitive: false, minKeys: 2}],
       errors: [
         {
           message:
@@ -1735,7 +1735,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, natural
     {
       code: 'var obj = {a:1, _:2, b:3} // desc, natural',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1749,7 +1749,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, c:2, b:3}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1763,7 +1763,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1777,7 +1777,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, c:2, C:3}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1791,7 +1791,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1821,7 +1821,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {1:1, 2:4, A:3, '11':2}",
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1843,7 +1843,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {'#':1, À:3, 'Z':2, è:4}",
-      options: ['desc', { natural: true }],
+      options: ['desc', {natural: true}],
       errors: [
         {
           message:
@@ -1867,7 +1867,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, natural should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['desc', { natural: true, minKeys: 3 }],
+      options: ['desc', {natural: true, minKeys: 3}],
       errors: [
         {
           message:
@@ -1883,7 +1883,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, natural, insensitive
     {
       code: 'var obj = {a:1, _:2, b:3} // desc, natural, insensitive',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1897,7 +1897,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {a:1, c:2, b:3}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1911,7 +1911,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, a:2, b:3}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1925,7 +1925,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {b_:1, c:2, C:3}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1939,7 +1939,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: 'var obj = {$:1, _:2, A:3, a:4}',
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1961,7 +1961,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {1:1, 2:4, '11':2, A:3}",
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -1991,7 +1991,7 @@ ruleTester.run('sort-keys', rule, {
     },
     {
       code: "var obj = {'#':1, À:3, 'Z':2, è:4}",
-      options: ['desc', { natural: true, caseSensitive: false }],
+      options: ['desc', {natural: true, caseSensitive: false}],
       errors: [
         {
           message:
@@ -2015,7 +2015,7 @@ ruleTester.run('sort-keys', rule, {
     // desc, natural, insensitive should error when number of keys is greater than or equal to minKeys
     {
       code: 'var obj = {a:1, _:2, b:3}',
-      options: ['desc', { natural: true, caseSensitive: false, minKeys: 2 }],
+      options: ['desc', {natural: true, caseSensitive: false, minKeys: 2}],
       errors: [
         {
           message:
@@ -2229,7 +2229,7 @@ ruleTester.run('sort-keys', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2266,7 +2266,7 @@ ruleTester.run('sort-keys', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2303,7 +2303,7 @@ ruleTester.run('sort-keys', rule, {
           template: '<div></div>'
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2336,7 +2336,7 @@ ruleTester.run('sort-keys', rule, {
           },
         }
       `,
-      options: ['asc', { ignoreGrandchildrenOf: [] }],
+      options: ['asc', {ignoreGrandchildrenOf: []}],
       languageOptions,
       errors: [
         {
@@ -2419,7 +2419,7 @@ ruleTester.run('sort-keys', rule, {
           a: 3
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: false }],
+      options: ['asc', {allowLineSeparatedGroups: false}],
       errors: [
         {
           message:
@@ -2439,8 +2439,8 @@ ruleTester.run('sort-keys', rule, {
           ,a
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: false }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: false}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2460,7 +2460,7 @@ ruleTester.run('sort-keys', rule, {
           ,a
         }
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2482,8 +2482,8 @@ ruleTester.run('sort-keys', rule, {
           a: 3
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2507,8 +2507,8 @@ ruleTester.run('sort-keys', rule, {
           y: 3
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2530,8 +2530,8 @@ ruleTester.run('sort-keys', rule, {
           a: 3
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2551,8 +2551,8 @@ ruleTester.run('sort-keys', rule, {
           a
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2576,8 +2576,8 @@ ruleTester.run('sort-keys', rule, {
           e: 4
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 6 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message:
@@ -2596,7 +2596,7 @@ ruleTester.run('sort-keys', rule, {
           a: "*/",
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
+      options: ['asc', {allowLineSeparatedGroups: true}],
       errors: [
         {
           message:
@@ -2619,8 +2619,8 @@ ruleTester.run('sort-keys', rule, {
           a
         }
       `,
-      options: ['asc', { allowLineSeparatedGroups: true }],
-      languageOptions: { ecmaVersion: 2018 },
+      options: ['asc', {allowLineSeparatedGroups: true}],
+      languageOptions: {ecmaVersion: 2018},
       errors: [
         {
           message:

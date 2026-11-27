@@ -29,102 +29,102 @@ ruleTester.run("prefer-reflect", rule, {
 		"Reflect.apply(function(){}, null, 1, 2);",
 		{
 			code: "Reflect.apply(function(){}, null, 1, 2);",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 		},
 		{
 			code: "(function(){}).apply(null, [1, 2]);",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 		},
 		{
 			code: "(function(){}).call(null, 1, 2);",
-			options: [{ exceptions: ["call"] }],
+			options: [{exceptions: ["call"]}],
 		},
 
 		// Reflect.defineProperty
 		"Reflect.defineProperty({}, 'foo', {value: 1})",
 		{
 			code: "Reflect.defineProperty({}, 'foo', {value: 1})",
-			options: [{ exceptions: ["defineProperty"] }],
+			options: [{exceptions: ["defineProperty"]}],
 		},
 		{
 			code: "Object.defineProperty({}, 'foo', {value: 1})",
-			options: [{ exceptions: ["defineProperty"] }],
+			options: [{exceptions: ["defineProperty"]}],
 		},
 
 		// Reflect.getOwnPropertyDescriptor
 		"Reflect.getOwnPropertyDescriptor({}, 'foo');",
 		{
 			code: "Reflect.getOwnPropertyDescriptor({}, 'foo');",
-			options: [{ exceptions: ["getOwnPropertyDescriptor"] }],
+			options: [{exceptions: ["getOwnPropertyDescriptor"]}],
 		},
 		{
 			code: "Object.getOwnPropertyDescriptor({}, 'foo');",
-			options: [{ exceptions: ["getOwnPropertyDescriptor"] }],
+			options: [{exceptions: ["getOwnPropertyDescriptor"]}],
 		},
 
 		// Reflect.getPrototypeOf
 		"Reflect.getPrototypeOf({});",
 		{
 			code: "Reflect.getPrototypeOf({});",
-			options: [{ exceptions: ["getPrototypeOf"] }],
+			options: [{exceptions: ["getPrototypeOf"]}],
 		},
 		{
 			code: "Object.getPrototypeOf({});",
-			options: [{ exceptions: ["getPrototypeOf"] }],
+			options: [{exceptions: ["getPrototypeOf"]}],
 		},
 
 		// Reflect.setPrototypeOf
 		"Reflect.setPrototypeOf({}, Object.prototype);",
 		{
 			code: "Reflect.setPrototypeOf({}, Object.prototype);",
-			options: [{ exceptions: ["setPrototypeOf"] }],
+			options: [{exceptions: ["setPrototypeOf"]}],
 		},
 		{
 			code: "Object.setPrototypeOf({}, Object.prototype);",
-			options: [{ exceptions: ["setPrototypeOf"] }],
+			options: [{exceptions: ["setPrototypeOf"]}],
 		},
 
 		// Reflect.isExtensible
 		"Reflect.isExtensible({});",
 		{
 			code: "Reflect.isExtensible({});",
-			options: [{ exceptions: ["isExtensible"] }],
+			options: [{exceptions: ["isExtensible"]}],
 		},
 		{
 			code: "Object.isExtensible({});",
-			options: [{ exceptions: ["isExtensible"] }],
+			options: [{exceptions: ["isExtensible"]}],
 		},
 
 		// Reflect.getOwnPropertyNames
 		"Reflect.getOwnPropertyNames({});",
 		{
 			code: "Reflect.getOwnPropertyNames({});",
-			options: [{ exceptions: ["getOwnPropertyNames"] }],
+			options: [{exceptions: ["getOwnPropertyNames"]}],
 		},
 		{
 			code: "Object.getOwnPropertyNames({});",
-			options: [{ exceptions: ["getOwnPropertyNames"] }],
+			options: [{exceptions: ["getOwnPropertyNames"]}],
 		},
 
 		// Reflect.getOwnPropertyNames
 		"Reflect.preventExtensions({});",
 		{
 			code: "Reflect.preventExtensions({});",
-			options: [{ exceptions: ["preventExtensions"] }],
+			options: [{exceptions: ["preventExtensions"]}],
 		},
 		{
 			code: "Object.preventExtensions({});",
-			options: [{ exceptions: ["preventExtensions"] }],
+			options: [{exceptions: ["preventExtensions"]}],
 		},
 
 		// Reflect.getOwnPropertyNames
 		"Reflect.deleteProperty({}, 'foo');",
 		{
 			code: "Reflect.deleteProperty({}, 'foo');",
-			options: [{ exceptions: ["delete"] }],
+			options: [{exceptions: ["delete"]}],
 		},
 		"delete foo;",
-		{ code: "delete ({}).foo", options: [{ exceptions: ["delete"] }] },
+		{code: "delete ({}).foo", options: [{exceptions: ["delete"]}]},
 	],
 	invalid: [
 		{
@@ -141,7 +141,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "(function(){}).apply(null, [1, 2])",
-			options: [{ exceptions: ["defineProperty"] }],
+			options: [{exceptions: ["defineProperty"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -166,7 +166,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "(function(){}).call(null, 1, 2)",
-			options: [{ exceptions: ["defineProperty"] }],
+			options: [{exceptions: ["defineProperty"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -191,7 +191,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.defineProperty({}, 'foo', { value: 1 })",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -216,7 +216,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.getOwnPropertyDescriptor({}, 'foo')",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -241,7 +241,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.getPrototypeOf({})",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -266,7 +266,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.setPrototypeOf({}, Object.prototype)",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -291,7 +291,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.isExtensible({})",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -316,7 +316,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.getOwnPropertyNames({})",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -341,7 +341,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "Object.preventExtensions({})",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",
@@ -366,7 +366,7 @@ ruleTester.run("prefer-reflect", rule, {
 		},
 		{
 			code: "delete ({}).foo",
-			options: [{ exceptions: ["apply"] }],
+			options: [{exceptions: ["apply"]}],
 			errors: [
 				{
 					messageId: "preferReflect",

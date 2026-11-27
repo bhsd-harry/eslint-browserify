@@ -43,71 +43,71 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		"function foo(Boolean) { if (new Boolean(!!bar)) {} }",
 		{
 			code: "function foo(Boolean) { if (bar && Boolean(baz)) {} }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "if (Boolean(bar)) {}",
-			languageOptions: { globals: { Boolean: "off" } },
+			languageOptions: {globals: {Boolean: "off"}},
 		},
 		{
 			code: "var foo = bar || !!baz",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = bar && !!baz",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = bar || (baz && !!bat)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "function foo() { return (!!bar || baz); }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = bar() ? (!!baz && bat) : (!!bat && qux)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "for(!!(foo && bar);;) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "for(;; !!(foo || bar)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = Boolean(bar) || baz;",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = bar || Boolean(baz);",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = Boolean(bar) || Boolean(baz);",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "function foo() { return (Boolean(bar) || baz); }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "var foo = bar() ? Boolean(baz) || bat : Boolean(bat)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "for(Boolean(foo) || bar;;) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "for(;; Boolean(foo) || bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "if (new Boolean(foo) || bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		"if (!!foo || bar) {}",
 		{
@@ -116,93 +116,93 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		},
 		{
 			code: "if (!!foo || bar) {}",
-			options: [{ enforceForLogicalOperands: false }],
+			options: [{enforceForLogicalOperands: false}],
 		},
 		{
 			code: "if ((!!foo || bar) === baz) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 		},
 		{
 			code: "if (!!foo ?? bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var foo = bar || !!baz",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = bar && !!baz",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = bar || (baz && !!bat)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "function foo() { return (!!bar || baz); }",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = bar() ? (!!baz && bat) : (!!bat && qux)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "for(!!(foo && bar);;) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "for(;; !!(foo || bar)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = Boolean(bar) || baz;",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = bar || Boolean(baz);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = Boolean(bar) || Boolean(baz);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "function foo() { return (Boolean(bar) || baz); }",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "var foo = bar() ? Boolean(baz) || bat : Boolean(bat)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "for(Boolean(foo) || bar;;) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "for(;; Boolean(foo) || bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "if (new Boolean(foo) || bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "if (!!foo || bar) {}",
-			options: [{ enforceForInnerExpressions: false }],
+			options: [{enforceForInnerExpressions: false}],
 		},
 		{
 			code: "if ((!!foo || bar) === baz) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 		{
 			code: "if (!!foo ?? bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "if ((1, Boolean(2), 3)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 		},
 
 		/*
@@ -214,14 +214,14 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 			"Boolean(foo ? Boolean(bar) : Boolean(baz))",
 			"Boolean(foo ?? Boolean(bar))",
 		].flatMap(code => [
-			{ code },
+			{code},
 			{
 				code,
-				options: [{ enforceForLogicalOperands: true }],
+				options: [{enforceForLogicalOperands: true}],
 			},
 			{
 				code,
-				options: [{ enforceForLogicalOperands: false }],
+				options: [{enforceForLogicalOperands: false}],
 			},
 		]),
 	],
@@ -477,7 +477,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(...foo);",
 			output: null,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -636,7 +636,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield!!a ? b : c }",
 			output: "function *foo() { yield a ? b : c }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -650,7 +650,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield!! a ? b : c }",
 			output: "function *foo() { yield a ? b : c }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -664,7 +664,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield! !a ? b : c }",
 			output: "function *foo() { yield a ? b : c }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -678,7 +678,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield !!a ? b : c }",
 			output: "function *foo() { yield a ? b : c }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -692,7 +692,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(!!a) ? b : c }",
 			output: "function *foo() { yield(a) ? b : c }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -706,7 +706,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield/**/!!a ? b : c }",
 			output: "function *foo() { yield/**/a ? b : c }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1166,7 +1166,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!foo || bar) {}",
 			output: "if (foo || bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1180,7 +1180,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!foo && bar) {}",
 			output: "if (foo && bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1195,7 +1195,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!foo || bar) && bat) {}",
 			output: "if ((foo || bar) && bat) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1209,7 +1209,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (foo && !!bar) {}",
 			output: "if (foo && bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1223,7 +1223,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "do {} while (!!foo || bar)",
 			output: "do {} while (foo || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1237,7 +1237,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (!!foo || bar) {}",
 			output: "while (foo || bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1251,7 +1251,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!foo && bat ? bar : baz",
 			output: "foo && bat ? bar : baz",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1265,7 +1265,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "for (; !!foo || bar;) {}",
 			output: "for (; foo || bar;) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1279,7 +1279,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!!foo || bar",
 			output: "!foo || bar",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1293,7 +1293,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "Boolean(!!foo || bar)",
 			output: "Boolean(foo || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1307,7 +1307,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "new Boolean(!!foo || bar)",
 			output: "new Boolean(foo || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1321,7 +1321,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(foo) || bar) {}",
 			output: "if (foo || bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1335,7 +1335,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "do {} while (Boolean(foo) || bar)",
 			output: "do {} while (foo || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1349,7 +1349,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (Boolean(foo) || bar) {}",
 			output: "while (foo || bar) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1363,7 +1363,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "Boolean(foo) || bat ? bar : baz",
 			output: "foo || bat ? bar : baz",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1377,7 +1377,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "for (; Boolean(foo) || bar;) {}",
 			output: "for (; foo || bar;) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1391,7 +1391,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo) || bar",
 			output: "!foo || bar",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1405,7 +1405,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo && bar) || bat",
 			output: "!(foo && bar) || bat",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1419,7 +1419,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo + bar) || bat",
 			output: "!(foo + bar) || bat",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1433,7 +1433,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(+foo)  || bar",
 			output: "!+foo  || bar",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1447,7 +1447,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo()) || bar",
 			output: "!foo() || bar",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1461,7 +1461,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo() || bar)",
 			output: "!(foo() || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1475,7 +1475,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo = bar) || bat",
 			output: "!(foo = bar) || bat",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1489,8 +1489,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(...foo) || bar;",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1504,7 +1504,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo, bar()) || bar;",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1518,7 +1518,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean((foo, bar()) || bat);",
 			output: "!((foo, bar()) || bat);",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1532,7 +1532,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean() || bar;",
 			output: "true || bar;",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1546,7 +1546,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!(Boolean()) || bar;",
 			output: "true || bar;",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1560,7 +1560,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!Boolean() || bar) { foo() }",
 			output: "if (true || bar) { foo() }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1574,7 +1574,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (!Boolean() || bar) { foo() }",
 			output: "while (true || bar) { foo() }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1588,7 +1588,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "var foo = Boolean() || bar ? bar() : baz()",
 			output: "var foo = false || bar ? bar() : baz()",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1602,7 +1602,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean() || bar) { foo() }",
 			output: "if (false || bar) { foo() }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1616,7 +1616,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (Boolean() || bar) { foo() }",
 			output: "while (false || bar) { foo() }",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1632,8 +1632,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(!!a || d) ? b : c }",
 			output: "function *foo() { yield(a || d) ? b : c }",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1647,8 +1647,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(!! a || d) ? b : c }",
 			output: "function *foo() { yield(a || d) ? b : c }",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1662,8 +1662,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(! !a || d) ? b : c }",
 			output: "function *foo() { yield(a || d) ? b : c }",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1677,8 +1677,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield (!!a || d) ? b : c }",
 			output: "function *foo() { yield (a || d) ? b : c }",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1692,8 +1692,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield/**/(!!a || d) ? b : c }",
 			output: "function *foo() { yield/**/(a || d) ? b : c }",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1707,7 +1707,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "x=!!a || d ? b : c ",
 			output: "x=a || d ? b : c ",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1721,7 +1721,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "void(!Boolean() || bar)",
 			output: "void(true || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1735,7 +1735,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "void(! Boolean() || bar)",
 			output: "void(true || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1749,7 +1749,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "typeof(!Boolean() || bar)",
 			output: "typeof(true || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1763,7 +1763,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!Boolean() || bar)",
 			output: "(true || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1777,7 +1777,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "void/**/(!Boolean() || bar)",
 			output: "void/**/(true || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1793,7 +1793,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!/**/(!!foo || bar)",
 			output: "!/**/(foo || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1807,7 +1807,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!/**/!foo || bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1821,7 +1821,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!!/**/foo || bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1835,7 +1835,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!(!!foo || bar)/**/",
 			output: "!(foo || bar)/**/",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1849,7 +1849,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(!/**/!foo || bar);",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1863,7 +1863,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!!/**/foo || bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -1877,7 +1877,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!/**/(Boolean(foo) || bar)",
 			output: "!/**/(foo || bar)",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1891,7 +1891,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean/**/(foo) || bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1905,7 +1905,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(/**/foo) || bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1919,7 +1919,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo/**/) || bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1933,7 +1933,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!(Boolean(foo)|| bar)/**/",
 			output: "!(foo|| bar)/**/",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1947,7 +1947,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean/**/(foo) || bar);",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1961,7 +1961,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(Boolean(foo/**/)|| bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1975,7 +1975,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "/**/!Boolean()|| bar",
 			output: "/**/true|| bar",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -1989,7 +1989,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!/**/Boolean()|| bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2003,7 +2003,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean/**/()|| bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2017,7 +2017,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(/**/)|| bar",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2031,7 +2031,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!Boolean()|| bar)/**/",
 			output: "(true|| bar)/**/",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2045,7 +2045,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(!/**/Boolean()|| bar);",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2059,7 +2059,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!Boolean(/**/) || bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2073,7 +2073,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(/**/Boolean()|| bar);",
 			output: "if(/**/false|| bar);",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2087,7 +2087,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean/**/()|| bar);",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2101,7 +2101,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean(/**/)|| bar);",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2115,7 +2115,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean()|| bar/**/);",
 			output: "if(false|| bar/**/);",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2129,7 +2129,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(Boolean/**/()|| bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2144,7 +2144,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 			code: "if (a && !!(b ? c : d)){}",
 			output: "if (a && (b ? c : d)){}",
 
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2158,8 +2158,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield!!a || d ? b : c }",
 			output: "function *foo() { yield a || d ? b : c }",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2175,7 +2175,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!foo || bar) {}",
 			output: "if (foo || bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2189,7 +2189,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!foo && bar) {}",
 			output: "if (foo && bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2204,7 +2204,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!foo || bar) && bat) {}",
 			output: "if ((foo || bar) && bat) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2218,7 +2218,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (foo && !!bar) {}",
 			output: "if (foo && bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2232,7 +2232,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "do {} while (!!foo || bar)",
 			output: "do {} while (foo || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2246,7 +2246,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (!!foo || bar) {}",
 			output: "while (foo || bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2260,7 +2260,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!foo && bat ? bar : baz",
 			output: "foo && bat ? bar : baz",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2274,7 +2274,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "for (; !!foo || bar;) {}",
 			output: "for (; foo || bar;) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2288,7 +2288,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!!foo || bar",
 			output: "!foo || bar",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2302,7 +2302,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "Boolean(!!foo || bar)",
 			output: "Boolean(foo || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2316,7 +2316,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "new Boolean(!!foo || bar)",
 			output: "new Boolean(foo || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2330,7 +2330,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(foo) || bar) {}",
 			output: "if (foo || bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2344,7 +2344,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "do {} while (Boolean(foo) || bar)",
 			output: "do {} while (foo || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2358,7 +2358,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (Boolean(foo) || bar) {}",
 			output: "while (foo || bar) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2372,7 +2372,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "Boolean(foo) || bat ? bar : baz",
 			output: "foo || bat ? bar : baz",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2386,7 +2386,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "for (; Boolean(foo) || bar;) {}",
 			output: "for (; foo || bar;) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2400,7 +2400,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo) || bar",
 			output: "!foo || bar",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2414,7 +2414,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo && bar) || bat",
 			output: "!(foo && bar) || bat",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2428,7 +2428,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo + bar) || bat",
 			output: "!(foo + bar) || bat",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2442,7 +2442,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(+foo)  || bar",
 			output: "!+foo  || bar",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2456,7 +2456,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo()) || bar",
 			output: "!foo() || bar",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2470,7 +2470,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo() || bar)",
 			output: "!(foo() || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2484,7 +2484,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo = bar) || bat",
 			output: "!(foo = bar) || bat",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2498,8 +2498,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(...foo) || bar;",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2513,7 +2513,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo, bar()) || bar;",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2527,7 +2527,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean((foo, bar()) || bat);",
 			output: "!((foo, bar()) || bat);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2541,7 +2541,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean() || bar;",
 			output: "true || bar;",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2555,7 +2555,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!(Boolean()) || bar;",
 			output: "true || bar;",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2569,7 +2569,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!Boolean() || bar) { foo() }",
 			output: "if (true || bar) { foo() }",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2583,7 +2583,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (!Boolean() || bar) { foo() }",
 			output: "while (true || bar) { foo() }",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2597,7 +2597,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "var foo = Boolean() || bar ? bar() : baz()",
 			output: "var foo = false || bar ? bar() : baz()",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2611,7 +2611,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean() || bar) { foo() }",
 			output: "if (false || bar) { foo() }",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2625,7 +2625,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "while (Boolean() || bar) { foo() }",
 			output: "while (false || bar) { foo() }",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2641,8 +2641,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(!!a || d) ? b : c }",
 			output: "function *foo() { yield(a || d) ? b : c }",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2656,8 +2656,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(!! a || d) ? b : c }",
 			output: "function *foo() { yield(a || d) ? b : c }",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2671,8 +2671,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield(! !a || d) ? b : c }",
 			output: "function *foo() { yield(a || d) ? b : c }",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2686,8 +2686,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield (!!a || d) ? b : c }",
 			output: "function *foo() { yield (a || d) ? b : c }",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2701,8 +2701,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield/**/(!!a || d) ? b : c }",
 			output: "function *foo() { yield/**/(a || d) ? b : c }",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2716,7 +2716,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "x=!!a || d ? b : c ",
 			output: "x=a || d ? b : c ",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2730,7 +2730,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "void(!Boolean() || bar)",
 			output: "void(true || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2744,7 +2744,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "void(! Boolean() || bar)",
 			output: "void(true || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2758,7 +2758,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "typeof(!Boolean() || bar)",
 			output: "typeof(true || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2772,7 +2772,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!Boolean() || bar)",
 			output: "(true || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2786,7 +2786,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "void/**/(!Boolean() || bar)",
 			output: "void/**/(true || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2802,7 +2802,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!/**/(!!foo || bar)",
 			output: "!/**/(foo || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2816,7 +2816,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!/**/!foo || bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2830,7 +2830,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!!/**/foo || bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2844,7 +2844,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!(!!foo || bar)/**/",
 			output: "!(foo || bar)/**/",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2858,7 +2858,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(!/**/!foo || bar);",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2872,7 +2872,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!!/**/foo || bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -2886,7 +2886,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!/**/(Boolean(foo) || bar)",
 			output: "!/**/(foo || bar)",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2900,7 +2900,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean/**/(foo) || bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2914,7 +2914,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(/**/foo) || bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2928,7 +2928,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(foo/**/) || bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2942,7 +2942,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!(Boolean(foo)|| bar)/**/",
 			output: "!(foo|| bar)/**/",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2956,7 +2956,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean/**/(foo) || bar);",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2970,7 +2970,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(Boolean(foo/**/)|| bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2984,7 +2984,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "/**/!Boolean()|| bar",
 			output: "/**/true|| bar",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -2998,7 +2998,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!/**/Boolean()|| bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3012,7 +3012,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean/**/()|| bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3026,7 +3026,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(/**/)|| bar",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3040,7 +3040,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!Boolean()|| bar)/**/",
 			output: "(true|| bar)/**/",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3054,7 +3054,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(!/**/Boolean()|| bar);",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3068,7 +3068,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(!Boolean(/**/) || bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3082,7 +3082,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(/**/Boolean()|| bar);",
 			output: "if(/**/false|| bar);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3096,7 +3096,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean/**/()|| bar);",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3110,7 +3110,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean(/**/)|| bar);",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3124,7 +3124,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if(Boolean()|| bar/**/);",
 			output: "if(false|| bar/**/);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3138,7 +3138,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "(Boolean/**/()|| bar ? 1 : 2)",
 			output: null,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -3153,7 +3153,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 			code: "if (a && !!(b ? c : d)){}",
 			output: "if (a && (b ? c : d)){}",
 
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -3167,8 +3167,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "function *foo() { yield!!a || d ? b : c }",
 			output: "function *foo() { yield a || d ? b : c }",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -4797,7 +4797,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!!!(a ** b)",
 			output: "!(a ** b)",
-			languageOptions: { ecmaVersion: 2016 },
+			languageOptions: {ecmaVersion: 2016},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -4811,7 +4811,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "!Boolean(a ** b)",
 			output: "!(a ** b)",
-			languageOptions: { ecmaVersion: 2016 },
+			languageOptions: {ecmaVersion: 2016},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -4825,7 +4825,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "async function f() { !!!(await a) }",
 			output: "async function f() { !await a }",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -4839,7 +4839,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "async function f() { !Boolean(await a) }",
 			output: "async function f() { !await a }",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5101,7 +5101,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a, b) || !!(c, d)) {}",
 			output: "if ((a, b) || (c, d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5122,7 +5122,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean((a, b)) || Boolean((c, d))) {}",
 			output: "if ((a, b) || (c, d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5143,7 +5143,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!((a, b))) || (!!((c, d)))) {}",
 			output: "if ((a, b) || (c, d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5164,7 +5164,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a, b) && !!(c, d)) {}",
 			output: "if ((a, b) && (c, d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5185,7 +5185,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean((a, b)) && Boolean((c, d))) {}",
 			output: "if ((a, b) && (c, d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5206,7 +5206,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!((a, b))) && (!!((c, d)))) {}",
 			output: "if ((a, b) && (c, d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5227,7 +5227,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a = b) || !!(c = d)) {}",
 			output: "if ((a = b) || (c = d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5248,7 +5248,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a /= b) || Boolean(c /= d)) {}",
 			output: "if ((a /= b) || (c /= d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5269,7 +5269,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a >>= b) && !!(c >>= d)) {}",
 			output: "if ((a >>= b) && (c >>= d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5290,8 +5290,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a **= b) && Boolean(c **= d)) {}",
 			output: "if ((a **= b) && (c **= d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2016 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2016},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5312,7 +5312,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a ? b : c) || !!(d ? e : f)) {}",
 			output: "if ((a ? b : c) || (d ? e : f)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5333,7 +5333,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a ? b : c) || Boolean(d ? e : f)) {}",
 			output: "if ((a ? b : c) || (d ? e : f)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5354,7 +5354,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a ? b : c) && !!(d ? e : f)) {}",
 			output: "if ((a ? b : c) && (d ? e : f)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5375,7 +5375,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a ? b : c) && Boolean(d ? e : f)) {}",
 			output: "if ((a ? b : c) && (d ? e : f)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5396,7 +5396,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a || b) || !!(c || d)) {}",
 			output: "if (a || b || (c || d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5417,7 +5417,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a || b) || Boolean(c || d)) {}",
 			output: "if (a || b || (c || d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5438,7 +5438,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a || b) && !!(c || d)) {}",
 			output: "if ((a || b) && (c || d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5459,7 +5459,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a || b) && Boolean(c || d)) {}",
 			output: "if ((a || b) && (c || d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5480,7 +5480,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a && b) || !!(c && d)) {}",
 			output: "if (a && b || c && d) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5501,7 +5501,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a && b) || Boolean(c && d)) {}",
 			output: "if (a && b || c && d) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5522,7 +5522,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a && b) && !!(c && d)) {}",
 			output: "if (a && b && (c && d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5543,7 +5543,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a && b) && Boolean(c && d)) {}",
 			output: "if (a && b && (c && d)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5564,7 +5564,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a !== b) || !!(c !== d)) {}",
 			output: "if (a !== b || c !== d) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5585,7 +5585,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a != b) || Boolean(c != d)) {}",
 			output: "if (a != b || c != d) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5606,7 +5606,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a === b) && !!(c === d)) {}",
 			output: "if (a === b && c === d) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5627,7 +5627,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a > b) || !!(c < d)) {}",
 			output: "if (a > b || c < d) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5648,7 +5648,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(!a) || Boolean(+b)) {}",
 			output: "if (!a || +b) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5669,7 +5669,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!f(a) && !!b.c) {}",
 			output: "if (f(a) && b.c) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5690,7 +5690,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a) || !!b) {}",
 			output: "if (a || b) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5711,7 +5711,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!a && Boolean(b)) {}",
 			output: "if (a && b) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5732,7 +5732,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!a) || (Boolean(b))) {}",
 			output: "if ((a) || (b)) {}",
-			options: [{ enforceForLogicalOperands: true }],
+			options: [{enforceForLogicalOperands: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5754,8 +5754,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a ?? b) || c) {}",
 			output: "if ((a ?? b) || c) {}",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5771,7 +5771,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean?.(foo)) {};",
 			output: "if (foo) {};",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5785,8 +5785,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean?.(a ?? b) || c) {}",
 			output: "if ((a ?? b) || c) {}",
-			options: [{ enforceForLogicalOperands: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForLogicalOperands: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5821,7 +5821,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((1, 2, Boolean(3))) {}",
 			output: "if ((1, 2, 3)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5835,7 +5835,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (a ?? Boolean(b)) {}",
 			output: "if (a ?? b) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5849,7 +5849,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((a, b, c ?? (d, e, f ?? Boolean(g)))) {}",
 			output: "if ((a, b, c ?? (d, e, f ?? g))) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5863,7 +5863,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a, b) || !!(c, d)) {}",
 			output: "if ((a, b) || (c, d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5884,7 +5884,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean((a, b)) || Boolean((c, d))) {}",
 			output: "if ((a, b) || (c, d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5905,7 +5905,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!((a, b))) || (!!((c, d)))) {}",
 			output: "if ((a, b) || (c, d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5926,7 +5926,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a, b) && !!(c, d)) {}",
 			output: "if ((a, b) && (c, d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5947,7 +5947,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean((a, b)) && Boolean((c, d))) {}",
 			output: "if ((a, b) && (c, d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -5968,7 +5968,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!((a, b))) && (!!((c, d)))) {}",
 			output: "if ((a, b) && (c, d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -5989,7 +5989,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a = b) || !!(c = d)) {}",
 			output: "if ((a = b) || (c = d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6010,7 +6010,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a /= b) || Boolean(c /= d)) {}",
 			output: "if ((a /= b) || (c /= d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6031,7 +6031,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a >>= b) && !!(c >>= d)) {}",
 			output: "if ((a >>= b) && (c >>= d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6052,8 +6052,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a **= b) && Boolean(c **= d)) {}",
 			output: "if ((a **= b) && (c **= d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2016 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2016},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6074,7 +6074,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a ? b : c) || !!(d ? e : f)) {}",
 			output: "if ((a ? b : c) || (d ? e : f)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6095,7 +6095,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a ? b : c) || Boolean(d ? e : f)) {}",
 			output: "if ((a ? b : c) || (d ? e : f)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6116,7 +6116,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a ? b : c) && !!(d ? e : f)) {}",
 			output: "if ((a ? b : c) && (d ? e : f)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6137,7 +6137,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a ? b : c) && Boolean(d ? e : f)) {}",
 			output: "if ((a ? b : c) && (d ? e : f)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6158,7 +6158,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a || b) || !!(c || d)) {}",
 			output: "if (a || b || (c || d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6179,7 +6179,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a || b) || Boolean(c || d)) {}",
 			output: "if (a || b || (c || d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6200,7 +6200,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a || b) && !!(c || d)) {}",
 			output: "if ((a || b) && (c || d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6221,7 +6221,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a || b) && Boolean(c || d)) {}",
 			output: "if ((a || b) && (c || d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6242,7 +6242,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a && b) || !!(c && d)) {}",
 			output: "if (a && b || c && d) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6263,7 +6263,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a && b) || Boolean(c && d)) {}",
 			output: "if (a && b || c && d) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6284,7 +6284,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a && b) && !!(c && d)) {}",
 			output: "if (a && b && (c && d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6305,7 +6305,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a && b) && Boolean(c && d)) {}",
 			output: "if (a && b && (c && d)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6326,7 +6326,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a !== b) || !!(c !== d)) {}",
 			output: "if (a !== b || c !== d) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6347,7 +6347,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a != b) || Boolean(c != d)) {}",
 			output: "if (a != b || c != d) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6368,7 +6368,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a === b) && !!(c === d)) {}",
 			output: "if (a === b && c === d) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6389,7 +6389,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!(a > b) || !!(c < d)) {}",
 			output: "if (a > b || c < d) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6410,7 +6410,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(!a) || Boolean(+b)) {}",
 			output: "if (!a || +b) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6431,7 +6431,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!f(a) && !!b.c) {}",
 			output: "if (f(a) && b.c) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6452,7 +6452,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a) || !!b) {}",
 			output: "if (a || b) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6473,7 +6473,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (!!a && Boolean(b)) {}",
 			output: "if (a && b) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6494,7 +6494,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if ((!!a) || (Boolean(b))) {}",
 			output: "if ((a) || (b)) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6516,8 +6516,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean(a ?? b) || c) {}",
 			output: "if ((a ?? b) || c) {}",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6531,8 +6531,8 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (Boolean?.(a ?? b) || c) {}",
 			output: "if ((a ?? b) || c) {}",
-			options: [{ enforceForInnerExpressions: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{enforceForInnerExpressions: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6546,7 +6546,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (a ? Boolean(b) : c) {}",
 			output: "if (a ? b : c) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6560,7 +6560,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (a ? b : Boolean(c)) {}",
 			output: "if (a ? b : c) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6574,7 +6574,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "if (a ? b : Boolean(c ? d : e)) {}",
 			output: "if (a ? b : c ? d : e) {}",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6588,7 +6588,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "const ternary = Boolean(bar ? !!baz : bat);",
 			output: "const ternary = Boolean(bar ? baz : bat);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6602,7 +6602,7 @@ ruleTester.run("no-extra-boolean-cast", rule, {
 		{
 			code: "const commaOperator = Boolean((bar, baz, !!bat));",
 			output: "const commaOperator = Boolean((bar, baz, bat));",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedNegation",
@@ -6622,7 +6622,7 @@ for (let i = 0; (console.log(i), Boolean(i < 10)); i++) {
 for (let i = 0; (console.log(i), i < 10); i++) {
     // ...
 }`,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6636,7 +6636,7 @@ for (let i = 0; (console.log(i), i < 10); i++) {
 		{
 			code: "const nullishCoalescingOperator = Boolean(bar ?? Boolean(baz));",
 			output: "const nullishCoalescingOperator = Boolean(bar ?? baz);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6650,7 +6650,7 @@ for (let i = 0; (console.log(i), i < 10); i++) {
 		{
 			code: "if (a ? Boolean(b = c) : Boolean(d = e));",
 			output: "if (a ? b = c : d = e);",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6671,7 +6671,7 @@ for (let i = 0; (console.log(i), i < 10); i++) {
 		{
 			code: "if (a ? Boolean((b, c)) : Boolean((d, e)));",
 			output: "if (a ? (b, c) : (d, e));",
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",
@@ -6704,7 +6704,7 @@ function * generator() {
     };
 }
 `,
-			options: [{ enforceForInnerExpressions: true }],
+			options: [{enforceForInnerExpressions: true}],
 			errors: [
 				{
 					messageId: "unexpectedCall",

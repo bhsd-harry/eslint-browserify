@@ -21,7 +21,7 @@ const languageOptions = {
 	sourceType: "module",
 };
 
-const ruleTester = new RuleTester({ languageOptions });
+const ruleTester = new RuleTester({languageOptions});
 
 ruleTester.run("prefer-object-spread", rule, {
 	valid: [
@@ -69,22 +69,22 @@ ruleTester.run("prefer-object-spread", rule, {
 		"globalThis.Object.assign({}, foo)",
 		{
 			code: "globalThis.Object.assign({}, { foo: 'bar' })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "globalThis.Object.assign({}, baz, { foo: 'bar' })",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: `
                 var globalThis = foo;
                 globalThis.Object.assign({}, foo)
                 `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "class C { #assign; foo() { Object.#assign({}, foo); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// ignore Object.assign() with > 1 arguments if any of the arguments is an object expression with a getter/setter
@@ -926,7 +926,7 @@ ruleTester.run("prefer-object-spread", rule, {
 		{
 			code: "globalThis.Object.assign({ });",
 			output: "({});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "useLiteralMessage",
@@ -938,7 +938,7 @@ ruleTester.run("prefer-object-spread", rule, {
 		{
 			code: "globalThis.Object.assign({\n});",
 			output: "({});",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "useLiteralMessage",
@@ -956,7 +956,7 @@ ruleTester.run("prefer-object-spread", rule, {
                 function foo () { var globalThis = bar; }
                 ({});
             `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "useLiteralMessage",
@@ -974,7 +974,7 @@ ruleTester.run("prefer-object-spread", rule, {
                 const Foo = require('foo');
                 ({foo: Foo});
             `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "useLiteralMessage",

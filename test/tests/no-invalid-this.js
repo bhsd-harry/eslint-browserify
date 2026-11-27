@@ -71,7 +71,7 @@ function extractPatterns(patterns, type) {
 	// Clone and apply the pattern environment.
 	const patternsList = patterns.map(pattern =>
 		pattern[type].map(applyCondition => {
-			const { valid, invalid, ...rest } = pattern; // eslint-disable-line no-unused-vars -- `valid` and `invalid` are used just to exclude properties
+			const {valid, invalid, ...rest} = pattern; // eslint-disable-line no-unused-vars -- `valid` and `invalid` are used just to exclude properties
 			const thisPattern = structuredClone(rest);
 
 			applyCondition(thisPattern);
@@ -83,8 +83,7 @@ function extractPatterns(patterns, type) {
 			}
 
 			return thisPattern;
-		}),
-	);
+		}));
 
 	return patternsList.flat();
 }
@@ -106,7 +105,7 @@ const patterns = [
 	// Global.
 	{
 		code: "console.log(this); z(x => console.log(x, this));",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT],
 		invalid: [MODULES],
@@ -116,7 +115,7 @@ const patterns = [
 		languageOptions: {
 			ecmaVersion: 6,
 			parserOptions: {
-				ecmaFeatures: { globalReturn: true },
+				ecmaFeatures: {globalReturn: true},
 			},
 		},
 		errors,
@@ -149,7 +148,7 @@ const patterns = [
 	// IIFE.
 	{
 		code: "(function() { console.log(this); z(x => console.log(x, this)); })();",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
@@ -161,38 +160,38 @@ const patterns = [
 	 */
 	{
 		code: "function foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "function foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }], // test that the option doesn't reverse the logic and mistakenly allows lowercase functions
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}], // test that the option doesn't reverse the logic and mistakenly allows lowercase functions
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "function Foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }],
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}],
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: 'function foo() { "use strict"; console.log(this); z(x => console.log(x, this)); }',
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: 'function Foo() { "use strict"; console.log(this); z(x => console.log(x, this)); }',
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }],
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}],
 		errors,
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
@@ -202,7 +201,7 @@ const patterns = [
 		languageOptions: {
 			ecmaVersion: 6,
 			parserOptions: {
-				ecmaFeatures: { globalReturn: true },
+				ecmaFeatures: {globalReturn: true},
 			},
 		},
 		errors,
@@ -211,7 +210,7 @@ const patterns = [
 	},
 	{
 		code: "var foo = (function() { console.log(this); z(x => console.log(x, this)); }).bar(obj);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
@@ -220,49 +219,49 @@ const patterns = [
 	// Functions in methods.
 	{
 		code: "var obj = {foo: function() { function foo() { console.log(this); z(x => console.log(x, this)); } foo(); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "var obj = {foo() { function foo() { console.log(this); z(x => console.log(x, this)); } foo(); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "var obj = {foo: function() { return function() { console.log(this); z(x => console.log(x, this)); }; }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: 'var obj = {foo: function() { "use strict"; return function() { console.log(this); z(x => console.log(x, this)); }; }};',
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "obj.foo = function() { return function() { console.log(this); z(x => console.log(x, this)); }; };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: 'obj.foo = function() { "use strict"; return function() { console.log(this); z(x => console.log(x, this)); }; };',
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "class A { foo() { return function() { console.log(this); z(x => console.log(x, this)); }; } }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
@@ -271,7 +270,7 @@ const patterns = [
 	// Class Static methods.
 	{
 		code: "class A {static foo() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
@@ -280,81 +279,81 @@ const patterns = [
 	// Constructors.
 	{
 		code: "function Foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function Foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		options: [{}], // test the default value in schema
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function Foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: true }], // test explicitly set option to the default value
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: true}], // test explicitly set option to the default value
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var Foo = function Foo() { console.log(this); z(x => console.log(x, this)); };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class A {constructor() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function Φ() { this.x = 1; }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function 𐐀() { this.x = 1; }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "Φ = function() { this.x = 1; };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "𐐀 = function() { this.x = 1; };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var Φ = function() { this.x = 1; };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var 𐐀 = function() { this.x = 1; };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function f(Φ = function() { this.x = 1; }) {}",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function f(𐐀 = function() { this.x = 1; }) {}",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -362,43 +361,43 @@ const patterns = [
 	// On a property.
 	{
 		code: "var obj = {foo: function() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var obj = {foo() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var obj = {foo: foo || function() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var obj = {foo: hasNative ? foo : function() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var obj = {foo: (function() { return function() { console.log(this); z(x => console.log(x, this)); }; })()};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: 'Object.defineProperty(obj, "foo", {value: function() { console.log(this); z(x => console.log(x, this)); }})',
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "Object.defineProperties(obj, {foo: {value: function() { console.log(this); z(x => console.log(x, this)); }}})",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -406,51 +405,51 @@ const patterns = [
 	// Assigns to a property.
 	{
 		code: "obj.foo = function() { console.log(this); z(x => console.log(x, this)); };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.foo = foo || function() { console.log(this); z(x => console.log(x, this)); };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.foo = foo ? bar : function() { console.log(this); z(x => console.log(x, this)); };",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.foo = (function() { return function() { console.log(this); z(x => console.log(x, this)); }; })();",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.foo = (() => function() { console.log(this); z(x => console.log(x, this)); })();",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.foo = (function() { return () => { console.log(this); z(x => console.log(x, this)); }; })();",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 		errors,
 	},
 	{
 		code: "obj.foo = (() => () => { console.log(this); z(x => console.log(x, this)); })();",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT],
 		invalid: [MODULES],
 		errors,
 	},
 	{
 		code: "obj.foo = (function() { return function() { console.log(this); z(x => console.log(x, this)); }; })?.();",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -458,7 +457,7 @@ const patterns = [
 	// Class Instance Methods.
 	{
 		code: "class A {foo() { console.log(this); z(x => console.log(x, this)); }};",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -466,64 +465,64 @@ const patterns = [
 	// Bind/Call/Apply
 	{
 		code: "var foo = function() { console.log(this); z(x => console.log(x, this)); }.bind(obj);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var foo = function() { console.log(this); z(x => console.log(x, this)); }.bind(null);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "(function() { console.log(this); z(x => console.log(x, this)); }).call(obj);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "(function() { console.log(this); z(x => console.log(x, this)); }).call(undefined);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "(function() { console.log(this); z(x => console.log(x, this)); }).apply(obj);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "(function() { console.log(this); z(x => console.log(x, this)); }).apply(void 0);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "Reflect.apply(function() { console.log(this); z(x => console.log(x, this)); }, obj, []);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var foo = function() { console.log(this); z(x => console.log(x, this)); }?.bind(obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var foo = (function() { console.log(this); z(x => console.log(x, this)); }?.bind)(obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var foo = function() { console.log(this); z(x => console.log(x, this)); }.bind?.(obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -531,7 +530,7 @@ const patterns = [
 	// Array methods.
 	...["from", "fromAsync"].map(methodName => ({
 		code: `Array.${methodName}([], function() { console.log(this); z(x => console.log(x, this)); });`,
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
@@ -549,14 +548,14 @@ const patterns = [
 		"some",
 	].map(methodName => ({
 		code: `foo.${methodName}(function() { console.log(this); z(x => console.log(x, this)); });`,
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	})),
 	...["from", "fromAsync"].map(methodName => ({
 		code: `Array.${methodName}([], function() { console.log(this); z(x => console.log(x, this)); }, obj);`,
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	})),
@@ -573,38 +572,38 @@ const patterns = [
 		"some",
 	].map(methodName => ({
 		code: `foo.${methodName}(function() { console.log(this); z(x => console.log(x, this)); }, obj);`,
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	})),
 	{
 		code: "foo.forEach(function() { console.log(this); z(x => console.log(x, this)); }, null);",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "Array?.from([], function() { console.log(this); z(x => console.log(x, this)); }, obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "foo?.every(function() { console.log(this); z(x => console.log(x, this)); }, obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "(Array?.from)([], function() { console.log(this); z(x => console.log(x, this)); }, obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "(foo?.every)(function() { console.log(this); z(x => console.log(x, this)); }, obj);",
-		languageOptions: { ecmaVersion: 2020 },
+		languageOptions: {ecmaVersion: 2020},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -612,33 +611,33 @@ const patterns = [
 	// @this tag.
 	{
 		code: "/** @this Obj */ function foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "/**\n * @returns {void}\n * @this Obj\n */\nfunction foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "/** @returns {void} */ function foo() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "/** @this Obj */ foo(function() { console.log(this); z(x => console.log(x, this)); });",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "foo(/* @this Obj */ function() { console.log(this); z(x => console.log(x, this)); });",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
@@ -647,7 +646,7 @@ const patterns = [
 	// https://github.com/eslint/eslint/issues/3287
 	{
 		code: "function foo() { /** @this Obj*/ return function bar() { console.log(this); z(x => console.log(x, this)); }; }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -655,84 +654,84 @@ const patterns = [
 	// https://github.com/eslint/eslint/issues/6824
 	{
 		code: "var Ctor = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "var Ctor = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }],
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}],
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "var func = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "var func = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }],
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}],
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "Ctor = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "Ctor = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }],
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}],
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "func = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "func = function() { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 6 },
-		options: [{ capIsConstructor: false }],
+		languageOptions: {ecmaVersion: 6},
+		options: [{capIsConstructor: false}],
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "function foo(Ctor = function() { console.log(this); z(x => console.log(x, this)); }) {}",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "function foo(func = function() { console.log(this); z(x => console.log(x, this)); }) {}",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
 	},
 	{
 		code: "[obj.method = function() { console.log(this); z(x => console.log(x, this)); }] = a",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "[func = function() { console.log(this); z(x => console.log(x, this)); }] = a",
-		languageOptions: { ecmaVersion: 6 },
+		languageOptions: {ecmaVersion: 6},
 		errors,
 		valid: [NORMAL],
 		invalid: [USE_STRICT, IMPLIED_STRICT, MODULES],
@@ -741,19 +740,19 @@ const patterns = [
 	// Logical assignments
 	{
 		code: "obj.method &&= function () { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 2021 },
+		languageOptions: {ecmaVersion: 2021},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.method ||= function () { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 2021 },
+		languageOptions: {ecmaVersion: 2021},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "obj.method ??= function () { console.log(this); z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 2021 },
+		languageOptions: {ecmaVersion: 2021},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
@@ -761,43 +760,43 @@ const patterns = [
 	// Class fields.
 	{
 		code: "class C { field = this }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { static field = this }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { field = console.log(this); }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { field = z(x => console.log(x, this)); }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { field = function () { console.log(this); z(x => console.log(x, this)); }; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { #field = function () { console.log(this); z(x => console.log(x, this)); }; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { [this.foo]; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT], // `this` is the top-level `this`
 		invalid: [MODULES],
 		errors: [
@@ -808,7 +807,7 @@ const patterns = [
 	},
 	{
 		code: "class C { foo = () => this; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 		errors: [
@@ -819,7 +818,7 @@ const patterns = [
 	},
 	{
 		code: "class C { foo = () => { this }; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 		errors: [
@@ -832,25 +831,25 @@ const patterns = [
 	// Class static blocks
 	{
 		code: "class C { static { this.x; } }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { static { () => { this.x; } } }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { static { class D { [this.x]; } } }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		invalid: [],
 	},
 	{
 		code: "class C { static { function foo() { this.x; } } }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		errors: [
@@ -861,7 +860,7 @@ const patterns = [
 	},
 	{
 		code: "class C { static { (function() { this.x; }); } }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		errors: [
@@ -872,7 +871,7 @@ const patterns = [
 	},
 	{
 		code: "class C { static { (function() { this.x; })(); } }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [],
 		invalid: [NORMAL, USE_STRICT, IMPLIED_STRICT, MODULES],
 		errors: [
@@ -883,7 +882,7 @@ const patterns = [
 	},
 	{
 		code: "class C { static {} [this]; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT],
 		invalid: [MODULES],
 		errors: [
@@ -894,7 +893,7 @@ const patterns = [
 	},
 	{
 		code: "class C { static {} [this.x]; }",
-		languageOptions: { ecmaVersion: 2022 },
+		languageOptions: {ecmaVersion: 2022},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT],
 		invalid: [MODULES],
 		errors: [
@@ -907,7 +906,7 @@ const patterns = [
 	// in es3, "use strict" directives do not apply
 	{
 		code: "function foo() { 'use strict'; this.eval(); }",
-		languageOptions: { ecmaVersion: 3 },
+		languageOptions: {ecmaVersion: 3},
 		valid: [NORMAL, USE_STRICT, IMPLIED_STRICT],
 		invalid: [],
 	},
@@ -997,7 +996,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     }
           `,
-			options: [{ capIsConstructor: true }], // test explicitly set option to the default value
+			options: [{capIsConstructor: true}], // test explicitly set option to the default value
 		},
 		`
     var Foo = function Foo() {
@@ -1293,7 +1292,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             accessor c = this.a;
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -1302,7 +1301,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             accessor b = this.a + 1;
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -1311,7 +1310,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             accessor b = this;
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -1320,7 +1319,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             c = this.b;
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -1328,7 +1327,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             b = new Array(this, 1, 2, 3);
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: `
@@ -1338,7 +1337,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             };
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		// Static
 		{
@@ -1350,7 +1349,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
             }
           }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		`
 			obj.foo = function () {
@@ -1419,7 +1418,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       this.prop;
     }
           `,
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		// Global.
 		{
@@ -1436,7 +1435,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
           `,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { globalReturn: true },
+					ecmaFeatures: {globalReturn: true},
 				},
 			},
 			errors,
@@ -1470,7 +1469,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     }
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors, // test that the option doesn't reverse the logic and mistakenly allows lowercase functions
 		},
 		{
@@ -1480,7 +1479,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     }
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors,
 		},
 		{
@@ -1501,7 +1500,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     }
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors,
 		},
 		{
@@ -1513,7 +1512,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
           `,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { globalReturn: true },
+					ecmaFeatures: {globalReturn: true},
 				},
 			},
 			errors,
@@ -1635,7 +1634,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       });
     }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors,
 		},
 
@@ -1650,7 +1649,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       };
     }
           `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors,
 		},
 
@@ -1829,7 +1828,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     };
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors,
 		},
 		{
@@ -1848,7 +1847,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     };
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors,
 		},
 
@@ -1859,7 +1858,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     };
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors,
 		},
 		{
@@ -1878,7 +1877,7 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
       z(x => console.log(x, this));
     };
           `,
-			options: [{ capIsConstructor: false }],
+			options: [{capIsConstructor: false}],
 			errors,
 		},
 
@@ -1982,56 +1981,56 @@ ruleTesterTypeScript.run("no-invalid-this", rule, {
 		// TypeScript expression wrappers don't hide the default `this` binding.
 		{
 			code: "foo(function () { return this; } as Foo);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "[].forEach(function () { return this; } as Foo);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "(function () { return this; } as Foo).call(null);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "obj.foo = function () { return function () { return this; } as Foo; };",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "var Foo = function () { return this; } as FooConstructor;",
-			options: [{ capIsConstructor: false }],
-			errors: [{ messageId: "unexpectedThis" }],
+			options: [{capIsConstructor: false}],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "(foo as Foo) = function () { return this; };",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "(function () { return this; } as Foo).call(null as any);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "(function () { return this; }).call(undefined!);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "Reflect.apply(function () { return this; }, <any>null, []);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "Array.from([], function () { return this; }, null satisfies any);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "[].forEach(function () { return this; }, null as any);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "(function () { return this; }).call(void 0 as any);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 		{
 			code: "obj.foo = (function () { return function () { return this; }; } as any);",
-			errors: [{ messageId: "unexpectedThis" }],
+			errors: [{messageId: "unexpectedThis"}],
 		},
 	],
 });

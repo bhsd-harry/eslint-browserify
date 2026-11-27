@@ -38,475 +38,475 @@ ruleTester.run("no-use-before-define", rule, {
 		},
 		{
 			code: "(() => { var a = 42; alert(a); })();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"a(); try { throw new Error() } catch (a) {}",
-		{ code: "class A {} new A();", languageOptions: { ecmaVersion: 6 } },
+		{code: "class A {} new A();", languageOptions: {ecmaVersion: 6}},
 		"var a = 0, b = a;",
 		{
 			code: "var {a = 0, b = a} = {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [a = 0, b = a] = {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo() { foo(); }",
 		"var foo = function() { foo(); };",
 		"var a; for (a in a) {}",
-		{ code: "var a; for (a of a) {}", languageOptions: { ecmaVersion: 6 } },
+		{code: "var a; for (a of a) {}", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "let a; class C { static { a; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { let a; a; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Block-level bindings
 		{
 			code: '"use strict"; a(); { function a() {} }',
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: '"use strict"; { a(); function a() {} }',
 			options: ["nofunc"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "switch (foo) { case 1:  { a(); } default: { let a; }}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "a(); { let a = function () {}; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// object style options
 		{
 			code: "a(); function a() { alert(arguments); }",
-			options: [{ functions: false }],
+			options: [{functions: false}],
 		},
 		{
 			code: '"use strict"; { a(); function a() {} }',
-			options: [{ functions: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{functions: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { new A(); } class A {};",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// "variables" option
 		{
 			code: "function foo() { bar; } var bar;",
-			options: [{ variables: false }],
+			options: [{variables: false}],
 		},
 		{
 			code: "var foo = () => bar; var bar;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { static { () => foo; let foo; } }",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// Tests related to class definition evaluation. These are not TDZ errors.
 		{
 			code: "class C extends (class { method() { C; } }) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class extends (class { method() { C; } }) {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const C = (class extends (class { method() { C; } }) {});",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C extends (class { field = C; }) {}",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class extends (class { field = C; }) {});",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = (class extends (class { field = C; }) {});",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [() => C](){} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class C { [() => C](){} });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const C = class { [() => C](){} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { static [() => C](){} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class C { static [() => C](){} });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const C = class { static [() => C](){} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { [() => C]; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { [() => C]; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { [() => C]; };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static [() => C]; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static [() => C]; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { static [() => C]; };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { method() { C; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class C { method() { C; } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const C = class { method() { C; } };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { static method() { C; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(class C { static method() { C; } });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const C = class { static method() { C; } };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { field = C; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { field = C; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { field = C; };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static field = C; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static field = C; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		}, // `const C = class { static field = C; };` is TDZ error
 		{
 			code: "class C { static field = class { static field = C; }; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static field = class { static field = C; }; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field = () => C; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { field = () => C; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { field = () => C; };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static field = () => C; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static field = () => C; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { static field = () => C; };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field = class extends C {}; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { field = class extends C {}; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { field = class extends C {}; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static field = class extends C {}; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static field = class extends C {}; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		}, // `const C = class { static field = class extends C {}; };` is TDZ error
 		{
 			code: "class C { static field = class { [C]; }; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static field = class { [C]; }; });",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		}, // `const C = class { static field = class { [C]; } };` is TDZ error
 		{
 			code: "const C = class { static field = class { field = C; }; };",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { method() { a; } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { static method() { a; } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C { field = a; } let a;", // `class C { static field = a; } let a;` is TDZ error
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field = D; } class D {}", // `class C { static field = D; } class D {}` is TDZ error
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field = class extends D {}; } class D {}", // `class C { static field = class extends D {}; } class D {}` is TDZ error
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field = () => a; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static field = () => a; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field = () => D; } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static field = () => D; } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static field = class { field = a; }; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { C; } }", // `const C = class { static { C; } }` is TDZ error
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { C; } static {} static { C; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static { C; } })",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { class D extends C {} } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { (class { static { C } }) } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { () => C; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class C { static { () => C; } })",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class { static { () => C; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { () => D; } } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { () => a; } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "const C = class C { static { C.x; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// "allowNamedExports" option
 		{
 			code: "export { a }; const a = 1;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 		},
 		{
 			code: "export { a as b }; const a = 1;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 		},
 		{
 			code: "export { a, b }; let a, b;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 		},
 		{
 			code: "export { a }; var a;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 		},
 		{
 			code: "export { f }; function f() {}",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 		},
 		{
 			code: "export { C }; class C {}",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 		},
 		{
 			code: "const App = () => <div/>; <App />;",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 		},
 		{
 			code: "let Foo, Bar; <Foo><Bar /></Foo>;",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 		},
 		{
 			code: "function App() { return <div/> } <App />;",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 		},
 		{
 			code: "<App />; function App() { return <div/> }",
-			options: [{ functions: false }],
+			options: [{functions: false}],
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 		},
 
 		// IIFEs: deferred code inside an IIFE is still a separate execution context
 		{
 			code: "(() => () => a)(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(() => { function f() { a; } })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(() => { class C { m() { a; } } })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// IIFEs: the function's own name is defined inside the function scope
 		"(function fn() { fn(); })();",
 		{
 			code: "(function fn() { fn(); })();",
-			options: [{ variables: false }],
+			options: [{variables: false}],
 		},
 
 		// not immediately invoked: the function expression is not the callee
 		{
 			code: "const f = () => { a; }; let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// calling a function after its declaration but before the referenced variable is initialized is not detected
 		{
 			code: "const f = () => { a; }; f(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "foo(() => { a; }); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// generators are not immediately invoked: the body is suspended before the first statement
 		{
 			code: "(function* () { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(async function* () { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		/*
@@ -515,57 +515,57 @@ ruleTester.run("no-use-before-define", rule, {
 		 */
 		{
 			code: "(async () => { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(async () => { await 0; a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "await (async () => { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022, sourceType: "module" },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022, sourceType: "module"},
 		},
 
 		// `.call()`/`.apply()` are not syntactically IIFEs
 		{
 			code: "(function () { a; }).call(null); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// IIFEs in an initializer, with the default options
 		{
 			// the generator body isn't evaluated, so `a` is already initialized
 			code: "const a = (function* () { a; })();",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			// the async body is not evaluated during the initialization
 			code: "const a = (async () => { a; })();",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
 		{
 			code: "a++; var a=19;",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "a++; var a=19;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -574,7 +574,7 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -583,7 +583,7 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -592,7 +592,7 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -601,11 +601,11 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
@@ -615,27 +615,27 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(() => { alert(a); var a = 42; })();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(() => a())(); function a() { }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -644,7 +644,7 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -653,57 +653,57 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var f = () => a; var a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "new A(); class A {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
 		{
 			code: "function foo() { new A(); } class A {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
 		{
 			code: "new A(); var A = class {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
 		{
 			code: "function foo() { new A(); } var A = class {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
@@ -711,51 +711,51 @@ ruleTester.run("no-use-before-define", rule, {
 		// Block-level bindings
 		{
 			code: "a++; { var a; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: '"use strict"; { a(); function a() {} }',
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "{a; let a = 1}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "switch (foo) { case 1: a();\n default: \n let a;}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "if (true) { function foo() { a; } let a;}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -763,44 +763,44 @@ ruleTester.run("no-use-before-define", rule, {
 		// object style options
 		{
 			code: "a(); var a=function() {};",
-			options: [{ functions: false, classes: false }],
+			options: [{functions: false, classes: false}],
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "new A(); class A {};",
-			options: [{ functions: false, classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{functions: false, classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
 		{
 			code: "new A(); var A = class {};",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
 		{
 			code: "function foo() { new A(); } var A = class {};",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "A" },
+					data: {name: "A"},
 				},
 			],
 		},
@@ -811,97 +811,97 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "let a = a + b;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "const a = foo(a);",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "function foo(a = a) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var {a = a} = [];",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var [a = a] = [];",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var {b = a, a} = {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var [b = a, a] = {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var {a = 0} = a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var [a = 0] = a;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -910,17 +910,17 @@ ruleTester.run("no-use-before-define", rule, {
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "for (var a of a) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -928,21 +928,21 @@ ruleTester.run("no-use-before-define", rule, {
 		// "variables" option
 		{
 			code: "function foo() { bar; var bar = 1; } var bar;",
-			options: [{ variables: false }],
+			options: [{variables: false}],
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
 		{
 			code: "foo; var foo;",
-			options: [{ variables: false }],
+			options: [{variables: false}],
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -950,51 +950,51 @@ ruleTester.run("no-use-before-define", rule, {
 		// https://github.com/eslint/eslint/issues/10227
 		{
 			code: "for (let x = x;;); let x = 0",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
 		{
 			code: "for (let x in xs); let xs = []",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "xs" },
+					data: {name: "xs"},
 				},
 			],
 		},
 		{
 			code: "for (let x of xs); let xs = []",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "xs" },
+					data: {name: "xs"},
 				},
 			],
 		},
 		{
 			code: "try {} catch ({message = x}) {} let x = ''",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
 		{
 			code: "with (obj) x; let x = {}",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -1002,41 +1002,41 @@ ruleTester.run("no-use-before-define", rule, {
 		// WithStatements.
 		{
 			code: "with (x); let x = {}",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
 		{
 			code: "with (obj) { x } let x = {}",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
 		{
 			code: "with (obj) { if (a) { x } } let x = {}",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
 		{
 			code: "with (obj) { (() => { if (a) { x } })() } let x = {}",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "x" },
+					data: {name: "x"},
 				},
 			],
 		},
@@ -1044,573 +1044,573 @@ ruleTester.run("no-use-before-define", rule, {
 		// Tests related to class definition evaluation. These are TDZ errors.
 		{
 			code: "class C extends C {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class extends C {};",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C extends (class { [C](){} }) {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class extends (class { [C](){} }) {};",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C extends (class { static field = C; }) {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class extends (class { static field = C; }) {};",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { [C](){} }",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C { [C](){} });",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { [C](){} };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { static [C](){} }",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C { static [C](){} });",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static [C](){} };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { [C]; }",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C { [C]; });",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { [C]; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { [C] = foo; }",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C { [C] = foo; });",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { [C] = foo; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { static [C]; }",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C { static [C]; });",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static [C]; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { static [C] = foo; }",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C { static [C] = foo; });",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static [C] = foo; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static field = C; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static field = class extends C {}; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static field = class { [C]; } };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static field = class { static field = C; }; };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C extends D {} class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "D" },
+					data: {name: "D"},
 				},
 			],
 		},
 		{
 			code: "class C extends (class { [a](){} }) {} let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C extends (class { static field = a; }) {} let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { [a]() {} } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static [a]() {} } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { [a]; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static [a]; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { [a] = foo; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static [a] = foo; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static field = a; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static field = D; } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "D" },
+					data: {name: "D"},
 				},
 			],
 		},
 		{
 			code: "class C { static field = class extends D {}; } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "D" },
+					data: {name: "D"},
 				},
 			],
 		},
 		{
 			code: "class C { static field = class { [a](){} } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static field = class { static field = a; }; } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static { C; } };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "const C = class { static { (class extends C {}); } };",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "class C { static { a; } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { D; } } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "D" },
+					data: {name: "D"},
 				},
 			],
 		},
 		{
 			code: "class C { static { (class extends D {}); } } class D {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "D" },
+					data: {name: "D"},
 				},
 			],
 		},
 		{
 			code: "class C { static { (class { [a](){} }); } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "class C { static { (class { static field = a; }); } } let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(class C extends C {});",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C extends (class { [C](){} }) {});",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(class C extends (class { static field = C; }) {});",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
@@ -1618,142 +1618,142 @@ ruleTester.run("no-use-before-define", rule, {
 		// "allowNamedExports" option
 		{
 			code: "export { a }; const a = 1;",
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export { a }; const a = 1;",
 			options: [{}],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export { a }; const a = 1;",
-			options: [{ allowNamedExports: false }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: false}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export { a }; const a = 1;",
 			options: ["nofunc"],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export { a as b }; const a = 1;",
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export { a, b }; let a, b;",
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "export { a }; var a;",
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export { f }; function f() {}",
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "f" },
+					data: {name: "f"},
 				},
 			],
 		},
 		{
 			code: "export { C }; class C {}",
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "export const foo = a; const a = 1;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export default a; const a = 1;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export function foo() { return a; }; const a = 1;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "export class C { foo() { return a; } }; const a = 1;",
-			options: [{ allowNamedExports: true }],
-			languageOptions: { ecmaVersion: 2015, sourceType: "module" },
+			options: [{allowNamedExports: true}],
+			languageOptions: {ecmaVersion: 2015, sourceType: "module"},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -1761,12 +1761,12 @@ ruleTester.run("no-use-before-define", rule, {
 			code: "<App />; const App = () => <div />;",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "App" },
+					data: {name: "App"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1778,12 +1778,12 @@ ruleTester.run("no-use-before-define", rule, {
 			code: "function render() { return <Widget /> }; const Widget = () => <span />;",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "Widget" },
+					data: {name: "Widget"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -1795,12 +1795,12 @@ ruleTester.run("no-use-before-define", rule, {
 			code: "<Foo.Bar />; const Foo = { Bar: () => <div/> };",
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { jsx: true } },
+				parserOptions: {ecmaFeatures: {jsx: true}},
 			},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -1812,67 +1812,67 @@ ruleTester.run("no-use-before-define", rule, {
 		// IIFE bodies run in the enclosing execution context
 		{
 			code: "(() => { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(function () { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(function f() { a; })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(() => { (() => { a; })(); })(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "(() => { new C(); })(); class C {}",
-			options: [{ classes: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{classes: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "C" },
+					data: {name: "C"},
 				},
 			],
 		},
 		{
 			code: "(() => { a; })?.(); let a;",
-			options: [{ variables: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{variables: false}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -1880,11 +1880,11 @@ ruleTester.run("no-use-before-define", rule, {
 		// IIFEs in an initializer are evaluated during the initialization
 		{
 			code: "const a = (() => a)();",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "usedBeforeDefined",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -1897,7 +1897,7 @@ const ruleTesterTypeScript = new RuleTester({
 	},
 });
 
-const parserOptions = { ecmaVersion: 6 };
+const parserOptions = {ecmaVersion: 6};
 
 ruleTesterTypeScript.run("no-use-before-define", rule, {
 	valid: [
@@ -1961,7 +1961,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  alert(a);
 	})();
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		`
 	a();
@@ -1974,7 +1974,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	class A {}
 	new A();
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		`
 	var a = 0,
@@ -1982,11 +1982,11 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		`,
 		{
 			code: "var { a = 0, b = a } = {};",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		{
 			code: "var [a = 0, b = a] = {};",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		`
 	function foo() {
@@ -2009,7 +2009,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	for (a of a) {
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 
 		// Block-level bindings
@@ -2021,7 +2021,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  function a() {}
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2032,7 +2032,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 		  `,
 			options: ["nofunc"],
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2045,7 +2045,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  }
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2054,7 +2054,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  let a = function () {};
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 		},
 
 		// object style options
@@ -2065,7 +2065,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  alert(arguments);
 	}
 		  `,
-			options: [{ functions: false }],
+			options: [{functions: false}],
 		},
 		{
 			code: `
@@ -2075,8 +2075,8 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  function a() {}
 	}
 		  `,
-			options: [{ functions: false }],
-			languageOptions: { parserOptions },
+			options: [{functions: false}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2085,8 +2085,8 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 	class A {}
 		  `,
-			options: [{ classes: false }],
-			languageOptions: { parserOptions },
+			options: [{classes: false}],
+			languageOptions: {parserOptions},
 		},
 
 		// "variables" option
@@ -2097,15 +2097,15 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 	var bar;
 		  `,
-			options: [{ variables: false }],
+			options: [{variables: false}],
 		},
 		{
 			code: `
 	var foo = () => bar;
 	var bar;
 		  `,
-			options: [{ variables: false }],
-			languageOptions: { parserOptions },
+			options: [{variables: false}],
+			languageOptions: {parserOptions},
 		},
 
 		// "typedefs" option
@@ -2114,21 +2114,21 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	var x: Foo = 2;
 	type Foo = string | number;
 		  `,
-			options: [{ typedefs: false }],
+			options: [{typedefs: false}],
 		},
 		{
 			code: `
 	var x: Foo = {};
 	interface Foo {}
 		  `,
-			options: [{ typedefs: false, ignoreTypeReferences: false }],
+			options: [{typedefs: false, ignoreTypeReferences: false}],
 		},
 		{
 			code: `
 	let myVar: String;
 	type String = string;
 		  `,
-			options: [{ typedefs: false, ignoreTypeReferences: false }],
+			options: [{typedefs: false, ignoreTypeReferences: false}],
 		},
 		// https://github.com/typescript-eslint/typescript-eslint/issues/2572
 		{
@@ -2139,7 +2139,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	
 	const Foo = 2;
 		  `,
-			options: [{ ignoreTypeReferences: true }],
+			options: [{ignoreTypeReferences: true}],
 		},
 		{
 			code: `
@@ -2151,7 +2151,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  public static readonly FOO = '';
 	}
 		  `,
-			options: [{ ignoreTypeReferences: true }],
+			options: [{ignoreTypeReferences: true}],
 		},
 		{
 			code: `
@@ -2165,7 +2165,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  },
 	};
 		  `,
-			options: [{ ignoreTypeReferences: true }],
+			options: [{ignoreTypeReferences: true}],
 		},
 		// https://github.com/bradzacher/eslint-plugin-typescript/issues/141
 		{
@@ -2185,7 +2185,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 		  `,
 			languageOptions: {
-				parserOptions: { ecmaVersion: 6, sourceType: "module" },
+				parserOptions: {ecmaVersion: 6, sourceType: "module"},
 			},
 		},
 		// https://github.com/eslint/typescript-eslint-parser/issues/550
@@ -2213,7 +2213,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  FOO,
 	}
 		  `,
-			options: [{ enums: false }],
+			options: [{enums: false}],
 		},
 		{
 			code: `
@@ -2223,7 +2223,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  FOO,
 	}
 		  `,
-			options: [{ enums: false }],
+			options: [{enums: false}],
 		},
 		{
 			code: `
@@ -2237,7 +2237,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  FOO,
 	}
 		  `,
-			options: [{ enums: false }],
+			options: [{enums: false}],
 		},
 
 		// "allowNamedExports" option
@@ -2246,48 +2246,48 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	export { a };
 	const a = 1;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
 	export { a as b };
 	const a = 1;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
 	export { a, b };
 	let a, b;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
 	export { a };
 	var a;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
 	export { f };
 	function f() {}
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
 	export { C };
 	class C {}
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2297,8 +2297,8 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  BAR,
 	}
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2308,8 +2308,8 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  export let bar = () => console.log('bar');
 	}
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		{
 			code: `
@@ -2322,8 +2322,8 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	let baz: Enum;
 	enum Enum {}
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 		},
 		// https://github.com/typescript-eslint/typescript-eslint/issues/2502
 		{
@@ -2458,7 +2458,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  [key in 'foo' | 'bar']: \`\${key}-value\`;
 	};
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 		},
 		{
 			code: `
@@ -2469,7 +2469,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  [key in 'foo' | 'bar']: \`\${key}-value\`;
 	};
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 		},
 		{
 			code: `
@@ -2481,7 +2481,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  },
 	};
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 		},
 		{
 			code: `
@@ -2493,7 +2493,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	
 	const baz = '';
 		  `,
-			options: [{ ignoreTypeReferences: true }],
+			options: [{ignoreTypeReferences: true}],
 		},
 		`
 	namespace A.X.Y {}
@@ -2523,11 +2523,11 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	var a = 19;
 		  `,
 			languageOptions: {
-				parserOptions: { sourceType: "module" },
+				parserOptions: {sourceType: "module"},
 			},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2537,10 +2537,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	a++;
 	var a = 19;
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2552,7 +2552,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2564,7 +2564,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2576,7 +2576,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2592,11 +2592,11 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 				{
-					data: { name: "b" },
+					data: {name: "b"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2609,7 +2609,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 			options: ["nofunc"],
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2621,10 +2621,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  var a = 42;
 	})();
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2634,10 +2634,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	(() => a())();
 	function a() {}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2653,7 +2653,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2663,10 +2663,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	var f = () => a;
 	var a;
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2676,10 +2676,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	new A();
 	class A {}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "A" },
+					data: {name: "A"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2691,10 +2691,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 	class A {}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "A" },
+					data: {name: "A"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2704,10 +2704,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	new A();
 	var A = class {};
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "A" },
+					data: {name: "A"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2719,10 +2719,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 	var A = class {};
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "A" },
+					data: {name: "A"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2736,10 +2736,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  var a;
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2752,10 +2752,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  function a() {}
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2767,10 +2767,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  let a = 1;
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2784,10 +2784,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		let a;
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2801,10 +2801,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	  let a;
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2816,10 +2816,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	a();
 	var a = function () {};
 		  `,
-			options: [{ classes: false, functions: false }],
+			options: [{classes: false, functions: false}],
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2829,11 +2829,11 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	new A();
 	var A = class {};
 		  `,
-			options: [{ classes: false }],
-			languageOptions: { parserOptions },
+			options: [{classes: false}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "A" },
+					data: {name: "A"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2845,11 +2845,11 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	}
 	var A = class {};
 		  `,
-			options: [{ classes: false }],
-			languageOptions: { parserOptions },
+			options: [{classes: false}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "A" },
+					data: {name: "A"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2860,97 +2860,97 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 			code: "var a = a;",
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "let a = a + b;",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "const a = foo(a);",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "function foo(a = a) {}",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "var { a = a } = [];",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "var [a = a] = [];",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "var { b = a, a } = {};",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "var [b = a, a] = {};",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "var { a = 0 } = a;",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
 		},
 		{
 			code: "var [a = 0] = a;",
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2962,7 +2962,7 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2972,10 +2972,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	for (var a of a) {
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -2990,10 +2990,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 	
 	const Foo = 2;
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3004,10 +3004,10 @@ ruleTesterTypeScript.run("no-use-before-define", rule, {
 
 type StringOrNumber = string | number;
 		  `,
-			options: [{ ignoreTypeReferences: false, typedefs: true }],
+			options: [{ignoreTypeReferences: false, typedefs: true}],
 			errors: [
 				{
-					data: { name: "StringOrNumber" },
+					data: {name: "StringOrNumber"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3022,10 +3022,10 @@ type StringOrNumber = string | number;
 	  public static readonly FOO = '';
 	}
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3042,10 +3042,10 @@ type StringOrNumber = string | number;
 	  },
 	};
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3060,10 +3060,10 @@ type StringOrNumber = string | number;
 	
 	const baz = '';
 		  `,
-			options: [{ ignoreTypeReferences: false }],
+			options: [{ignoreTypeReferences: false}],
 			errors: [
 				{
-					data: { name: "baz" },
+					data: {name: "baz"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3078,11 +3078,11 @@ type StringOrNumber = string | number;
 	}
 	var bar;
 		  `,
-			options: [{ variables: false }],
-			languageOptions: { parserOptions },
+			options: [{variables: false}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "bar" },
+					data: {name: "bar"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3099,10 +3099,10 @@ type StringOrNumber = string | number;
 	  FOO,
 	}
 		  `,
-			options: [{ enums: true }],
+			options: [{enums: true}],
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					line: 4,
 					messageId: "usedBeforeDefined",
 				},
@@ -3118,10 +3118,10 @@ type StringOrNumber = string | number;
 	   FOO,
 	 }
 	`,
-			options: [{ enums: true }],
+			options: [{enums: true}],
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					line: 3,
 					messageId: "usedBeforeDefined",
 				},
@@ -3135,10 +3135,10 @@ type StringOrNumber = string | number;
 	  FOO,
 	}
 		  `,
-			options: [{ enums: true }],
+			options: [{enums: true}],
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					line: 2,
 					messageId: "usedBeforeDefined",
 				},
@@ -3150,10 +3150,10 @@ type StringOrNumber = string | number;
 	export { a };
 	const a = 1;
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3164,10 +3164,10 @@ type StringOrNumber = string | number;
 	const a = 1;
 		  `,
 			options: [{}],
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3177,11 +3177,11 @@ type StringOrNumber = string | number;
 	export { a };
 	const a = 1;
 		  `,
-			options: [{ allowNamedExports: false }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: false}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3192,10 +3192,10 @@ type StringOrNumber = string | number;
 	const a = 1;
 		  `,
 			options: ["nofunc"],
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3205,10 +3205,10 @@ type StringOrNumber = string | number;
 	export { a as b };
 	const a = 1;
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3218,14 +3218,14 @@ type StringOrNumber = string | number;
 	export { a, b };
 	let a, b;
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 				{
-					data: { name: "b" },
+					data: {name: "b"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3235,10 +3235,10 @@ type StringOrNumber = string | number;
 	export { a };
 	var a;
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3248,10 +3248,10 @@ type StringOrNumber = string | number;
 	export { f };
 	function f() {}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "f" },
+					data: {name: "f"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3261,10 +3261,10 @@ type StringOrNumber = string | number;
 	export { C };
 	class C {}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "C" },
+					data: {name: "C"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3274,11 +3274,11 @@ type StringOrNumber = string | number;
 	export const foo = a;
 	const a = 1;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3290,11 +3290,11 @@ type StringOrNumber = string | number;
 	}
 	const a = 1;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3308,11 +3308,11 @@ type StringOrNumber = string | number;
 	}
 	const a = 1;
 		  `,
-			options: [{ allowNamedExports: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: true}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3325,10 +3325,10 @@ type StringOrNumber = string | number;
 	  BAR,
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3341,10 +3341,10 @@ type StringOrNumber = string | number;
 	  export let bar = () => console.log('bar');
 	}
 		  `,
-			languageOptions: { parserOptions },
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3360,15 +3360,15 @@ type StringOrNumber = string | number;
 	let baz: Enum;
 	enum Enum {}
 		  `,
-			options: [{ allowNamedExports: false, ignoreTypeReferences: true }],
-			languageOptions: { parserOptions },
+			options: [{allowNamedExports: false, ignoreTypeReferences: true}],
+			languageOptions: {parserOptions},
 			errors: [
 				{
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					messageId: "usedBeforeDefined",
 				},
 				{
-					data: { name: "baz" },
+					data: {name: "baz"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3380,7 +3380,7 @@ type StringOrNumber = string | number;
 		  `,
 			errors: [
 				{
-					data: { name: "f" },
+					data: {name: "f"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3392,7 +3392,7 @@ type StringOrNumber = string | number;
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3406,7 +3406,7 @@ type StringOrNumber = string | number;
 		  `,
 			errors: [
 				{
-					data: { name: "f" },
+					data: {name: "f"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3418,7 +3418,7 @@ type StringOrNumber = string | number;
 		  `,
 			errors: [
 				{
-					data: { name: "a" },
+					data: {name: "a"},
 					messageId: "usedBeforeDefined",
 				},
 			],
@@ -3433,7 +3433,7 @@ type StringOrNumber = string | number;
 		  `,
 			errors: [
 				{
-					data: { name: "C" },
+					data: {name: "C"},
 					messageId: "usedBeforeDefined",
 				},
 			],

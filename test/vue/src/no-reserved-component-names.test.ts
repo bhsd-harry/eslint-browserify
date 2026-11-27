@@ -2,10 +2,10 @@
  * @fileoverview disallow the use of reserved names in component definitions
  * @author Jake Hassel <https://github.com/shadskii>
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
-import htmlElementsExport from 'eslint-plugin-vue/dist/utils/html-elements.js';
+import {RuleTester} from '../../rule-tester.js';
+import htmlElementsExport from 'eslint-plugin-vue/dist/utils/html-elements.json.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const htmlElements = htmlElementsExport.default;
@@ -556,7 +556,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           }
         `,
       languageOptions,
-      options: [{ disallowVueBuiltInComponents: true }],
+      options: [{disallowVueBuiltInComponents: true}],
     })),
     ...invalidUpperCaseElements.map(name => ({
       filename: `${name}.vue`,
@@ -566,7 +566,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           }
         `,
       languageOptions,
-      options: [{ htmlElementCaseSensitive: true }],
+      options: [{htmlElementCaseSensitive: true}],
     })),
     {
       filename: 'test.vue',
@@ -608,7 +608,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 3,
           column: 19,
           endLine: 3,
@@ -625,7 +625,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 1,
           column: 15,
           endLine: 1,
@@ -642,7 +642,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 1,
           column: 15,
           endLine: 1,
@@ -659,7 +659,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 1,
           column: 15,
           endLine: 1,
@@ -676,7 +676,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 1,
           column: 15,
           endLine: 1,
@@ -697,7 +697,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 3,
           column: 13,
           endLine: 3,
@@ -717,7 +717,7 @@ ruleTester.run('no-reserved-component-names', rule, {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 1,
           column: 37,
           endLine: 1,
@@ -732,13 +732,13 @@ ruleTester.run('no-reserved-component-names', rule, {
         parser: vueEslintParser,
         ...languageOptions,
       },
-      options: [{ htmlElementCaseSensitive: true }],
+      options: [{htmlElementCaseSensitive: true}],
       errors: [
         {
           messageId: RESERVED_NAMES_IN_HTML.has(name)
             ? 'reservedInHtml'
             : 'reserved',
-          data: { name },
+          data: {name},
           line: 1,
           column: 37,
           endLine: 1,
@@ -754,11 +754,11 @@ ruleTester.run('no-reserved-component-names', rule, {
           }
         `,
       languageOptions,
-      options: [{ disallowVueBuiltInComponents: true }],
+      options: [{disallowVueBuiltInComponents: true}],
       errors: [
         {
           messageId: 'reservedInVue',
-          data: { name },
+          data: {name},
           line: 3,
           column: 19,
           endLine: 3,
@@ -774,11 +774,11 @@ ruleTester.run('no-reserved-component-names', rule, {
           }
         `,
       languageOptions,
-      options: [{ disallowVue3BuiltInComponents: true }],
+      options: [{disallowVue3BuiltInComponents: true}],
       errors: [
         {
           messageId: 'reservedInVue',
-          data: { name },
+          data: {name},
           line: 3,
           column: 19,
           endLine: 3,
@@ -794,11 +794,11 @@ ruleTester.run('no-reserved-component-names', rule, {
           }
         `,
       languageOptions,
-      options: [{ disallowVue3BuiltInComponents: true }],
+      options: [{disallowVue3BuiltInComponents: true}],
       errors: [
         {
           messageId: 'reservedInVue3',
-          data: { name },
+          data: {name},
           line: 3,
           column: 19,
           endLine: 3,

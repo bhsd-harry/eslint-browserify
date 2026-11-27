@@ -2,9 +2,9 @@
  * @author CZB
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -36,7 +36,7 @@ tester.run('require-prop-comment', rule, {
       })
       </script>
       `,
-      options: [{ type: 'block' }],
+      options: [{type: 'block'}],
     },
     {
       code: `
@@ -47,7 +47,7 @@ tester.run('require-prop-comment', rule, {
       })
       </script>
       `,
-      options: [{ type: 'line' }],
+      options: [{type: 'line'}],
     },
     {
       code: `
@@ -64,7 +64,7 @@ tester.run('require-prop-comment', rule, {
       })
       </script>
       `,
-      options: [{ type: 'any' }],
+      options: [{type: 'any'}],
     },
     `
       <script lang="ts">
@@ -152,7 +152,7 @@ tester.run('require-prop-comment', rule, {
       })
       </script>
       `,
-      options: [{ type: 'block' }],
+      options: [{type: 'block'}],
       errors: [
         {
           message: 'The "b" property should have a block comment.',
@@ -191,7 +191,7 @@ tester.run('require-prop-comment', rule, {
       })
       </script>
       `,
-      options: [{ type: 'line' }],
+      options: [{type: 'line'}],
       errors: [
         {
           message: 'The "b" property should have a line comment.',
@@ -224,7 +224,7 @@ tester.run('require-prop-comment', rule, {
       })
       </script>
       `,
-      options: [{ type: 'any' }],
+      options: [{type: 'any'}],
       errors: [
         {
           message: `The "d" property should have a comment.`,

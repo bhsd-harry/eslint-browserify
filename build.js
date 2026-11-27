@@ -69,6 +69,7 @@ const /** @type {esbuild.Plugin} */ plugin = {
 						'code',
 						'config',
 						'eslint-scope',
+						'espree',
 						'esrecurse',
 						'estraverse',
 						'flat-config-array',
@@ -210,6 +211,12 @@ const /** @type {esbuild.Plugin} */ plugin = {
 								'',
 								4,
 							);
+						break;
+					case 'espree':
+						contents.replace(
+							/^([ \t]+)get jsx\(\) \{$.+?^\1\},$/msu,
+							'',
+						);
 						break;
 					case 'esrecurse':
 						contents.replaceAll(

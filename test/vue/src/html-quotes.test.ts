@@ -3,12 +3,12 @@
  * @copyright 2017 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('html-quotes', rule, {
@@ -49,12 +49,12 @@ tester.run('html-quotes', rule, {
     {
       filename: 'test.vue',
       code: "<template><div attr='foo\"bar'></div></template>",
-      options: ['double', { avoidEscape: true }],
+      options: ['double', {avoidEscape: true}],
     },
     {
       filename: 'test.vue',
       code: '<template><div attr="foo\'bar"></div></template>',
-      options: ['single', { avoidEscape: true }],
+      options: ['single', {avoidEscape: true}],
     },
     // v-bind same-name shorthand (Vue 3.4+)
     {
@@ -302,7 +302,7 @@ tester.run('html-quotes', rule, {
       filename: 'test.vue',
       code: "<template><div attr='foo'></div></template>",
       output: '<template><div attr="foo"></div></template>',
-      options: ['double', { avoidEscape: true }],
+      options: ['double', {avoidEscape: true}],
       errors: [
         {
           message: 'Expected to be enclosed by double quotes.',
@@ -317,7 +317,7 @@ tester.run('html-quotes', rule, {
       filename: 'test.vue',
       code: '<template><div attr="bar"></div></template>',
       output: "<template><div attr='bar'></div></template>",
-      options: ['single', { avoidEscape: true }],
+      options: ['single', {avoidEscape: true}],
       errors: [
         {
           message: 'Expected to be enclosed by single quotes.',
@@ -332,7 +332,7 @@ tester.run('html-quotes', rule, {
       filename: 'test.vue',
       code: '<template><div attr=foo"bar></div></template>',
       output: "<template><div attr='foo\"bar'></div></template>",
-      options: ['double', { avoidEscape: true }],
+      options: ['double', {avoidEscape: true}],
       errors: [
         {
           message: 'Expected to be enclosed by double quotes.',
@@ -347,7 +347,7 @@ tester.run('html-quotes', rule, {
       filename: 'test.vue',
       code: "<template><div attr=foo'bar></div></template>",
       output: '<template><div attr="foo\'bar"></div></template>',
-      options: ['single', { avoidEscape: true }],
+      options: ['single', {avoidEscape: true}],
       errors: [
         {
           message: 'Expected to be enclosed by single quotes.',
@@ -362,7 +362,7 @@ tester.run('html-quotes', rule, {
       filename: 'test.vue',
       code: '<template><div attr=foo"bar\'baz></div></template>',
       output: '<template><div attr="foo&quot;bar\'baz"></div></template>',
-      options: ['double', { avoidEscape: true }],
+      options: ['double', {avoidEscape: true}],
       errors: [
         {
           message: 'Expected to be enclosed by double quotes.',
@@ -377,7 +377,7 @@ tester.run('html-quotes', rule, {
       filename: 'test.vue',
       code: '<template><div attr=foo"bar\'baz></div></template>',
       output: "<template><div attr='foo\"bar&apos;baz'></div></template>",
-      options: ['single', { avoidEscape: true }],
+      options: ['single', {avoidEscape: true}],
       errors: [
         {
           message: 'Expected to be enclosed by single quotes.',

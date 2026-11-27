@@ -8,10 +8,4 @@ exports.default = {
 	getComponentSlotsFromTypeDefine() {
 		//
 	},
-	isExhaustiveSwitch() {
-		//
-	},
-	isRefObjectType() {
-		//
-	},
 };

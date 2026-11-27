@@ -51,12 +51,12 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import { foo as bar } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "export { foo as bar } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "foo.bar()",
@@ -85,42 +85,42 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {foo: bar} = baz",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const {foo: {bar: baz}} = qux",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo({ bar: baz }) {}",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo({ bar: {baz: qux} }) {}",
 			options: ["bar", "baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo({baz} = obj.qux) {}",
 			options: ["qux"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo({ foo: {baz} = obj.qux }) {}",
 			options: ["qux"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({a: bar = obj.baz});",
 			options: ["baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({foo: {a: bar = obj.baz}} = qux);",
 			options: ["baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var arr = [foo.bar];",
@@ -157,12 +157,12 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({foo: obj.bar.bar.bar.baz} = {});",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[obj.bar]: a = baz} = qux);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// references to global variables
@@ -191,7 +191,7 @@ ruleTester.run("id-blacklist", rule, {
 			options: ["myGlobal"],
 			languageOptions: {
 				ecmaVersion: 6,
-				globals: { myGlobal: "readonly" },
+				globals: {myGlobal: "readonly"},
 			},
 		},
 		{
@@ -199,7 +199,7 @@ ruleTester.run("id-blacklist", rule, {
 			options: ["myGlobal"],
 			languageOptions: {
 				ecmaVersion: 6,
-				globals: { myGlobal: "writable" },
+				globals: {myGlobal: "writable"},
 			},
 		},
 		{
@@ -209,7 +209,7 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo = [Map];",
 			options: ["Map"],
-			languageOptions: { ecmaVersion: 6, sourceType: "script" },
+			languageOptions: {ecmaVersion: 6, sourceType: "script"},
 		},
 		{
 			code: "var foo = { bar: window.baz };",
@@ -245,35 +245,35 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import foo from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [error],
 		},
 		{
 			code: "import * as foo from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [error],
 		},
 		{
 			code: "export * as foo from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 2020, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2020, sourceType: "module"},
 			errors: [error],
 		},
 		{
 			code: "import { foo } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [error],
 		},
 		{
 			code: "import { foo as bar } from 'mod'",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 			],
@@ -281,11 +281,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import { foo as bar } from 'mod'",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 			],
@@ -293,11 +293,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import { foo as foo } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 17,
 				},
 			],
@@ -305,11 +305,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import { foo, foo as bar } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 10,
 				},
 			],
@@ -317,11 +317,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import { foo as bar, foo } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 22,
 				},
 			],
@@ -329,11 +329,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import foo, { foo as bar } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 8,
 				},
 			],
@@ -341,11 +341,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo; export { foo as bar };",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 26,
 				},
 			],
@@ -353,16 +353,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo; export { foo };",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 5,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 19,
 				},
 			],
@@ -370,18 +370,18 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo; export { foo as bar };",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 5,
 				},
 
 				// reports each occurrence of local identifier, although it's renamed in this export specifier
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 19,
 				},
 			],
@@ -389,21 +389,21 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo; export { foo as foo };",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 5,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 19,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 26,
 				},
 			],
@@ -411,21 +411,21 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo; export { foo as bar };",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 5,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 19,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 26,
 				},
 			],
@@ -433,17 +433,17 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "export { foo } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [error],
 		},
 		{
 			code: "export { foo as bar } from 'mod'",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 			],
@@ -451,11 +451,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "export { foo as bar } from 'mod'",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 			],
@@ -463,11 +463,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "export { foo as foo } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 17,
 				},
 			],
@@ -475,11 +475,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "export { foo, foo as bar } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 10,
 				},
 			],
@@ -487,11 +487,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "export { foo as bar, foo } from 'mod'",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 22,
 				},
 			],
@@ -507,7 +507,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
@@ -517,7 +517,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
@@ -599,11 +599,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {foo} = baz",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 8,
 				},
 			],
@@ -611,11 +611,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {foo: bar} = baz",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 13,
 				},
 			],
@@ -623,16 +623,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {[foo]: bar} = baz",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 9,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 15,
 				},
 			],
@@ -640,11 +640,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {foo: {bar: baz}} = qux",
 			options: ["foo", "bar", "baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "baz" },
+					data: {name: "baz"},
 					column: 19,
 				},
 			],
@@ -652,16 +652,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {foo: {[bar]: baz}} = qux",
 			options: ["foo", "bar", "baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 15,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "baz" },
+					data: {name: "baz"},
 					column: 21,
 				},
 			],
@@ -669,21 +669,21 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const {[foo]: {[bar]: baz}} = qux",
 			options: ["foo", "bar", "baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 9,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "baz" },
+					data: {name: "baz"},
 					column: 23,
 				},
 			],
@@ -691,11 +691,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "function foo({ bar: baz }) {}",
 			options: ["bar", "baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "baz" },
+					data: {name: "baz"},
 					column: 21,
 				},
 			],
@@ -703,11 +703,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "function foo({ bar: {baz: qux} }) {}",
 			options: ["bar", "baz", "qux"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "qux" },
+					data: {name: "qux"},
 					column: 27,
 				},
 			],
@@ -715,11 +715,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({foo: obj.bar} = baz);",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 12,
 				},
 			],
@@ -727,11 +727,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({foo: obj.bar.bar.bar.baz} = {});",
 			options: ["foo", "bar", "baz"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "baz" },
+					data: {name: "baz"},
 					column: 24,
 				},
 			],
@@ -739,16 +739,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({[foo]: obj.bar} = baz);",
 			options: ["foo", "bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 4,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 14,
 				},
 			],
@@ -756,11 +756,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({foo: { a: obj.bar }} = baz);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 			],
@@ -768,11 +768,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({a: obj.bar = baz} = qux);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 10,
 				},
 			],
@@ -780,11 +780,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({a: obj.bar.bar.baz = obj.qux} = obj.qux);",
 			options: ["a", "bar", "baz", "qux"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "baz" },
+					data: {name: "baz"},
 					column: 18,
 				},
 			],
@@ -792,11 +792,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({a: obj[bar] = obj.qux} = obj.qux);",
 			options: ["a", "bar", "baz", "qux"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 10,
 				},
 			],
@@ -804,11 +804,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({a: [obj.bar] = baz} = qux);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 11,
 				},
 			],
@@ -816,11 +816,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({foo: { a: obj.bar = baz}} = qux);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 17,
 				},
 			],
@@ -828,11 +828,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({foo: { [a]: obj.bar }} = baz);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 19,
 				},
 			],
@@ -840,11 +840,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "({...obj.bar} = baz);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 9 },
+			languageOptions: {ecmaVersion: 9},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 10,
 				},
 			],
@@ -852,11 +852,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "([obj.bar] = baz);",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 7,
 				},
 			],
@@ -864,11 +864,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const [bar] = baz;",
 			options: ["bar"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					column: 8,
 				},
 			],
@@ -881,7 +881,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 				},
 			],
 		},
@@ -891,7 +891,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 				},
 			],
 		},
@@ -901,7 +901,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 13,
 				},
 			],
@@ -909,22 +909,22 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo = { Number() {} };",
 			options: ["Number"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 				},
 			],
 		},
 		{
 			code: "class Foo { Number() {} }",
 			options: ["Number"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 				},
 			],
 		},
@@ -932,17 +932,17 @@ ruleTester.run("id-blacklist", rule, {
 			code: "myGlobal: while(foo) { break myGlobal; } ",
 			options: ["myGlobal"],
 			languageOptions: {
-				globals: { myGlobal: "readonly" },
+				globals: {myGlobal: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "myGlobal" },
+					data: {name: "myGlobal"},
 					column: 1,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "myGlobal" },
+					data: {name: "myGlobal"},
 					column: 30,
 				},
 			],
@@ -952,16 +952,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "const foo = 1; bar = foo;",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 7,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 22,
 				},
 			],
@@ -969,16 +969,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "let foo; foo = bar;",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 5,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 10,
 				},
 			],
@@ -989,12 +989,12 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 7,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 16,
 				},
 			],
@@ -1005,12 +1005,12 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 10,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "foo" },
+					data: {name: "foo"},
 					column: 29,
 				},
 			],
@@ -1018,16 +1018,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "class Foo {} var bar = Foo;",
 			options: ["Foo"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					column: 7,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "Foo" },
+					data: {name: "Foo"},
 					column: 24,
 				},
 			],
@@ -1037,16 +1037,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "let undefined; undefined = 1;",
 			options: ["undefined"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 5,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 16,
 				},
 			],
@@ -1057,12 +1057,12 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 7,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 22,
 				},
 			],
@@ -1073,12 +1073,12 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 10,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 28,
 				},
 			],
@@ -1086,16 +1086,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "class Number {} x = Number.NaN;",
 			options: ["Number"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 7,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 21,
 				},
 			],
@@ -1116,7 +1116,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "myGlobal" },
+					data: {name: "myGlobal"},
 					column: 31,
 				},
 			],
@@ -1127,12 +1127,12 @@ ruleTester.run("id-blacklist", rule, {
 			code: "var foo = undefined;",
 			options: ["undefined"],
 			languageOptions: {
-				globals: { undefined: "off" },
+				globals: {undefined: "off"},
 			},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 				},
 			],
 		},
@@ -1142,7 +1142,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 				},
 			],
 		},
@@ -1152,7 +1152,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Map" },
+					data: {name: "Map"},
 				},
 			],
 		},
@@ -1161,16 +1161,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "if (foo) { let undefined; bar = undefined; }",
 			options: ["undefined"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 16,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 					column: 33,
 				},
 			],
@@ -1181,12 +1181,12 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 14,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 32,
 				},
 			],
@@ -1195,17 +1195,17 @@ ruleTester.run("id-blacklist", rule, {
 			code: "function foo() { var myGlobal; x = myGlobal; }",
 			options: ["myGlobal"],
 			languageOptions: {
-				globals: { myGlobal: "readonly" },
+				globals: {myGlobal: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "myGlobal" },
+					data: {name: "myGlobal"},
 					column: 22,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "myGlobal" },
+					data: {name: "myGlobal"},
 					column: 36,
 				},
 			],
@@ -1213,16 +1213,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "function foo(bar) { return Number.parseInt(bar); } const Number = 1;",
 			options: ["Number"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 28,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 58,
 				},
 			],
@@ -1230,16 +1230,16 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "import Number from 'myNumber'; const foo = Number.parseInt(bar);",
 			options: ["Number"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 8,
 				},
 				{
 					messageId: "restricted",
-					data: { name: "Number" },
+					data: {name: "Number"},
 					column: 44,
 				},
 			],
@@ -1250,7 +1250,7 @@ ruleTester.run("id-blacklist", rule, {
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 				},
 			],
 		},
@@ -1259,11 +1259,11 @@ ruleTester.run("id-blacklist", rule, {
 		{
 			code: "var foo = { undefined }",
 			options: ["undefined"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "restricted",
-					data: { name: "undefined" },
+					data: {name: "undefined"},
 				},
 			],
 		},

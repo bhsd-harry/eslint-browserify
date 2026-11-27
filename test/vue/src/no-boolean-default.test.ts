@@ -3,7 +3,7 @@
  * @author Hiroki Osame
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
@@ -231,7 +231,7 @@ ruleTester.run('no-boolean-default', rule, {
       })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -246,7 +246,7 @@ ruleTester.run('no-boolean-default', rule, {
       </script>
       `,
       options: ['default-false'],
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -437,7 +437,7 @@ ruleTester.run('no-boolean-default', rule, {
       })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -462,7 +462,7 @@ ruleTester.run('no-boolean-default', rule, {
       </script>
       `,
       options: ['default-false'],
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message: 'Boolean prop should only be defaulted to false.',

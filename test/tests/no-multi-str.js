@@ -26,7 +26,7 @@ ruleTester.run("no-multi-str", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},

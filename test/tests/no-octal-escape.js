@@ -66,7 +66,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -75,7 +75,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "000" },
+					data: {sequence: "000"},
 				},
 			],
 		},
@@ -84,7 +84,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "377" },
+					data: {sequence: "377"},
 				},
 			],
 		},
@@ -93,7 +93,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "37" },
+					data: {sequence: "37"},
 				},
 			],
 		},
@@ -102,7 +102,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "37" },
+					data: {sequence: "37"},
 				},
 			],
 		},
@@ -111,7 +111,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "3" },
+					data: {sequence: "3"},
 				},
 			],
 		},
@@ -120,7 +120,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "3" },
+					data: {sequence: "3"},
 				},
 			],
 		},
@@ -129,7 +129,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "251" },
+					data: {sequence: "251"},
 				},
 			],
 		},
@@ -138,7 +138,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "25" },
+					data: {sequence: "25"},
 				},
 			],
 		},
@@ -147,7 +147,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "25" },
+					data: {sequence: "25"},
 				},
 			],
 		},
@@ -156,7 +156,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "3" },
+					data: {sequence: "3"},
 				},
 			],
 		},
@@ -165,7 +165,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "77" },
+					data: {sequence: "77"},
 				},
 			],
 		},
@@ -174,7 +174,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "7" },
+					data: {sequence: "7"},
 				},
 			],
 		},
@@ -183,7 +183,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "5" },
+					data: {sequence: "5"},
 				},
 			],
 		},
@@ -192,7 +192,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "75" },
+					data: {sequence: "75"},
 				},
 			],
 		},
@@ -201,7 +201,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "40" },
+					data: {sequence: "40"},
 				},
 			],
 		},
@@ -211,7 +211,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -220,7 +220,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "75" },
+					data: {sequence: "75"},
 				},
 			],
 		},
@@ -230,7 +230,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -239,7 +239,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -248,7 +248,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -257,7 +257,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -266,7 +266,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -275,7 +275,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -284,7 +284,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -294,7 +294,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -303,7 +303,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "2" },
+					data: {sequence: "2"},
 				},
 			],
 		},
@@ -312,7 +312,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "7" },
+					data: {sequence: "7"},
 				},
 			],
 		},
@@ -321,7 +321,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "00" },
+					data: {sequence: "00"},
 				},
 			],
 		},
@@ -330,7 +330,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -339,7 +339,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "02" },
+					data: {sequence: "02"},
 				},
 			],
 		},
@@ -348,7 +348,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "07" },
+					data: {sequence: "07"},
 				},
 			],
 		},
@@ -357,7 +357,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -366,7 +366,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -375,7 +375,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "10" },
+					data: {sequence: "10"},
 				},
 			],
 		},
@@ -384,7 +384,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "12" },
+					data: {sequence: "12"},
 				},
 			],
 		},
@@ -393,7 +393,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -402,7 +402,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -411,7 +411,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -420,7 +420,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -429,7 +429,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -438,7 +438,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -447,7 +447,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -456,7 +456,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -465,7 +465,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -474,7 +474,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -483,7 +483,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -492,7 +492,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -501,7 +501,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -510,7 +510,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -519,7 +519,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -528,7 +528,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -537,7 +537,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -548,7 +548,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},
@@ -559,7 +559,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -568,7 +568,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "02" },
+					data: {sequence: "02"},
 				},
 			],
 		},
@@ -577,7 +577,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "01" },
+					data: {sequence: "01"},
 				},
 			],
 		},
@@ -586,7 +586,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "2" },
+					data: {sequence: "2"},
 				},
 			],
 		},
@@ -595,7 +595,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "0" },
+					data: {sequence: "0"},
 				},
 			],
 		},
@@ -604,7 +604,7 @@ ruleTester.run("no-octal-escape", rule, {
 			errors: [
 				{
 					messageId: "octalEscapeSequence",
-					data: { sequence: "1" },
+					data: {sequence: "1"},
 				},
 			],
 		},

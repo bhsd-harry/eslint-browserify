@@ -18,55 +18,55 @@ const rule = __filename,
 
 const ruleTester = new RuleTester();
 
-const wantedEqEqEq = { expectedOperator: "===", actualOperator: "==" };
-const wantedNotEqEq = { expectedOperator: "!==", actualOperator: "!=" };
-const wantedEqEq = { expectedOperator: "==", actualOperator: "===" };
-const wantedNotEq = { expectedOperator: "!=", actualOperator: "!==" };
+const wantedEqEqEq = {expectedOperator: "===", actualOperator: "=="};
+const wantedNotEqEq = {expectedOperator: "!==", actualOperator: "!="};
+const wantedEqEq = {expectedOperator: "==", actualOperator: "==="};
+const wantedNotEq = {expectedOperator: "!=", actualOperator: "!=="};
 
 ruleTester.run("eqeqeq", rule, {
 	valid: [
 		"a === b",
 		"a !== b",
-		{ code: "a === b", options: ["always"] },
-		{ code: "typeof a == 'number'", options: ["smart"] },
-		{ code: "'string' != typeof a", options: ["smart"] },
-		{ code: "'hello' != 'world'", options: ["smart"] },
-		{ code: "`hello` != `world`", options: ["smart"] },
-		{ code: "`hello` == 'hello'", options: ["smart"] },
-		{ code: "2 == 3", options: ["smart"] },
-		{ code: "true == true", options: ["smart"] },
-		{ code: "null == a", options: ["smart"] },
-		{ code: "a == null", options: ["smart"] },
-		{ code: "null == a", options: ["allow-null"] },
-		{ code: "a == null", options: ["allow-null"] },
-		{ code: "a == null", options: ["always", { null: "ignore" }] },
-		{ code: "a != null", options: ["always", { null: "ignore" }] },
-		{ code: "a !== null", options: ["always", { null: "ignore" }] },
-		{ code: "a === null", options: ["always", { null: "always" }] },
-		{ code: "a !== null", options: ["always", { null: "always" }] },
-		{ code: "null === null", options: ["always", { null: "always" }] },
-		{ code: "null !== null", options: ["always", { null: "always" }] },
-		{ code: "a == null", options: ["always", { null: "never" }] },
-		{ code: "a != null", options: ["always", { null: "never" }] },
-		{ code: "null == null", options: ["always", { null: "never" }] },
-		{ code: "null != null", options: ["always", { null: "never" }] },
-		{ code: "a >= null", options: ["always", { null: "never" }] },
-		{ code: "a + null", options: ["always", { null: "never" }] },
-		{ code: "null + null", options: ["always", { null: "never" }] },
-		{ code: "null instanceof Foo", options: ["always", { null: "never" }] },
+		{code: "a === b", options: ["always"]},
+		{code: "typeof a == 'number'", options: ["smart"]},
+		{code: "'string' != typeof a", options: ["smart"]},
+		{code: "'hello' != 'world'", options: ["smart"]},
+		{code: "`hello` != `world`", options: ["smart"]},
+		{code: "`hello` == 'hello'", options: ["smart"]},
+		{code: "2 == 3", options: ["smart"]},
+		{code: "true == true", options: ["smart"]},
+		{code: "null == a", options: ["smart"]},
+		{code: "a == null", options: ["smart"]},
+		{code: "null == a", options: ["allow-null"]},
+		{code: "a == null", options: ["allow-null"]},
+		{code: "a == null", options: ["always", {null: "ignore"}]},
+		{code: "a != null", options: ["always", {null: "ignore"}]},
+		{code: "a !== null", options: ["always", {null: "ignore"}]},
+		{code: "a === null", options: ["always", {null: "always"}]},
+		{code: "a !== null", options: ["always", {null: "always"}]},
+		{code: "null === null", options: ["always", {null: "always"}]},
+		{code: "null !== null", options: ["always", {null: "always"}]},
+		{code: "a == null", options: ["always", {null: "never"}]},
+		{code: "a != null", options: ["always", {null: "never"}]},
+		{code: "null == null", options: ["always", {null: "never"}]},
+		{code: "null != null", options: ["always", {null: "never"}]},
+		{code: "a >= null", options: ["always", {null: "never"}]},
+		{code: "a + null", options: ["always", {null: "never"}]},
+		{code: "null + null", options: ["always", {null: "never"}]},
+		{code: "null instanceof Foo", options: ["always", {null: "never"}]},
 
 		// https://github.com/eslint/eslint/issues/8020
 		{
 			code: "foo === /abc/u",
-			options: ["always", { null: "never" }],
-			languageOptions: { ecmaVersion: 2015 },
+			options: ["always", {null: "never"}],
+			languageOptions: {ecmaVersion: 2015},
 		},
 
 		// bigint
 		{
 			code: "foo === 1n",
-			options: ["always", { null: "never" }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["always", {null: "never"}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 	],
 	invalid: [
@@ -475,7 +475,7 @@ ruleTester.run("eqeqeq", rule, {
 		},
 		{
 			code: "true == null",
-			options: ["always", { null: "always" }],
+			options: ["always", {null: "always"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -496,7 +496,7 @@ ruleTester.run("eqeqeq", rule, {
 		},
 		{
 			code: "true != null",
-			options: ["always", { null: "always" }],
+			options: ["always", {null: "always"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -518,7 +518,7 @@ ruleTester.run("eqeqeq", rule, {
 		{
 			code: "null == null",
 			output: "null === null",
-			options: ["always", { null: "always" }],
+			options: ["always", {null: "always"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -533,7 +533,7 @@ ruleTester.run("eqeqeq", rule, {
 		{
 			code: "null != null",
 			output: "null !== null",
-			options: ["always", { null: "always" }],
+			options: ["always", {null: "always"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -547,7 +547,7 @@ ruleTester.run("eqeqeq", rule, {
 		},
 		{
 			code: "true === null",
-			options: ["always", { null: "never" }],
+			options: ["always", {null: "never"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -568,7 +568,7 @@ ruleTester.run("eqeqeq", rule, {
 		},
 		{
 			code: "true !== null",
-			options: ["always", { null: "never" }],
+			options: ["always", {null: "never"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -590,7 +590,7 @@ ruleTester.run("eqeqeq", rule, {
 		{
 			code: "null === null",
 			output: "null == null",
-			options: ["always", { null: "never" }],
+			options: ["always", {null: "never"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -605,7 +605,7 @@ ruleTester.run("eqeqeq", rule, {
 		{
 			code: "null !== null",
 			output: "null != null",
-			options: ["always", { null: "never" }],
+			options: ["always", {null: "never"}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -925,5 +925,5 @@ ruleTester.run("eqeqeq", rule, {
 		},
 
 		// If no output is provided, assert that no output is produced.
-	].map(invalidCase => Object.assign({ output: null }, invalidCase)),
+	].map(invalidCase => Object.assign({output: null}, invalidCase)),
 });

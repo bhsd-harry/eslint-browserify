@@ -2,9 +2,9 @@
  * @author ItMaga
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -397,7 +397,7 @@ tester.run('padding-lines-in-component-definition', rule, {
         })
         </script>
       `,
-      options: [{ betweenOptions: 'always', groupSingleLineProperties: false }],
+      options: [{betweenOptions: 'always', groupSingleLineProperties: false}],
     },
     {
       code: `
@@ -1366,7 +1366,7 @@ tester.run('padding-lines-in-component-definition', rule, {
         })
         </script>
       `,
-      options: [{ betweenOptions: 'always', groupSingleLineProperties: false }],
+      options: [{betweenOptions: 'always', groupSingleLineProperties: false}],
       errors: [
         {
           message: 'Expected blank line before this definition.',
@@ -1414,7 +1414,7 @@ tester.run('padding-lines-in-component-definition', rule, {
         }
         </script>
       `,
-      options: [{ betweenOptions: 'always', groupSingleLineProperties: true }],
+      options: [{betweenOptions: 'always', groupSingleLineProperties: true}],
       errors: [
         {
           message: 'Expected blank line before this definition.',
@@ -1530,7 +1530,7 @@ tester.run('padding-lines-in-component-definition', rule, {
         })
         </script>
       `,
-      options: [{ betweenOptions: 'always', groupSingleLineProperties: false }],
+      options: [{betweenOptions: 'always', groupSingleLineProperties: false}],
       errors: [
         {
           message: 'Expected blank line before this definition.',

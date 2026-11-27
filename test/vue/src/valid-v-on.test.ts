@@ -3,12 +3,12 @@
  * @copyright 2017 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('valid-v-on', rule, {
@@ -80,12 +80,12 @@ tester.run('valid-v-on', rule, {
     {
       filename: 'test.vue',
       code: '<template><div @keydown.bar="foo"></div></template>',
-      options: [{ modifiers: ['bar'] }],
+      options: [{modifiers: ['bar']}],
     },
     {
       filename: 'test.vue',
       code: '<template><div v-on:keydown.bar.aaa="foo"></div></template>',
-      options: [{ modifiers: ['bar', 'aaa'] }],
+      options: [{modifiers: ['bar', 'aaa']}],
     },
     // parsing error
     {
@@ -160,7 +160,7 @@ tester.run('valid-v-on', rule, {
     {
       filename: 'test.vue',
       code: '<template><div @keydown.bar.aaa="foo"></div></template>',
-      options: [{ modifiers: ['bar'] }],
+      options: [{modifiers: ['bar']}],
       errors: [
         {
           message: "'v-on' directives don't support the modifier 'aaa'.",
@@ -174,7 +174,7 @@ tester.run('valid-v-on', rule, {
     {
       filename: 'test.vue',
       code: '<template><div @keydown.bar.aaa="foo"></div></template>',
-      options: [{ modifiers: ['aaa'] }],
+      options: [{modifiers: ['aaa']}],
       errors: [
         {
           message: "'v-on' directives don't support the modifier 'bar'.",

@@ -2,12 +2,12 @@
  * @author Flo Edelmann
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 ruleTester.run('no-child-content', rule, {
@@ -56,7 +56,7 @@ ruleTester.run('no-child-content', rule, {
       // self-closing element with v-t directive
       filename: 'test.vue',
       code: '<template><div v-t="foo" /></template>',
-      options: [{ additionalDirectives: ['t'] }],
+      options: [{additionalDirectives: ['t']}],
     },
     {
       // self-closing element with v-html directive and sibling comment element
@@ -207,7 +207,7 @@ ruleTester.run('no-child-content', rule, {
       // v-t directive and text content
       filename: 'test.vue',
       code: '<template><div v-t="foo">bar</div></template>',
-      options: [{ additionalDirectives: ['t'] }],
+      options: [{additionalDirectives: ['t']}],
       errors: [
         {
           message:
@@ -229,7 +229,7 @@ ruleTester.run('no-child-content', rule, {
       // v-html directive and text content while v-t directive is configured
       filename: 'test.vue',
       code: '<template><div v-html="foo">baz</div></template>',
-      options: [{ additionalDirectives: ['t'] }],
+      options: [{additionalDirectives: ['t']}],
       errors: [
         {
           message:

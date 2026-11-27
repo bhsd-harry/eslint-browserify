@@ -3,11 +3,11 @@
  * See LICENSE file in root directory for full license.
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 tester.run('html-comment-content-spacing', rule, {
   valid: [
@@ -114,7 +114,7 @@ tester.run('html-comment-content-spacing', rule, {
           ++++++++++++++++-->
         </template>
         `,
-      options: ['always', { exceptions: ['+'] }],
+      options: ['always', {exceptions: ['+']}],
     },
     {
       code: `
@@ -124,7 +124,7 @@ tester.run('html-comment-content-spacing', rule, {
           +-++-++-++-++-++-+-->
         </template>
         `,
-      options: ['always', { exceptions: ['+-+'] }],
+      options: ['always', {exceptions: ['+-+']}],
     },
     {
       code: `
@@ -132,7 +132,7 @@ tester.run('html-comment-content-spacing', rule, {
           <!--++++++++++++++++-->
         </template>
         `,
-      options: ['always', { exceptions: ['+'] }],
+      options: ['always', {exceptions: ['+']}],
     },
     {
       code: `
@@ -148,7 +148,7 @@ tester.run('html-comment-content-spacing', rule, {
           ++xx-->
         </template>
         `,
-      options: ['always', { exceptions: ['+', '*', '++xx'] }],
+      options: ['always', {exceptions: ['+', '*', '++xx']}],
     },
     {
       code: `
@@ -156,7 +156,7 @@ tester.run('html-comment-content-spacing', rule, {
           <!--++++++++++++++++ comment ++++++++++++++++-->
         </template>
         `,
-      options: ['never', { exceptions: ['+'] }],
+      options: ['never', {exceptions: ['+']}],
     },
 
     // invalid html
@@ -283,7 +283,7 @@ tester.run('html-comment-content-spacing', rule, {
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['+'] }],
+      options: ['always', {exceptions: ['+']}],
       errors: [
         {
           message: 'Expected space after exception block.',
@@ -308,7 +308,7 @@ tester.run('html-comment-content-spacing', rule, {
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['*'] }],
+      options: ['always', {exceptions: ['*']}],
       errors: [
         {
           message: 'Expected space after exception block.',
@@ -337,7 +337,7 @@ tester.run('html-comment-content-spacing', rule, {
           <!--#+#-#+#-#+#-comment #+# -->
         </template>
         `,
-      options: ['always', { exceptions: ['#+#-'] }],
+      options: ['always', {exceptions: ['#+#-']}],
       errors: [
         {
           message: 'Expected space after exception block.',
@@ -362,7 +362,7 @@ tester.run('html-comment-content-spacing', rule, {
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['*', '++'] }],
+      options: ['always', {exceptions: ['*', '++']}],
       errors: [
         {
           message: 'Expected space after exception block.',
@@ -387,7 +387,7 @@ tester.run('html-comment-content-spacing', rule, {
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['*', '++'] }],
+      options: ['always', {exceptions: ['*', '++']}],
       errors: [
         {
           message: 'Expected space after exception block.',

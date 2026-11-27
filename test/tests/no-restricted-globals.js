@@ -34,12 +34,12 @@ ruleTester.run("no-restricted-globals", rule, {
 		{
 			code: "event",
 			options: ["bar"],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "import foo from 'bar';",
 			options: ["foo"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() {}",
@@ -55,58 +55,58 @@ ruleTester.run("no-restricted-globals", rule, {
 		},
 		{
 			code: "foo",
-			options: [{ name: "bar", message: "Use baz instead." }],
+			options: [{name: "bar", message: "Use baz instead."}],
 		},
 		{
 			code: "foo",
-			options: [{ globals: ["bar"] }],
+			options: [{globals: ["bar"]}],
 		},
 		{
 			code: "const foo = 1",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 		},
 		{
 			code: "event",
-			options: [{ globals: ["bar"] }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["bar"]}],
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "import foo from 'bar';",
-			options: [{ globals: ["foo"] }],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			options: [{globals: ["foo"]}],
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() {}",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 		},
 		{
 			code: "function fn() { let foo; }",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 		},
 		{
 			code: "foo.bar",
-			options: [{ globals: ["bar"] }],
+			options: [{globals: ["bar"]}],
 		},
 		{
 			code: "foo",
 			options: [
-				{ globals: [{ name: "bar", message: "Use baz instead." }] },
+				{globals: [{name: "bar", message: "Use baz instead."}]},
 			],
 		},
 		{
 			code: "window.foo()",
-			options: [{ globals: ["foo"] }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"]}],
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "self.foo()",
-			options: [{ globals: ["foo"] }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"]}],
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "globalThis.foo()",
-			options: [{ globals: ["foo"] }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{globals: ["foo"]}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "myGlobal.foo()",
@@ -116,7 +116,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 		},
 		{
 			code: "window.foo()",
@@ -144,7 +144,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "myGlobal.foo()",
@@ -165,7 +165,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { otherGlobal: "readonly" } },
+			languageOptions: {globals: {otherGlobal: "readonly"}},
 		},
 		{
 			code: "foo.window.bar()",
@@ -175,7 +175,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "foo.self.bar()",
@@ -185,7 +185,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "foo.globalThis.bar()",
@@ -195,7 +195,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "foo.myGlobal.bar()",
@@ -206,7 +206,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 		},
 		{
 			code: "let window; window.foo()",
@@ -216,7 +216,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "let self; self.foo()",
@@ -226,7 +226,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "let globalThis; globalThis.foo()",
@@ -236,7 +236,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "let myGlobal; myGlobal.foo()",
@@ -247,16 +247,16 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 		},
 		{
 			code: "const obj = { foo: window };",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "class C { foo = globalThis; }",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
+			options: [{globals: ["foo"], checkGlobalObject: true}],
 		},
 	],
 	invalid: [
@@ -266,7 +266,7 @@ ruleTester.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -276,7 +276,7 @@ ruleTester.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -284,23 +284,23 @@ ruleTester.run("no-restricted-globals", rule, {
 			code: "function fn() { foo; }",
 			options: ["foo"],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "event",
 			options: ["foo", "event"],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 				},
 			],
 		},
@@ -308,12 +308,12 @@ ruleTester.run("no-restricted-globals", rule, {
 			code: "foo",
 			options: ["foo"],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -323,7 +323,7 @@ ruleTester.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -333,117 +333,117 @@ ruleTester.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "event",
-			options: ["foo", { name: "event" }],
-			languageOptions: { globals: globals.browser },
+			options: ["foo", {name: "event"}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
@@ -451,9 +451,9 @@ ruleTester.run("no-restricted-globals", rule, {
 			code: "event",
 			options: [
 				"foo",
-				{ name: "event", message: "Use local event parameter." },
+				{name: "event", message: "Use local event parameter."},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "customMessage",
@@ -466,232 +466,232 @@ ruleTester.run("no-restricted-globals", rule, {
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "var foo = obj => hasOwnProperty(obj, 'name');",
 			options: ["hasOwnProperty"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "hasOwnProperty" },
+					data: {name: "hasOwnProperty"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 			languageOptions: {
-				globals: { foo: "readonly" },
+				globals: {foo: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "event",
-			options: [{ globals: ["foo", "event"] }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo", "event"]}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 			languageOptions: {
-				globals: { foo: "readonly" },
+				globals: {foo: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ globals: ["foo"] }],
+			options: [{globals: ["foo"]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ globals: [{ name: "foo" }] }],
+			options: [{globals: [{name: "foo"}]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ globals: [{ name: "foo" }] }],
+			options: [{globals: [{name: "foo"}]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ globals: [{ name: "foo" }] }],
+			options: [{globals: [{name: "foo"}]}],
 			languageOptions: {
-				globals: { foo: "readonly" },
+				globals: {foo: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "event",
-			options: [{ globals: ["foo", { name: "event" }] }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo", {name: "event"}]}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ globals: [{ name: "foo" }] }],
+			options: [{globals: [{name: "foo"}]}],
 			languageOptions: {
-				globals: { foo: "readonly" },
+				globals: {foo: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ globals: [{ name: "foo" }] }],
+			options: [{globals: [{name: "foo"}]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ globals: [{ name: "foo" }] }],
+			options: [{globals: [{name: "foo"}]}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ globals: [{ name: "foo", message: customMessage }] }],
+			options: [{globals: [{name: "foo", message: customMessage}]}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ globals: [{ name: "foo", message: customMessage }] }],
+			options: [{globals: [{name: "foo", message: customMessage}]}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "function fn() { foo; }",
-			options: [{ globals: [{ name: "foo", message: customMessage }] }],
+			options: [{globals: [{name: "foo", message: customMessage}]}],
 			languageOptions: {
-				globals: { foo: "readonly" },
+				globals: {foo: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
@@ -708,7 +708,7 @@ ruleTester.run("no-restricted-globals", rule, {
 					],
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "customMessage",
@@ -721,111 +721,111 @@ ruleTester.run("no-restricted-globals", rule, {
 		},
 		{
 			code: "foo",
-			options: [{ globals: [{ name: "foo", message: customMessage }] }],
+			options: [{globals: [{name: "foo", message: customMessage}]}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ globals: [{ name: "foo", message: customMessage }] }],
+			options: [{globals: [{name: "foo", message: customMessage}]}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ globals: [{ name: "foo", message: customMessage }] }],
+			options: [{globals: [{name: "foo", message: customMessage}]}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "var foo = obj => hasOwnProperty(obj, 'name');",
-			options: [{ globals: ["hasOwnProperty"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{globals: ["hasOwnProperty"]}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "hasOwnProperty" },
+					data: {name: "hasOwnProperty"},
 				},
 			],
 		},
 		{
 			code: "window.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "self.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "window.window.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "self.self.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "globalThis.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "globalThis.globalThis.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -838,11 +838,11 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -855,44 +855,44 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: 'window["foo"]',
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: 'self["foo"]',
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: 'globalThis["foo"]',
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -905,33 +905,33 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "window?.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "self?.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -945,16 +945,16 @@ ruleTester.run("no-restricted-globals", rule, {
 				},
 			],
 			languageOptions: {
-				globals: { ...globals.browser, myGlobal: "readonly" },
+				globals: {...globals.browser, myGlobal: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -968,46 +968,46 @@ ruleTester.run("no-restricted-globals", rule, {
 				},
 			],
 			languageOptions: {
-				globals: { myGlobal: "readonly", myOtherGlobal: "readonly" },
+				globals: {myGlobal: "readonly", myOtherGlobal: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "defaultMessage",
-					data: { name: "bar" },
+					data: {name: "bar"},
 				},
 			],
 		},
 		{
 			code: "foo(); window.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo(); self.foo()",
-			options: [{ globals: ["foo"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["foo"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -1021,16 +1021,16 @@ ruleTester.run("no-restricted-globals", rule, {
 				},
 			],
 			languageOptions: {
-				globals: { myGlobal: "readonly" },
+				globals: {myGlobal: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -1042,11 +1042,11 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 					line: 1,
 					column: 66,
 					endLine: 1,
@@ -1062,11 +1062,11 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 					line: 1,
 					column: 64,
 					endLine: 1,
@@ -1082,11 +1082,11 @@ ruleTester.run("no-restricted-globals", rule, {
 					checkGlobalObject: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 					line: 1,
 					column: 70,
 					endLine: 1,
@@ -1103,11 +1103,11 @@ ruleTester.run("no-restricted-globals", rule, {
 					globalObjects: ["myGlobal"],
 				},
 			],
-			languageOptions: { globals: { myGlobal: "readonly" } },
+			languageOptions: {globals: {myGlobal: "readonly"}},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 					line: 1,
 					column: 68,
 					endLine: 1,
@@ -1117,12 +1117,12 @@ ruleTester.run("no-restricted-globals", rule, {
 		},
 		{
 			code: "const obj = { self };",
-			options: [{ globals: ["self"], checkGlobalObject: true }],
-			languageOptions: { globals: globals.browser },
+			options: [{globals: ["self"], checkGlobalObject: true}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "self" },
+					data: {name: "self"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1153,7 +1153,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 		{
 			code: "event",
 			options: ["bar"],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 		},
 		{
 			code: "import foo from 'bar';",
@@ -1173,7 +1173,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 		},
 		{
 			code: "foo",
-			options: [{ name: "bar", message: "Use baz instead." }],
+			options: [{name: "bar", message: "Use baz instead."}],
 		},
 		{
 			code: `
@@ -1279,7 +1279,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -1289,7 +1289,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -1297,23 +1297,23 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			code: "function fn(): void { foo; }",
 			options: ["foo"],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "event",
 			options: ["foo", "event"],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 				},
 			],
 		},
@@ -1321,12 +1321,12 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			code: "foo",
 			options: ["foo"],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -1336,7 +1336,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -1346,117 +1346,117 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn(): void { foo; }",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function fn(): void { foo; }",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "event",
-			options: ["foo", { name: "event" }],
-			languageOptions: { globals: globals.browser },
+			options: ["foo", {name: "event"}],
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "event" },
+					data: {name: "event"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ name: "foo" }],
+			options: [{name: "foo"}],
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "function fn(): void { foo; }",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "function fn(): void { foo; }",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
@@ -1464,9 +1464,9 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			code: "event",
 			options: [
 				"foo",
-				{ name: "event", message: "Use local event parameter." },
+				{name: "event", message: "Use local event parameter."},
 			],
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "customMessage",
@@ -1479,34 +1479,34 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 		},
 		{
 			code: "foo",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			languageOptions: {
-				globals: { foo: false },
+				globals: {foo: false},
 			},
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "foo()",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
 		{
 			code: "foo.bar()",
-			options: [{ name: "foo", message: customMessage }],
+			options: [{name: "foo", message: customMessage}],
 			errors: [
 				{
 					messageId: "customMessage",
-					data: { name: "foo", customMessage },
+					data: {name: "foo", customMessage},
 				},
 			],
 		},
@@ -1516,7 +1516,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "hasOwnProperty" },
+					data: {name: "hasOwnProperty"},
 				},
 			],
 		},
@@ -1526,7 +1526,7 @@ ruleTesterTypeScript.run("no-restricted-globals", rule, {
 			errors: [
 				{
 					messageId: "defaultMessage",
-					data: { name: "Promise" },
+					data: {name: "Promise"},
 					line: 1,
 					column: 25,
 					endLine: 1,

@@ -54,7 +54,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "===" },
+					data: {operator: "==="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -73,7 +73,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "===" },
+					data: {operator: "==="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -92,7 +92,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "!==" },
+					data: {operator: "!=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -111,7 +111,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "!==" },
+					data: {operator: "!=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -130,7 +130,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "==" },
+					data: {operator: "=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -145,7 +145,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "==" },
+					data: {operator: "=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -160,7 +160,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "!=" },
+					data: {operator: "!="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -175,7 +175,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "!=" },
+					data: {operator: "!="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -190,7 +190,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">" },
+					data: {operator: ">"},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -205,7 +205,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">" },
+					data: {operator: ">"},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -220,7 +220,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -235,7 +235,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">=" },
+					data: {operator: ">="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -250,7 +250,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -265,7 +265,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<" },
+					data: {operator: "<"},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -280,7 +280,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<=" },
+					data: {operator: "<="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -295,7 +295,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<=" },
+					data: {operator: "<="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -311,7 +311,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "===" },
+					data: {operator: "==="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -331,7 +331,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "===" },
+					data: {operator: "==="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -350,7 +350,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "==" },
+					data: {operator: "=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -366,7 +366,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "!==" },
+					data: {operator: "!=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -387,7 +387,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "===" },
+					data: {operator: "==="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -404,7 +404,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "===" },
+					data: {operator: "==="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",
@@ -419,7 +419,7 @@ ruleTester.run("no-compare-neg-zero", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "!==" },
+					data: {operator: "!=="},
 					suggestions: [
 						{
 							messageId: "suggestRemoveMinus",

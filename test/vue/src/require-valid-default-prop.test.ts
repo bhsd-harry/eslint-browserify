@@ -2,10 +2,10 @@
  * @fileoverview Enforces props default values to be valid.
  * @author Armano
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
-import { RuleTester } from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
 import tsParser from '@typescript-eslint/parser';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -326,7 +326,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Boolean })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -335,7 +335,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: String, required: true })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     // defineModel — correct runtime type match
     {
@@ -345,7 +345,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Boolean, default: false })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -354,7 +354,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel('count', { type: Number, default: 0 })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -363,7 +363,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: String, default: 'hello' })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -372,7 +372,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Array, default: () => [] })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -381,7 +381,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Object, default: () => ({}) })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     // defineModel — TypeScript syntax (valid)
     {
@@ -1668,7 +1668,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Boolean, default: 'hello' })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1687,7 +1687,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel('count', { type: Number, default: false })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1707,7 +1707,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Array, default: [] })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1726,7 +1726,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: Object, default: {} })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1746,7 +1746,7 @@ ruleTester.run('require-valid-default-prop', rule, {
         defineModel({ type: String, default: () => 123 })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:

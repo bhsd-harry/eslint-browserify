@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('block-tag-newline', rule, {
@@ -19,27 +19,27 @@ tester.run('block-tag-newline', rule, {
     '<template />\n<script />',
     {
       code: '<template><div>\n</div></template>\n<script>let a</script>',
-      options: [{ singleline: 'never', multiline: 'never' }],
+      options: [{singleline: 'never', multiline: 'never'}],
     },
     {
       code: '<template>\n<input>\n</template>\n<script>\nlet a\nlet b\n</script>',
-      options: [{ singleline: 'always', multiline: 'always' }],
+      options: [{singleline: 'always', multiline: 'always'}],
     },
     {
       code: '<template>\n\n<input>\n\n</template>\n<script>\n\nlet a\nlet b\n\n</script>',
-      options: [{ singleline: 'always', multiline: 'always', maxEmptyLines: 1 }],
+      options: [{singleline: 'always', multiline: 'always', maxEmptyLines: 1}],
     },
     {
       code: '<template>\n<input></template>\n<script>let a\nlet b\n</script>',
-      options: [{ singleline: 'ignore', multiline: 'ignore' }],
+      options: [{singleline: 'ignore', multiline: 'ignore'}],
     },
     {
       code: '<template><input></template>\n<script>\nlet a\n</script>',
-      options: [{ multiline: 'never' }],
+      options: [{multiline: 'never'}],
     },
     {
       code: '<template>\n<div>\n</div>\n</template>\n<script>\nlet a\nlet b\n</script>',
-      options: [{ singleline: 'never' }],
+      options: [{singleline: 'never'}],
     },
     // invalid
     '<template><div a="></div>\n</template>\n<script>\nlet a</script>',
@@ -123,7 +123,7 @@ tester.run('block-tag-newline', rule, {
     {
       code: '<template>\n<div>\n</div>\n</template>\n<script>\nlet a\n</script>',
       output: '<template><div>\n</div></template>\n<script>let a</script>',
-      options: [{ singleline: 'never', multiline: 'never' }],
+      options: [{singleline: 'never', multiline: 'never'}],
       errors: [
         {
           message: "There should be no line break after '<template>'.",
@@ -159,7 +159,7 @@ tester.run('block-tag-newline', rule, {
       code: '<template><div>\n</div></template>\n<script>let a</script>',
       output:
         '<template>\n<div>\n</div>\n</template>\n<script>\nlet a\n</script>',
-      options: [{ singleline: 'always', multiline: 'always' }],
+      options: [{singleline: 'always', multiline: 'always'}],
       errors: [
         {
           message: "A line break is required after '<template>'.",
@@ -195,7 +195,7 @@ tester.run('block-tag-newline', rule, {
       code: '<template>\n\n<input>\n\n</template>\n<script>\n\nlet a\nlet b\n\n</script>',
       output:
         '<template>\n<input>\n</template>\n<script>\nlet a\nlet b\n</script>',
-      options: [{ singleline: 'always', multiline: 'always' }],
+      options: [{singleline: 'always', multiline: 'always'}],
       errors: [
         {
           message:
@@ -236,7 +236,7 @@ tester.run('block-tag-newline', rule, {
       output:
         '<template>\n\n<input>\n\n</template>\n<script>\n\nlet a\nlet b\n\n</script>',
       options: [
-        { singleline: 'always', multiline: 'always', maxEmptyLines: 1 },
+        {singleline: 'always', multiline: 'always', maxEmptyLines: 1},
       ],
       errors: [
         {

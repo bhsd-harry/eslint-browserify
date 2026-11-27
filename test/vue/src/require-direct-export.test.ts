@@ -3,7 +3,7 @@
  * @author Hiroki Osame <hiroki.osame@gmail.com>
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 
 const ruleTester = new RuleTester({
   languageOptions: {
@@ -24,7 +24,7 @@ ruleTester.run('require-direct-export', rule, {
     {
       filename: 'test.vue',
       code: `export default {}`,
-      options: [{ disallowFunctionalComponentFunction: true }],
+      options: [{disallowFunctionalComponentFunction: true}],
     },
     {
       filename: 'test.js',
@@ -191,7 +191,7 @@ ruleTester.run('require-direct-export', rule, {
         return h('div', props.msg)
       };
       export default A`,
-      options: [{ disallowFunctionalComponentFunction: true }],
+      options: [{disallowFunctionalComponentFunction: true}],
       errors: [
         {
           message: 'Expected the component literal to be directly exported.',
@@ -210,7 +210,7 @@ ruleTester.run('require-direct-export', rule, {
         return h('div', \`Hello! \${props.name}\`)
       }
       `,
-      options: [{ disallowFunctionalComponentFunction: true }],
+      options: [{disallowFunctionalComponentFunction: true}],
       errors: [
         {
           message: 'Expected the component literal to be directly exported.',
@@ -229,7 +229,7 @@ ruleTester.run('require-direct-export', rule, {
         return h('div')
       }
       `,
-      options: [{ disallowFunctionalComponentFunction: true }],
+      options: [{disallowFunctionalComponentFunction: true}],
       errors: [
         {
           message: 'Expected the component literal to be directly exported.',
@@ -248,7 +248,7 @@ ruleTester.run('require-direct-export', rule, {
         return h('div', \`Hello! \${props.name}\`)
       }
       `,
-      options: [{ disallowFunctionalComponentFunction: true }],
+      options: [{disallowFunctionalComponentFunction: true}],
       errors: [
         {
           message: 'Expected the component literal to be directly exported.',
@@ -265,7 +265,7 @@ ruleTester.run('require-direct-export', rule, {
       import { h } from 'vue'
       export default props => h('div', props.msg)
       `,
-      options: [{ disallowFunctionalComponentFunction: true }],
+      options: [{disallowFunctionalComponentFunction: true}],
       errors: [
         {
           message: 'Expected the component literal to be directly exported.',

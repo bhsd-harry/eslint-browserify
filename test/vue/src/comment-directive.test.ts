@@ -4,7 +4,7 @@
  */
 
 import assert from 'node:assert';
-import type { Linter, ESLint as ESL } from 'eslint';
+import type {Linter, ESLint as ESL} from 'eslint';
 
 declare const eslint: {
   Linter: typeof Linter;
@@ -34,7 +34,7 @@ class ESLint {
 }
 
 async function lintMessages(code: string) {
-  const result = await esLint.lintText(code, { filePath: 'test.vue' });
+  const result = await esLint.lintText(code, {filePath: 'test.vue'});
   return result[0].messages;
 }
 
@@ -56,7 +56,7 @@ describe('comment-directive', () => {
           parser: parserVue,
           ecmaVersion: 2015,
         },
-        plugins: { vue: pluginVue },
+        plugins: {vue: pluginVue},
         rules: {
           'no-unused-vars': 'error',
           'vue/comment-directive': 'error',
@@ -394,12 +394,12 @@ describe('comment-directive', () => {
           parser: parserVue,
           ecmaVersion: 2015,
         },
-        plugins: { vue: pluginVue },
+        plugins: {vue: pluginVue},
         rules: {
           'no-unused-vars': 'error',
           'vue/comment-directive': [
             'error',
-            { reportUnusedDisableDirectives: true },
+            {reportUnusedDisableDirectives: true},
           ],
           'vue/no-parsing-error': 'error',
           'vue/no-duplicate-attributes': 'error',
@@ -409,7 +409,7 @@ describe('comment-directive', () => {
     });
 
     async function lintMessages(code: string) {
-      const result = await esLint.lintText(code, { filePath: 'test.vue' });
+      const result = await esLint.lintText(code, {filePath: 'test.vue'});
       return result[0].messages;
     }
 

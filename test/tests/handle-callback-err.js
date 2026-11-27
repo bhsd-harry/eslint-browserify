@@ -43,14 +43,14 @@ ruleTester.run("handle-callback-err", rule, {
 		"function userHandler(err) {process.nextTick(function() {if (err) {}})}",
 		"function help() { function userHandler(err) {function tester() { err; process.nextTick(function() { err; }); } } }",
 		"function help(done) { var err = new Error('error'); done(); }",
-		{ code: "var test = err => err;", languageOptions: { ecmaVersion: 6 } },
+		{code: "var test = err => err;", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "var test = err => !err;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var test = err => err.message;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var test = function(error) {if(error){/* do nothing */}};",
@@ -59,7 +59,7 @@ ruleTester.run("handle-callback-err", rule, {
 		{
 			code: "var test = (error) => {if(error){/* do nothing */}};",
 			options: ["error"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var test = function(error) {if(! error){doSomethingHere();}};",
@@ -112,8 +112,8 @@ ruleTester.run("handle-callback-err", rule, {
 		},
 		{
 			code: "var test = (err) => {};",
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "expected" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "expected"}],
 		},
 		{
 			code: "var test = function(err) {};",

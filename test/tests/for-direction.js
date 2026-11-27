@@ -16,8 +16,8 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2020 } });
-const incorrectDirection = { messageId: "incorrectDirection" };
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2020}});
+const incorrectDirection = {messageId: "incorrectDirection"};
 
 ruleTester.run("for-direction", rule, {
 	valid: [

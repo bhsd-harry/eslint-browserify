@@ -37,102 +37,102 @@ ruleTester.run("no-obj-calls", rule, {
 		"new JSON.parse",
 		{
 			code: "Reflect.get(foo, 'x')",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "new Reflect.foo(a, b)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Atomics.load(foo, 0)",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "new Atomics.foo()",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "new Intl.Segmenter()",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "Intl.foo()",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "Temporal.Now.instant()",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "new Temporal.Instant(0n)",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 
-		{ code: "globalThis.Math();", languageOptions: { ecmaVersion: 6 } },
+		{code: "globalThis.Math();", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "var x = globalThis.Math();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "f(globalThis.Math());", languageOptions: { ecmaVersion: 6 } },
-		{ code: "globalThis.Math().foo;", languageOptions: { ecmaVersion: 6 } },
+		{code: "f(globalThis.Math());", languageOptions: {ecmaVersion: 6}},
+		{code: "globalThis.Math().foo;", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "var x = globalThis.JSON();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "x = globalThis.JSON(str);",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "globalThis.Math( globalThis.JSON() );",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = globalThis.Reflect();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = globalThis.Reflect();",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "/*globals Reflect: true*/ globalThis.Reflect();",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "var x = globalThis.Atomics();",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "var x = globalThis.Atomics();",
-			languageOptions: { ecmaVersion: 2017, globals: { Atomics: false } },
+			languageOptions: {ecmaVersion: 2017, globals: {Atomics: false}},
 		},
 		{
 			code: "var x = globalThis.Intl();",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "const x = globalThis.Temporal();",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "const x = globalThis.Temporal();",
 			languageOptions: {
 				ecmaVersion: 2015,
-				globals: { Temporal: false },
+				globals: {Temporal: false},
 			},
 		},
 		{
 			code: "globalThis.structuredClone({})",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "globalThis.Math.max(1,2)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var g = globalThis; g.foo()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// non-existing variables
@@ -141,13 +141,13 @@ ruleTester.run("no-obj-calls", rule, {
 		{
 			code: "JSON();",
 			languageOptions: {
-				globals: { JSON: "off" },
+				globals: {JSON: "off"},
 			},
 		},
 		{
 			code: "new JSON();",
 			languageOptions: {
-				globals: { JSON: "off" },
+				globals: {JSON: "off"},
 			},
 		},
 		"Reflect();",
@@ -156,7 +156,7 @@ ruleTester.run("no-obj-calls", rule, {
 		"new Atomics();",
 		{
 			code: "Atomics();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"Intl()",
 		"new Intl()",
@@ -164,13 +164,13 @@ ruleTester.run("no-obj-calls", rule, {
 		"new Temporal();",
 		{
 			code: "globalThis();",
-			languageOptions: { ecmaVersion: 2019 },
+			languageOptions: {ecmaVersion: 2019},
 		},
 		{
 			code: "globalThis();",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { globalThis: "off" },
+				globals: {globalThis: "off"},
 			},
 		},
 
@@ -179,66 +179,66 @@ ruleTester.run("no-obj-calls", rule, {
 		"var Math; new Math();",
 		{
 			code: "let JSON; JSON();",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "let JSON; new JSON();",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "if (foo) { const Reflect = 1; Reflect(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { const Reflect = 1; new Reflect(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo(Math) { Math(); }",
 		"function foo(JSON) { new JSON(); }",
 		{
 			code: "function foo(Atomics) { Atomics(); }",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "function foo() { if (bar) { let Atomics; if (baz) { new Atomics(); } } }",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		"function foo() { var JSON; JSON(); }",
 		{
 			code: "function foo() { var Atomics = bar(); var baz = Atomics(5); }",
-			languageOptions: { globals: { Atomics: false } },
+			languageOptions: {globals: {Atomics: false}},
 		},
 		{
 			code: 'var construct = typeof Reflect !== "undefined" ? Reflect.construct : undefined; construct();',
-			languageOptions: { globals: { Reflect: false } },
+			languageOptions: {globals: {Reflect: false}},
 		},
 		{
 			code: "function foo(Intl) { Intl(); }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "if (foo) { const Intl = 1; Intl(); }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "if (foo) { const Intl = 1; new Intl(); }",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "function foo(Temporal) { Temporal(); }",
-			languageOptions: { globals: { Temporal: false } },
+			languageOptions: {globals: {Temporal: false}},
 		},
 		{
 			code: "if (foo) { const Temporal = 1; Temporal(); }",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "if (foo) { const Temporal = 1; new Temporal(); }",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "function f(globalThis){ globalThis() }",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 	],
 	invalid: [
@@ -247,7 +247,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -256,7 +256,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -265,7 +265,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 3,
 					endColumn: 9,
 				},
@@ -276,7 +276,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 1,
 					endColumn: 7,
 				},
@@ -287,7 +287,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -296,7 +296,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -305,7 +305,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -314,7 +314,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -323,7 +323,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
@@ -332,7 +332,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 				},
 			],
 		},
@@ -341,7 +341,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 				},
 			],
 		},
@@ -350,7 +350,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 				},
 			],
 		},
@@ -359,13 +359,13 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 1,
 					endColumn: 15,
 				},
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 					column: 7,
 					endColumn: 13,
 				},
@@ -373,31 +373,31 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "var x = Reflect();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "var x = new Reflect();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "var x = Reflect();",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
@@ -406,7 +406,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
@@ -415,77 +415,77 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "var x = Atomics();",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Atomics" },
+					data: {name: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var x = new Atomics();",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Atomics" },
+					data: {name: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var x = Atomics();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Atomics" },
+					data: {name: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var x = Atomics();",
-			languageOptions: { globals: { Atomics: false } },
+			languageOptions: {globals: {Atomics: false}},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Atomics" },
+					data: {name: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var x = new Atomics();",
-			languageOptions: { globals: { Atomics: "writable" } },
+			languageOptions: {globals: {Atomics: "writable"}},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Atomics" },
+					data: {name: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var x = Intl();",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
 		{
 			code: "var x = new Intl();",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
@@ -494,7 +494,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
@@ -503,17 +503,17 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
 		{
 			code: "Temporal();",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Temporal" },
+					data: {name: "Temporal"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -523,11 +523,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "new Temporal();",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Temporal" },
+					data: {name: "Temporal"},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -537,11 +537,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "/* global Temporal */ Temporal();",
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Temporal" },
+					data: {name: "Temporal"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -551,11 +551,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "/* global Temporal */ new Temporal();",
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Temporal" },
+					data: {name: "Temporal"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -567,12 +567,12 @@ ruleTester.run("no-obj-calls", rule, {
 			code: "const x = globalThis.Temporal();",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { Temporal: false },
+				globals: {Temporal: false},
 			},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Temporal" },
+					data: {name: "Temporal"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -584,12 +584,12 @@ ruleTester.run("no-obj-calls", rule, {
 			code: "const x = new globalThis.Temporal;",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { Temporal: false },
+				globals: {Temporal: false},
 			},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Temporal" },
+					data: {name: "Temporal"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -599,21 +599,21 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "globalThis();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 				},
 			],
 		},
 		{
 			code: "new globalThis();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 				},
 			],
 		},
@@ -621,42 +621,42 @@ ruleTester.run("no-obj-calls", rule, {
 			code: "globalThis();",
 			languageOptions: {
 				ecmaVersion: 2019,
-				globals: { globalThis: "readonly" },
+				globals: {globalThis: "readonly"},
 			},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "globalThis" },
+					data: {name: "globalThis"},
 				},
 			],
 		},
 		{
 			code: "var x = globalThis.Math();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
 		{
 			code: "var x = new globalThis.Math();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 				},
 			],
 		},
 		{
 			code: "f(globalThis.Math());",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 3,
 					endColumn: 20,
 				},
@@ -664,11 +664,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "globalThis.Math().foo;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 1,
 					endColumn: 18,
 				},
@@ -676,11 +676,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "new globalThis.Math().foo;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 1,
 					endColumn: 22,
 				},
@@ -688,37 +688,37 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "var x = globalThis.JSON();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 				},
 			],
 		},
 		{
 			code: "x = globalThis.JSON(str);",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 				},
 			],
 		},
 		{
 			code: "globalThis.Math( globalThis.JSON() );",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Math" },
+					data: {name: "Math"},
 					column: 1,
 					endColumn: 37,
 				},
 				{
 					messageId: "unexpectedCall",
-					data: { name: "JSON" },
+					data: {name: "JSON"},
 					column: 18,
 					endColumn: 35,
 				},
@@ -726,71 +726,71 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "var x = globalThis.Reflect();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "var x = new globalThis.Reflect;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "/*globals Reflect: true*/ Reflect();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "var x = globalThis.Atomics();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Atomics" },
+					data: {name: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var x = globalThis.Intl();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
 		{
 			code: "var x = new globalThis.Intl;",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
 		{
 			code: "/*globals Intl: true*/ Intl();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Intl" },
+					data: {name: "Intl"},
 				},
 			],
 		},
@@ -799,7 +799,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "JSON" },
+					data: {name: "foo", ref: "JSON"},
 				},
 			],
 		},
@@ -808,7 +808,7 @@ ruleTester.run("no-obj-calls", rule, {
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "JSON" },
+					data: {name: "foo", ref: "JSON"},
 				},
 			],
 		},
@@ -816,12 +816,12 @@ ruleTester.run("no-obj-calls", rule, {
 			code: "const foo = Temporal; foo();",
 			languageOptions: {
 				ecmaVersion: 2015,
-				globals: { Temporal: false },
+				globals: {Temporal: false},
 			},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Temporal" },
+					data: {name: "foo", ref: "Temporal"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -833,12 +833,12 @@ ruleTester.run("no-obj-calls", rule, {
 			code: "const foo = Temporal; new foo();",
 			languageOptions: {
 				ecmaVersion: 2015,
-				globals: { Temporal: false },
+				globals: {Temporal: false},
 			},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Temporal" },
+					data: {name: "foo", ref: "Temporal"},
 					line: 1,
 					column: 23,
 					endLine: 1,
@@ -848,41 +848,41 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "const x = globalThis; x();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "x", ref: "globalThis" },
+					data: {name: "x", ref: "globalThis"},
 				},
 			],
 		},
 		{
 			code: "const x = globalThis; new x();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "x", ref: "globalThis" },
+					data: {name: "x", ref: "globalThis"},
 				},
 			],
 		},
 		{
 			code: "var foo = bar ? baz: globalThis.JSON; foo();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "JSON" },
+					data: {name: "foo", ref: "JSON"},
 				},
 			],
 		},
 		{
 			code: "var foo = bar ? baz: globalThis.JSON; new foo();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "JSON" },
+					data: {name: "foo", ref: "JSON"},
 				},
 			],
 		},
@@ -890,12 +890,12 @@ ruleTester.run("no-obj-calls", rule, {
 			code: "const foo = bar ? baz: globalThis.Temporal; foo();",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { Temporal: false },
+				globals: {Temporal: false},
 			},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Temporal" },
+					data: {name: "foo", ref: "Temporal"},
 					line: 1,
 					column: 45,
 					endLine: 1,
@@ -905,11 +905,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "const foo = bar ? baz: globalThis.Temporal; new foo();",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Temporal" },
+					data: {name: "foo", ref: "Temporal"},
 					line: 1,
 					column: 45,
 					endLine: 1,
@@ -919,51 +919,51 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "var foo = window.Atomics; foo();",
-			languageOptions: { ecmaVersion: 2020, globals: globals.browser },
+			languageOptions: {ecmaVersion: 2020, globals: globals.browser},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Atomics" },
+					data: {name: "foo", ref: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var foo = window.Atomics; new foo;",
-			languageOptions: { ecmaVersion: 2020, globals: globals.browser },
+			languageOptions: {ecmaVersion: 2020, globals: globals.browser},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Atomics" },
+					data: {name: "foo", ref: "Atomics"},
 				},
 			],
 		},
 		{
 			code: "var foo = window.Intl; foo();",
-			languageOptions: { ecmaVersion: 2020, globals: globals.browser },
+			languageOptions: {ecmaVersion: 2020, globals: globals.browser},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Intl" },
+					data: {name: "foo", ref: "Intl"},
 				},
 			],
 		},
 		{
 			code: "var foo = window.Intl; new foo;",
-			languageOptions: { ecmaVersion: 2020, globals: globals.browser },
+			languageOptions: {ecmaVersion: 2020, globals: globals.browser},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Intl" },
+					data: {name: "foo", ref: "Intl"},
 				},
 			],
 		},
 		{
 			code: "const foo = window.Temporal; foo();",
-			languageOptions: { ecmaVersion: 2026, globals: globals.browser },
+			languageOptions: {ecmaVersion: 2026, globals: globals.browser},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Temporal" },
+					data: {name: "foo", ref: "Temporal"},
 					line: 1,
 					column: 30,
 					endLine: 1,
@@ -973,11 +973,11 @@ ruleTester.run("no-obj-calls", rule, {
 		},
 		{
 			code: "const foo = window.Temporal; new foo();",
-			languageOptions: { ecmaVersion: 2026, globals: globals.browser },
+			languageOptions: {ecmaVersion: 2026, globals: globals.browser},
 			errors: [
 				{
 					messageId: "unexpectedRefCall",
-					data: { name: "foo", ref: "Temporal" },
+					data: {name: "foo", ref: "Temporal"},
 					line: 1,
 					column: 30,
 					endLine: 1,
@@ -989,21 +989,21 @@ ruleTester.run("no-obj-calls", rule, {
 		// Optional chaining
 		{
 			code: "var x = globalThis?.Reflect();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},
 		{
 			code: "var x = (globalThis?.Reflect)();",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedCall",
-					data: { name: "Reflect" },
+					data: {name: "Reflect"},
 				},
 			],
 		},

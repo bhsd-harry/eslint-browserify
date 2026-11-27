@@ -20,47 +20,47 @@ const ruleTester = new RuleTester();
 
 ruleTester.run("no-warning-comments", rule, {
 	valid: [
-		{ code: "// any comment", options: [{ terms: ["fixme"] }] },
-		{ code: "// any comment", options: [{ terms: ["fixme", "todo"] }] },
+		{code: "// any comment", options: [{terms: ["fixme"]}]},
+		{code: "// any comment", options: [{terms: ["fixme", "todo"]}]},
 		"// any comment",
-		{ code: "// any comment", options: [{ location: "anywhere" }] },
+		{code: "// any comment", options: [{location: "anywhere"}]},
 		{
 			code: "// any comment with TODO, FIXME or XXX",
-			options: [{ location: "start" }],
+			options: [{location: "start"}],
 		},
 		"// any comment with TODO, FIXME or XXX",
-		{ code: "/* any block comment */", options: [{ terms: ["fixme"] }] },
+		{code: "/* any block comment */", options: [{terms: ["fixme"]}]},
 		{
 			code: "/* any block comment */",
-			options: [{ terms: ["fixme", "todo"] }],
+			options: [{terms: ["fixme", "todo"]}],
 		},
 		"/* any block comment */",
 		{
 			code: "/* any block comment */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 		},
 		{
 			code: "/* any block comment with TODO, FIXME or XXX */",
-			options: [{ location: "start" }],
+			options: [{location: "start"}],
 		},
 		"/* any block comment with TODO, FIXME or XXX */",
 		"/* any block comment with (TODO, FIXME's or XXX!) */",
 		{
 			code: "// comments containing terms as substrings like TodoMVC",
-			options: [{ terms: ["todo"], location: "anywhere" }],
+			options: [{terms: ["todo"], location: "anywhere"}],
 		},
 		{
 			code: "// special regex characters don't cause a problem",
-			options: [{ terms: ["[aeiou]"], location: "anywhere" }],
+			options: [{terms: ["[aeiou]"], location: "anywhere"}],
 		},
 		'/*eslint no-warning-comments: [2, { "terms": ["todo", "fixme", "any other term"], "location": "anywhere" }]*/\n\nvar x = 10;\n',
 		{
 			code: '/*eslint no-warning-comments: [2, { "terms": ["todo", "fixme", "any other term"], "location": "anywhere" }]*/\n\nvar x = 10;\n',
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 		},
-		{ code: "// foo", options: [{ terms: ["foo-bar"] }] },
+		{code: "// foo", options: [{terms: ["foo-bar"]}]},
 		"/** multi-line block comment with lines starting with\nTODO\nFIXME or\nXXX\n*/",
-		{ code: "//!TODO ", options: [{ decoration: ["*"] }] },
+		{code: "//!TODO ", options: [{decoration: ["*"]}]},
 
 		// Shebang
 		"#!todo\u2028var a = 1;",
@@ -76,83 +76,83 @@ ruleTester.run("no-warning-comments", rule, {
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "fixme" },
+					data: {matchedTerm: "fixme", comment: "fixme"},
 				},
 			],
 		},
 		{
 			code: "// any fixme",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "any fixme" },
+					data: {matchedTerm: "fixme", comment: "any fixme"},
 				},
 			],
 		},
 		{
 			code: "// any fixme",
-			options: [{ terms: ["fixme"], location: "anywhere" }],
+			options: [{terms: ["fixme"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "any fixme" },
+					data: {matchedTerm: "fixme", comment: "any fixme"},
 				},
 			],
 		},
 		{
 			code: "// any FIXME",
-			options: [{ terms: ["fixme"], location: "anywhere" }],
+			options: [{terms: ["fixme"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "any FIXME" },
+					data: {matchedTerm: "fixme", comment: "any FIXME"},
 				},
 			],
 		},
 		{
 			code: "// any fIxMe",
-			options: [{ terms: ["fixme"], location: "anywhere" }],
+			options: [{terms: ["fixme"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "any fIxMe" },
+					data: {matchedTerm: "fixme", comment: "any fIxMe"},
 				},
 			],
 		},
 		{
 			code: "/* any fixme */",
-			options: [{ terms: ["FIXME"], location: "anywhere" }],
+			options: [{terms: ["FIXME"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "FIXME", comment: "any fixme" },
+					data: {matchedTerm: "FIXME", comment: "any fixme"},
 				},
 			],
 		},
 		{
 			code: "/* any FIXME */",
-			options: [{ terms: ["FIXME"], location: "anywhere" }],
+			options: [{terms: ["FIXME"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "FIXME", comment: "any FIXME" },
+					data: {matchedTerm: "FIXME", comment: "any FIXME"},
 				},
 			],
 		},
 		{
 			code: "/* any fIxMe */",
-			options: [{ terms: ["FIXME"], location: "anywhere" }],
+			options: [{terms: ["FIXME"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "FIXME", comment: "any fIxMe" },
+					data: {matchedTerm: "FIXME", comment: "any fIxMe"},
 				},
 			],
 		},
 		{
 			code: "// any fixme or todo",
-			options: [{ terms: ["fixme", "todo"], location: "anywhere" }],
+			options: [{terms: ["fixme", "todo"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -163,13 +163,13 @@ ruleTester.run("no-warning-comments", rule, {
 				},
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "todo", comment: "any fixme or todo" },
+					data: {matchedTerm: "todo", comment: "any fixme or todo"},
 				},
 			],
 		},
 		{
 			code: "/* any fixme or todo */",
-			options: [{ terms: ["fixme", "todo"], location: "anywhere" }],
+			options: [{terms: ["fixme", "todo"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -180,17 +180,17 @@ ruleTester.run("no-warning-comments", rule, {
 				},
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "todo", comment: "any fixme or todo" },
+					data: {matchedTerm: "todo", comment: "any fixme or todo"},
 				},
 			],
 		},
 		{
 			code: "/* any fixme or todo */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "todo", comment: "any fixme or todo" },
+					data: {matchedTerm: "todo", comment: "any fixme or todo"},
 				},
 				{
 					messageId: "unexpectedComment",
@@ -206,47 +206,47 @@ ruleTester.run("no-warning-comments", rule, {
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "fixme and todo" },
+					data: {matchedTerm: "fixme", comment: "fixme and todo"},
 				},
 			],
 		},
 		{
 			code: "/* fixme and todo */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "todo", comment: "fixme and todo" },
+					data: {matchedTerm: "todo", comment: "fixme and todo"},
 				},
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "fixme and todo" },
+					data: {matchedTerm: "fixme", comment: "fixme and todo"},
 				},
 			],
 		},
 		{
 			code: "/* any fixme */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "any fixme" },
+					data: {matchedTerm: "fixme", comment: "any fixme"},
 				},
 			],
 		},
 		{
 			code: "/* fixme! */",
-			options: [{ terms: ["fixme"] }],
+			options: [{terms: ["fixme"]}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "fixme", comment: "fixme!" },
+					data: {matchedTerm: "fixme", comment: "fixme!"},
 				},
 			],
 		},
 		{
 			code: "// regex [litera|$]",
-			options: [{ terms: ["[litera|$]"], location: "anywhere" }],
+			options: [{terms: ["[litera|$]"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -259,7 +259,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "/* eslint one-var: 2 */",
-			options: [{ terms: ["eslint"] }],
+			options: [{terms: ["eslint"]}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -272,17 +272,17 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "/* eslint one-var: 2 */",
-			options: [{ terms: ["one"], location: "anywhere" }],
+			options: [{terms: ["one"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
-					data: { matchedTerm: "one", comment: "eslint one-var: 2" },
+					data: {matchedTerm: "one", comment: "eslint one-var: 2"},
 				},
 			],
 		},
 		{
 			code: "/* any block comment with TODO, FIXME or XXX */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -309,7 +309,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "/* any block comment with (TODO, FIXME's or XXX!) */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -336,7 +336,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "/** \n *any block comment \n*with (TODO, FIXME's or XXX!) **/",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -363,7 +363,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// any comment with TODO, FIXME or XXX",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -390,7 +390,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// TODO: something small",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -403,7 +403,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// TODO: something really longer than 40 characters",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -416,7 +416,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "/* TODO: something \n really longer than 40 characters \n and also a new line */",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -429,7 +429,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// TODO: small",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -442,7 +442,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// https://github.com/eslint/eslint/pull/13522#discussion_r470293411 TODO",
-			options: [{ location: "anywhere" }],
+			options: [{location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -455,7 +455,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// Comment ending with term followed by punctuation TODO!",
-			options: [{ terms: ["todo"], location: "anywhere" }],
+			options: [{terms: ["todo"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -468,7 +468,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// Comment ending with term including punctuation TODO!",
-			options: [{ terms: ["todo!"], location: "anywhere" }],
+			options: [{terms: ["todo!"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -481,7 +481,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// Comment ending with term including punctuation followed by more TODO!!!",
-			options: [{ terms: ["todo!"], location: "anywhere" }],
+			options: [{terms: ["todo!"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -494,7 +494,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// !TODO comment starting with term preceded by punctuation",
-			options: [{ terms: ["todo"], location: "anywhere" }],
+			options: [{terms: ["todo"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -507,7 +507,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// !TODO comment starting with term including punctuation",
-			options: [{ terms: ["!todo"], location: "anywhere" }],
+			options: [{terms: ["!todo"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -520,7 +520,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// !!!TODO comment starting with term including punctuation preceded by more",
-			options: [{ terms: ["!todo"], location: "anywhere" }],
+			options: [{terms: ["!todo"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -533,7 +533,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// FIX!term ending with punctuation followed word character",
-			options: [{ terms: ["FIX!"], location: "anywhere" }],
+			options: [{terms: ["FIX!"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -546,7 +546,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "// Term starting with punctuation preceded word character!FIX",
-			options: [{ terms: ["!FIX"], location: "anywhere" }],
+			options: [{terms: ["!FIX"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -559,7 +559,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "//!XXX comment starting with no spaces (anywhere)",
-			options: [{ terms: ["!xxx"], location: "anywhere" }],
+			options: [{terms: ["!xxx"], location: "anywhere"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -572,7 +572,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "//!XXX comment starting with no spaces (start)",
-			options: [{ terms: ["!xxx"], location: "start" }],
+			options: [{terms: ["!xxx"], location: "start"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -585,7 +585,7 @@ ruleTester.run("no-warning-comments", rule, {
 		},
 		{
 			code: "/*\nTODO undecorated multi-line block comment (start)\n*/",
-			options: [{ terms: ["todo"], location: "start" }],
+			options: [{terms: ["todo"], location: "start"}],
 			errors: [
 				{
 					messageId: "unexpectedComment",
@@ -599,7 +599,7 @@ ruleTester.run("no-warning-comments", rule, {
 		{
 			code: "///// TODO decorated single-line comment with decoration array \n /////",
 			options: [
-				{ terms: ["todo"], location: "start", decoration: ["*", "/"] },
+				{terms: ["todo"], location: "start", decoration: ["*", "/"]},
 			],
 			errors: [
 				{
@@ -614,7 +614,7 @@ ruleTester.run("no-warning-comments", rule, {
 		{
 			code: "///*/*/ TODO decorated single-line comment with multiple decoration characters (start) \n /////",
 			options: [
-				{ terms: ["todo"], location: "start", decoration: ["*", "/"] },
+				{terms: ["todo"], location: "start", decoration: ["*", "/"]},
 			],
 			errors: [
 				{
@@ -629,7 +629,7 @@ ruleTester.run("no-warning-comments", rule, {
 		{
 			code: "//**TODO term starts with a decoration character",
 			options: [
-				{ terms: ["*todo"], location: "start", decoration: ["*"] },
+				{terms: ["*todo"], location: "start", decoration: ["*"]},
 			],
 			errors: [
 				{

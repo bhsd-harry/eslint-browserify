@@ -3,11 +3,11 @@
  * @author Armano
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2020 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2020},
 });
 
 type RuleOption = 'always' | 'never';
@@ -288,13 +288,13 @@ ruleTester.run('this-in-template', rule, {
         {
           code: `<template><div>{{ this['xs'] }}</div></template><!-- ${comment} -->`,
           output: `<template><div>{{ xs }}</div></template><!-- ${comment} -->`,
-          errors: [{ message, line: 1, column: 19, endLine: 1, endColumn: 23 }],
+          errors: [{message, line: 1, column: 19, endLine: 1, endColumn: 23}],
           options,
         },
         {
           code: `<template><div>{{ this['xs0AZ_foo'] }}</div></template><!-- ${comment} -->`,
           output: `<template><div>{{ xs0AZ_foo }}</div></template><!-- ${comment} -->`,
-          errors: [{ message, line: 1, column: 19, endLine: 1, endColumn: 23 }],
+          errors: [{message, line: 1, column: 19, endLine: 1, endColumn: 23}],
           options,
         },
       ];

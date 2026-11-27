@@ -18,7 +18,7 @@ const globals = require("globals");
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2015 },
+	languageOptions: {ecmaVersion: 2015},
 });
 
 ruleTester.run("require-unicode-regexp", rule, {
@@ -41,72 +41,72 @@ ruleTester.run("require-unicode-regexp", rule, {
 		"function f(patternAndFlags) { return new RegExp(...patternAndFlags) }",
 		{
 			code: "new globalThis.RegExp('foo')",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "new globalThis.RegExp('foo')",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "new globalThis.RegExp('foo', 'u')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "globalThis.RegExp('foo', 'u')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "const flags = 'u'; new globalThis.RegExp('', flags)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "const flags = 'g'; new globalThis.RegExp('', flags + 'u')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "const flags = 'gimu'; new globalThis.RegExp('foo', flags[3])",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "class C { #RegExp; foo() { new globalThis.#RegExp('foo') } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
-		{ code: "/foo/u", options: [{ requireFlag: "u" }] },
-		{ code: "new RegExp('foo', 'u')", options: [{ requireFlag: "u" }] },
+		{code: "/foo/u", options: [{requireFlag: "u"}]},
+		{code: "new RegExp('foo', 'u')", options: [{requireFlag: "u"}]},
 
 		// for v flag
-		{ code: "/foo/v", languageOptions: { ecmaVersion: 2024 } },
-		{ code: "/foo/gimvy", languageOptions: { ecmaVersion: 2024 } },
-		{ code: "RegExp('', 'v')", languageOptions: { ecmaVersion: 2024 } },
-		{ code: "RegExp('', `v`)", languageOptions: { ecmaVersion: 2024 } },
-		{ code: "new RegExp('', 'v')", languageOptions: { ecmaVersion: 2024 } },
-		{ code: "RegExp('', 'gimvy')", languageOptions: { ecmaVersion: 2024 } },
-		{ code: "RegExp('', `gimvy`)", languageOptions: { ecmaVersion: 2024 } },
+		{code: "/foo/v", languageOptions: {ecmaVersion: 2024}},
+		{code: "/foo/gimvy", languageOptions: {ecmaVersion: 2024}},
+		{code: "RegExp('', 'v')", languageOptions: {ecmaVersion: 2024}},
+		{code: "RegExp('', `v`)", languageOptions: {ecmaVersion: 2024}},
+		{code: "new RegExp('', 'v')", languageOptions: {ecmaVersion: 2024}},
+		{code: "RegExp('', 'gimvy')", languageOptions: {ecmaVersion: 2024}},
+		{code: "RegExp('', `gimvy`)", languageOptions: {ecmaVersion: 2024}},
 		{
 			code: "new RegExp('', 'gimvy')",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 		{
 			code: "const flags = 'v'; new RegExp('', flags)",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 		{
 			code: "const flags = 'g'; new RegExp('', flags + 'v')",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 		{
 			code: "const flags = 'gimv'; new RegExp('foo', flags[3])",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 		{
 			code: "/foo/v",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 		},
 		{
 			code: "new RegExp('foo', 'v')",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 		},
 	],
 	invalid: [
@@ -373,7 +373,7 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new window.RegExp('foo')",
-			languageOptions: { globals: globals.browser },
+			languageOptions: {globals: globals.browser},
 			errors: [
 				{
 					messageId: "requireUFlag",
@@ -388,7 +388,7 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new global.RegExp('foo')",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 			errors: [
 				{
 					messageId: "requireUFlag",
@@ -403,7 +403,7 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new globalThis.RegExp('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "requireUFlag",
@@ -418,8 +418,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "/foo/",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -434,8 +434,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "/foo/u",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -450,8 +450,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "/foo/u",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -461,8 +461,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "/[[a]/u",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -472,8 +472,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new RegExp('foo', 'u')",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -488,8 +488,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new RegExp('[[a]', 'u')",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -499,8 +499,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: 'new RegExp("foo", "\\u0067")',
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -515,8 +515,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: 'new RegExp("foo", `\\u0067`)',
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -531,8 +531,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: 'new RegExp("foo", "\\u0075")',
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -542,8 +542,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: 'new RegExp("foo", `\\u0075`)',
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -553,8 +553,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: 'const regularFlags = "sm"; new RegExp("foo", `${regularFlags}g`)',
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -569,8 +569,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: 'const regularFlags = "smu"; new RegExp("foo", `${regularFlags}g`)',
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -580,8 +580,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "/foo/v",
-			options: [{ requireFlag: "u" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "u"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireUFlag",
@@ -596,8 +596,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new RegExp('foo')",
-			options: [{ requireFlag: "v" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "v"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireVFlag",
@@ -612,8 +612,8 @@ ruleTester.run("require-unicode-regexp", rule, {
 		},
 		{
 			code: "new RegExp('foo', 'v')",
-			options: [{ requireFlag: "u" }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{requireFlag: "u"}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "requireUFlag",

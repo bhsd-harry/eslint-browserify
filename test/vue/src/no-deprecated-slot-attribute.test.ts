@@ -1,9 +1,9 @@
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-deprecated-slot-attribute', rule, {
@@ -53,7 +53,7 @@ tester.run('no-deprecated-slot-attribute', rule, {
         <MyComponent slot="MyComponent-slot" />
       </LinkList>
     </template>`,
-      options: [{ ignore: ['one', 'two', 'my-component'] }],
+      options: [{ignore: ['one', 'two', 'my-component']}],
     },
     {
       code: `<template>
@@ -65,7 +65,7 @@ tester.run('no-deprecated-slot-attribute', rule, {
         <MyComponent slot="MyComponent-slot" />
       </LinkList>
     </template>`,
-      options: [{ ignore: ['/one/', '/^Two$/i', '/^my-.*/i'] }],
+      options: [{ignore: ['/one/', '/^Two$/i', '/^my-.*/i']}],
     },
     {
       code: `<template>
@@ -77,7 +77,7 @@ tester.run('no-deprecated-slot-attribute', rule, {
         <MyComponent slot="MyComponent-slot" />
       </LinkList>
     </template>`,
-      options: [{ ignoreParents: ['LinkList'] }],
+      options: [{ignoreParents: ['LinkList']}],
     },
     {
       code: `<template>
@@ -89,7 +89,25 @@ tester.run('no-deprecated-slot-attribute', rule, {
         <MyComponent slot="MyComponent-slot" />
       </LinkList>
     </template>`,
-      options: [{ ignoreParents: ['/^Link/'] }],
+      options: [{ignoreParents: ['/^Link/']}],
+    },
+    {
+      code: `<template>
+      <LinkList>
+        <one :slot="name" />
+        <my-component v-bind:slot="name" />
+      </LinkList>
+    </template>`,
+      options: [{ignore: ['one', '/^my-/']}],
+    },
+    {
+      code: `<template>
+      <LinkList>
+        <one :slot="name" />
+        <template v-bind:slot="name"><a /></template>
+      </LinkList>
+    </template>`,
+      options: [{ignoreParents: ['LinkList']}],
     },
   ],
   invalid: [
@@ -1006,6 +1024,86 @@ tester.run('no-deprecated-slot-attribute', rule, {
           column: 16,
           endLine: 9,
           endColumn: 20,
+        },
+      ],
+    },
+    {
+      code: `
+      <template>
+        <my-component>
+          <one :slot="one">
+            A
+          </one>
+          <two :slot="two">
+            B
+          </two>
+        </my-component>
+      </template>`,
+      output: `
+      <template>
+        <my-component>
+          <one :slot="one">
+            A
+          </one>
+          <template v-slot:[two]>\n<two >
+            B
+          </two>\n</template>
+        </my-component>
+      </template>`,
+      options: [
+        {
+          ignore: ['one'],
+        },
+      ],
+      errors: [
+        {
+          message: '`slot` attributes are deprecated.',
+          line: 7,
+          column: 16,
+          endLine: 7,
+          endColumn: 21,
+        },
+      ],
+    },
+    {
+      code: `
+      <template>
+        <my-component>
+          <one :slot="one">
+            A
+          </one>
+        </my-component>
+        <my-component2>
+          <two :slot="two">
+            B
+          </two>
+        </my-component2>
+      </template>`,
+      output: `
+      <template>
+        <my-component>
+          <one :slot="one">
+            A
+          </one>
+        </my-component>
+        <my-component2>
+          <template v-slot:[two]>\n<two >
+            B
+          </two>\n</template>
+        </my-component2>
+      </template>`,
+      options: [
+        {
+          ignoreParents: ['my-component'],
+        },
+      ],
+      errors: [
+        {
+          message: '`slot` attributes are deprecated.',
+          line: 9,
+          column: 16,
+          endLine: 9,
+          endColumn: 21,
         },
       ],
     },

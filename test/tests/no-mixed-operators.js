@@ -32,41 +32,41 @@ ruleTester.run("no-mixed-operators", rule, {
 		"a == 0 || b == 1",
 		{
 			code: "(a == 0) && (b == 1)",
-			options: [{ groups: [["&&", "=="]] }],
+			options: [{groups: [["&&", "=="]]}],
 		},
 		{
 			code: "a + b - c * d / e",
-			options: [{ groups: [["&&", "||"]] }],
+			options: [{groups: [["&&", "||"]]}],
 		},
 		"a + b - c",
 		"a * b / c",
 		{
 			code: "a + b - c",
-			options: [{ allowSamePrecedence: true }],
+			options: [{allowSamePrecedence: true}],
 		},
 		{
 			code: "a * b / c",
-			options: [{ allowSamePrecedence: true }],
+			options: [{allowSamePrecedence: true}],
 		},
 		{
 			code: "(a || b) ? c : d",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 		},
 		{
 			code: "a ? (b || c) : d",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 		},
 		{
 			code: "a ? b : (c || d)",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 		},
 		{
 			code: "a || (b ? c : d)",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 		},
 		{
 			code: "(a ? b : c) || d",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 		},
 		"a || (b ? c : d)",
 		"(a || b) ? c : d",
@@ -102,7 +102,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a && b > 0 || c",
-			options: [{ groups: [["&&", "||", ">"]] }],
+			options: [{groups: [["&&", "||", ">"]]}],
 			errors: [
 				{
 					column: 3,
@@ -140,7 +140,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a && b > 0 || c",
-			options: [{ groups: [["&&", "||"]] }],
+			options: [{groups: [["&&", "||"]]}],
 			errors: [
 				{
 					column: 3,
@@ -253,7 +253,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a + b - c",
-			options: [{ allowSamePrecedence: false }],
+			options: [{allowSamePrecedence: false}],
 			errors: [
 				{
 					column: 3,
@@ -277,7 +277,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a * b / c",
-			options: [{ allowSamePrecedence: false }],
+			options: [{allowSamePrecedence: false}],
 			errors: [
 				{
 					column: 3,
@@ -301,7 +301,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a || b ? c : d",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 			errors: [
 				{
 					column: 3,
@@ -325,7 +325,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a && b ? 1 : 2",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 			errors: [
 				{
 					column: 3,
@@ -349,7 +349,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "x ? a && b : 0",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 			errors: [
 				{
 					column: 3,
@@ -373,7 +373,7 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "x ? 0 : a && b",
-			options: [{ groups: [["&&", "||", "?:"]] }],
+			options: [{groups: [["&&", "||", "?:"]]}],
 			errors: [
 				{
 					column: 3,
@@ -397,8 +397,8 @@ ruleTester.run("no-mixed-operators", rule, {
 		},
 		{
 			code: "a + b ?? c",
-			options: [{ groups: [["+", "??"]] }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{groups: [["+", "??"]]}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					column: 3,

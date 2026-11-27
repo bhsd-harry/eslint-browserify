@@ -2,11 +2,11 @@
  * @author Yosuke Ota
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser },
+  languageOptions: {parser: vueEslintParser},
 });
 
 tester.run('no-spaces-around-equal-signs-in-attribute', rule, {

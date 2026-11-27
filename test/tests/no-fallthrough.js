@@ -128,19 +128,19 @@ ruleTester.run("no-fallthrough", rule, {
 		},
 		{
 			code: "switch(foo) { case 0: \n\n\n case 1: b(); }",
-			options: [{ allowEmptyCase: true }],
+			options: [{allowEmptyCase: true}],
 		},
 		{
 			code: "switch(foo) { case 0: \n /* with comments */  \n case 1: b(); }",
-			options: [{ allowEmptyCase: true }],
+			options: [{allowEmptyCase: true}],
 		},
 		{
 			code: "switch (a) {\n case 1: ; break; \n case 3: }",
-			options: [{ allowEmptyCase: true }],
+			options: [{allowEmptyCase: true}],
 		},
 		{
 			code: "switch (a) {\n case 1: ; break; \n case 3: }",
-			options: [{ allowEmptyCase: false }],
+			options: [{allowEmptyCase: false}],
 		},
 		`
 switch (foo) {
@@ -165,7 +165,7 @@ switch (bar) {
         b();
 }
             `,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 		},
 		{
 			code: `
@@ -180,7 +180,7 @@ switch (bar) {
         b();
 }
             `,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 		},
 		{
 			code: `
@@ -192,7 +192,7 @@ switch(foo){
     case 2: doSomething();
 }
           `,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 		},
 		{
 			code: `
@@ -218,7 +218,7 @@ function f() {
     }
 }
             `,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 		},
 		{
 			code: `
@@ -244,7 +244,7 @@ function f() {
     }
 }
             `,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 		},
 		{
 			code: `
@@ -255,7 +255,7 @@ switch(foo){
     case 2: doSomething();
 }
           `,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 		},
 	],
 
@@ -419,7 +419,7 @@ switch(foo){
 		},
 		{
 			code: "switch (a) { case 1: \n ; case 2:  }",
-			options: [{ allowEmptyCase: false }],
+			options: [{allowEmptyCase: false}],
 			errors: [
 				{
 					messageId: "case",
@@ -430,7 +430,7 @@ switch(foo){
 		},
 		{
 			code: "switch (a) { case 1: ; case 2: ; case 3: }",
-			options: [{ allowEmptyCase: true }],
+			options: [{allowEmptyCase: true}],
 			errors: [
 				{
 					messageId: "case",
@@ -465,7 +465,7 @@ switch (foo) {
     case 1:
         b();
 }`,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 			errors: [
 				{
 					line: 6,
@@ -483,7 +483,7 @@ switch (foo) {
     case 1:
         b();
 }`,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 			errors: [
 				{
 					line: 6,
@@ -500,7 +500,7 @@ switch(foo){
     // falls through
     case 2: doSomething();
 }`,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 			errors: [
 				{
 					line: 6,
@@ -525,7 +525,7 @@ function f() {
             break;
     }
 }`,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 			errors: [
 				{
 					line: 12,
@@ -544,7 +544,7 @@ switch (foo) {
     case 1:
         b();
 }`,
-			options: [{ reportUnusedFallthroughComment: true }],
+			options: [{reportUnusedFallthroughComment: true}],
 			errors: [
 				{
 					line: 6,

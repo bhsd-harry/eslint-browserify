@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2022, sourceType: "script" },
+	languageOptions: {ecmaVersion: 2022, sourceType: "script"},
 });
 
 ruleTester.run("prefer-promise-reject-errors", rule, {
@@ -39,11 +39,11 @@ ruleTester.run("prefer-promise-reject-errors", rule, {
 		"async function foo() { Promise.reject(await foo); }",
 		{
 			code: "Promise.reject()",
-			options: [{ allowEmptyReject: true }],
+			options: [{allowEmptyReject: true}],
 		},
 		{
 			code: "new Promise(function(resolve, reject) { reject() })",
-			options: [{ allowEmptyReject: true }],
+			options: [{allowEmptyReject: true}],
 		},
 
 		// Optional chaining
@@ -64,7 +64,7 @@ ruleTester.run("prefer-promise-reject-errors", rule, {
 		"/* global Promise:off */ Promise.reject('x')",
 		{
 			code: "Promise.reject('x')",
-			languageOptions: { globals: { Promise: "off" } },
+			languageOptions: {globals: {Promise: "off"}},
 		},
 		"let Promise; Promise.reject('x');",
 		"function f() { Promise.reject('x'); var Promise; }",
@@ -89,15 +89,15 @@ ruleTester.run("prefer-promise-reject-errors", rule, {
 		"Promise.reject([1, 2, 3])",
 		{
 			code: "Promise.reject()",
-			options: [{ allowEmptyReject: false }],
+			options: [{allowEmptyReject: false}],
 		},
 		{
 			code: "new Promise(function(resolve, reject) { reject() })",
-			options: [{ allowEmptyReject: false }],
+			options: [{allowEmptyReject: false}],
 		},
 		{
 			code: "Promise.reject(undefined)",
-			options: [{ allowEmptyReject: true }],
+			options: [{allowEmptyReject: true}],
 		},
 		"Promise.reject('foo', somethingElse)",
 		"new Promise(function(resolve, reject) { reject(5) })",
@@ -152,7 +152,7 @@ ruleTester.run("prefer-promise-reject-errors", rule, {
 			{},
 			errors,
 			typeof invalidCase === "string"
-				? { code: invalidCase }
+				? {code: invalidCase}
 				: invalidCase,
 		);
 	}),

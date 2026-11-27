@@ -148,35 +148,35 @@ ruleTester.run("vars-on-top", rule, {
 		"function f() { 'use strict'; 'directive'; var x; var y; f(); }",
 		{
 			code: "import React from 'react'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "'use strict'; import React from 'react'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import React from 'react'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import * as foo from 'mod.js'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import { square, diag } from 'lib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import { default as foo } from 'lib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import 'src/mylib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "import theDefault, { named1, named2 } from 'src/mylib'; 'use strict'; var y; function f() { 'use strict'; var x; var y; f(); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: ["export var x;", "var y;", "var z;"].join("\n"),
@@ -437,7 +437,7 @@ ruleTester.run("vars-on-top", rule, {
 				"   }",
 				"}",
 			].join("\n"),
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [error],
 		},
 		{
@@ -541,7 +541,7 @@ ruleTester.run("vars-on-top", rule, {
 			languageOptions: {
 				ecmaVersion: 2022,
 			},
-			errors: [{ ...error, line: 5 }],
+			errors: [{...error, line: 5}],
 		},
 		{
 			code: [

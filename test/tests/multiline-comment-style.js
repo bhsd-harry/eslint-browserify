@@ -350,7 +350,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * line comments
                  */
             `,
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -358,7 +358,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 ///bar
             `,
 			output: null,
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -380,8 +380,8 @@ ruleTester.run("multiline-comment-style", rule, {
                  */
             `,
 			errors: [
-				{ messageId: "expectedBlock", line: 2 },
-				{ messageId: "expectedBlock", line: 5 },
+				{messageId: "expectedBlock", line: 2},
+				{messageId: "expectedBlock", line: 5},
 			],
 		},
 		{
@@ -399,7 +399,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * qux
                  */
             `,
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -416,7 +416,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * qux
                  */
             `,
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -433,7 +433,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * qux
                  */
             `,
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -447,7 +447,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is missing a newline at the start
                  */
             `,
-			errors: [{ messageId: "startNewline", line: 2 }],
+			errors: [{messageId: "startNewline", line: 2}],
 		},
 		{
 			code: `
@@ -461,7 +461,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is missing a newline at the start
                  */
             `,
-			errors: [{ messageId: "startNewline", line: 2 }],
+			errors: [{messageId: "startNewline", line: 2}],
 		},
 		{
 			code: `
@@ -475,7 +475,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is missing a newline at the end
                  */
             `,
-			errors: [{ messageId: "endNewline", line: 4 }],
+			errors: [{messageId: "endNewline", line: 4}],
 		},
 		{
 			code: `
@@ -490,7 +490,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is missing a '*' at the start
                  */
             `,
-			errors: [{ messageId: "missingStar", line: 4 }],
+			errors: [{messageId: "missingStar", line: 4}],
 		},
 		{
 			code: `
@@ -505,7 +505,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is missing a '*' at the start
                  */
             `,
-			errors: [{ messageId: "missingStar", line: 4 }],
+			errors: [{messageId: "missingStar", line: 4}],
 		},
 		{
 			code: `
@@ -520,7 +520,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is missing a '*' at the start
                  */
             `,
-			errors: [{ messageId: "missingStar", line: 4 }],
+			errors: [{messageId: "missingStar", line: 4}],
 		},
 		{
 			code: `
@@ -535,7 +535,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * has a '*' with the wrong offset at the start
                  */
             `,
-			errors: [{ messageId: "alignment", line: 4 }],
+			errors: [{messageId: "alignment", line: 4}],
 		},
 		{
 			code: `
@@ -550,7 +550,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    * has a '*' with the wrong offset at the start
                    */
             `,
-			errors: [{ messageId: "alignment", line: 4 }],
+			errors: [{messageId: "alignment", line: 4}],
 		},
 		{
 			code: `
@@ -565,7 +565,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is misaligned
                  */
             `,
-			errors: [{ messageId: "alignment", line: 5 }],
+			errors: [{messageId: "alignment", line: 5}],
 		},
 		{
 			code: `
@@ -582,7 +582,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is blank
                  */
             `,
-			errors: [{ messageId: "alignment", line: 4 }],
+			errors: [{messageId: "alignment", line: 4}],
 		},
 		{
 			code: `
@@ -599,7 +599,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is blank
                  */
             `,
-			errors: [{ messageId: "alignment", line: 4 }],
+			errors: [{messageId: "alignment", line: 4}],
 		},
 		{
 			code: `
@@ -614,7 +614,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * is misaligned
                  */ foo
             `,
-			errors: [{ messageId: "alignment", line: 5 }],
+			errors: [{messageId: "alignment", line: 5}],
 		},
 		{
 			code: `
@@ -628,7 +628,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // bar
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -641,8 +641,8 @@ ruleTester.run("multiline-comment-style", rule, {
                 // JSDoc
                 // Comment
             `,
-			options: ["separate-lines", { checkJSDoc: true }],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			options: ["separate-lines", {checkJSDoc: true}],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -658,7 +658,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // qux
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -670,7 +670,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -684,7 +684,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -696,7 +696,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -708,7 +708,7 @@ ruleTester.run("multiline-comment-style", rule, {
                      bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -720,7 +720,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -736,7 +736,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    qux */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -750,7 +750,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -764,7 +764,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -778,7 +778,7 @@ ruleTester.run("multiline-comment-style", rule, {
                      bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -792,7 +792,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -810,7 +810,7 @@ ruleTester.run("multiline-comment-style", rule, {
                    qux */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -830,11 +830,11 @@ ruleTester.run("multiline-comment-style", rule, {
                  */
             `,
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "missingStar", line: 5 },
-				{ messageId: "missingStar", line: 6 },
-				{ messageId: "alignment", line: 7 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "missingStar", line: 5},
+				{messageId: "missingStar", line: 6},
+				{messageId: "alignment", line: 7},
 			],
 		},
 		{
@@ -855,11 +855,11 @@ ruleTester.run("multiline-comment-style", rule, {
                  */
             `,
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "missingStar", line: 5 },
-				{ messageId: "missingStar", line: 6 },
-				{ messageId: "alignment", line: 7 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "missingStar", line: 5},
+				{messageId: "missingStar", line: 6},
+				{messageId: "alignment", line: 7},
 			],
 		},
 		{
@@ -880,11 +880,11 @@ ruleTester.run("multiline-comment-style", rule, {
                  */
             `,
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "missingStar", line: 5 },
-				{ messageId: "missingStar", line: 6 },
-				{ messageId: "alignment", line: 7 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "missingStar", line: 5},
+				{messageId: "missingStar", line: 6},
+				{messageId: "alignment", line: 7},
 			],
 		},
 		{
@@ -905,11 +905,11 @@ ruleTester.run("multiline-comment-style", rule, {
                  */
             `,
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "missingStar", line: 5 },
-				{ messageId: "missingStar", line: 6 },
-				{ messageId: "alignment", line: 7 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "missingStar", line: 5},
+				{messageId: "missingStar", line: 6},
+				{messageId: "alignment", line: 7},
 			],
 		},
 		{
@@ -930,11 +930,11 @@ ruleTester.run("multiline-comment-style", rule, {
                 \t  */
             `,
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "missingStar", line: 5 },
-				{ messageId: "missingStar", line: 6 },
-				{ messageId: "alignment", line: 7 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "missingStar", line: 5},
+				{messageId: "missingStar", line: 6},
+				{messageId: "alignment", line: 7},
 			],
 		},
 		{
@@ -952,7 +952,7 @@ ruleTester.run("multiline-comment-style", rule, {
                  * }
                  */
             `,
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -970,7 +970,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // }
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -992,7 +992,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 //${" "}
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1014,7 +1014,7 @@ ruleTester.run("multiline-comment-style", rule, {
                     */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1036,7 +1036,7 @@ ruleTester.run("multiline-comment-style", rule, {
                     */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1054,7 +1054,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // }
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1072,7 +1072,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 //   }
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1090,7 +1090,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // }
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1108,7 +1108,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // }
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1128,7 +1128,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 //${" "}
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1144,7 +1144,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // }${" "}
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1160,7 +1160,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // bar
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1176,7 +1176,7 @@ ruleTester.run("multiline-comment-style", rule, {
                 // bar
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1192,7 +1192,7 @@ ${' '.repeat(19)}
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1208,7 +1208,7 @@ ${' '.repeat(19)}
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBareBlock", line: 2 }],
+			errors: [{messageId: "expectedBareBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1224,7 +1224,7 @@ ${' '.repeat(19)}
                  */
             `,
 			options: ["starred-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1240,7 +1240,7 @@ ${' '.repeat(19)}
                  */
             `,
 			options: ["starred-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1254,7 +1254,7 @@ ${' '.repeat(19)}
                    bar */
             `,
 			options: ["bare-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1268,7 +1268,7 @@ ${' '.repeat(19)}
                 // bar${" "}
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1282,7 +1282,7 @@ ${' '.repeat(19)}
                 // bar${" "}
             `,
 			options: ["separate-lines"],
-			errors: [{ messageId: "expectedLines", line: 2 }],
+			errors: [{messageId: "expectedLines", line: 2}],
 		},
 		{
 			code: `
@@ -1299,10 +1299,10 @@ ${' '.repeat(19)}
             `,
 			options: ["starred-block"],
 			errors: [
-				{ messageId: "startNewline", line: 2 },
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "endNewline", line: 4 },
+				{messageId: "startNewline", line: 2},
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "endNewline", line: 4},
 			],
 		},
 		{
@@ -1320,10 +1320,10 @@ ${' '.repeat(19)}
             `,
 			options: ["starred-block"],
 			errors: [
-				{ messageId: "startNewline", line: 2 },
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "endNewline", line: 4 },
+				{messageId: "startNewline", line: 2},
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "endNewline", line: 4},
 			],
 		},
 		{
@@ -1341,10 +1341,10 @@ ${' '.repeat(19)}
             `,
 			options: ["starred-block"],
 			errors: [
-				{ messageId: "startNewline", line: 2 },
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "endNewline", line: 4 },
+				{messageId: "startNewline", line: 2},
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "endNewline", line: 4},
 			],
 		},
 		{
@@ -1362,10 +1362,10 @@ ${' '.repeat(19)}
             `,
 			options: ["starred-block"],
 			errors: [
-				{ messageId: "startNewline", line: 2 },
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "endNewline", line: 4 },
+				{messageId: "startNewline", line: 2},
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "endNewline", line: 4},
 			],
 		},
 		{
@@ -1383,8 +1383,8 @@ ${' '.repeat(19)}
             `,
 			options: ["starred-block"],
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
 			],
 		},
 		{
@@ -1401,7 +1401,7 @@ ${' '.repeat(19)}
                  */
             `,
 			options: ["starred-block"],
-			errors: [{ messageId: "missingStar", line: 3 }],
+			errors: [{messageId: "missingStar", line: 3}],
 		},
 		{
 			code: `
@@ -1410,7 +1410,7 @@ ${' '.repeat(19)}
             `,
 			output: null,
 			options: ["starred-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1419,7 +1419,7 @@ ${' '.repeat(19)}
             `,
 			output: null,
 			options: ["starred-block"],
-			errors: [{ messageId: "expectedBlock", line: 2 }],
+			errors: [{messageId: "expectedBlock", line: 2}],
 		},
 		{
 			code: `
@@ -1440,11 +1440,11 @@ ${' '.repeat(19)}
             `,
 			options: ["starred-block"],
 			errors: [
-				{ messageId: "missingStar", line: 3 },
-				{ messageId: "missingStar", line: 4 },
-				{ messageId: "missingStar", line: 5 },
-				{ messageId: "missingStar", line: 6 },
-				{ messageId: "alignment", line: 7 },
+				{messageId: "missingStar", line: 3},
+				{messageId: "missingStar", line: 4},
+				{messageId: "missingStar", line: 5},
+				{messageId: "missingStar", line: 6},
+				{messageId: "alignment", line: 7},
 			],
 		},
 	],

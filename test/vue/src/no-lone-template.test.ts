@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -79,7 +79,7 @@ tester.run('no-lone-template', rule, {
         <template id="a">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
     },
     {
       filename: 'test.vue',
@@ -88,7 +88,7 @@ tester.run('no-lone-template', rule, {
         <template :id="a">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
     },
     {
       filename: 'test.vue',
@@ -97,7 +97,7 @@ tester.run('no-lone-template', rule, {
         <template ref="b">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
     },
     {
       filename: 'test.vue',
@@ -106,7 +106,7 @@ tester.run('no-lone-template', rule, {
         <template :ref="b">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
     },
   ],
   invalid: [
@@ -151,7 +151,7 @@ tester.run('no-lone-template', rule, {
         <template v-on:id="a">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
       errors: [
         {
           message: '`<template>` require directive.',
@@ -169,7 +169,7 @@ tester.run('no-lone-template', rule, {
         <template v-bind="id">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
       errors: [
         {
           message: '`<template>` require directive.',
@@ -187,7 +187,7 @@ tester.run('no-lone-template', rule, {
         <template v-bind:[foo]="id">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
       errors: [
         {
           message: '`<template>` require directive.',
@@ -205,7 +205,7 @@ tester.run('no-lone-template', rule, {
         <template class="b">...</template>
       </template>
       `,
-      options: [{ ignoreAccessible: true }],
+      options: [{ignoreAccessible: true}],
       errors: [
         {
           message: '`<template>` require directive.',

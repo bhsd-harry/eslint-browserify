@@ -55,11 +55,11 @@ ruleTester.run("prefer-regex-literals", rule, {
 		"new RegExp('\\\\[' + \"b\\\\]\")",
 		{
 			code: "new RegExp(/a/, flags);",
-			options: [{ disallowRedundantWrapping: true }],
+			options: [{disallowRedundantWrapping: true}],
 		},
 		{
 			code: "new RegExp(/a/, `u${flags}`);",
-			options: [{ disallowRedundantWrapping: true }],
+			options: [{disallowRedundantWrapping: true}],
 		},
 
 		// redundant wrapping is allowed
@@ -69,7 +69,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/a/);",
-			options: [{ disallowRedundantWrapping: false }],
+			options: [{disallowRedundantWrapping: false}],
 		},
 
 		// invalid number of arguments
@@ -84,7 +84,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		"RegExp(String.raw`a`, String.raw`g`, String.raw`b`);",
 		{
 			code: "new RegExp(/a/, 'u', 'foo');",
-			options: [{ disallowRedundantWrapping: true }],
+			options: [{disallowRedundantWrapping: true}],
 		},
 
 		// not String.raw``
@@ -108,7 +108,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		{
 			code: "RegExp('a', String.raw`g`);",
 			languageOptions: {
-				globals: { String: "off" },
+				globals: {String: "off"},
 			},
 		},
 
@@ -126,20 +126,20 @@ ruleTester.run("prefer-regex-literals", rule, {
 		{
 			code: "RegExp('a');",
 			languageOptions: {
-				globals: { RegExp: "off" },
+				globals: {RegExp: "off"},
 			},
 		},
 		{
 			code: "new globalThis.RegExp('a');",
-			languageOptions: { ecmaVersion: 5 },
+			languageOptions: {ecmaVersion: 5},
 		},
 		{
 			code: "new globalThis.RegExp('a');",
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 		},
 		{
 			code: "new globalThis.RegExp('a');",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		"class C { #RegExp; foo() { globalThis.#RegExp('a'); } }",
 
@@ -514,7 +514,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new globalThis.RegExp('a');",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -529,7 +529,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "globalThis.RegExp('a');",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -2794,7 +2794,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		// ES2024
 		{
 			code: "new RegExp('[[A--B]]', 'v')",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -2809,7 +2809,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp('[[A--B]]', 'v')",
-			languageOptions: { ecmaVersion: 2023 },
+			languageOptions: {ecmaVersion: 2023},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -2819,7 +2819,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp('[[A&&&]]', 'v')",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -2829,7 +2829,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp('a', 'uv')",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -2839,8 +2839,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/a/, 'v')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2858,8 +2858,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/a/, 'v')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2023 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2023},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2869,8 +2869,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/a/g, 'v')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2895,8 +2895,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/[[A--B]]/v, 'g')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2916,8 +2916,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/a/u, 'v')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2937,8 +2937,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/a/v, 'u')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2958,8 +2958,8 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp(/[[A--B]]/v, 'u')",
-			options: [{ disallowRedundantWrapping: true }],
-			languageOptions: { ecmaVersion: 2024 },
+			options: [{disallowRedundantWrapping: true}],
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRedundantRegExpWithFlags",
@@ -2971,7 +2971,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		// ES2025
 		{
 			code: "new RegExp('(?i:foo)bar')",
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",
@@ -2986,7 +2986,7 @@ ruleTester.run("prefer-regex-literals", rule, {
 		},
 		{
 			code: "new RegExp('(?i:foo)bar')",
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpectedRegExp",

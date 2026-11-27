@@ -15,7 +15,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("prefer-destructuring", rule, {
 	valid: [
@@ -25,156 +25,156 @@ ruleTester.run("prefer-destructuring", rule, {
 		{
 			// Ensure that the default behavior does not require destructuring when renaming
 			code: "var foo = object.bar;",
-			options: [{ VariableDeclarator: { object: true } }],
+			options: [{VariableDeclarator: {object: true}}],
 		},
 		{
 			// Ensure that the default behavior does not require destructuring when renaming
 			code: "var foo = object.bar;",
-			options: [{ object: true }],
+			options: [{object: true}],
 		},
 		{
 			code: "var foo = object.bar;",
 			options: [
-				{ VariableDeclarator: { object: true } },
-				{ enforceForRenamedProperties: false },
+				{VariableDeclarator: {object: true}},
+				{enforceForRenamedProperties: false},
 			],
 		},
 		{
 			code: "var foo = object.bar;",
-			options: [{ object: true }, { enforceForRenamedProperties: false }],
+			options: [{object: true}, {enforceForRenamedProperties: false}],
 		},
 		{
 			code: "var foo = object['bar'];",
 			options: [
-				{ VariableDeclarator: { object: true } },
-				{ enforceForRenamedProperties: false },
+				{VariableDeclarator: {object: true}},
+				{enforceForRenamedProperties: false},
 			],
 		},
 		{
 			code: "var foo = object[bar];",
-			options: [{ object: true }, { enforceForRenamedProperties: false }],
+			options: [{object: true}, {enforceForRenamedProperties: false}],
 		},
 		{
 			code: "var { bar: foo } = object;",
 			options: [
-				{ VariableDeclarator: { object: true } },
-				{ enforceForRenamedProperties: true },
+				{VariableDeclarator: {object: true}},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "var { bar: foo } = object;",
-			options: [{ object: true }, { enforceForRenamedProperties: true }],
+			options: [{object: true}, {enforceForRenamedProperties: true}],
 		},
 		{
 			code: "var { [bar]: foo } = object;",
 			options: [
-				{ VariableDeclarator: { object: true } },
-				{ enforceForRenamedProperties: true },
+				{VariableDeclarator: {object: true}},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "var { [bar]: foo } = object;",
-			options: [{ object: true }, { enforceForRenamedProperties: true }],
+			options: [{object: true}, {enforceForRenamedProperties: true}],
 		},
 		{
 			code: "var foo = array[0];",
-			options: [{ VariableDeclarator: { array: false } }],
+			options: [{VariableDeclarator: {array: false}}],
 		},
 		{
 			code: "var foo = array[0];",
-			options: [{ array: false }],
+			options: [{array: false}],
 		},
 		{
 			code: "var foo = object.foo;",
-			options: [{ VariableDeclarator: { object: false } }],
+			options: [{VariableDeclarator: {object: false}}],
 		},
 		{
 			code: "var foo = object['foo'];",
-			options: [{ VariableDeclarator: { object: false } }],
+			options: [{VariableDeclarator: {object: false}}],
 		},
 		"({ foo } = object);",
 		{
 			// Fix #8654
 			code: "var foo = array[0];",
 			options: [
-				{ VariableDeclarator: { array: false } },
-				{ enforceForRenamedProperties: true },
+				{VariableDeclarator: {array: false}},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			// Fix #8654
 			code: "var foo = array[0];",
-			options: [{ array: false }, { enforceForRenamedProperties: true }],
+			options: [{array: false}, {enforceForRenamedProperties: true}],
 		},
 		"[foo] = array;",
 		"foo += array[0]",
 		{
 			code: "foo &&= array[0]",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		"foo += bar.foo",
 		{
 			code: "foo ||= bar.foo",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "foo ??= bar['foo']",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "foo = object.foo;",
 			options: [
-				{ AssignmentExpression: { object: false } },
-				{ enforceForRenamedProperties: true },
+				{AssignmentExpression: {object: false}},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "foo = object.foo;",
 			options: [
-				{ AssignmentExpression: { object: false } },
-				{ enforceForRenamedProperties: false },
+				{AssignmentExpression: {object: false}},
+				{enforceForRenamedProperties: false},
 			],
 		},
 		{
 			code: "foo = array[0];",
 			options: [
-				{ AssignmentExpression: { array: false } },
-				{ enforceForRenamedProperties: true },
+				{AssignmentExpression: {array: false}},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "foo = array[0];",
 			options: [
-				{ AssignmentExpression: { array: false } },
-				{ enforceForRenamedProperties: false },
+				{AssignmentExpression: {array: false}},
+				{enforceForRenamedProperties: false},
 			],
 		},
 		{
 			code: "foo = array[0];",
 			options: [
 				{
-					VariableDeclarator: { array: true },
-					AssignmentExpression: { array: false },
+					VariableDeclarator: {array: true},
+					AssignmentExpression: {array: false},
 				},
-				{ enforceForRenamedProperties: false },
+				{enforceForRenamedProperties: false},
 			],
 		},
 		{
 			code: "var foo = array[0];",
 			options: [
 				{
-					VariableDeclarator: { array: false },
-					AssignmentExpression: { array: true },
+					VariableDeclarator: {array: false},
+					AssignmentExpression: {array: true},
 				},
-				{ enforceForRenamedProperties: false },
+				{enforceForRenamedProperties: false},
 			],
 		},
 		{
 			code: "foo = object.foo;",
 			options: [
 				{
-					VariableDeclarator: { object: true },
-					AssignmentExpression: { object: false },
+					VariableDeclarator: {object: true},
+					AssignmentExpression: {object: false},
 				},
 			],
 		},
@@ -182,8 +182,8 @@ ruleTester.run("prefer-destructuring", rule, {
 			code: "var foo = object.foo;",
 			options: [
 				{
-					VariableDeclarator: { object: false },
-					AssignmentExpression: { object: true },
+					VariableDeclarator: {object: false},
+					AssignmentExpression: {object: true},
 				},
 			],
 		},
@@ -192,11 +192,11 @@ ruleTester.run("prefer-destructuring", rule, {
 		"var foo = bar[foo];",
 		{
 			code: "var {foo: {bar}} = object;",
-			options: [{ object: true }],
+			options: [{object: true}],
 		},
 		{
 			code: "var {bar} = object.foo;",
-			options: [{ object: true }],
+			options: [{object: true}],
 		},
 
 		// Optional chaining
@@ -210,50 +210,50 @@ ruleTester.run("prefer-destructuring", rule, {
 		{
 			code: "class C { #x; foo() { const x = this.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "class C { #x; foo() { const y = this.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "class C { #x; foo() { x = this.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "class C { #x; foo() { y = this.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "class C { #x; foo(a) { x = a.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "class C { #x; foo(a) { y = a.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
 			code: "class C { #x; foo() { x = this.a.#x; } }",
 			options: [
-				{ array: true, object: true },
-				{ enforceForRenamedProperties: true },
+				{array: true, object: true},
+				{enforceForRenamedProperties: true},
 			],
 		},
 		{
@@ -293,7 +293,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
@@ -303,7 +303,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
@@ -313,7 +313,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -323,7 +323,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -333,7 +333,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -343,7 +343,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -353,7 +353,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -363,7 +363,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -373,7 +373,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -381,24 +381,24 @@ ruleTester.run("prefer-destructuring", rule, {
 			code: "var foobar = object.bar;",
 			output: null,
 			options: [
-				{ VariableDeclarator: { object: true } },
-				{ enforceForRenamedProperties: true },
+				{VariableDeclarator: {object: true}},
+				{enforceForRenamedProperties: true},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
 		{
 			code: "var foobar = object.bar;",
 			output: null,
-			options: [{ object: true }, { enforceForRenamedProperties: true }],
+			options: [{object: true}, {enforceForRenamedProperties: true}],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -406,35 +406,35 @@ ruleTester.run("prefer-destructuring", rule, {
 			code: "var foo = object[bar];",
 			output: null,
 			options: [
-				{ VariableDeclarator: { object: true } },
-				{ enforceForRenamedProperties: true },
+				{VariableDeclarator: {object: true}},
+				{enforceForRenamedProperties: true},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
 		{
 			code: "var foo = object[bar];",
 			output: null,
-			options: [{ object: true }, { enforceForRenamedProperties: true }],
+			options: [{object: true}, {enforceForRenamedProperties: true}],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
 		{
 			code: "var foo = object[foo];",
 			output: null,
-			options: [{ object: true }, { enforceForRenamedProperties: true }],
+			options: [{object: true}, {enforceForRenamedProperties: true}],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -444,7 +444,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -454,7 +454,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -464,7 +464,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -472,24 +472,24 @@ ruleTester.run("prefer-destructuring", rule, {
 			code: "var foo = array[0];",
 			output: null,
 			options: [
-				{ VariableDeclarator: { array: true } },
-				{ enforceForRenamedProperties: true },
+				{VariableDeclarator: {array: true}},
+				{enforceForRenamedProperties: true},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
 		{
 			code: "foo = array[0];",
 			output: null,
-			options: [{ AssignmentExpression: { array: true } }],
+			options: [{AssignmentExpression: {array: true}}],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
@@ -498,15 +498,15 @@ ruleTester.run("prefer-destructuring", rule, {
 			output: null,
 			options: [
 				{
-					VariableDeclarator: { array: true },
-					AssignmentExpression: { array: false },
+					VariableDeclarator: {array: true},
+					AssignmentExpression: {array: false},
 				},
-				{ enforceForRenamedProperties: true },
+				{enforceForRenamedProperties: true},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
@@ -515,14 +515,14 @@ ruleTester.run("prefer-destructuring", rule, {
 			output: null,
 			options: [
 				{
-					VariableDeclarator: { array: true },
-					AssignmentExpression: { array: false },
+					VariableDeclarator: {array: true},
+					AssignmentExpression: {array: false},
 				},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
@@ -531,14 +531,14 @@ ruleTester.run("prefer-destructuring", rule, {
 			output: null,
 			options: [
 				{
-					VariableDeclarator: { array: false },
-					AssignmentExpression: { array: true },
+					VariableDeclarator: {array: false},
+					AssignmentExpression: {array: true},
 				},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "array" },
+					data: {type: "array"},
 				},
 			],
 		},
@@ -547,14 +547,14 @@ ruleTester.run("prefer-destructuring", rule, {
 			output: null,
 			options: [
 				{
-					VariableDeclarator: { array: true, object: false },
-					AssignmentExpression: { object: true },
+					VariableDeclarator: {array: true, object: false},
+					AssignmentExpression: {object: true},
 				},
 			],
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -564,7 +564,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -576,7 +576,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -586,7 +586,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -596,7 +596,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -606,7 +606,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -616,7 +616,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -626,7 +626,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -636,7 +636,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -646,7 +646,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -656,7 +656,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -666,7 +666,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -676,7 +676,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -686,7 +686,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -696,7 +696,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -706,7 +706,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -716,7 +716,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -726,7 +726,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -736,7 +736,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -746,7 +746,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -756,7 +756,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -766,7 +766,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -776,7 +776,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -786,7 +786,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -796,7 +796,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},
@@ -806,7 +806,7 @@ ruleTester.run("prefer-destructuring", rule, {
 			errors: [
 				{
 					messageId: "preferDestructuring",
-					data: { type: "object" },
+					data: {type: "object"},
 				},
 			],
 		},

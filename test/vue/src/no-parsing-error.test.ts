@@ -3,12 +3,12 @@
  * @copyright 2017 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-parsing-error', rule, {
@@ -47,153 +47,153 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: `<template><!--></template>`,
-      options: [{ 'abrupt-closing-of-empty-comment': false }],
+      options: [{'abrupt-closing-of-empty-comment': false}],
     },
     {
       code: `<template><!---></template>`,
-      options: [{ 'abrupt-closing-of-empty-comment': false }],
+      options: [{'abrupt-closing-of-empty-comment': false}],
     },
     {
       code: `<template>&#qux;</template>`,
-      options: [{ 'absence-of-digits-in-numeric-character-reference': false }],
+      options: [{'absence-of-digits-in-numeric-character-reference': false}],
     },
     {
       code: '<template><![CDATA[cdata]]></template>',
-      options: [{ 'cdata-in-html-content': false }],
+      options: [{'cdata-in-html-content': false}],
     },
     {
       code: '<template>&#1234567;</template>',
-      options: [{ 'character-reference-outside-unicode-range': false }],
+      options: [{'character-reference-outside-unicode-range': false}],
     },
     {
       code: '<template>\u{3}</template>',
-      options: [{ 'control-character-in-input-stream': false }],
+      options: [{'control-character-in-input-stream': false}],
     },
     {
       code: '<template>&#0003;</template>',
-      options: [{ 'control-character-reference': false }],
+      options: [{'control-character-reference': false}],
     },
     {
       code: '<template><',
-      options: [{ 'eof-before-tag-name': false }],
+      options: [{'eof-before-tag-name': false}],
     },
     {
       code: '<template><svg><![CDATA[cdata',
-      options: [{ 'eof-in-cdata': false }],
+      options: [{'eof-in-cdata': false}],
     },
     {
       code: '<template><!--comment',
-      options: [{ 'eof-in-comment': false }],
+      options: [{'eof-in-comment': false}],
     },
     {
       code: '<template><div class=""',
-      options: [{ 'eof-in-tag': false }],
+      options: [{'eof-in-tag': false}],
     },
     {
       code: '<template><!--comment--!></template>',
-      options: [{ 'incorrectly-closed-comment': false }],
+      options: [{'incorrectly-closed-comment': false}],
     },
     {
       code: '<template><!ELEMENT br EMPTY></template>',
-      options: [{ 'incorrectly-opened-comment': false }],
+      options: [{'incorrectly-opened-comment': false}],
     },
     {
       code: '<template><👍>/template>',
-      options: [{ 'invalid-first-character-of-tag-name': false }],
+      options: [{'invalid-first-character-of-tag-name': false}],
     },
     {
       code: '<template><div id=></template>',
-      options: [{ 'missing-attribute-value': false }],
+      options: [{'missing-attribute-value': false}],
     },
     {
       code: '<template></></template>',
-      options: [{ 'missing-end-tag-name': false }],
+      options: [{'missing-end-tag-name': false}],
     },
     {
       code: '<template>&amp</template>',
-      options: [{ 'missing-semicolon-after-character-reference': false }],
+      options: [{'missing-semicolon-after-character-reference': false}],
     },
     {
       code: '<template><div id="foo"class="bar"></template>',
-      options: [{ 'missing-whitespace-between-attributes': false }],
+      options: [{'missing-whitespace-between-attributes': false}],
     },
     {
       code: '<template><!--a<!--b--></template>',
-      options: [{ 'nested-comment': false }],
+      options: [{'nested-comment': false}],
     },
     {
       code: '<template>&#xFFFE;</template>',
-      options: [{ 'noncharacter-character-reference': false }],
+      options: [{'noncharacter-character-reference': false}],
     },
     {
       code: '<template>\u{FFFE}</template>',
-      options: [{ 'noncharacter-in-input-stream': false }],
+      options: [{'noncharacter-in-input-stream': false}],
     },
     {
       code: '<template>&#0000;</template>',
-      options: [{ 'null-character-reference': false }],
+      options: [{'null-character-reference': false}],
     },
     {
       code: '<template>&#xD800;</template>',
-      options: [{ 'surrogate-character-reference': false }],
+      options: [{'surrogate-character-reference': false}],
     },
     {
       code: '<template>\u{D800}</template>',
-      options: [{ 'surrogate-in-input-stream': false }],
+      options: [{'surrogate-in-input-stream': false}],
     },
     {
       code: '<template><div a"bc=""></template>',
-      options: [{ 'unexpected-character-in-attribute-name': false }],
+      options: [{'unexpected-character-in-attribute-name': false}],
     },
     {
       code: '<template><div foo=bar"></template>',
-      options: [{ 'unexpected-character-in-unquoted-attribute-value': false }],
+      options: [{'unexpected-character-in-unquoted-attribute-value': false}],
     },
     {
       code: '<template><div =foo></template>',
-      options: [{ 'unexpected-equals-sign-before-attribute-name': false }],
+      options: [{'unexpected-equals-sign-before-attribute-name': false}],
     },
     {
       code: '<template>\u{0}</template>',
-      options: [{ 'unexpected-null-character': false }],
+      options: [{'unexpected-null-character': false}],
     },
     {
       code: '<template><?xml?></template>',
-      options: [{ 'unexpected-question-mark-instead-of-tag-name': false }],
+      options: [{'unexpected-question-mark-instead-of-tag-name': false}],
     },
     {
       code: '<template><div id="" / class=""></template>',
-      options: [{ 'unexpected-solidus-in-tag': false }],
+      options: [{'unexpected-solidus-in-tag': false}],
     },
     {
       code: '<template>&unknown;</template>',
-      options: [{ 'unknown-named-character-reference': false }],
+      options: [{'unknown-named-character-reference': false}],
     },
     {
       code: '<template><div></div id=""></template>',
-      options: [{ 'end-tag-with-attributes': false }],
+      options: [{'end-tag-with-attributes': false}],
     },
     {
       code: '<template><div id="" id=""></div></template>',
-      options: [{ 'duplicate-attribute': false }],
+      options: [{'duplicate-attribute': false}],
     },
     {
       code: '<template><div></div/></template>',
-      options: [{ 'end-tag-with-trailing-solidus': false }],
+      options: [{'end-tag-with-trailing-solidus': false}],
     },
     {
       code: '<template><div/></template>',
       options: [
-        { 'non-void-html-element-start-tag-with-trailing-solidus': false },
+        {'non-void-html-element-start-tag-with-trailing-solidus': false},
       ],
     },
     {
       code: '<template></div></template>',
-      options: [{ 'x-invalid-end-tag': false }],
+      options: [{'x-invalid-end-tag': false}],
     },
     {
       code: '<template><div xmlns=""></template>',
-      options: [{ 'x-invalid-namespace': false }],
+      options: [{'x-invalid-namespace': false}],
     },
     '<template><div/></template>',
     '<template><div v-show="">hello</div></template>',
@@ -213,6 +213,48 @@ tester.run('no-parsing-error', rule, {
         </div>
       </template>
       `,
+    },
+
+    // https://github.com/vuejs/eslint-plugin-vue/issues/2082
+    {
+      filename: 'test.vue',
+      code: `
+      <script setup lang="ts">
+      import { ref } from 'vue'
+      const value = ref<unknown>('')
+      </script>
+      <template>
+        <div>{{ (value as string).toUpperCase() }}</div>
+        <div>{{ user!.name }}</div>
+        <div>{{ value satisfies string }}</div>
+        <div>{{ format<string>(value) }}</div>
+        <button @click="(e: MouseEvent) => onClick(e)" />
+        <input @input="emit(($event.target as HTMLInputElement).value)" />
+        <input :value="(el as HTMLInputElement).value" />
+        <MyList v-slot="{ item }: { item: Item }">{{ item.id }}</MyList>
+      </template>
+      `,
+      languageOptions: {
+        sourceType: 'module',
+        parserOptions: {},
+      },
+    },
+    {
+      filename: 'test.vue',
+      code: `
+      <script lang="ts">
+      export default {}
+      </script>
+      <template>
+        <div>{{ (value as string).toUpperCase() }}</div>
+        <div>{{ user!.name }}</div>
+        <button @click="(e: MouseEvent) => onClick(e)" />
+      </template>
+      `,
+      languageOptions: {
+        sourceType: 'module',
+        parserOptions: {},
+      },
     },
   ],
   invalid: [
@@ -310,7 +352,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: `<template><!--></template>`,
-      options: [{ 'abrupt-closing-of-empty-comment': true }],
+      options: [{'abrupt-closing-of-empty-comment': true}],
       errors: [
         {
           message: 'Parsing error: abrupt-closing-of-empty-comment.',
@@ -323,7 +365,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: `<template><!---></template>`,
-      options: [{ 'abrupt-closing-of-empty-comment': true }],
+      options: [{'abrupt-closing-of-empty-comment': true}],
       errors: [
         {
           message: 'Parsing error: abrupt-closing-of-empty-comment.',
@@ -336,7 +378,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: `<template>&#qux;</template>`,
-      options: [{ 'absence-of-digits-in-numeric-character-reference': true }],
+      options: [{'absence-of-digits-in-numeric-character-reference': true}],
       errors: [
         {
           message:
@@ -350,7 +392,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><![CDATA[cdata]]></template>',
-      options: [{ 'cdata-in-html-content': true }],
+      options: [{'cdata-in-html-content': true}],
       errors: [
         {
           message: 'Parsing error: cdata-in-html-content.',
@@ -363,7 +405,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&#1234567;</template>',
-      options: [{ 'character-reference-outside-unicode-range': true }],
+      options: [{'character-reference-outside-unicode-range': true}],
       errors: [
         {
           message: 'Parsing error: character-reference-outside-unicode-range.',
@@ -376,7 +418,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>\u{3}</template>',
-      options: [{ 'control-character-in-input-stream': true }],
+      options: [{'control-character-in-input-stream': true}],
       errors: [
         {
           message: 'Parsing error: control-character-in-input-stream.',
@@ -389,7 +431,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&#0003;</template>',
-      options: [{ 'control-character-reference': true }],
+      options: [{'control-character-reference': true}],
       errors: [
         {
           message: 'Parsing error: control-character-reference.',
@@ -402,7 +444,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><',
-      options: [{ 'eof-before-tag-name': true }],
+      options: [{'eof-before-tag-name': true}],
       errors: [
         {
           message: 'Parsing error: eof-before-tag-name.',
@@ -415,7 +457,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><svg><![CDATA[cdata',
-      options: [{ 'eof-in-cdata': true }],
+      options: [{'eof-in-cdata': true}],
       errors: [
         {
           message: 'Parsing error: eof-in-cdata.',
@@ -428,7 +470,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><!--comment',
-      options: [{ 'eof-in-comment': true }],
+      options: [{'eof-in-comment': true}],
       errors: [
         {
           message: 'Parsing error: eof-in-comment.',
@@ -441,7 +483,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div class=""',
-      options: [{ 'eof-in-tag': true }],
+      options: [{'eof-in-tag': true}],
       errors: [
         {
           message: 'Parsing error: eof-in-tag.',
@@ -454,7 +496,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><!--comment--!></template>',
-      options: [{ 'incorrectly-closed-comment': true }],
+      options: [{'incorrectly-closed-comment': true}],
       errors: [
         {
           message: 'Parsing error: incorrectly-closed-comment.',
@@ -467,7 +509,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><!ELEMENT br EMPTY></template>',
-      options: [{ 'incorrectly-opened-comment': true }],
+      options: [{'incorrectly-opened-comment': true}],
       errors: [
         {
           message: 'Parsing error: incorrectly-opened-comment.',
@@ -480,7 +522,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><👍>/template>',
-      options: [{ 'invalid-first-character-of-tag-name': true }],
+      options: [{'invalid-first-character-of-tag-name': true}],
       errors: [
         {
           message: 'Parsing error: invalid-first-character-of-tag-name.',
@@ -493,7 +535,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div id=></template>',
-      options: [{ 'missing-attribute-value': true }],
+      options: [{'missing-attribute-value': true}],
       errors: [
         {
           message: 'Parsing error: missing-attribute-value.',
@@ -506,7 +548,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template></></template>',
-      options: [{ 'missing-end-tag-name': true }],
+      options: [{'missing-end-tag-name': true}],
       errors: [
         {
           message: 'Parsing error: missing-end-tag-name.',
@@ -519,7 +561,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&amp</template>',
-      options: [{ 'missing-semicolon-after-character-reference': true }],
+      options: [{'missing-semicolon-after-character-reference': true}],
       errors: [
         {
           message:
@@ -533,7 +575,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div id="foo"class="bar"></template>',
-      options: [{ 'missing-whitespace-between-attributes': true }],
+      options: [{'missing-whitespace-between-attributes': true}],
       errors: [
         {
           message: 'Parsing error: missing-whitespace-between-attributes.',
@@ -546,7 +588,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><!--a<!--b--></template>',
-      options: [{ 'nested-comment': true }],
+      options: [{'nested-comment': true}],
       errors: [
         {
           message: 'Parsing error: nested-comment.',
@@ -559,7 +601,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&#xFFFE;</template>',
-      options: [{ 'noncharacter-character-reference': true }],
+      options: [{'noncharacter-character-reference': true}],
       errors: [
         {
           message: 'Parsing error: noncharacter-character-reference.',
@@ -572,7 +614,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>\u{FFFE}</template>',
-      options: [{ 'noncharacter-in-input-stream': true }],
+      options: [{'noncharacter-in-input-stream': true}],
       errors: [
         {
           message: 'Parsing error: noncharacter-in-input-stream.',
@@ -585,7 +627,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&#0000;</template>',
-      options: [{ 'null-character-reference': true }],
+      options: [{'null-character-reference': true}],
       errors: [
         {
           message: 'Parsing error: null-character-reference.',
@@ -598,7 +640,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&#xD800;</template>',
-      options: [{ 'surrogate-character-reference': true }],
+      options: [{'surrogate-character-reference': true}],
       errors: [
         {
           message: 'Parsing error: surrogate-character-reference.',
@@ -611,7 +653,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>\u{D800}</template>',
-      options: [{ 'surrogate-in-input-stream': true }],
+      options: [{'surrogate-in-input-stream': true}],
       errors: [
         {
           message: 'Parsing error: surrogate-in-input-stream.',
@@ -624,7 +666,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div a"bc=""></template>',
-      options: [{ 'unexpected-character-in-attribute-name': true }],
+      options: [{'unexpected-character-in-attribute-name': true}],
       errors: [
         {
           message: 'Parsing error: unexpected-character-in-attribute-name.',
@@ -637,7 +679,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div foo=bar"></template>',
-      options: [{ 'unexpected-character-in-unquoted-attribute-value': true }],
+      options: [{'unexpected-character-in-unquoted-attribute-value': true}],
       errors: [
         {
           message:
@@ -651,7 +693,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div =foo></template>',
-      options: [{ 'unexpected-equals-sign-before-attribute-name': true }],
+      options: [{'unexpected-equals-sign-before-attribute-name': true}],
       errors: [
         {
           message:
@@ -665,7 +707,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>\u{0}</template>',
-      options: [{ 'unexpected-null-character': true }],
+      options: [{'unexpected-null-character': true}],
       errors: [
         {
           message: 'Parsing error: unexpected-null-character.',
@@ -678,7 +720,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><?xml?></template>',
-      options: [{ 'unexpected-question-mark-instead-of-tag-name': true }],
+      options: [{'unexpected-question-mark-instead-of-tag-name': true}],
       errors: [
         {
           message:
@@ -692,7 +734,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div id="" / class=""></template>',
-      options: [{ 'unexpected-solidus-in-tag': true }],
+      options: [{'unexpected-solidus-in-tag': true}],
       errors: [
         {
           message: 'Parsing error: unexpected-solidus-in-tag.',
@@ -705,7 +747,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template>&unknown;</template>',
-      options: [{ 'unknown-named-character-reference': true }],
+      options: [{'unknown-named-character-reference': true}],
       errors: [
         {
           message: 'Parsing error: unknown-named-character-reference.',
@@ -718,7 +760,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div></div id=""></template>',
-      options: [{ 'end-tag-with-attributes': true }],
+      options: [{'end-tag-with-attributes': true}],
       errors: [
         {
           message: 'Parsing error: end-tag-with-attributes.',
@@ -731,7 +773,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div id="" id=""></div></template>',
-      options: [{ 'duplicate-attribute': true }],
+      options: [{'duplicate-attribute': true}],
       errors: [
         {
           message: 'Parsing error: duplicate-attribute.',
@@ -744,7 +786,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div></div/></template>',
-      options: [{ 'end-tag-with-trailing-solidus': true }],
+      options: [{'end-tag-with-trailing-solidus': true}],
       errors: [
         {
           message: 'Parsing error: end-tag-with-trailing-solidus.',
@@ -758,7 +800,7 @@ tester.run('no-parsing-error', rule, {
     {
       code: '<template><div/></template>',
       options: [
-        { 'non-void-html-element-start-tag-with-trailing-solidus': true },
+        {'non-void-html-element-start-tag-with-trailing-solidus': true},
       ],
       errors: [
         {
@@ -773,7 +815,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template></div></template>',
-      options: [{ 'x-invalid-end-tag': true }],
+      options: [{'x-invalid-end-tag': true}],
       errors: [
         {
           message: 'Parsing error: x-invalid-end-tag.',
@@ -786,7 +828,7 @@ tester.run('no-parsing-error', rule, {
     },
     {
       code: '<template><div xmlns=""></template>',
-      options: [{ 'x-invalid-namespace': true }],
+      options: [{'x-invalid-namespace': true}],
       errors: [
         {
           message: 'Parsing error: x-invalid-namespace.',
@@ -1259,6 +1301,46 @@ tester.run('no-parsing-error', rule, {
           message: 'Parsing error: Unexpected token size.',
           line: 6,
           column: 37,
+          endLine: undefined,
+          endColumn: undefined,
+        },
+      ],
+    },
+
+    // https://github.com/vuejs/eslint-plugin-vue/issues/2082
+    // `lang="ts"` alone does not enable TypeScript in the template
+    {
+      filename: 'test.vue',
+      code: `
+      <script lang="ts">
+      export default {}
+      </script>
+      <template>
+        <div>{{ (value as string).toUpperCase() }}</div>
+        <div>{{ user!.name }}</div>
+        <button @click="(e: MouseEvent) => onClick(e)" />
+      </template>
+      `,
+      languageOptions: {sourceType: 'module'},
+      errors: [
+        {
+          message: 'Parsing error: Unexpected token as.',
+          line: 6,
+          column: 24,
+          endLine: undefined,
+          endColumn: undefined,
+        },
+        {
+          message: 'Parsing error: Unexpected token !.',
+          line: 7,
+          column: 21,
+          endLine: undefined,
+          endColumn: undefined,
+        },
+        {
+          message: 'Parsing error: Unexpected token :.',
+          line: 8,
+          column: 27,
           endLine: undefined,
           endColumn: undefined,
         },

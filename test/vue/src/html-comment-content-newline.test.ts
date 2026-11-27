@@ -3,11 +3,11 @@
  * See LICENSE file in root directory for full license.
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 tester.run('html-comment-content-newline', rule, {
   valid: [
@@ -86,7 +86,7 @@ tester.run('html-comment-content-newline', rule, {
             comment -->
         </template>
         `,
-      options: [{ singleline: 'always', multiline: 'never' }],
+      options: [{singleline: 'always', multiline: 'never'}],
     },
     {
       code: `
@@ -115,7 +115,7 @@ tester.run('html-comment-content-newline', rule, {
           -->
         </template>
         `,
-      options: [{ singleline: 'ignore', multiline: 'ignore' }],
+      options: [{singleline: 'ignore', multiline: 'ignore'}],
     },
 
     // exceptions
@@ -127,7 +127,7 @@ tester.run('html-comment-content-newline', rule, {
           ++++++++++++++++-->
         </template>
         `,
-      options: ['always', { exceptions: ['+'] }],
+      options: ['always', {exceptions: ['+']}],
     },
     {
       code: `
@@ -137,7 +137,7 @@ tester.run('html-comment-content-newline', rule, {
           +-++-++-++-++-++-+-->
         </template>
         `,
-      options: ['always', { exceptions: ['+-+'] }],
+      options: ['always', {exceptions: ['+-+']}],
     },
     {
       code: `
@@ -145,7 +145,7 @@ tester.run('html-comment-content-newline', rule, {
           <!--++++++++++++++++-->
         </template>
         `,
-      options: ['always', { exceptions: ['+'] }],
+      options: ['always', {exceptions: ['+']}],
     },
     {
       code: `
@@ -161,7 +161,7 @@ tester.run('html-comment-content-newline', rule, {
           ++xx-->
         </template>
         `,
-      options: ['always', { exceptions: ['+', '*', '++xx'] }],
+      options: ['always', {exceptions: ['+', '*', '++xx']}],
     },
     {
       code: `
@@ -169,7 +169,7 @@ tester.run('html-comment-content-newline', rule, {
           <!--++++++++++++++++ comment ++++++++++++++++-->
         </template>
         `,
-      options: ['never', { exceptions: ['+'] }],
+      options: ['never', {exceptions: ['+']}],
     },
 
     // directive
@@ -387,7 +387,7 @@ comment
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['+'] }],
+      options: ['always', {exceptions: ['+']}],
       errors: [
         {
           message: 'Expected line break after exception block.',
@@ -412,7 +412,7 @@ comment
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['*'] }],
+      options: ['always', {exceptions: ['*']}],
       errors: [
         {
           message: 'Expected line break after exception block.',
@@ -441,7 +441,7 @@ comment
           <!--#+#-#+#-#+#-comment #+#\n-->
         </template>
         `,
-      options: ['always', { exceptions: ['#+#-'] }],
+      options: ['always', {exceptions: ['#+#-']}],
       errors: [
         {
           message: 'Expected line break after exception block.',
@@ -466,7 +466,7 @@ comment
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['*', '++'] }],
+      options: ['always', {exceptions: ['*', '++']}],
       errors: [
         {
           message: 'Expected line break after exception block.',
@@ -491,7 +491,7 @@ comment
         </template>
         `,
       output: null,
-      options: ['always', { exceptions: ['*', '++'] }],
+      options: ['always', {exceptions: ['*', '++']}],
       errors: [
         {
           message: 'Expected line break after exception block.',

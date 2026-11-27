@@ -70,92 +70,92 @@ ruleTester.run("no-implicit-coercion", rule, {
 		"0 + foo",
 		"~foo.bar()",
 		"foo + 'bar'",
-		{ code: "foo + `${bar}`", languageOptions: { ecmaVersion: 6 } },
+		{code: "foo + `${bar}`", languageOptions: {ecmaVersion: 6}},
 
-		{ code: "!!foo", options: [{ boolean: false }] },
-		{ code: "~foo.indexOf(1)", options: [{ boolean: false }] },
-		{ code: "+foo", options: [{ number: false }] },
-		{ code: "-(-foo)", options: [{ number: false }] },
-		{ code: "foo - 0", options: [{ number: false }] },
-		{ code: "1*foo", options: [{ number: false }] },
-		{ code: '""+foo', options: [{ string: false }] },
-		{ code: 'foo += ""', options: [{ string: false }] },
-		{ code: "var a = !!foo", options: [{ boolean: true, allow: ["!!"] }] },
+		{code: "!!foo", options: [{boolean: false}]},
+		{code: "~foo.indexOf(1)", options: [{boolean: false}]},
+		{code: "+foo", options: [{number: false}]},
+		{code: "-(-foo)", options: [{number: false}]},
+		{code: "foo - 0", options: [{number: false}]},
+		{code: "1*foo", options: [{number: false}]},
+		{code: '""+foo', options: [{string: false}]},
+		{code: 'foo += ""', options: [{string: false}]},
+		{code: "var a = !!foo", options: [{boolean: true, allow: ["!!"]}]},
 		{
 			code: "var a = ~foo.indexOf(1)",
-			options: [{ boolean: true, allow: ["~"] }],
+			options: [{boolean: true, allow: ["~"]}],
 		},
-		{ code: "var a = ~foo", options: [{ boolean: true }] },
-		{ code: "var a = 1 * foo", options: [{ boolean: true, allow: ["*"] }] },
-		{ code: "- -foo", options: [{ number: true, allow: ["- -"] }] },
-		{ code: "foo - 0", options: [{ number: true, allow: ["-"] }] },
-		{ code: "var a = +foo", options: [{ boolean: true, allow: ["+"] }] },
+		{code: "var a = ~foo", options: [{boolean: true}]},
+		{code: "var a = 1 * foo", options: [{boolean: true, allow: ["*"]}]},
+		{code: "- -foo", options: [{number: true, allow: ["- -"]}]},
+		{code: "foo - 0", options: [{number: true, allow: ["-"]}]},
+		{code: "var a = +foo", options: [{boolean: true, allow: ["+"]}]},
 		{
 			code: 'var a = "" + foo',
-			options: [{ boolean: true, string: true, allow: ["+"] }],
+			options: [{boolean: true, string: true, allow: ["+"]}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7057
 		"'' + 'foo'",
-		{ code: "`` + 'foo'", languageOptions: { ecmaVersion: 6 } },
-		{ code: "'' + `${foo}`", languageOptions: { ecmaVersion: 6 } },
+		{code: "`` + 'foo'", languageOptions: {ecmaVersion: 6}},
+		{code: "'' + `${foo}`", languageOptions: {ecmaVersion: 6}},
 		"'foo' + ''",
-		{ code: "'foo' + ``", languageOptions: { ecmaVersion: 6 } },
-		{ code: "`${foo}` + ''", languageOptions: { ecmaVersion: 6 } },
+		{code: "'foo' + ``", languageOptions: {ecmaVersion: 6}},
+		{code: "`${foo}` + ''", languageOptions: {ecmaVersion: 6}},
 		"foo += 'bar'",
-		{ code: "foo += `${bar}`", languageOptions: { ecmaVersion: 6 } },
+		{code: "foo += `${bar}`", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "`a${foo}`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`${foo}b`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`${foo}${bar}`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "tag`${foo}`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "`${foo}`", languageOptions: { ecmaVersion: 6 } },
+		{code: "`${foo}`", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "`${foo}`",
 			options: [{}],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`${foo}`",
-			options: [{ disallowTemplateShorthand: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		"+42",
 
 		// https://github.com/eslint/eslint/issues/14623
 		"'' + String(foo)",
 		"String(foo) + ''",
-		{ code: "`` + String(foo)", languageOptions: { ecmaVersion: 6 } },
-		{ code: "String(foo) + ``", languageOptions: { ecmaVersion: 6 } },
+		{code: "`` + String(foo)", languageOptions: {ecmaVersion: 6}},
+		{code: "String(foo) + ``", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "`${'foo'}`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`${`foo`}`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`${String(foo)}`",
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// https://github.com/eslint/eslint/issues/16373
@@ -170,7 +170,7 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Boolean(foo)" },
+					data: {recommendation: "Boolean(foo)"},
 				},
 			],
 		},
@@ -180,7 +180,7 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Boolean((a, b))" },
+					data: {recommendation: "Boolean((a, b))"},
 				},
 			],
 		},
@@ -190,11 +190,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number((a, b))" },
+					data: {recommendation: "Number((a, b))"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number((a, b))" },
+							data: {recommendation: "Number((a, b))"},
 							output: "Number((a, b))",
 						},
 					],
@@ -207,11 +207,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number((a, b))" },
+					data: {recommendation: "Number((a, b))"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number((a, b))" },
+							data: {recommendation: "Number((a, b))"},
 							output: "Number((a, b))",
 						},
 					],
@@ -224,11 +224,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number((a, b))" },
+					data: {recommendation: "Number((a, b))"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number((a, b))" },
+							data: {recommendation: "Number((a, b))"},
 							output: "Number((a, b))",
 						},
 					],
@@ -241,11 +241,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number((a, b))" },
+					data: {recommendation: "Number((a, b))"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number((a, b))" },
+							data: {recommendation: "Number((a, b))"},
 							output: "Number((a, b))",
 						},
 					],
@@ -258,11 +258,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String((a, b))" },
+					data: {recommendation: "String((a, b))"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String((a, b))" },
+							data: {recommendation: "String((a, b))"},
 							output: "String((a, b))",
 						},
 					],
@@ -272,16 +272,16 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "`${(a, b)}`",
 			output: null,
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String((a, b))" },
+					data: {recommendation: "String((a, b))"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String((a, b))" },
+							data: {recommendation: "String((a, b))"},
 							output: "String((a, b))",
 						},
 					],
@@ -294,7 +294,7 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Boolean(foo + bar)" },
+					data: {recommendation: "Boolean(foo + bar)"},
 				},
 			],
 		},
@@ -304,11 +304,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Boolean(foo + bar)" },
+					data: {recommendation: "Boolean(foo + bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Boolean(foo + bar)" },
+							data: {recommendation: "Boolean(foo + bar)"},
 							output: "Boolean(foo + bar); var Boolean = null",
 						},
 					],
@@ -326,11 +326,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Boolean(foo + bar)" },
+					data: {recommendation: "Boolean(foo + bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Boolean(foo + bar)" },
+							data: {recommendation: "Boolean(foo + bar)"},
 							output: "Boolean(foo + bar)",
 						},
 					],
@@ -343,7 +343,7 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "foo.indexOf(1) !== -1" },
+					data: {recommendation: "foo.indexOf(1) !== -1"},
 				},
 			],
 		},
@@ -353,7 +353,7 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "foo.bar.indexOf(2) !== -1" },
+					data: {recommendation: "foo.bar.indexOf(2) !== -1"},
 				},
 			],
 		},
@@ -363,11 +363,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "Number(foo)",
 						},
 					],
@@ -380,11 +380,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "Number(foo)",
 						},
 					],
@@ -397,11 +397,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo.bar)" },
+					data: {recommendation: "Number(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo.bar)" },
+							data: {recommendation: "Number(foo.bar)"},
 							output: "Number(foo.bar)",
 						},
 					],
@@ -414,11 +414,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "Number(foo)",
 						},
 					],
@@ -431,11 +431,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "Number(foo)",
 						},
 					],
@@ -448,11 +448,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo.bar)" },
+					data: {recommendation: "Number(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo.bar)" },
+							data: {recommendation: "Number(foo.bar)"},
 							output: "Number(foo.bar)",
 						},
 					],
@@ -465,11 +465,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo.bar)" },
+					data: {recommendation: "Number(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo.bar)" },
+							data: {recommendation: "Number(foo.bar)"},
 							output: "Number(foo.bar)",
 						},
 					],
@@ -482,11 +482,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -496,15 +496,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "``+foo",
 			output: null,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -517,11 +517,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -531,15 +531,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "foo+``",
 			output: null,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -552,11 +552,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo.bar)" },
+					data: {recommendation: "String(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo.bar)" },
+							data: {recommendation: "String(foo.bar)"},
 							output: "String(foo.bar)",
 						},
 					],
@@ -566,15 +566,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "``+foo.bar",
 			output: null,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo.bar)" },
+					data: {recommendation: "String(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo.bar)" },
+							data: {recommendation: "String(foo.bar)"},
 							output: "String(foo.bar)",
 						},
 					],
@@ -587,11 +587,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo.bar)" },
+					data: {recommendation: "String(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo.bar)" },
+							data: {recommendation: "String(foo.bar)"},
 							output: "String(foo.bar)",
 						},
 					],
@@ -601,15 +601,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "foo.bar+``",
 			output: null,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo.bar)" },
+					data: {recommendation: "String(foo.bar)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo.bar)" },
+							data: {recommendation: "String(foo.bar)"},
 							output: "String(foo.bar)",
 						},
 					],
@@ -619,16 +619,16 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "`${foo}`",
 			output: null,
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -638,16 +638,16 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "`\\\n${foo}`",
 			output: null,
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -657,16 +657,16 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "`${foo}\\\n`",
 			output: null,
-			options: [{ disallowTemplateShorthand: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{disallowTemplateShorthand: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "String(foo)",
 						},
 					],
@@ -679,11 +679,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "foo = String(foo)" },
+					data: {recommendation: "foo = String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "foo = String(foo)" },
+							data: {recommendation: "foo = String(foo)"},
 							output: "foo = String(foo)",
 						},
 					],
@@ -693,15 +693,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "foo += ``",
 			output: null,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "foo = String(foo)" },
+					data: {recommendation: "foo = String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "foo = String(foo)" },
+							data: {recommendation: "foo = String(foo)"},
 							output: "foo = String(foo)",
 						},
 					],
@@ -711,37 +711,37 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "var a = !!foo",
 			output: "var a = Boolean(foo)",
-			options: [{ boolean: true, allow: ["~"] }],
+			options: [{boolean: true, allow: ["~"]}],
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Boolean(foo)" },
+					data: {recommendation: "Boolean(foo)"},
 				},
 			],
 		},
 		{
 			code: "var a = ~foo.indexOf(1)",
 			output: null,
-			options: [{ boolean: true, allow: ["!!"] }],
+			options: [{boolean: true, allow: ["!!"]}],
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "foo.indexOf(1) !== -1" },
+					data: {recommendation: "foo.indexOf(1) !== -1"},
 				},
 			],
 		},
 		{
 			code: "var a = 1 * foo",
 			output: null,
-			options: [{ boolean: true, allow: ["+"] }],
+			options: [{boolean: true, allow: ["+"]}],
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "var a = Number(foo)",
 						},
 					],
@@ -751,15 +751,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "var a = +foo",
 			output: null,
-			options: [{ boolean: true, allow: ["*"] }],
+			options: [{boolean: true, allow: ["*"]}],
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "var a = Number(foo)",
 						},
 					],
@@ -769,15 +769,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: 'var a = "" + foo',
 			output: null,
-			options: [{ boolean: true, allow: ["*"] }],
+			options: [{boolean: true, allow: ["*"]}],
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "var a = String(foo)",
 						},
 					],
@@ -787,16 +787,16 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "var a = `` + foo",
 			output: null,
-			options: [{ boolean: true, allow: ["*"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{boolean: true, allow: ["*"]}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(foo)" },
+					data: {recommendation: "String(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(foo)" },
+							data: {recommendation: "String(foo)"},
 							output: "var a = String(foo)",
 						},
 					],
@@ -809,11 +809,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "typeof Number(foo)",
 						},
 					],
@@ -826,11 +826,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(foo)" },
+					data: {recommendation: "Number(foo)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(foo)" },
+							data: {recommendation: "Number(foo)"},
 							output: "typeof Number(foo)",
 						},
 					],
@@ -840,15 +840,15 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "let x ='' + 1n;",
 			output: null,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "String(1n)" },
+					data: {recommendation: "String(1n)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "String(1n)" },
+							data: {recommendation: "String(1n)"},
 							output: "let x =String(1n);",
 						},
 					],
@@ -860,22 +860,22 @@ ruleTester.run("no-implicit-coercion", rule, {
 		{
 			code: "~foo?.indexOf(1)",
 			output: null,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "foo?.indexOf(1) >= 0" },
+					data: {recommendation: "foo?.indexOf(1) >= 0"},
 				},
 			],
 		},
 		{
 			code: "~(foo?.indexOf)(1)",
 			output: null,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "(foo?.indexOf)(1) !== -1" },
+					data: {recommendation: "(foo?.indexOf)(1) !== -1"},
 				},
 			],
 		},
@@ -887,11 +887,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(a)" },
+					data: {recommendation: "Number(a)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(a)" },
+							data: {recommendation: "Number(a)"},
 							output: "Number(a) / 2",
 						},
 					],
@@ -904,11 +904,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(a)" },
+					data: {recommendation: "Number(a)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(a)" },
+							data: {recommendation: "Number(a)"},
 							output: "(Number(a)) / 2",
 						},
 					],
@@ -921,11 +921,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(b)" },
+					data: {recommendation: "Number(b)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(b)" },
+							data: {recommendation: "Number(b)"},
 							output: "a * 1 / (Number(b))",
 						},
 					],
@@ -938,11 +938,11 @@ ruleTester.run("no-implicit-coercion", rule, {
 			errors: [
 				{
 					messageId: "implicitCoercion",
-					data: { recommendation: "Number(a)" },
+					data: {recommendation: "Number(a)"},
 					suggestions: [
 						{
 							messageId: "useRecommendation",
-							data: { recommendation: "Number(a)" },
+							data: {recommendation: "Number(a)"},
 							output: "Number(a) + 2",
 						},
 					],

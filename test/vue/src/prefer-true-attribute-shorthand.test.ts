@@ -2,7 +2,7 @@
  * @author Pig Fang
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -155,7 +155,7 @@ tester.run('prefer-true-attribute-shorthand', rule, {
         <input :value="true" :foo-bar="true" />
       </template>
       `,
-      options: ['always', { except: ['value', '/^foo-/'] }],
+      options: ['always', {except: ['value', '/^foo-/']}],
     },
     {
       filename: 'test.vue',
@@ -164,7 +164,7 @@ tester.run('prefer-true-attribute-shorthand', rule, {
         <input value foo-bar />
       </template>
       `,
-      options: ['never', { except: ['value', '/^foo-/'] }],
+      options: ['never', {except: ['value', '/^foo-/']}],
     },
   ],
   invalid: [
@@ -315,7 +315,7 @@ tester.run('prefer-true-attribute-shorthand', rule, {
         <MyComp value foo-bar />
       </template>`,
       output: null,
-      options: ['always', { except: ['value', '/^foo-/'] }],
+      options: ['always', {except: ['value', '/^foo-/']}],
       errors: [
         {
           messageId: 'expectLong',
@@ -372,7 +372,7 @@ tester.run('prefer-true-attribute-shorthand', rule, {
         <MyComp :value="true" :foo-bar="true" />
       </template>`,
       output: null,
-      options: ['never', { except: ['value', '/^foo-/'] }],
+      options: ['never', {except: ['value', '/^foo-/']}],
       errors: [
         {
           messageId: 'expectShort',

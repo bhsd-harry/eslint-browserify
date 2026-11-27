@@ -2,9 +2,9 @@
  * @fileoverview Prevent overwrite reserved keys
  * @author Armano
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const languageOptions: Linter.LanguageOptions = {
@@ -120,7 +120,7 @@ ruleTester.run('no-reserved-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Key '$el' is reserved.",
@@ -142,7 +142,7 @@ ruleTester.run('no-reserved-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Key '$el' is reserved.",
@@ -164,7 +164,7 @@ ruleTester.run('no-reserved-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Key '$el' is reserved.",
@@ -184,7 +184,7 @@ ruleTester.run('no-reserved-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Keys starting with '_' are reserved in '_foo' group.",
@@ -206,7 +206,7 @@ ruleTester.run('no-reserved-keys', rule, {
           }
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Keys starting with '_' are reserved in '_foo' group.",
@@ -226,7 +226,7 @@ ruleTester.run('no-reserved-keys', rule, {
           })
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Keys starting with '_' are reserved in '_foo' group.",
@@ -246,7 +246,7 @@ ruleTester.run('no-reserved-keys', rule, {
           })
         })
       `,
-      languageOptions: { ecmaVersion: 6 },
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Keys starting with '_' are reserved in '_foo' group.",
@@ -266,8 +266,8 @@ ruleTester.run('no-reserved-keys', rule, {
           }
         })
       `,
-      options: [{ reserved: ['bar'], groups: ['foo'] }],
-      languageOptions: { ecmaVersion: 6 },
+      options: [{reserved: ['bar'], groups: ['foo']}],
+      languageOptions: {ecmaVersion: 6},
       errors: [
         {
           message: "Key 'bar' is reserved.",
@@ -287,7 +287,7 @@ ruleTester.run('no-reserved-keys', rule, {
         })
       </script>
       `,
-      languageOptions: { parser: vueEslintParser, ecmaVersion: 6 },
+      languageOptions: {parser: vueEslintParser, ecmaVersion: 6},
       errors: [
         {
           message: "Key '$el' is reserved.",

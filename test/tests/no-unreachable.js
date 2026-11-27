@@ -30,7 +30,7 @@ ruleTester.run("no-unreachable", rule, {
 		"function foo() { return x; var x; }",
 		{
 			code: "throw new Error(); import foo from 'foo';",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		"function foo() { var x = 1; var y = 2; }",
 		"function foo() { var x = 1; var y = 2; return; }",
@@ -77,29 +77,29 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class C { foo = reachable; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { foo = reachable; constructor() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C extends B { foo = reachable; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C extends B { foo = reachable; constructor() { super(); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C extends B { static foo = reachable; constructor() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
 		{
 			code: "throw new Error(); import foo from 'foo'; foo();",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -112,7 +112,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "throw new Error(); foo(); import foo from 'foo'; foo();",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -372,7 +372,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "const arrow_direction = arrow => {  switch (arrow) { default: throw new Error();  }; g() }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -583,7 +583,7 @@ ruleTester.run("no-unreachable", rule, {
 		 */
 		{
 			code: "class C extends B { foo; constructor() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -596,7 +596,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class C extends B { foo = unreachable + code; constructor() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -609,7 +609,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class C extends B { foo; bar; constructor() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -622,7 +622,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class C extends B { foo; constructor() {} bar; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -642,7 +642,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "(class extends B { foo; constructor() {} bar; })",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -662,7 +662,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class B extends A { x; constructor() { class C extends D { [super().x]; constructor() {} } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -675,7 +675,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class B extends A { x; constructor() { class C extends super().x { y; constructor() {} } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",
@@ -688,7 +688,7 @@ ruleTester.run("no-unreachable", rule, {
 		},
 		{
 			code: "class B extends A { x; static y; z; static q; constructor() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unreachableCode",

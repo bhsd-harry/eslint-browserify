@@ -35,100 +35,100 @@ ruleTester.run("no-eval", rule, {
 		"window.eval('foo')",
 		{
 			code: "window.eval('foo')",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 		},
 		{
 			code: "window.noeval('foo')",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "function foo() { var eval = 'foo'; window[eval]('foo') }",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		"global.eval('foo')",
 		{
 			code: "global.noeval('foo')",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 		},
 		{
 			code: "function foo() { var eval = 'foo'; global[eval]('foo') }",
 			languageOptions: {
 				sourceType: "commonjs",
-				globals: { global: "readonly" },
+				globals: {global: "readonly"},
 			},
 		},
 		"globalThis.eval('foo')",
 		{
 			code: "globalThis.eval('foo')",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "globalThis.noneval('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "function foo() { var eval = 'foo'; globalThis[eval]('foo') }",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		"this.noeval('foo');",
 		"function foo() { 'use strict'; this.eval('foo'); }",
 		{
 			code: "'use strict'; this.eval('foo');",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "this.eval('foo');",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { this.eval('foo'); }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { this.eval('foo'); }",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 		"var obj = {foo: function() { this.eval('foo'); }}",
 		"var obj = {}; obj.foo = function() { this.eval('foo'); }",
 		{
 			code: "() => { this.eval('foo') }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function f() { 'use strict'; () => { this.eval('foo') } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function f() { 'use strict'; () => { this.eval('foo') } })",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class C extends function () { this.eval('foo'); } {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() { this.eval(); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static foo() { this.eval(); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { field = this.eval(); }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { field = () => this.eval(); }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { static { this.eval(); } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// User-defined this.eval in callbacks
@@ -137,106 +137,106 @@ ruleTester.run("no-eval", rule, {
 		"['1+1'].flatMap(function (str) { return this.eval(str); }, new Evaluator);",
 		{
 			code: "Array.fromAsync(values, async function (value) { return this.eval(await value); }, context);",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 
 		// Allows indirect eval
-		{ code: "(0, eval)('foo')", options: [{ allowIndirect: true }] },
+		{code: "(0, eval)('foo')", options: [{allowIndirect: true}]},
 		{
 			code: "(0, window.eval)('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { globals: { window: "readonly" } },
+			options: [{allowIndirect: true}],
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "(0, window['eval'])('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { globals: { window: "readonly" } },
+			options: [{allowIndirect: true}],
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "var EVAL = eval; EVAL('foo')",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 		},
 		{
 			code: "var EVAL = this.eval; EVAL('foo')",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 		},
 		{
 			code: "(function(exe){ exe('foo') })(eval);",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 		},
 		{
 			code: "window.eval('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { globals: { window: "readonly" } },
+			options: [{allowIndirect: true}],
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "window.window.eval('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { globals: { window: "readonly" } },
+			options: [{allowIndirect: true}],
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "window.window['eval']('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { globals: { window: "readonly" } },
+			options: [{allowIndirect: true}],
+			languageOptions: {globals: {window: "readonly"}},
 		},
 		{
 			code: "global.eval('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { sourceType: "commonjs" },
+			options: [{allowIndirect: true}],
+			languageOptions: {sourceType: "commonjs"},
 		},
 		{
 			code: "global.global.eval('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { sourceType: "commonjs" },
+			options: [{allowIndirect: true}],
+			languageOptions: {sourceType: "commonjs"},
 		},
-		{ code: "this.eval('foo')", options: [{ allowIndirect: true }] },
+		{code: "this.eval('foo')", options: [{allowIndirect: true}]},
 		{
 			code: "function foo() { this.eval('foo') }",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 		},
 		{
 			code: "(0, globalThis.eval)('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{allowIndirect: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "(0, globalThis['eval'])('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{allowIndirect: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var EVAL = globalThis.eval; EVAL('foo')",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 		},
 		{
 			code: "function foo() { globalThis.eval('foo') }",
-			options: [{ allowIndirect: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{allowIndirect: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "globalThis.globalThis.eval('foo');",
-			options: [{ allowIndirect: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{allowIndirect: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "eval?.('foo')",
-			options: [{ allowIndirect: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{allowIndirect: true}],
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "window?.eval('foo')",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { window: "readonly" },
+				globals: {window: "readonly"},
 			},
 		},
 		{
 			code: "(window?.eval)('foo')",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { window: "readonly" },
+				globals: {window: "readonly"},
 			},
 		},
 
@@ -244,25 +244,25 @@ ruleTester.run("no-eval", rule, {
 		"function Φ() { this.eval('foo'); }",
 		{
 			code: "function 𐐀() { this.eval('foo'); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"Φ = function() { this.eval('foo'); };",
 		{
 			code: "𐐀 = function() { this.eval('foo'); };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"var Φ = function() { this.eval('foo'); };",
 		{
 			code: "var 𐐀 = function() { this.eval('foo'); };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function f(Φ = function() { this.eval('foo'); }) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function f(𐐀 = function() { this.eval('foo'); }) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -300,7 +300,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "eval(foo)",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -311,7 +311,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "eval('foo')",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -322,7 +322,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "function foo(eval) { eval('foo') }",
-			options: [{ allowIndirect: true }],
+			options: [{allowIndirect: true}],
 			errors: [
 				{
 					messageId: "unexpected",
@@ -345,7 +345,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "(0, window.eval)('foo')",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -356,7 +356,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "(0, window['eval'])('foo')",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -407,7 +407,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "() => { this.eval('foo'); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -418,7 +418,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "() => { 'use strict'; this.eval('foo'); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -429,7 +429,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "'use strict'; () => { this.eval('foo'); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -440,7 +440,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "() => { 'use strict'; () => { this.eval('foo'); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -461,7 +461,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "window.eval('foo')",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -472,7 +472,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "window.window.eval('foo')",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -483,7 +483,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "window.window['eval']('foo')",
-			languageOptions: { globals: { window: "readonly" } },
+			languageOptions: {globals: {window: "readonly"}},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -494,7 +494,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "global.eval('foo')",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -505,7 +505,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "global.global.eval('foo')",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -516,7 +516,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "global.global[`eval`]('foo')",
-			languageOptions: { ecmaVersion: 6, sourceType: "commonjs" },
+			languageOptions: {ecmaVersion: 6, sourceType: "commonjs"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -557,7 +557,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "var EVAL = globalThis.eval; EVAL('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -568,7 +568,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "globalThis.eval('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -579,7 +579,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "globalThis.globalThis.eval('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -590,7 +590,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "globalThis.globalThis['eval']('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -601,7 +601,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "(0, globalThis.eval)('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -612,7 +612,7 @@ ruleTester.run("no-eval", rule, {
 		},
 		{
 			code: "(0, globalThis['eval'])('foo')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -627,69 +627,69 @@ ruleTester.run("no-eval", rule, {
 			code: "window?.eval('foo')",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { window: "readonly" },
+				globals: {window: "readonly"},
 			},
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "(window?.eval)('foo')",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { window: "readonly" },
+				globals: {window: "readonly"},
 			},
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "(window?.window).eval('foo')",
 			languageOptions: {
 				ecmaVersion: 2020,
-				globals: { window: "readonly" },
+				globals: {window: "readonly"},
 			},
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// Class fields
 		{
 			code: "class C { [this.eval('foo')] }",
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "'use strict'; class C { [this.eval('foo')] }",
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "unexpected"}],
 		},
 
 		{
 			code: "class A { static {} [this.eval()]; }",
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// in es3, "use strict" directives do not apply
 		{
 			code: "function foo() { 'use strict'; this.eval(); }",
-			languageOptions: { ecmaVersion: 3 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 3},
+			errors: [{messageId: "unexpected"}],
 		},
 
 		// this.eval in callbacks (not user-defined)
 		{
 			code: "array.findLast(x => this.eval.includes(x), { eval: 'abc' });",
-			languageOptions: { ecmaVersion: 2023 },
-			errors: [{ messageId: "unexpected" }],
+			languageOptions: {ecmaVersion: 2023},
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "callbacks.findLastIndex(function (cb) { return cb(eval); }, this);",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "['1+1'].flatMap(function (str) { return this.eval(str); });",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 		{
 			code: "['1'].reduce(function (a, b) { return this.eval(a) ? a : b; }, '0');",
-			errors: [{ messageId: "unexpected" }],
+			errors: [{messageId: "unexpected"}],
 		},
 	],
 });

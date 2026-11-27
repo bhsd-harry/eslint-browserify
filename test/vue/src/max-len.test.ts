@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -61,7 +61,7 @@ export default {name:'A'}
 <template><div class="foo">120 columns ............................................................... </div></template>
 <script>export default { name:'A' } /* 120 columns ......................................................... */</script>
 `,
-      options: [{ code: 120 }],
+      options: [{code: 120}],
     },
     {
       filename: 'test.vue',
@@ -69,14 +69,14 @@ export default {name:'A'}
 <template><div class="foo">120 columns ............................................................... </div></template>
 <script>export default { name:'A' } /* 80 columns .................. */</script>
 `,
-      options: [{ template: 120 }],
+      options: [{template: 120}],
     },
     {
       filename: 'test.vue',
       code: `
 <template><div class="foo">120 columns - The script and template are on the same line </div></template><script></script>
 `,
-      options: [{ template: 120 }],
+      options: [{template: 120}],
     },
     // ignores
     // - ignorePattern
@@ -94,7 +94,7 @@ export default {name:'A'}
 export default { name: 'foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo' }
 </script>
 `,
-      options: [{ ignorePattern: 'foooooooooooooooooo' }],
+      options: [{ignorePattern: 'foooooooooooooooooo'}],
     },
     // - ignoreComments
     {
@@ -116,7 +116,7 @@ var b /* comment */ // trailing comments .......................................
 /* full line comment ......................................................... */
 </script>
 `,
-      options: [{ ignoreComments: true }],
+      options: [{ignoreComments: true}],
     },
     {
       filename: 'test.vue',
@@ -137,7 +137,7 @@ var b /* comment */ // trailing comments .......................................
   </div> <!-- comment --><!-- HTML trailing comments ........................ -->
 </template>
 `,
-      options: [{ ignoreComments: true }],
+      options: [{ignoreComments: true}],
     },
     // - ignoreUrls: true
     {
@@ -151,7 +151,7 @@ var b /* comment */ // trailing comments .......................................
 var a = 'https://www.example.com/long/long/long/long/long/long/long/long/long/long'
 </script>
 `,
-      options: [{ ignoreUrls: true }],
+      options: [{ignoreUrls: true}],
     },
     {
       filename: 'test.vue',
@@ -164,7 +164,7 @@ var a = 'https://www.example.com/long/long/long/long/long/long/long/long/long/lo
   </div>
 </template>
 `,
-      options: [{ ignoreUrls: true }],
+      options: [{ignoreUrls: true}],
     },
     // - ignoreStrings: true
     {
@@ -183,7 +183,7 @@ var a = 'https://www.example.com/long/long/long/long/long/long/long/long/long/lo
 var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong'
 </script>
 `,
-      options: [{ ignoreStrings: true }],
+      options: [{ignoreStrings: true}],
     },
     {
       filename: 'test.vue',
@@ -201,7 +201,7 @@ var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong
   </div>
 </template>
 `,
-      options: [{ ignoreStrings: true }],
+      options: [{ignoreStrings: true}],
     },
     // - ignoreTemplateLiterals: true
     {
@@ -217,7 +217,7 @@ var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong
 var b = \`template-looooooooooooooooooooooooooooooooooooooooooooooooooooooooooong\`
 </script>
 `,
-      options: [{ ignoreTemplateLiterals: true }],
+      options: [{ignoreTemplateLiterals: true}],
     },
     {
       filename: 'test.vue',
@@ -232,7 +232,7 @@ var b = \`template-looooooooooooooooooooooooooooooooooooooooooooooooooooooooooon
   </div>
 </template>
 `,
-      options: [{ ignoreTemplateLiterals: true }],
+      options: [{ignoreTemplateLiterals: true}],
     },
     // - ignoreRegExpLiterals: true
     {
@@ -248,7 +248,7 @@ var b = \`template-looooooooooooooooooooooooooooooooooooooooooooooooooooooooooon
 var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b)
 </script>
 `,
-      options: [{ ignoreRegExpLiterals: true }],
+      options: [{ignoreRegExpLiterals: true}],
     },
     {
       filename: 'test.vue',
@@ -263,7 +263,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
   </div>
 </template>
 `,
-      options: [{ ignoreRegExpLiterals: true }],
+      options: [{ignoreRegExpLiterals: true}],
     },
     // - ignoreHTMLAttributeValues: true
     {
@@ -274,7 +274,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
   </div>
 </template>
 `,
-      options: [{ ignoreHTMLAttributeValues: true }],
+      options: [{ignoreHTMLAttributeValues: true}],
     },
     // - ignoreHTMLTextContents: true
     {
@@ -287,7 +287,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
   </div>
 </template>
 `,
-      options: [{ ignoreHTMLTextContents: true }],
+      options: [{ignoreHTMLTextContents: true}],
     },
     // ignore `<style>` and custom block
     {
@@ -353,7 +353,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
 <template><div class="foo">121 columns ................................................................ </div></template>
 <script>export default { name:'A' } /* 121 columns .......................................................... */</script>
 `,
-      options: [{ code: 120 }],
+      options: [{code: 120}],
       errors: [
         {
           message: 'This line has a length of 121. Maximum allowed is 120.',
@@ -377,7 +377,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
 <template><div class="foo">121 columns ................................................................ </div></template>
 <script>export default { name:'A' } /* 81 columns ................... */</script>
 `,
-      options: [{ template: 120 }],
+      options: [{template: 120}],
       errors: [
         {
           message: 'This line has a length of 121. Maximum allowed is 120.',
@@ -400,7 +400,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
       code: `
 <template><div class="foo">121 columns - The script and template are on the same line. </div></template><script></script>
 `,
-      options: [{ template: 120 }],
+      options: [{template: 120}],
       errors: [
         {
           message: 'This line has a length of 121. Maximum allowed is 120.',
@@ -416,7 +416,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
       code: `
 <template><div class="foo">121 columns - The script and template are on the same line. </div></template><script></script>
 `,
-      options: [{ code: 120, template: 80 }],
+      options: [{code: 120, template: 80}],
       errors: [
         {
           message: 'This line has a length of 121. Maximum allowed is 120.',
@@ -675,7 +675,7 @@ var b /* comment */ // trailing comments .......................................
 /* full line comment ......................................................... */
 </script>
 `,
-      options: [{ ignoreComments: true }],
+      options: [{ignoreComments: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -706,7 +706,7 @@ var b /* comment */ // trailing comments .......................................
   </div> <!-- comment --><!-- HTML trailing comments ........................ -->
 </template>
 `,
-      options: [{ ignoreComments: true }],
+      options: [{ignoreComments: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -738,7 +738,7 @@ var b /* comment */ // trailing comments .......................................
 /* full line comment ......................................................... */
 </script>
 `,
-      options: [{ ignoreTrailingComments: true }],
+      options: [{ignoreTrailingComments: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -790,7 +790,7 @@ var b /* comment */ // trailing comments .......................................
   </div> <!-- comment --><!-- HTML trailing comments ........................ -->
 </template>
 `,
-      options: [{ ignoreTrailingComments: true }],
+      options: [{ignoreTrailingComments: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -994,7 +994,7 @@ var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong
 var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong'
 </script>
 `,
-      options: [{ ignoreStrings: true }],
+      options: [{ignoreStrings: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -1022,7 +1022,7 @@ var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong
   </div>
 </template>
 `,
-      options: [{ ignoreStrings: true }],
+      options: [{ignoreStrings: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -1142,7 +1142,7 @@ var a = 'str-loooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong
 var b = \`template-looooooooooooooooooooooooooooooooooooooooooooooooooooooooooong\`
 </script>
 `,
-      options: [{ ignoreTemplateLiterals: true }],
+      options: [{ignoreTemplateLiterals: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -1175,7 +1175,7 @@ var b = \`template-looooooooooooooooooooooooooooooooooooooooooooooooooooooooooon
   </div>
 </template>
 `,
-      options: [{ ignoreTemplateLiterals: true }],
+      options: [{ignoreTemplateLiterals: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -1319,7 +1319,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
     {
       filename: 'test.vue',
       code: `<template><div> 41 cols </div></template>`,
-      options: [{ code: 40 }],
+      options: [{code: 40}],
       errors: [
         {
           message: 'This line has a length of 41. Maximum allowed is 40.',
@@ -1348,7 +1348,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
     {
       filename: 'test.vue',
       code: `<template><div>\t41\tcols\t</div></template>`,
-      options: [{ code: 40, tabWidth: 4 }],
+      options: [{code: 40, tabWidth: 4}],
       errors: [
         {
           message: 'This line has a length of 45. Maximum allowed is 40.',
@@ -1362,7 +1362,7 @@ var a = /regexploooooooooooooooooooooooooooooooooooooooooooooooooooooong/.test(b
     {
       filename: 'test.vue',
       code: `<template><div>\t41\tcols\t</div></template>`,
-      options: [{ code: 40, tabWidth: 3 }],
+      options: [{code: 40, tabWidth: 3}],
       errors: [
         {
           message: 'This line has a length of 44. Maximum allowed is 40.',
@@ -1392,7 +1392,7 @@ var a;  // 41 cols comment                      *
 */
 </script>
 `,
-      options: [{ comments: 40 }],
+      options: [{comments: 40}],
       errors: [
         {
           message:
@@ -1476,7 +1476,7 @@ var a = '81 columns          ignoreStrings                                     '
 var b = \`81 columns                                                            \`;
 /* 81 columns                                                                  */
       `,
-      options: [{ ignoreStrings: true }],
+      options: [{ignoreStrings: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -1501,7 +1501,7 @@ var a = '81 columns                                                            '
 var b = \`81 columns                                                            \`;
 /* 81 columns                                                                  */
       `,
-      options: [{ ignoreComments: true }],
+      options: [{ignoreComments: true}],
       errors: [
         {
           message: 'This line has a length of 81. Maximum allowed is 80.',
@@ -1528,7 +1528,7 @@ var b = \`81 columns                                                            
 41 cols                                 *
 */
 `,
-      options: [{ comments: 40 }],
+      options: [{comments: 40}],
       errors: [
         {
           message:

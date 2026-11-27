@@ -22,49 +22,49 @@ ruleTester.run("func-name-matching", rule, {
 	valid: [
 		"var foo;",
 		"var foo = function foo() {};",
-		{ code: "var foo = function foo() {};", options: ["always"] },
-		{ code: "var foo = function bar() {};", options: ["never"] },
+		{code: "var foo = function foo() {};", options: ["always"]},
+		{code: "var foo = function bar() {};", options: ["never"]},
 		"var foo = function() {}",
-		{ code: "var foo = () => {}", languageOptions: { ecmaVersion: 6 } },
+		{code: "var foo = () => {}", languageOptions: {ecmaVersion: 6}},
 		"foo = function foo() {};",
-		{ code: "foo = function foo() {};", options: ["always"] },
-		{ code: "foo = function bar() {};", options: ["never"] },
+		{code: "foo = function foo() {};", options: ["always"]},
+		{code: "foo = function bar() {};", options: ["never"]},
 		{
 			code: "foo &&= function foo() {};",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "obj.foo ||= function foo() {};",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "obj['foo'] ??= function foo() {};",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		"obj.foo = function foo() {};",
-		{ code: "obj.foo = function foo() {};", options: ["always"] },
-		{ code: "obj.foo = function bar() {};", options: ["never"] },
+		{code: "obj.foo = function foo() {};", options: ["always"]},
+		{code: "obj.foo = function bar() {};", options: ["never"]},
 		"obj.foo = function() {};",
-		{ code: "obj.foo = function() {};", options: ["always"] },
-		{ code: "obj.foo = function() {};", options: ["never"] },
+		{code: "obj.foo = function() {};", options: ["always"]},
+		{code: "obj.foo = function() {};", options: ["never"]},
 		"obj.bar.foo = function foo() {};",
-		{ code: "obj.bar.foo = function foo() {};", options: ["always"] },
-		{ code: "obj.bar.foo = function baz() {};", options: ["never"] },
+		{code: "obj.bar.foo = function foo() {};", options: ["always"]},
+		{code: "obj.bar.foo = function baz() {};", options: ["never"]},
 		"obj['foo'] = function foo() {};",
-		{ code: "obj['foo'] = function foo() {};", options: ["always"] },
-		{ code: "obj['foo'] = function bar() {};", options: ["never"] },
+		{code: "obj['foo'] = function foo() {};", options: ["always"]},
+		{code: "obj['foo'] = function bar() {};", options: ["never"]},
 		"obj['foo//bar'] = function foo() {};",
-		{ code: "obj['foo//bar'] = function foo() {};", options: ["always"] },
-		{ code: "obj['foo//bar'] = function foo() {};", options: ["never"] },
+		{code: "obj['foo//bar'] = function foo() {};", options: ["always"]},
+		{code: "obj['foo//bar'] = function foo() {};", options: ["never"]},
 		"obj[foo] = function bar() {};",
-		{ code: "obj[foo] = function bar() {};", options: ["always"] },
-		{ code: "obj[foo] = function bar() {};", options: ["never"] },
+		{code: "obj[foo] = function bar() {};", options: ["always"]},
+		{code: "obj[foo] = function bar() {};", options: ["never"]},
 		"var obj = {foo: function foo() {}};",
-		{ code: "var obj = {foo: function foo() {}};", options: ["always"] },
-		{ code: "var obj = {foo: function bar() {}};", options: ["never"] },
+		{code: "var obj = {foo: function foo() {}};", options: ["always"]},
+		{code: "var obj = {foo: function bar() {}};", options: ["never"]},
 		"var obj = {'foo': function foo() {}};",
-		{ code: "var obj = {'foo': function foo() {}};", options: ["always"] },
-		{ code: "var obj = {'foo': function bar() {}};", options: ["never"] },
+		{code: "var obj = {'foo': function foo() {}};", options: ["always"]},
+		{code: "var obj = {'foo': function bar() {}};", options: ["never"]},
 		"var obj = {'foo//bar': function foo() {}};",
 		{
 			code: "var obj = {'foo//bar': function foo() {}};",
@@ -75,506 +75,506 @@ ruleTester.run("func-name-matching", rule, {
 			options: ["never"],
 		},
 		"var obj = {foo: function() {}};",
-		{ code: "var obj = {foo: function() {}};", options: ["always"] },
-		{ code: "var obj = {foo: function() {}};", options: ["never"] },
+		{code: "var obj = {foo: function() {}};", options: ["always"]},
+		{code: "var obj = {foo: function() {}};", options: ["never"]},
 		{
 			code: "var obj = {[foo]: function bar() {}} ",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var obj = {['x' + 2]: function bar(){}};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"obj['x' + 2] = function bar(){};",
 		{
 			code: "var [ bar ] = [ function bar(){} ];",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function a(foo = function bar() {}) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"module.exports = function foo(name) {};",
 		"module['exports'] = function foo(name) {};",
 		{
 			code: "module.exports = function foo(name) {};",
-			options: [{ includeCommonJSModuleExports: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{includeCommonJSModuleExports: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "module.exports = function foo(name) {};",
-			options: ["always", { includeCommonJSModuleExports: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {includeCommonJSModuleExports: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "module.exports = function foo(name) {};",
-			options: ["never", { includeCommonJSModuleExports: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {includeCommonJSModuleExports: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "module['exports'] = function foo(name) {};",
-			options: [{ includeCommonJSModuleExports: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{includeCommonJSModuleExports: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "module['exports'] = function foo(name) {};",
-			options: ["always", { includeCommonJSModuleExports: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {includeCommonJSModuleExports: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "module['exports'] = function foo(name) {};",
-			options: ["never", { includeCommonJSModuleExports: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {includeCommonJSModuleExports: false}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({['foo']: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({['foo']: function foo() {}})",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({['foo']: function bar() {}})",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({['❤']: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[foo]: function bar() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[null]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[1]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[true]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[`x`]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[/abc/]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[[1, 2, 3]]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({[{x: 1}]: function foo() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[] = function foo() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({} = function foo() {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "[a] = function foo() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({a} = function foo() {})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [] = function foo() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var {} = function foo() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var [a] = function foo() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var {a} = function foo() {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ value: function value() {} })",
-			options: [{ considerPropertyDescriptor: true }],
+			options: [{considerPropertyDescriptor: true}],
 		},
 		{
 			code: "obj.foo = function foo() {};",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "obj.bar.foo = function foo() {};",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "var obj = {foo: function foo() {}};",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "var obj = {foo: function() {}};",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "var obj = { value: function value() {} }",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.create(proto, { bar: { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperty(foo, 'b' + 'ar', { value: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperties(foo, { ['bar']: { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.create(proto, { ['bar']: { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.defineProperty(foo, 'bar', { value() {} })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { value() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Object.create(proto, { bar: { value() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'b' + 'ar', { value: function baz() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { value() {} })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo({ value: function value() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperties(foo, { 'bar': { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.create(proto, { 'bar': { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperties(foo, { 1: { value: function foo() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperties(foo, { 'foo-bar': { value: function foo() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperty(foo, 'foo-bar', { value: function foo() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperty(foo, 'bar', { 'value': function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { ['value']: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperty({ value: function value() {} }, 'bar', {})",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.defineProperties({ bar: { value: function value() {} } }, {})",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.create({ bar: { value: function value() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 		{
 			code: "Object.create(proto, { ...{ value: function value() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 		},
 
 		// class fields, private names are ignored
 		{
 			code: "class C { x = function () {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = function () {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 'x' = function () {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 'x' = function () {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x = function () {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x = function () {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [x] = function () {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [x] = function () {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { ['x'] = function () {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { ['x'] = function () {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = function x() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = function y() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 'x' = function x() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 'x' = function y() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x = function x() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x = function x() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x = function y() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x = function y() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [x] = function x() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [x] = function x() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [x] = function y() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [x] = function y() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { ['x'] = function x() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { ['x'] = function y() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 'xy ' = function foo() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 'xy ' = function xy() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { ['xy '] = function foo() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { ['xy '] = function xy() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 1 = function x0() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { 1 = function x1() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [1] = function x0() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [1] = function x1() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [f()] = function g() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { [f()] = function f() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static x = function x() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static x = function y() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = (function y() {})(); }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { x = (function x() {})(); }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class { x = function x() {}; })",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "(class { x = function y() {}; })",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { this.#x = function x() {}; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { this.#x = function x() {}; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { this.#x = function y() {}; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { this.#x = function y() {}; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { a.b.#x = function x() {}; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { a.b.#x = function x() {}; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { a.b.#x = function y() {}; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #x; foo() { a.b.#x = function y() {}; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "var obj = { '\\u1885': function foo() {} };", // not a valid identifier in es5
@@ -588,187 +588,187 @@ ruleTester.run("func-name-matching", rule, {
 		{
 			code: "let foo = function bar() {};",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchVariable",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "let foo = function bar() {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchVariable",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo = function bar() {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchVariable",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "foo &&= function bar() {};",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "matchVariable",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "obj.foo ||= function bar() {};",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "obj['foo'] ??= function bar() {};",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "obj.foo = function bar() {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "obj.bar.foo = function bar() {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "obj['foo'] = function bar() {};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "let obj = {foo: function bar() {}};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "let obj = {'foo': function bar() {}};",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "({['foo']: function bar() {}})",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "module.exports = function foo(name) {};",
-			options: [{ includeCommonJSModuleExports: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{includeCommonJSModuleExports: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "exports" },
+					data: {funcName: "foo", name: "exports"},
 				},
 			],
 		},
 		{
 			code: "module.exports = function foo(name) {};",
-			options: ["always", { includeCommonJSModuleExports: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {includeCommonJSModuleExports: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "exports" },
+					data: {funcName: "foo", name: "exports"},
 				},
 			],
 		},
 		{
 			code: "module.exports = function exports(name) {};",
-			options: ["never", { includeCommonJSModuleExports: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {includeCommonJSModuleExports: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "exports", name: "exports" },
+					data: {funcName: "exports", name: "exports"},
 				},
 			],
 		},
 		{
 			code: "module['exports'] = function foo(name) {};",
-			options: [{ includeCommonJSModuleExports: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{includeCommonJSModuleExports: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "exports" },
+					data: {funcName: "foo", name: "exports"},
 				},
 			],
 		},
 		{
 			code: "module['exports'] = function foo(name) {};",
-			options: ["always", { includeCommonJSModuleExports: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {includeCommonJSModuleExports: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "exports" },
+					data: {funcName: "foo", name: "exports"},
 				},
 			],
 		},
 		{
 			code: "module['exports'] = function exports(name) {};",
-			options: ["never", { includeCommonJSModuleExports: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {includeCommonJSModuleExports: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "exports", name: "exports" },
+					data: {funcName: "exports", name: "exports"},
 				},
 			],
 		},
@@ -778,7 +778,7 @@ ruleTester.run("func-name-matching", rule, {
 			errors: [
 				{
 					messageId: "notMatchVariable",
-					data: { funcName: "foo", name: "foo" },
+					data: {funcName: "foo", name: "foo"},
 				},
 			],
 		},
@@ -788,7 +788,7 @@ ruleTester.run("func-name-matching", rule, {
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "foo", name: "foo" },
+					data: {funcName: "foo", name: "foo"},
 				},
 			],
 		},
@@ -797,250 +797,250 @@ ruleTester.run("func-name-matching", rule, {
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "value" },
+					data: {funcName: "bar", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperty(foo, 'bar', { value: function baz() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { value: function baz() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.create(proto, { bar: { value: function baz() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "var obj = { value: function foo(name) {} }",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "value" },
+					data: {funcName: "foo", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["never", { considerPropertyDescriptor: true }],
+			options: ["never", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { value: function bar() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
+			options: ["never", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.create(proto, { bar: { value: function bar() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
+			options: ["never", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { value: function baz() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["never", { considerPropertyDescriptor: true }],
+			options: ["never", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "foo({ value: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "value" },
+					data: {funcName: "bar", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, { 'bar': { value: function baz() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.create(proto, { 'bar': { value: function bar() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
+			options: ["never", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, { ['bar']: { value: function baz() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperty(foo, '\\u1885', { value: function foo() {} })", // valid identifier in es2015
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "\u1885" },
+					data: {funcName: "foo", name: "\u1885"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, { '\\u1885': { value: function foo() {} } })", // valid identifier in es2015
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "\u1885" },
+					data: {funcName: "foo", name: "\u1885"},
 				},
 			],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { 'value': function baz() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, { bar: { ['value']: function bar() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
+			options: ["never", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperty({ value: function bar() {} }, 'bar', {})",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "value" },
+					data: {funcName: "bar", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperty({ value: function foo() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "value" },
+					data: {funcName: "foo", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.create({ bar: { value: function bar() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "value" },
+					data: {funcName: "bar", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.create(proto, { ...{ value: function foo() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "value" },
+					data: {funcName: "foo", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Object.defineProperties(foo, [[{ value: function foo() {} }]])",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "value" },
+					data: {funcName: "foo", name: "value"},
 				},
 			],
 		},
 		{
 			code: "let Object; Object.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
+			options: ["always", {considerPropertyDescriptor: true}],
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "value" },
+					data: {funcName: "bar", name: "value"},
 				},
 			],
 		},
 		{
 			code: "Reflect.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { globals: { Reflect: "off" } },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {globals: {Reflect: "off"}},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "value" },
+					data: {funcName: "bar", name: "value"},
 				},
 			],
 		},
@@ -1048,99 +1048,99 @@ ruleTester.run("func-name-matching", rule, {
 		// Optional chaining
 		{
 			code: "(obj?.aaa).foo = function bar() {};",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "bar", name: "foo" },
+					data: {funcName: "bar", name: "foo"},
 				},
 			],
 		},
 		{
 			code: "Object?.defineProperty(foo, 'bar', { value: function baz() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "(Object?.defineProperty)(foo, 'bar', { value: function baz() {} })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object?.defineProperty(foo, 'bar', { value: function bar() {} })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "(Object?.defineProperty)(foo, 'bar', { value: function bar() {} })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object?.defineProperties(foo, { bar: { value: function baz() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "(Object?.defineProperties)(foo, { bar: { value: function baz() {} } })",
-			options: ["always", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["always", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "baz", name: "bar" },
+					data: {funcName: "baz", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "Object?.defineProperties(foo, { bar: { value: function bar() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
 		{
 			code: "(Object?.defineProperties)(foo, { bar: { value: function bar() {} } })",
-			options: ["never", { considerPropertyDescriptor: true }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: ["never", {considerPropertyDescriptor: true}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "bar", name: "bar" },
+					data: {funcName: "bar", name: "bar"},
 				},
 			],
 		},
@@ -1149,120 +1149,120 @@ ruleTester.run("func-name-matching", rule, {
 		{
 			code: "class C { x = function y() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "y", name: "x" },
+					data: {funcName: "y", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { x = function x() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "x", name: "x" },
+					data: {funcName: "x", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { 'x' = function y() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "y", name: "x" },
+					data: {funcName: "y", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { 'x' = function x() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "x", name: "x" },
+					data: {funcName: "x", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { ['x'] = function y() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "y", name: "x" },
+					data: {funcName: "y", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { ['x'] = function x() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "x", name: "x" },
+					data: {funcName: "x", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { static x = function y() {}; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "y", name: "x" },
+					data: {funcName: "y", name: "x"},
 				},
 			],
 		},
 		{
 			code: "class C { static x = function x() {}; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "x", name: "x" },
+					data: {funcName: "x", name: "x"},
 				},
 			],
 		},
 		{
 			code: "(class { x = function y() {}; })",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "y", name: "x" },
+					data: {funcName: "y", name: "x"},
 				},
 			],
 		},
 		{
 			code: "(class { x = function x() {}; })",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "notMatchProperty",
-					data: { funcName: "x", name: "x" },
+					data: {funcName: "x", name: "x"},
 				},
 			],
 		},
 		{
 			code: "var obj = { '\\u1885': function foo() {} };", // valid identifier in es2015
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "matchProperty",
-					data: { funcName: "foo", name: "\u1885" },
+					data: {funcName: "foo", name: "\u1885"},
 				},
 			],
 		},

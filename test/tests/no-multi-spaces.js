@@ -70,7 +70,7 @@ ruleTester.run("no-multi-spaces", rule, {
 		"function foo() {\n    if (foo) {\n        return;\n    }\n}",
 		{
 			code: "var foo = `hello     world`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"({ a:  b })",
 		{
@@ -94,51 +94,51 @@ ruleTester.run("no-multi-spaces", rule, {
 		"var x = 5;  \n/* multiline\n * comment\n */",
 		{
 			code: "var x = 5; // comment",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 		},
 		{
 			code: "var x = 5; /* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 		},
 		{
 			code: "var x = 5;\n  // comment",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 		},
 		{
 			code: "var x = 5;  \n// comment",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 		},
 		{
 			code: "var x = 5;\n  /* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 		},
 		{
 			code: "var x = 5;  \n/* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 		},
 		{
 			code: "var x = 5;  // comment",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 		},
 		{
 			code: "var x = 5;  /* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 		},
 		{
 			code: "var x = 5;\n  // comment",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 		},
 		{
 			code: "var x = 5;  \n// comment",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 		},
 		{
 			code: "var x = 5;\n  /* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 		},
 		{
 			code: "var x = 5;  \n/* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 		},
 
 		"foo\n\f  bar",
@@ -158,7 +158,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 					column: 16,
 					endColumn: 18,
 				},
@@ -167,11 +167,11 @@ ruleTester.run("no-multi-spaces", rule, {
 		{
 			code: "var foo = (a,  b) => {}",
 			output: "var foo = (a, b) => {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 					column: 14,
 					endColumn: 16,
 				},
@@ -183,7 +183,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "1" },
+					data: {displayValue: "1"},
 					column: 8,
 					endColumn: 10,
 				},
@@ -195,7 +195,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -205,7 +205,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -215,7 +215,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "'b'" },
+					data: {displayValue: "'b'"},
 					column: 19,
 					endColumn: 21,
 				},
@@ -227,7 +227,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -237,11 +237,11 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "&&" },
+					data: {displayValue: "&&"},
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -251,11 +251,11 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "2" },
+					data: {displayValue: "2"},
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "3" },
+					data: {displayValue: "3"},
 				},
 			],
 		},
@@ -265,15 +265,15 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "2" },
+					data: {displayValue: "2"},
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "3" },
+					data: {displayValue: "3"},
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "4" },
+					data: {displayValue: "4"},
 				},
 			],
 		},
@@ -283,7 +283,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "2" },
+					data: {displayValue: "2"},
 				},
 			],
 		},
@@ -293,25 +293,25 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "," },
+					data: {displayValue: ","},
 					column: 2,
 					endColumn: 4,
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "," },
+					data: {displayValue: ","},
 					column: 8,
 					endColumn: 10,
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "," },
+					data: {displayValue: ","},
 					column: 14,
 					endColumn: 16,
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "]" },
+					data: {displayValue: "]"},
 					column: 17,
 					endColumn: 19,
 				},
@@ -323,7 +323,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -333,11 +333,11 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "2" },
+					data: {displayValue: "2"},
 				},
 			],
 		},
@@ -347,7 +347,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -357,7 +357,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -367,7 +367,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "(" },
+					data: {displayValue: "("},
 				},
 			],
 		},
@@ -377,7 +377,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "(" },
+					data: {displayValue: "("},
 					column: 13,
 					endColumn: 19,
 				},
@@ -389,7 +389,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "{" },
+					data: {displayValue: "{"},
 				},
 			],
 		},
@@ -399,7 +399,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "foo" },
+					data: {displayValue: "foo"},
 				},
 			],
 		},
@@ -409,7 +409,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "(" },
+					data: {displayValue: "("},
 				},
 			],
 		},
@@ -419,7 +419,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "{" },
+					data: {displayValue: "{"},
 				},
 			],
 		},
@@ -429,7 +429,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "(" },
+					data: {displayValue: "("},
 				},
 			],
 		},
@@ -439,7 +439,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "error" },
+					data: {displayValue: "error"},
 				},
 			],
 		},
@@ -449,7 +449,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "bar" },
+					data: {displayValue: "bar"},
 				},
 			],
 		},
@@ -459,7 +459,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "(" },
+					data: {displayValue: "("},
 				},
 			],
 		},
@@ -469,11 +469,11 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "answer" },
+					data: {displayValue: "answer"},
 				},
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "7" },
+					data: {displayValue: "7"},
 				},
 			],
 		},
@@ -483,18 +483,18 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "*" },
+					data: {displayValue: "*"},
 				},
 			],
 		},
 		{
 			code: "({ a:   b })",
 			output: "({ a: b })",
-			options: [{ exceptions: { Property: false } }],
+			options: [{exceptions: {Property: false}}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "b" },
+					data: {displayValue: "b"},
 				},
 			],
 		},
@@ -504,7 +504,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "+" },
+					data: {displayValue: "+"},
 				},
 			],
 		},
@@ -514,7 +514,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "2" },
+					data: {displayValue: "2"},
 				},
 			],
 		},
@@ -524,7 +524,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "5" },
+					data: {displayValue: "5"},
 					column: 8,
 					endColumn: 11,
 				},
@@ -538,7 +538,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* comment */" },
+					data: {displayValue: "/* comment */"},
 				},
 			],
 		},
@@ -548,7 +548,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "5" },
+					data: {displayValue: "5"},
 				},
 			],
 		},
@@ -558,7 +558,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "// comment" },
+					data: {displayValue: "// comment"},
 					column: 11,
 					endColumn: 13,
 				},
@@ -570,7 +570,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "// comment" },
+					data: {displayValue: "// comment"},
 				},
 			],
 		},
@@ -580,7 +580,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* multiline...*/" },
+					data: {displayValue: "/* multiline...*/"},
 				},
 			],
 		},
@@ -590,7 +590,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* multiline...*/" },
+					data: {displayValue: "/* multiline...*/"},
 				},
 			],
 		},
@@ -600,172 +600,172 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "// this is a l..." },
+					data: {displayValue: "// this is a l..."},
 				},
 			],
 		},
 		{
 			code: "var x =  /* comment */ 5;",
 			output: "var x = /* comment */ 5;",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* comment */" },
+					data: {displayValue: "/* comment */"},
 				},
 			],
 		},
 		{
 			code: "var x = /* comment */  5;",
 			output: "var x = /* comment */ 5;",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "5" },
+					data: {displayValue: "5"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  // comment",
 			output: "var x = 5; // comment",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "// comment" },
+					data: {displayValue: "// comment"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  // comment\nvar y = 6;",
 			output: "var x = 5; // comment\nvar y = 6;",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "// comment" },
+					data: {displayValue: "// comment"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  /* multiline\n * comment\n */",
 			output: "var x = 5; /* multiline\n * comment\n */",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* multiline...*/" },
+					data: {displayValue: "/* multiline...*/"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  /* multiline\n * comment\n */\nvar y = 6;",
 			output: "var x = 5; /* multiline\n * comment\n */\nvar y = 6;",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* multiline...*/" },
+					data: {displayValue: "/* multiline...*/"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  // this is a long comment",
 			output: "var x = 5; // this is a long comment",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "// this is a l..." },
+					data: {displayValue: "// this is a l..."},
 				},
 			],
 		},
 		{
 			code: "var x =  /* comment */ 5;  // EOL comment",
 			output: "var x = /* comment */ 5;  // EOL comment",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* comment */" },
+					data: {displayValue: "/* comment */"},
 				},
 			],
 		},
 		{
 			code: "var x =  /* comment */ 5;  // EOL comment\nvar y = 6;",
 			output: "var x = /* comment */ 5;  // EOL comment\nvar y = 6;",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/* comment */" },
+					data: {displayValue: "/* comment */"},
 				},
 			],
 		},
 		{
 			code: "var x = /* comment */  5;  /* EOL comment */",
 			output: "var x = /* comment */ 5;  /* EOL comment */",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "5" },
+					data: {displayValue: "5"},
 				},
 			],
 		},
 		{
 			code: "var x = /* comment */  5;  /* EOL comment */\nvar y = 6;",
 			output: "var x = /* comment */ 5;  /* EOL comment */\nvar y = 6;",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "5" },
+					data: {displayValue: "5"},
 				},
 			],
 		},
 		{
 			code: "var x =  /*comment without spaces*/ 5;",
 			output: "var x = /*comment without spaces*/ 5;",
-			options: [{ ignoreEOLComments: true }],
+			options: [{ignoreEOLComments: true}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/*comment with...*/" },
+					data: {displayValue: "/*comment with...*/"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  //comment without spaces",
 			output: "var x = 5; //comment without spaces",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "//comment with..." },
+					data: {displayValue: "//comment with..."},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  /*comment without spaces*/",
 			output: "var x = 5; /*comment without spaces*/",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/*comment with...*/" },
+					data: {displayValue: "/*comment with...*/"},
 				},
 			],
 		},
 		{
 			code: "var x = 5;  /*comment\n without spaces*/",
 			output: "var x = 5; /*comment\n without spaces*/",
-			options: [{ ignoreEOLComments: false }],
+			options: [{ignoreEOLComments: false}],
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "/*comment...*/" },
+					data: {displayValue: "/*comment...*/"},
 					column: 11,
 					endColumn: 13,
 				},
@@ -777,7 +777,7 @@ ruleTester.run("no-multi-spaces", rule, {
 			errors: [
 				{
 					messageId: "multipleSpaces",
-					data: { displayValue: "+" },
+					data: {displayValue: "+"},
 				},
 			],
 		},

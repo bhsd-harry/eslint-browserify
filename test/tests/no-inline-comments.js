@@ -54,7 +54,7 @@ ruleTester.run("no-inline-comments", rule, {
 					ignorePattern: "(?:webpackChunkName):\\s.+",
 				},
 			],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var foo = 2; // Note: This comment is legal.",

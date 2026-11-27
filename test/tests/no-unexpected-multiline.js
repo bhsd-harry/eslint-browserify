@@ -33,31 +33,31 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		"(\nfunction () {}\n)[1]",
 		{
 			code: "let x = function() {};\n   `hello`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let x = function() {}\nx `hello`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "String.raw `Hi\n${2+3}!`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "x\n.y\nz `Valid Test Case`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "f(x\n)`Valid Test Case`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "x.\ny `Valid Test Case`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(x\n)`Valid Test Case`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		`
             foo
@@ -137,39 +137,39 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		// Optional chaining
 		{
 			code: "var a = b\n  ?.(x || y).doSomething()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var a = b\n  ?.[a, b, c].forEach(doSomething)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var a = b?.\n  (x || y).doSomething()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "var a = b?.\n  [a, b, c].forEach(doSomething)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// Class fields
 		{
 			code: "class C { field1\n[field2]; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { field1\n*gen() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			// ArrowFunctionExpression doesn't connect to computed properties.
 			code: "class C { field1 = () => {}\n[field2]; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			// ArrowFunctionExpression doesn't connect to binary operators.
 			code: "class C { field1 = () => {}\n*gen() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -247,7 +247,7 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		},
 		{
 			code: "let x = function() {}\n `hello`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 2,
@@ -260,7 +260,7 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		},
 		{
 			code: "let x = function() {}\nx\n`hello`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 3,
@@ -273,7 +273,7 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		},
 		{
 			code: "x\n.y\nz\n`Invalid Test Case`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 4,
@@ -412,7 +412,7 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		// Class fields
 		{
 			code: "class C { field1 = obj\n[field2]; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					line: 2,
@@ -425,7 +425,7 @@ ruleTester.run("no-unexpected-multiline", rule, {
 		},
 		{
 			code: "class C { field1 = function() {}\n[field2]; }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					line: 2,

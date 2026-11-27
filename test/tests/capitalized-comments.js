@@ -72,45 +72,45 @@ ruleTester.run("capitalized-comments", rule, {
 
 		// Ignores shebangs
 		"#!foo",
-		{ code: "#!foo", options: ["always"] },
-		{ code: "#!Foo", options: ["never"] },
+		{code: "#!foo", options: ["always"]},
+		{code: "#!Foo", options: ["never"]},
 		"#!/usr/bin/env node",
-		{ code: "#!/usr/bin/env node", options: ["always"] },
-		{ code: "#!/usr/bin/env node", options: ["never"] },
+		{code: "#!/usr/bin/env node", options: ["always"]},
+		{code: "#!/usr/bin/env node", options: ["never"]},
 		"#!foo\u2028var a = 1;",
-		{ code: "#!foo\u2028var a = 1;", options: ["always"] },
-		{ code: "#!Foo\u2028var a = 1;", options: ["never"] },
+		{code: "#!foo\u2028var a = 1;", options: ["always"]},
+		{code: "#!Foo\u2028var a = 1;", options: ["never"]},
 		"#!foo\u2029var a = 1;",
-		{ code: "#!foo\u2029var a = 1;", options: ["always"] },
-		{ code: "#!Foo\u2029var a = 1;", options: ["never"] },
+		{code: "#!foo\u2029var a = 1;", options: ["always"]},
+		{code: "#!Foo\u2029var a = 1;", options: ["never"]},
 		"#!\u2028var a = 1;",
 		"#!\u2029var a = 1;",
 		"#!",
 
 		// Using "always" string option
-		{ code: "//Uppercase", options: ["always"] },
-		{ code: "// Uppercase", options: ["always"] },
-		{ code: "/*Uppercase */", options: ["always"] },
-		{ code: "/* Uppercase */", options: ["always"] },
-		{ code: "/*\nUppercase */", options: ["always"] },
-		{ code: "/** Uppercase */", options: ["always"] },
-		{ code: "/**\nUppercase */", options: ["always"] },
-		{ code: "//\xDCber", options: ["always"] },
-		{ code: "//\u03A0", options: ["always"] },
+		{code: "//Uppercase", options: ["always"]},
+		{code: "// Uppercase", options: ["always"]},
+		{code: "/*Uppercase */", options: ["always"]},
+		{code: "/* Uppercase */", options: ["always"]},
+		{code: "/*\nUppercase */", options: ["always"]},
+		{code: "/** Uppercase */", options: ["always"]},
+		{code: "/**\nUppercase */", options: ["always"]},
+		{code: "//\xDCber", options: ["always"]},
+		{code: "//\u03A0", options: ["always"]},
 		{
 			code: "/* Uppercase\nsecond line need not be uppercase */",
 			options: ["always"],
 		},
 
 		// Using "always" string option: non-alphabetical is okay
-		{ code: "//123", options: ["always"] },
-		{ code: "// 123", options: ["always"] },
-		{ code: "/*123*/", options: ["always"] },
-		{ code: "/**123*/", options: ["always"] },
-		{ code: "/* 123 */", options: ["always"] },
-		{ code: "/** 123*/", options: ["always"] },
-		{ code: "/**\n123*/", options: ["always"] },
-		{ code: "/*\n123 */", options: ["always"] },
+		{code: "//123", options: ["always"]},
+		{code: "// 123", options: ["always"]},
+		{code: "/*123*/", options: ["always"]},
+		{code: "/**123*/", options: ["always"]},
+		{code: "/* 123 */", options: ["always"]},
+		{code: "/** 123*/", options: ["always"]},
+		{code: "/**\n123*/", options: ["always"]},
+		{code: "/*\n123 */", options: ["always"]},
 		{
 			code: "/*123\nsecond line need not be uppercase */",
 			options: ["always"],
@@ -125,40 +125,40 @@ ruleTester.run("capitalized-comments", rule, {
 		},
 
 		// Using "always" string option: eslint/istanbul/jshint/jscs/globals?/exported are okay
-		{ code: "// jscs: enable", options: ["always"] },
-		{ code: "// jscs:disable", options: ["always"] },
-		{ code: "// eslint-disable-line", options: ["always"] },
-		{ code: "// eslint-disable-next-line", options: ["always"] },
-		{ code: "/* eslint semi:off */", options: ["always"] },
-		{ code: "/* eslint-enable */", options: ["always"] },
-		{ code: "/* istanbul ignore next */", options: ["always"] },
-		{ code: "/* jshint asi:true */", options: ["always"] },
-		{ code: "/* jscs: enable */", options: ["always"] },
-		{ code: "/* global var1, var2 */", options: ["always"] },
-		{ code: "/* global var1:true, var2 */", options: ["always"] },
-		{ code: "/* globals var1, var2 */", options: ["always"] },
-		{ code: "/* globals var1:true, var2 */", options: ["always"] },
-		{ code: "/* exported myVar */", options: ["always"] },
+		{code: "// jscs: enable", options: ["always"]},
+		{code: "// jscs:disable", options: ["always"]},
+		{code: "// eslint-disable-line", options: ["always"]},
+		{code: "// eslint-disable-next-line", options: ["always"]},
+		{code: "/* eslint semi:off */", options: ["always"]},
+		{code: "/* eslint-enable */", options: ["always"]},
+		{code: "/* istanbul ignore next */", options: ["always"]},
+		{code: "/* jshint asi:true */", options: ["always"]},
+		{code: "/* jscs: enable */", options: ["always"]},
+		{code: "/* global var1, var2 */", options: ["always"]},
+		{code: "/* global var1:true, var2 */", options: ["always"]},
+		{code: "/* globals var1, var2 */", options: ["always"]},
+		{code: "/* globals var1:true, var2 */", options: ["always"]},
+		{code: "/* exported myVar */", options: ["always"]},
 
 		// Using "never" string option
-		{ code: "//lowercase", options: ["never"] },
-		{ code: "// lowercase", options: ["never"] },
-		{ code: "/*lowercase */", options: ["never"] },
-		{ code: "/* lowercase */", options: ["never"] },
-		{ code: "/*\nlowercase */", options: ["never"] },
-		{ code: "//\xFCber", options: ["never"] },
-		{ code: "//\u03C0", options: ["never"] },
+		{code: "//lowercase", options: ["never"]},
+		{code: "// lowercase", options: ["never"]},
+		{code: "/*lowercase */", options: ["never"]},
+		{code: "/* lowercase */", options: ["never"]},
+		{code: "/*\nlowercase */", options: ["never"]},
+		{code: "//\xFCber", options: ["never"]},
+		{code: "//\u03C0", options: ["never"]},
 		{
 			code: "/* lowercase\nSecond line need not be lowercase */",
 			options: ["never"],
 		},
 
 		// Using "never" string option: non-alphabetical is okay
-		{ code: "//123", options: ["never"] },
-		{ code: "// 123", options: ["never"] },
-		{ code: "/*123*/", options: ["never"] },
-		{ code: "/* 123 */", options: ["never"] },
-		{ code: "/*\n123 */", options: ["never"] },
+		{code: "//123", options: ["never"]},
+		{code: "// 123", options: ["never"]},
+		{code: "/*123*/", options: ["never"]},
+		{code: "/* 123 */", options: ["never"]},
+		{code: "/*\n123 */", options: ["never"]},
 		{
 			code: "/*123\nsecond line need not be uppercase */",
 			options: ["never"],
@@ -175,39 +175,39 @@ ruleTester.run("capitalized-comments", rule, {
 		// If first word in comment matches ignorePattern, don't warn
 		{
 			code: "// matching",
-			options: ["always", { ignorePattern: "match" }],
+			options: ["always", {ignorePattern: "match"}],
 		},
 		{
 			code: "// Matching",
-			options: ["never", { ignorePattern: "Match" }],
+			options: ["never", {ignorePattern: "Match"}],
 		},
 		{
 			code: "// bar",
-			options: ["always", { ignorePattern: "foo|bar" }],
+			options: ["always", {ignorePattern: "foo|bar"}],
 		},
 		{
 			code: "// Bar",
-			options: ["never", { ignorePattern: "Foo|Bar" }],
+			options: ["never", {ignorePattern: "Foo|Bar"}],
 		},
 
 		// Inline comments are not warned if ignoreInlineComments: true
 		{
 			code: "foo(/* ignored */ a);",
-			options: ["always", { ignoreInlineComments: true }],
+			options: ["always", {ignoreInlineComments: true}],
 		},
 		{
 			code: "foo(/* Ignored */ a);",
-			options: ["never", { ignoreInlineComments: true }],
+			options: ["never", {ignoreInlineComments: true}],
 		},
 
 		// Inline comments can span multiple lines
 		{
 			code: "foo(/*\nignored */ a);",
-			options: ["always", { ignoreInlineComments: true }],
+			options: ["always", {ignoreInlineComments: true}],
 		},
 		{
 			code: "foo(/*\nIgnored */ a);",
-			options: ["never", { ignoreInlineComments: true }],
+			options: ["never", {ignoreInlineComments: true}],
 		},
 
 		// Tolerating consecutive comments
@@ -217,7 +217,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"// and this one is valid since it follows a valid one,",
 				"// and same with this one.",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: true }],
+			options: ["always", {ignoreConsecutiveComments: true}],
 		},
 		{
 			code: [
@@ -225,7 +225,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"/* and this one is valid since it follows a valid one, */",
 				"/* and same with this one. */",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: true }],
+			options: ["always", {ignoreConsecutiveComments: true}],
 		},
 		{
 			code: [
@@ -237,7 +237,7 @@ ruleTester.run("capitalized-comments", rule, {
 				" * and same with this one.",
 				" */",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: true }],
+			options: ["always", {ignoreConsecutiveComments: true}],
 		},
 		{
 			code: [
@@ -246,7 +246,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"foo();",
 				"// This comment now has to be capitalized.",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: true }],
+			options: ["always", {ignoreConsecutiveComments: true}],
 		},
 
 		// Comments which start with URLs should always be valid
@@ -834,7 +834,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(/* invalid */a);",
 			output: "foo(/* Invalid */a);",
-			options: ["always", { ignoreInlineComments: false }],
+			options: ["always", {ignoreInlineComments: false}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -848,7 +848,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a, // not an inline comment\nb);",
 			output: "foo(a, // Not an inline comment\nb);",
-			options: ["always", { ignoreInlineComments: true }],
+			options: ["always", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -860,7 +860,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a, /* not an inline comment */\nb);",
 			output: "foo(a, /* Not an inline comment */\nb);",
-			options: ["always", { ignoreInlineComments: true }],
+			options: ["always", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -872,7 +872,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a,\n/* not an inline comment */b);",
 			output: "foo(a,\n/* Not an inline comment */b);",
-			options: ["always", { ignoreInlineComments: true }],
+			options: ["always", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -884,7 +884,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a,\n/* not an inline comment */\nb);",
 			output: "foo(a,\n/* Not an inline comment */\nb);",
-			options: ["always", { ignoreInlineComments: true }],
+			options: ["always", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -896,7 +896,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a, // Not an inline comment\nb);",
 			output: "foo(a, // not an inline comment\nb);",
-			options: ["never", { ignoreInlineComments: true }],
+			options: ["never", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedUppercaseComment",
@@ -908,7 +908,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a, /* Not an inline comment */\nb);",
 			output: "foo(a, /* not an inline comment */\nb);",
-			options: ["never", { ignoreInlineComments: true }],
+			options: ["never", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedUppercaseComment",
@@ -920,7 +920,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a,\n/* Not an inline comment */b);",
 			output: "foo(a,\n/* not an inline comment */b);",
-			options: ["never", { ignoreInlineComments: true }],
+			options: ["never", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedUppercaseComment",
@@ -932,7 +932,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "foo(a,\n/* Not an inline comment */\nb);",
 			output: "foo(a,\n/* not an inline comment */\nb);",
-			options: ["never", { ignoreInlineComments: true }],
+			options: ["never", {ignoreInlineComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedUppercaseComment",
@@ -946,7 +946,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "// not matching",
 			output: "// Not matching",
-			options: ["always", { ignorePattern: "ignored?" }],
+			options: ["always", {ignorePattern: "ignored?"}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -958,7 +958,7 @@ ruleTester.run("capitalized-comments", rule, {
 		{
 			code: "// Not matching",
 			output: "// not matching",
-			options: ["never", { ignorePattern: "ignored?" }],
+			options: ["never", {ignorePattern: "ignored?"}],
 			errors: [
 				{
 					messageId: "unexpectedUppercaseComment",
@@ -982,7 +982,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"foo();",
 				"// This comment is now invalid.",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: true }],
+			options: ["always", {ignoreConsecutiveComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -1002,7 +1002,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"// This comment is invalid since it is not capitalized,",
 				"// but this one is ignored since it is consecutive.",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: true }],
+			options: ["always", {ignoreConsecutiveComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",
@@ -1020,7 +1020,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"// this comment is invalid since it is not capitalized,",
 				"// But this one is ignored since it is consecutive.",
 			].join("\n"),
-			options: ["never", { ignoreConsecutiveComments: true }],
+			options: ["never", {ignoreConsecutiveComments: true}],
 			errors: [
 				{
 					messageId: "unexpectedUppercaseComment",
@@ -1040,7 +1040,7 @@ ruleTester.run("capitalized-comments", rule, {
 				"// This comment is valid since it is capitalized,",
 				"// But this one is invalid even if it follows a valid one.",
 			].join("\n"),
-			options: ["always", { ignoreConsecutiveComments: false }],
+			options: ["always", {ignoreConsecutiveComments: false}],
 			errors: [
 				{
 					messageId: "unexpectedLowercaseComment",

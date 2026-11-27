@@ -31,100 +31,100 @@ ruleTester.run("no-dupe-keys", rule, {
 		"var x = { '': 1, ' ': 2 };",
 		{
 			code: "var x = { '': 1, [null]: 2 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { '': 1, [a]: 2 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { [a]: 1, [a]: 2 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"+{ get a() { }, set a(b) { } };",
 		{
 			code: "var x = { a: b, [a]: b };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { a: b, ...c }",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
 		{
 			code: "var x = { get a() {}, set a (value) {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { a: 1, b: { a: 2 } };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = ({ null: 1, [/(?<zero>0)/]: 2 })",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 		},
-		{ code: "var {a, a} = obj", languageOptions: { ecmaVersion: 6 } },
+		{code: "var {a, a} = obj", languageOptions: {ecmaVersion: 6}},
 		"var x = { 012: 1, 12: 2 };",
 		{
 			code: "var x = { 1_0: 1, 1: 2 };",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 		},
 		{
 			code: "var x = { __proto__: null, ['__proto__']: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { ['__proto__']: null, __proto__: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { '__proto__': null, ['__proto__']: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { ['__proto__']: null, '__proto__': null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { __proto__: null, __proto__ };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { __proto__, __proto__: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { __proto__: null, __proto__() {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { __proto__() {}, __proto__: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { __proto__: null, get __proto__() {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { get __proto__() {}, __proto__: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { __proto__: null, set __proto__(value) {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var x = { set __proto__(value) {}, __proto__: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
 		{
 			code: "var x = { a: b, ['a']: b };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
@@ -133,7 +133,7 @@ ruleTester.run("no-dupe-keys", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "y" },
+					data: {name: "y"},
 				},
 			],
 		},
@@ -142,17 +142,17 @@ ruleTester.run("no-dupe-keys", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "" },
+					data: {name: ""},
 				},
 			],
 		},
 		{
 			code: "var x = { '': 1, [``]: 2 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "" },
+					data: {name: ""},
 				},
 			],
 		},
@@ -161,7 +161,7 @@ ruleTester.run("no-dupe-keys", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "1" },
+					data: {name: "1"},
 				},
 			],
 		},
@@ -170,47 +170,47 @@ ruleTester.run("no-dupe-keys", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "10" },
+					data: {name: "10"},
 				},
 			],
 		},
 		{
 			code: "var x = { 0b1: 1, 1: 2 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "1" },
+					data: {name: "1"},
 				},
 			],
 		},
 		{
 			code: "var x = { 0o1: 1, 1: 2 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "1" },
+					data: {name: "1"},
 				},
 			],
 		},
 		{
 			code: "var x = { 1n: 1, 1: 2 };",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "1" },
+					data: {name: "1"},
 				},
 			],
 		},
 		{
 			code: "var x = { 1_0: 1, 10: 2 };",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "10" },
+					data: {name: "10"},
 				},
 			],
 		},
@@ -219,7 +219,7 @@ ruleTester.run("no-dupe-keys", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "z" },
+					data: {name: "z"},
 				},
 			],
 		},
@@ -228,7 +228,7 @@ ruleTester.run("no-dupe-keys", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "bar" },
+					data: {name: "bar"},
 					line: 3,
 					column: 3,
 				},
@@ -236,101 +236,101 @@ ruleTester.run("no-dupe-keys", rule, {
 		},
 		{
 			code: "var x = { a: 1, get a() {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var x = { a: 1, set a(value) {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},
 		{
 			code: "var x = { a: 1, b: { a: 2 }, get b() {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "b" },
+					data: {name: "b"},
 				},
 			],
 		},
 		{
 			code: "var x = ({ '/(?<zero>0)/': 1, [/(?<zero>0)/]: 2 })",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "/(?<zero>0)/" },
+					data: {name: "/(?<zero>0)/"},
 				},
 			],
 		},
 		{
 			code: "var x = { ['__proto__']: null, ['__proto__']: null };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "__proto__" },
+					data: {name: "__proto__"},
 				},
 			],
 		},
 		{
 			code: "var x = { ['__proto__']: null, __proto__ };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "__proto__" },
+					data: {name: "__proto__"},
 				},
 			],
 		},
 		{
 			code: "var x = { ['__proto__']: null, __proto__() {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "__proto__" },
+					data: {name: "__proto__"},
 				},
 			],
 		},
 		{
 			code: "var x = { ['__proto__']: null, get __proto__() {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "__proto__" },
+					data: {name: "__proto__"},
 				},
 			],
 		},
 		{
 			code: "var x = { ['__proto__']: null, set __proto__(value) {} };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "__proto__" },
+					data: {name: "__proto__"},
 				},
 			],
 		},
 		{
 			code: "var x = { __proto__: null, a: 5, a: 6 };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { name: "a" },
+					data: {name: "a"},
 				},
 			],
 		},

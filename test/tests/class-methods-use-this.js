@@ -22,301 +22,301 @@ ruleTester.run("class-methods-use-this", rule, {
 	valid: [
 		{
 			code: "class A { constructor() {} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() {this} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() {this.bar = 'bar';} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() {bar(this);} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A extends B { foo() {super.foo();} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() { if(true) { return this; } } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { static foo() {} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "({ a(){} });", languageOptions: { ecmaVersion: 6 } },
+		{code: "({ a(){} });", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "class A { foo() { () => this; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "({ a: function () {} });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() {this} bar() {} }",
-			options: [{ exceptMethods: ["bar"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{exceptMethods: ["bar"]}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: 'class A { "foo"() { } }',
-			options: [{ exceptMethods: ["foo"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{exceptMethods: ["foo"]}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { 42() { } }",
-			options: [{ exceptMethods: ["42"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{exceptMethods: ["42"]}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo = function() {this} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { foo = () => {this} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { foo = () => {super.toString} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { static foo = function() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { static foo = () => {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { #bar() {} }",
-			options: [{ exceptMethods: ["#bar"] }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{exceptMethods: ["#bar"]}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { foo = function () {} }",
-			options: [{ enforceForClassFields: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{enforceForClassFields: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { foo = () => {} }",
-			options: [{ enforceForClassFields: false }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{enforceForClassFields: false}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { foo() { return class { [this.foo] = 1 }; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class A { static {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
 		{
 			code: "class A { foo() {} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {/**this**/} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {var a = function () {this};} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {var a = function () {var b = function(){this}};} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {window.this} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {that.this = 'this';} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() { () => undefined; } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {} bar() {} }",
-			options: [{ exceptMethods: ["bar"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{exceptMethods: ["bar"]}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 			],
 		},
 		{
 			code: "class A { foo() {} hasOwnProperty() {} }",
-			options: [{ exceptMethods: ["foo"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{exceptMethods: ["foo"]}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 20,
 					messageId: "missingThis",
-					data: { name: "method 'hasOwnProperty'" },
+					data: {name: "method 'hasOwnProperty'"},
 				},
 			],
 		},
 		{
 			code: "class A { [foo]() {} }",
-			options: [{ exceptMethods: ["foo"] }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{exceptMethods: ["foo"]}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 11,
 					messageId: "missingThis",
-					data: { name: "method" },
+					data: {name: "method"},
 				},
 			],
 		},
 		{
 			code: "class A { #foo() { } foo() {} #bar() {} }",
-			options: [{ exceptMethods: ["#foo"] }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [{exceptMethods: ["#foo"]}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					line: 1,
 					column: 22,
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 				},
 				{
 					line: 1,
 					column: 31,
 					messageId: "missingThis",
-					data: { name: "private method #bar" },
+					data: {name: "private method #bar"},
 				},
 			],
 		},
 		{
 			code: "class A { foo(){} 'bar'(){} 123(){} [`baz`](){} [a](){} [f(a)](){} get quux(){} set[a](b){} *quuux(){} }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "method 'bar'" },
+					data: {name: "method 'bar'"},
 					column: 19,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "method '123'" },
+					data: {name: "method '123'"},
 					column: 29,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "method 'baz'" },
+					data: {name: "method 'baz'"},
 					column: 37,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "method" },
+					data: {name: "method"},
 					column: 49,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "method" },
+					data: {name: "method"},
 					column: 57,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "getter 'quux'" },
+					data: {name: "getter 'quux'"},
 					column: 68,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "setter" },
+					data: {name: "setter"},
 					column: 81,
 				},
 				{
 					messageId: "missingThis",
-					data: { name: "generator method 'quuux'" },
+					data: {name: "generator method 'quuux'"},
 					column: 93,
 				},
 			],
 		},
 		{
 			code: "class A { foo = function() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 25,
 				},
@@ -324,11 +324,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { foo = () => {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 17,
 				},
@@ -336,11 +336,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { #foo = function() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "private method #foo" },
+					data: {name: "private method #foo"},
 					column: 11,
 					endColumn: 26,
 				},
@@ -348,11 +348,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { #foo = () => {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "private method #foo" },
+					data: {name: "private method #foo"},
 					column: 11,
 					endColumn: 18,
 				},
@@ -360,11 +360,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { #foo() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "private method #foo" },
+					data: {name: "private method #foo"},
 					column: 11,
 					endColumn: 15,
 				},
@@ -372,11 +372,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { get #foo() {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "private getter #foo" },
+					data: {name: "private getter #foo"},
 					column: 11,
 					endColumn: 19,
 				},
@@ -384,11 +384,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { set #foo(x) {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "private setter #foo" },
+					data: {name: "private setter #foo"},
 					column: 11,
 					endColumn: 19,
 				},
@@ -396,11 +396,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { foo () { return class { foo = this }; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 15,
 				},
@@ -408,11 +408,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { foo () { return function () { foo = this }; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 15,
 				},
@@ -420,11 +420,11 @@ ruleTester.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class A { foo () { return class { static { this; } } } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missingThis",
-					data: { name: "method 'foo'" },
+					data: {name: "method 'foo'"},
 					column: 11,
 					endColumn: 15,
 				},
@@ -453,13 +453,13 @@ ruleTesterTypeScript.run("class-methods-use-this", rule, {
 		"({ a: function () {} });",
 		{
 			code: "class A { foo() {this} bar() {} }",
-			options: [{ exceptMethods: ["bar"] }],
+			options: [{exceptMethods: ["bar"]}],
 		},
 		{
 			code: 'class A { "foo"() { } }',
-			options: [{ exceptMethods: ["foo"] }],
+			options: [{exceptMethods: ["foo"]}],
 		},
-		{ code: "class A { 42() { } }", options: [{ exceptMethods: ["42"] }] },
+		{code: "class A { 42() { } }", options: [{exceptMethods: ["42"]}]},
 		"class A { foo = function() {this} }",
 		"class A { foo = () => {this} }",
 		"class A { accessor foo = function() {this} }",
@@ -472,77 +472,77 @@ ruleTesterTypeScript.run("class-methods-use-this", rule, {
 		"class A { static accessor foo = () => {} }",
 		{
 			code: "class A { #bar() {} }",
-			options: [{ exceptMethods: ["#bar"] }],
+			options: [{exceptMethods: ["#bar"]}],
 		},
 		{
 			code: "class A { foo = function () {} }",
-			options: [{ enforceForClassFields: false }],
+			options: [{enforceForClassFields: false}],
 		},
 		{
 			code: "class A { foo = () => {} }",
-			options: [{ enforceForClassFields: false }],
+			options: [{enforceForClassFields: false}],
 		},
 		{
 			code: "class A { accessor foo = function () {} }",
-			options: [{ enforceForClassFields: false }],
+			options: [{enforceForClassFields: false}],
 		},
 		{
 			code: "class A { accessor foo = () => {} }",
-			options: [{ enforceForClassFields: false }],
+			options: [{enforceForClassFields: false}],
 		},
 		{
 			code: "class A { override foo = () => {} }",
-			options: [{ enforceForClassFields: false }],
+			options: [{enforceForClassFields: false}],
 		},
 		{
 			code: "class Foo implements Bar { property = () => {} }",
-			options: [{ enforceForClassFields: false }],
+			options: [{enforceForClassFields: false}],
 		},
 		"class A { foo() { return class { [this.foo] = 1 }; } }",
 		"class A { static {} }",
 		{
 			code: "class Foo { override method() {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: 'class Foo { override ["method"]() {} }',
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { private override method() {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { protected override method() {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { override accessor method = () => {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { override get getter(): number {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { private override get getter(): number {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { protected override get getter(): number {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { override set setter(v: number) {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { private override set setter(v: number) {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { protected override set setter(v: number) {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo implements Bar { override method() {} }",
@@ -627,15 +627,15 @@ ruleTesterTypeScript.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class Foo { override property = () => {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { private override property = () => {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo { protected override property = () => {} }",
-			options: [{ ignoreOverrideMethods: true }],
+			options: [{ignoreOverrideMethods: true}],
 		},
 		{
 			code: "class Foo implements Bar { override property = () => {} }",
@@ -666,43 +666,43 @@ ruleTesterTypeScript.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "class Foo implements Bar { method() {} }",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: 'class Foo implements Bar { ["method"]() {} }',
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "class Foo implements Bar { accessor method = () => {} }",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "class Foo implements Bar { get getter() {} }",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "class Foo implements Bar { set setter() {} }",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "class Foo implements Bar { property = () => {} }",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "const Foo = class implements Bar { method() {} };",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "const Foo = class implements Bar { property = () => {} };",
-			options: [{ ignoreClassesWithImplements: "all" }],
+			options: [{ignoreClassesWithImplements: "all"}],
 		},
 		{
 			code: "const Foo = class implements Bar { method() {} };",
-			options: [{ ignoreClassesWithImplements: "public-fields" }],
+			options: [{ignoreClassesWithImplements: "public-fields"}],
 		},
 		{
 			code: 'class Foo implements Bar { ["property"] = () => {} }',
-			options: [{ ignoreClassesWithImplements: "public-fields" }],
+			options: [{ignoreClassesWithImplements: "public-fields"}],
 		},
 	],
 	invalid: [
@@ -1365,12 +1365,12 @@ ruleTesterTypeScript.run("class-methods-use-this", rule, {
 		},
 		{
 			code: "const Foo = class implements Bar { method() {} };",
-			errors: [{ messageId: "missingThis" }],
+			errors: [{messageId: "missingThis"}],
 		},
 		{
 			code: "const Foo = class implements Bar { private method() {} };",
-			options: [{ ignoreClassesWithImplements: "public-fields" }],
-			errors: [{ messageId: "missingThis" }],
+			options: [{ignoreClassesWithImplements: "public-fields"}],
+			errors: [{messageId: "missingThis"}],
 		},
 	],
 });

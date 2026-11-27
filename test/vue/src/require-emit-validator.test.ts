@@ -3,8 +3,8 @@
  * @author Pig Fang
  */
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
-import { RuleTester } from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
 import tsParser from '@typescript-eslint/parser';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -22,7 +22,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 2018, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 2018, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -33,7 +33,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -46,7 +46,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -57,7 +57,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -68,7 +68,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -77,7 +77,7 @@ ruleTester.run('require-emit-validator', rule, {
           emits
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -86,7 +86,7 @@ ruleTester.run('require-emit-validator', rule, {
           emits: externalEmits
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -95,7 +95,7 @@ ruleTester.run('require-emit-validator', rule, {
           emits: []
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -104,7 +104,7 @@ ruleTester.run('require-emit-validator', rule, {
           emits: {}
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -148,7 +148,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -160,7 +160,7 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
     },
     {
       filename: 'test.vue',
@@ -194,11 +194,11 @@ ruleTester.run('require-emit-validator', rule, {
           emits: ['foo', bar, \`baz\`, foo()]
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           messageId: 'missing',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 3,
           column: 19,
           endLine: 3,
@@ -206,7 +206,7 @@ ruleTester.run('require-emit-validator', rule, {
         },
         {
           messageId: 'missing',
-          data: { name: 'bar' },
+          data: {name: 'bar'},
           line: 3,
           column: 26,
           endLine: 3,
@@ -214,7 +214,7 @@ ruleTester.run('require-emit-validator', rule, {
         },
         {
           messageId: 'missing',
-          data: { name: 'baz' },
+          data: {name: 'baz'},
           line: 3,
           column: 31,
           endLine: 3,
@@ -222,7 +222,7 @@ ruleTester.run('require-emit-validator', rule, {
         },
         {
           messageId: 'missing',
-          data: { name: 'Unknown emit' },
+          data: {name: 'Unknown emit'},
           line: 3,
           column: 38,
           endLine: 3,
@@ -237,11 +237,11 @@ ruleTester.run('require-emit-validator', rule, {
           emits: ['foo', bar, \`baz\`, foo()]
         })
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           messageId: 'missing',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 3,
           column: 19,
           endLine: 3,
@@ -249,7 +249,7 @@ ruleTester.run('require-emit-validator', rule, {
         },
         {
           messageId: 'missing',
-          data: { name: 'bar' },
+          data: {name: 'bar'},
           line: 3,
           column: 26,
           endLine: 3,
@@ -257,7 +257,7 @@ ruleTester.run('require-emit-validator', rule, {
         },
         {
           messageId: 'missing',
-          data: { name: 'baz' },
+          data: {name: 'baz'},
           line: 3,
           column: 31,
           endLine: 3,
@@ -265,7 +265,7 @@ ruleTester.run('require-emit-validator', rule, {
         },
         {
           messageId: 'missing',
-          data: { name: 'Unknown emit' },
+          data: {name: 'Unknown emit'},
           line: 3,
           column: 38,
           endLine: 3,
@@ -281,11 +281,11 @@ ruleTester.run('require-emit-validator', rule, {
             foo: null
           }
         }`,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           messageId: 'skipped',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 4,
           column: 13,
           endLine: 4,
@@ -313,11 +313,11 @@ ruleTester.run('require-emit-validator', rule, {
             bar: (payload) => {}
           }
         }`,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           messageId: 'skipped',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 4,
           column: 13,
           endLine: 4,
@@ -348,11 +348,11 @@ ruleTester.run('require-emit-validator', rule, {
           }
         }
       `,
-      languageOptions: { ecmaVersion: 6, sourceType: 'module' },
+      languageOptions: {ecmaVersion: 6, sourceType: 'module'},
       errors: [
         {
           messageId: 'missing',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 4,
           column: 13,
           endLine: 6,
@@ -377,7 +377,7 @@ ruleTester.run('require-emit-validator', rule, {
       errors: [
         {
           messageId: 'missing',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 4,
           column: 13,
           endLine: 4,
@@ -400,7 +400,7 @@ ruleTester.run('require-emit-validator', rule, {
       errors: [
         {
           messageId: 'missing',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 3,
           column: 33,
           endLine: 3,
@@ -423,7 +423,7 @@ ruleTester.run('require-emit-validator', rule, {
       errors: [
         {
           messageId: 'skipped',
-          data: { name: 'foo' },
+          data: {name: 'foo'},
           line: 3,
           column: 33,
           endLine: 3,

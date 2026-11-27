@@ -1,13 +1,13 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester, ESLint } from '../../rule-tester.js';
+import {RuleTester, ESLint} from '../../rule-tester.js';
 import semver from 'semver';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('no-sparse-arrays', rule, {
@@ -32,8 +32,8 @@ tester.run('no-sparse-arrays', rule, {
           line: 3,
           endLine: 3,
           ...(semver.gte(ESLint.version, '9.5.0')
-            ? { column: 23, endColumn: 24 }
-            : { column: 22, endColumn: 38 }),
+            ? {column: 23, endColumn: 24}
+            : {column: 22, endColumn: 38}),
         },
       ],
     },
@@ -49,8 +49,8 @@ tester.run('no-sparse-arrays', rule, {
           line: 3,
           endLine: 3,
           ...(semver.gte(ESLint.version, '9.5.0')
-            ? { column: 23, endColumn: 24 }
-            : { column: 22, endColumn: 30 }),
+            ? {column: 23, endColumn: 24}
+            : {column: 22, endColumn: 30}),
         },
       ],
     },

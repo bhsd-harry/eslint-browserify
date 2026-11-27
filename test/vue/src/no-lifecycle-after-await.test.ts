@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -118,7 +118,7 @@ tester.run('no-lifecycle-after-await', rule, {
       await doSomething()
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -131,7 +131,7 @@ tester.run('no-lifecycle-after-await', rule, {
       onMounted(() => { /* ... */ }) // not error
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -144,7 +144,7 @@ tester.run('no-lifecycle-after-await', rule, {
       onMounted(() => { /* ... */ }) // not error
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -156,7 +156,7 @@ tester.run('no-lifecycle-after-await', rule, {
       onMounted(() => { /* ... */ }) // not error
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
   ],
   invalid: [

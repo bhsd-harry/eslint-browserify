@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('brace-style', rule, {
@@ -16,7 +16,7 @@ tester.run('brace-style', rule, {
     }" /></template>`,
     {
       code: `<template><div :attr="function foo() { return true; }" /></template>`,
-      options: ['1tbs', { allowSingleLine: true }],
+      options: ['1tbs', {allowSingleLine: true}],
     },
     `<template><div :[(function(){return(1)})()]="a" /></template>`,
   ],
@@ -51,7 +51,6 @@ tester.run('brace-style', rule, {
         <template>
           <div :attr="function foo() { return true; }" />
         </template>`,
-      // eslint-disable-next-line unicorn/prefer-literal-ascii -- see https://github.com/sindresorhus/eslint-plugin-unicorn/issues/3906
       output: `
         <template>
           <div :attr="function foo() {

@@ -56,33 +56,33 @@ ruleTester.run("no-sequences", rule, {
 		"with ((doSomething(), val)) {}",
 		{
 			code: "a => ((doSomething(), a))",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// options object without "allowInParentheses" property
-		{ code: "var foo = (1, 2);", options: [{}] },
+		{code: "var foo = (1, 2);", options: [{}]},
 
 		// explicitly set option "allowInParentheses" to default value
-		{ code: "var foo = (1, 2);", options: [{ allowInParentheses: true }] },
+		{code: "var foo = (1, 2);", options: [{allowInParentheses: true}]},
 
 		// valid code with "allowInParentheses" set to `false`
 		{
 			code: "for ((i = 0, j = 0); test; );",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 		},
 		{
 			code: "for (; test; (i++, j++));",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 		},
 
 		// https://github.com/eslint/eslint/issues/14572
 		{
 			code: "const foo = () => { return ((bar = 123), 10) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const foo = () => (((bar = 123), 10));",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -100,72 +100,72 @@ ruleTester.run("no-sequences", rule, {
 				},
 			],
 		},
-		{ code: "a = 1, 2", errors: errors(6) },
-		{ code: "do {} while (doSomething(), !!test);", errors: errors(27) },
-		{ code: "for (; doSomething(), !!test; );", errors: errors(21) },
-		{ code: "if (doSomething(), !!test);", errors: errors(18) },
-		{ code: "switch (doSomething(), val) {}", errors: errors(22) },
-		{ code: "while (doSomething(), !!test);", errors: errors(21) },
-		{ code: "with (doSomething(), val) {}", errors: errors(20) },
+		{code: "a = 1, 2", errors: errors(6)},
+		{code: "do {} while (doSomething(), !!test);", errors: errors(27)},
+		{code: "for (; doSomething(), !!test; );", errors: errors(21)},
+		{code: "if (doSomething(), !!test);", errors: errors(18)},
+		{code: "switch (doSomething(), val) {}", errors: errors(22)},
+		{code: "while (doSomething(), !!test);", errors: errors(21)},
+		{code: "with (doSomething(), val) {}", errors: errors(20)},
 		{
 			code: "a => (doSomething(), a)",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: errors(20),
 		},
-		{ code: "(1), 2", errors: errors(4) },
-		{ code: "((1)) , (2)", errors: errors(7) },
-		{ code: "while((1) , 2);", errors: errors(11) },
+		{code: "(1), 2", errors: errors(4)},
+		{code: "((1)) , (2)", errors: errors(7)},
+		{code: "while((1) , 2);", errors: errors(11)},
 
 		// option "allowInParentheses": do not allow sequence in parentheses
 		{
 			code: "var foo = (1, 2);",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(13),
 		},
 		{
 			code: '(0,eval)("foo()");',
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(3),
 		},
 		{
 			code: "foo(a, (b, c), d);",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(10),
 		},
 		{
 			code: "do {} while ((doSomething(), !!test));",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(28),
 		},
 		{
 			code: "for (; (doSomething(), !!test); );",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(22),
 		},
 		{
 			code: "if ((doSomething(), !!test));",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(19),
 		},
 		{
 			code: "switch ((doSomething(), val)) {}",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(23),
 		},
 		{
 			code: "while ((doSomething(), !!test));",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(22),
 		},
 		{
 			code: "with ((doSomething(), val)) {}",
-			options: [{ allowInParentheses: false }],
+			options: [{allowInParentheses: false}],
 			errors: errors(21),
 		},
 		{
 			code: "a => ((doSomething(), a))",
-			options: [{ allowInParentheses: false }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{allowInParentheses: false}],
+			languageOptions: {ecmaVersion: 6},
 			errors: errors(21),
 		},
 	],

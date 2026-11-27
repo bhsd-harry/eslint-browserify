@@ -26,10 +26,10 @@ const ruleTester = new RuleTester({
 ruleTester.run("strict", rule, {
 	valid: [
 		// "never" mode
-		{ code: "foo();", options: ["never"] },
-		{ code: "function foo() { return; }", options: ["never"] },
-		{ code: "var foo = function() { return; };", options: ["never"] },
-		{ code: "foo(); 'use strict';", options: ["never"] },
+		{code: "foo();", options: ["never"]},
+		{code: "function foo() { return; }", options: ["never"]},
+		{code: "var foo = function() { return; };", options: ["never"]},
+		{code: "foo(); 'use strict';", options: ["never"]},
 		{
 			code: "function foo() { bar(); 'use strict'; return; }",
 			options: ["never"],
@@ -45,29 +45,29 @@ ruleTester.run("strict", rule, {
 		{
 			code: "var fn = x => 1;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var fn = x => { return; };",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "foo();",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { return; }",
 			options: ["never"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 
 		// "global" mode
-		{ code: "// Intentionally empty", options: ["global"] },
-		{ code: '"use strict"; foo();', options: ["global"] },
+		{code: "// Intentionally empty", options: ["global"]},
+		{code: '"use strict"; foo();', options: ["global"]},
 		{
 			code: "/* license */\n/* eslint-disable strict */\nfoo();",
 			options: ["global"],
@@ -75,13 +75,13 @@ ruleTester.run("strict", rule, {
 		{
 			code: "foo();",
 			options: ["global"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { return; }",
 			options: ["global"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 		{
@@ -107,7 +107,7 @@ ruleTester.run("strict", rule, {
 		{
 			code: "'use strict'; var foo = () => { return () => { bar(); 'use strict'; return; }; }",
 			options: ["global"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// "function" mode
@@ -118,19 +118,19 @@ ruleTester.run("strict", rule, {
 		{
 			code: "function foo() { return; }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { return; }",
 			options: ["function"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 		{
 			code: "var foo = function() { return; }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "var foo = function() { 'use strict'; return; }",
@@ -147,53 +147,53 @@ ruleTester.run("strict", rule, {
 		{
 			code: "var foo = () => { 'use strict'; var bar = () => 1; bar(); };",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = () => { var bar = () => 1; bar(); };",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "class A { constructor() { } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() { } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "class A { foo() { function bar() { } } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "(function() { 'use strict'; function foo(a = 0) { } }())",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// "safe" mode corresponds to "global" if ecmaFeatures.globalReturn is true, otherwise "function"
-		{ code: "function foo() { 'use strict'; return; }", options: ["safe"] },
+		{code: "function foo() { 'use strict'; return; }", options: ["safe"]},
 		{
 			code: "'use strict'; function foo() { return; }",
 			options: ["safe"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "function foo() { return; }",
 			options: ["safe"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { return; }",
 			options: ["safe"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 
@@ -202,17 +202,17 @@ ruleTester.run("strict", rule, {
 		{
 			code: "'use strict'; function foo() { return; }",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "function foo() { return; }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: "function foo() { return; }",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 
@@ -220,59 +220,59 @@ ruleTester.run("strict", rule, {
 		{
 			code: "'use strict'; class C { static { foo; } }",
 			options: ["global"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "'use strict'; class C { static { 'use strict'; } }",
 			options: ["global"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "'use strict'; class C { static { 'use strict'; 'use strict'; } }",
 			options: ["global"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { foo; } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { 'use strict'; } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { 'use strict'; 'use strict'; } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { foo; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { 'use strict'; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { 'use strict'; 'use strict'; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { 'use strict'; } }",
 			options: ["safe"],
-			languageOptions: { ecmaVersion: 2022, sourceType: "module" },
+			languageOptions: {ecmaVersion: 2022, sourceType: "module"},
 		},
 		{
 			code: "class C { static { 'use strict'; } }",
 			options: ["safe"],
 			languageOptions: {
 				ecmaVersion: 2022,
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 		},
 		{
@@ -348,7 +348,7 @@ ruleTester.run("strict", rule, {
 			code: '"use strict"; foo();',
 			output: " foo();",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "module",
@@ -360,7 +360,7 @@ ruleTester.run("strict", rule, {
 			output: " function foo() {  return; }",
 			options: ["never"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -378,7 +378,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -445,7 +445,7 @@ ruleTester.run("strict", rule, {
 			code: "var foo = () => { 'use strict'; return () => 1; }",
 			output: null,
 			options: ["global"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "global",
@@ -489,7 +489,7 @@ ruleTester.run("strict", rule, {
 			code: "'use strict'; foo();",
 			output: " foo();",
 			options: ["global"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "module",
@@ -501,7 +501,7 @@ ruleTester.run("strict", rule, {
 			output: " function foo() {  return; }",
 			options: ["global"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -519,7 +519,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -576,7 +576,7 @@ ruleTester.run("strict", rule, {
 			code: "(() => { return true; })();",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "function",
@@ -587,7 +587,7 @@ ruleTester.run("strict", rule, {
 			code: "(() => true)();",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "function",
@@ -631,7 +631,7 @@ ruleTester.run("strict", rule, {
 			code: "var foo = function() {  'use strict'; return; }",
 			output: "var foo = function() {   return; }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 			errors: [
 				{
 					messageId: "module",
@@ -643,7 +643,7 @@ ruleTester.run("strict", rule, {
 			output: " function foo() {  return; }",
 			options: ["function"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -661,7 +661,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -742,7 +742,7 @@ ruleTester.run("strict", rule, {
 			code: "var foo = () => { return; };",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "function",
@@ -755,7 +755,7 @@ ruleTester.run("strict", rule, {
 			code: 'class A { constructor() { "use strict"; } }',
 			output: "class A { constructor() {  } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnecessaryInClasses",
@@ -766,7 +766,7 @@ ruleTester.run("strict", rule, {
 			code: 'class A { foo() { "use strict"; } }',
 			output: "class A { foo() {  } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnecessaryInClasses",
@@ -777,7 +777,7 @@ ruleTester.run("strict", rule, {
 			code: 'class A { foo() { function bar() { "use strict"; } } }',
 			output: "class A { foo() { function bar() {  } } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unnecessaryInClasses",
@@ -788,7 +788,7 @@ ruleTester.run("strict", rule, {
 			code: 'class A { field = () => { "use strict"; } }',
 			output: "class A { field = () => {  } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessaryInClasses",
@@ -799,7 +799,7 @@ ruleTester.run("strict", rule, {
 			code: 'class A { field = function() { "use strict"; } }',
 			output: "class A { field = function() {  } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unnecessaryInClasses",
@@ -826,7 +826,7 @@ ruleTester.run("strict", rule, {
 			output: null,
 			options: ["safe"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
@@ -842,7 +842,7 @@ ruleTester.run("strict", rule, {
 			output: " function foo() {  return; }",
 			options: ["safe"],
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -860,7 +860,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -898,7 +898,7 @@ ruleTester.run("strict", rule, {
 			code: "function foo() { 'use strict'; return; }",
 			output: null,
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				{
@@ -913,7 +913,7 @@ ruleTester.run("strict", rule, {
 			code: "'use strict'; function foo() { 'use strict'; return; }",
 			output: " function foo() {  return; }",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -930,7 +930,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				ecmaVersion: 6,
 				sourceType: "module",
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
 			errors: [
 				{
@@ -947,15 +947,15 @@ ruleTester.run("strict", rule, {
 			code: "function foo(a = 0) { 'use strict' }",
 			output: null,
 			options: [],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "(function() { 'use strict'; function foo(a = 0) { 'use strict' } }())",
 			output: null,
 			options: [],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "function foo(a = 0) { 'use strict' }",
@@ -963,11 +963,11 @@ ruleTester.run("strict", rule, {
 			options: [],
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [
 				"Use the global form of 'use strict'.",
-				{ messageId: "nonSimpleParameterList" },
+				{messageId: "nonSimpleParameterList"},
 			],
 		},
 		{
@@ -976,60 +976,60 @@ ruleTester.run("strict", rule, {
 			options: [],
 			languageOptions: {
 				ecmaVersion: 6,
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "function foo(a = 0) { 'use strict' }",
 			output: null,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "function foo(a = 0) { 'use strict' }",
 			output: null,
 			options: ["global"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				"Use the global form of 'use strict'.",
-				{ messageId: "nonSimpleParameterList" },
+				{messageId: "nonSimpleParameterList"},
 			],
 		},
 		{
 			code: "'use strict'; function foo(a = 0) { 'use strict' }",
 			output: null,
 			options: ["global"],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "function foo(a = 0) { 'use strict' }",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "(function() { 'use strict'; function foo(a = 0) { 'use strict' } }())",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "nonSimpleParameterList" }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "nonSimpleParameterList"}],
 		},
 		{
 			code: "function foo(a = 0) { }",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
-			errors: [{ messageId: "wrap", data: { name: "function 'foo'" } }],
+			languageOptions: {ecmaVersion: 6},
+			errors: [{messageId: "wrap", data: {name: "function 'foo'"}}],
 		},
 		{
 			code: "(function() { function foo(a = 0) { } }())",
 			output: null,
 			options: ["function"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: ["Use the function form of 'use strict'."],
 		},
 
@@ -1038,22 +1038,22 @@ ruleTester.run("strict", rule, {
 			code: "'use strict'; class C { static { function foo() { \n'use strict'; } } }",
 			output: null,
 			options: ["global"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "global", line: 2 }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "global", line: 2}],
 		},
 		{
 			code: "class C { static { function foo() { \n'use strict'; } } }",
 			output: null,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "never", line: 2 }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "never", line: 2}],
 		},
 		{
 			code: "class C { static { function foo() { \n'use strict'; } } }",
 			output: "class C { static { function foo() { \n } } }",
 			options: ["safe"],
-			languageOptions: { ecmaVersion: 2022, sourceType: "module" },
-			errors: [{ messageId: "module", line: 2 }],
+			languageOptions: {ecmaVersion: 2022, sourceType: "module"},
+			errors: [{messageId: "module", line: 2}],
 		},
 		{
 			code: "class C { static { function foo() { \n'use strict'; } } }",
@@ -1061,32 +1061,32 @@ ruleTester.run("strict", rule, {
 			options: ["safe"],
 			languageOptions: {
 				ecmaVersion: 2022,
-				parserOptions: { ecmaFeatures: { impliedStrict: true } },
+				parserOptions: {ecmaFeatures: {impliedStrict: true}},
 			},
-			errors: [{ messageId: "implied", line: 2 }],
+			errors: [{messageId: "implied", line: 2}],
 		},
 		{
 			code: "function foo() {'use strict'; class C { static { function foo() { \n'use strict'; } } } }",
 			output: "function foo() {'use strict'; class C { static { function foo() { \n } } } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "unnecessary", line: 2 }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "unnecessary", line: 2}],
 		},
 		{
 			code: "class C { static { function foo() { \n'use strict'; } } }",
 			output: "class C { static { function foo() { \n } } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "unnecessaryInClasses", line: 2 }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "unnecessaryInClasses", line: 2}],
 		},
 		{
 			code: "class C { static { function foo() { \n'use strict';\n'use strict'; } } }",
 			output: "class C { static { function foo() { \n\n } } }",
 			options: ["function"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
-				{ messageId: "unnecessaryInClasses", line: 2 },
-				{ messageId: "multiple", line: 3 },
+				{messageId: "unnecessaryInClasses", line: 2},
+				{messageId: "multiple", line: 3},
 			],
 		},
 		{
@@ -1096,7 +1096,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				sourceType: "commonjs",
 			},
-			errors: [{ messageId: "global", line: 1 }],
+			errors: [{messageId: "global", line: 1}],
 		},
 		{
 			code: "module.exports = function identity (value) { return value; }",
@@ -1104,7 +1104,7 @@ ruleTester.run("strict", rule, {
 			languageOptions: {
 				sourceType: "commonjs",
 			},
-			errors: [{ messageId: "global", line: 1 }],
+			errors: [{messageId: "global", line: 1}],
 		},
 	],
 });

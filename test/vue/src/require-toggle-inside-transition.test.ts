@@ -2,12 +2,12 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('require-toggle-inside-transition', rule, {
@@ -216,7 +216,7 @@ tester.run('require-toggle-inside-transition', rule, {
       errors: [
         {
           messageId: 'expected',
-          data: { allowedDirectives: '`v-if` or `v-show`' },
+          data: {allowedDirectives: '`v-if` or `v-show`'},
           line: 1,
           column: 23,
           endLine: 1,
@@ -235,7 +235,7 @@ tester.run('require-toggle-inside-transition', rule, {
       errors: [
         {
           messageId: 'expected',
-          data: { allowedDirectives: '`v-if`, `v-show` or `v-dialog`' },
+          data: {allowedDirectives: '`v-if`, `v-show` or `v-dialog`'},
           line: 1,
           column: 23,
           endLine: 1,

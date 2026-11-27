@@ -2,10 +2,10 @@
  * @fileoverview Define a style for the name property casing for consistency purposes
  * @author Yu Kimura
  */
-import type { Linter } from 'eslint';
+import type {Linter} from 'eslint';
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const languageOptions: Linter.LanguageOptions = {
@@ -371,7 +371,7 @@ ruleTester.run('prop-name-casing', rule, {
       `,
       options: [
         'camelCase',
-        { ignoreProps: ['ignored_prop', '/^ignored-pattern-/'] },
+        {ignoreProps: ['ignored_prop', '/^ignored-pattern-/']},
       ],
       languageOptions,
     },
@@ -777,7 +777,7 @@ ruleTester.run('prop-name-casing', rule, {
           }
         }
       `,
-      options: ['camelCase', { ignoreProps: ['ignored_prop', '/^pattern-/'] }],
+      options: ['camelCase', {ignoreProps: ['ignored_prop', '/^pattern-/']}],
       languageOptions,
       errors: [
         {
@@ -803,7 +803,7 @@ ruleTester.run('prop-name-casing', rule, {
           props: ['notIgnored_prop', 'pattern_invalid', 'validProp', 'pattern-valid']
         }
       `,
-      options: ['camelCase', { ignoreProps: ['ignored_prop', '/^pattern-/'] }],
+      options: ['camelCase', {ignoreProps: ['ignored_prop', '/^pattern-/']}],
       languageOptions,
       errors: [
         {

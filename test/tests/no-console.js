@@ -23,18 +23,18 @@ ruleTester.run("no-console", rule, {
 		"Console.info(foo)",
 
 		// single array item
-		{ code: "console.info(foo)", options: [{ allow: ["info"] }] },
-		{ code: "console.warn(foo)", options: [{ allow: ["warn"] }] },
-		{ code: "console.error(foo)", options: [{ allow: ["error"] }] },
-		{ code: "console.log(foo)", options: [{ allow: ["log"] }] },
+		{code: "console.info(foo)", options: [{allow: ["info"]}]},
+		{code: "console.warn(foo)", options: [{allow: ["warn"]}]},
+		{code: "console.error(foo)", options: [{allow: ["error"]}]},
+		{code: "console.log(foo)", options: [{allow: ["log"]}]},
 
 		// multiple array items
-		{ code: "console.info(foo)", options: [{ allow: ["warn", "info"] }] },
-		{ code: "console.warn(foo)", options: [{ allow: ["error", "warn"] }] },
-		{ code: "console.error(foo)", options: [{ allow: ["log", "error"] }] },
+		{code: "console.info(foo)", options: [{allow: ["warn", "info"]}]},
+		{code: "console.warn(foo)", options: [{allow: ["error", "warn"]}]},
+		{code: "console.error(foo)", options: [{allow: ["log", "error"]}]},
 		{
 			code: "console.log(foo)",
-			options: [{ allow: ["info", "log", "warn"] }],
+			options: [{allow: ["info", "log", "warn"]}],
 		},
 
 		// https://github.com/eslint/eslint/issues/7010
@@ -76,7 +76,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "",
 						},
 					],
@@ -95,7 +95,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "error" },
+							data: {propertyName: "error"},
 							output: "",
 						},
 					],
@@ -114,7 +114,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "info" },
+							data: {propertyName: "info"},
 							output: "",
 						},
 					],
@@ -133,7 +133,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "warn" },
+							data: {propertyName: "warn"},
 							output: "",
 						},
 					],
@@ -152,7 +152,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "switch (a) { case 1:  }",
 						},
 					],
@@ -171,7 +171,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "warn" },
+							data: {propertyName: "warn"},
 							output: "if (a) {  }",
 						},
 					],
@@ -190,7 +190,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "a();\n\nb();",
 						},
 					],
@@ -203,14 +203,14 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "class A { static { console.info(foo) } }",
-			languageOptions: { ecmaVersion: "latest" },
+			languageOptions: {ecmaVersion: "latest"},
 			errors: [
 				{
 					messageId: "unexpected",
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "info" },
+							data: {propertyName: "info"},
 							output: "class A { static {  } }",
 						},
 					],
@@ -223,7 +223,7 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "a()\nconsole.log(foo);\n[1, 2, 3].forEach(a => doSomething(a))",
-			languageOptions: { ecmaVersion: "latest" },
+			languageOptions: {ecmaVersion: "latest"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -237,7 +237,7 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "a++\nconsole.log();\n/b/",
-			languageOptions: { ecmaVersion: "latest" },
+			languageOptions: {ecmaVersion: "latest"},
 			errors: [
 				{
 					messageId: "unexpected",
@@ -251,14 +251,14 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "a();\nconsole.log(foo);\n[1, 2, 3].forEach(a => doSomething(a));",
-			languageOptions: { ecmaVersion: "latest" },
+			languageOptions: {ecmaVersion: "latest"},
 			errors: [
 				{
 					messageId: "unexpected",
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "a();\n\n[1, 2, 3].forEach(a => doSomething(a));",
 						},
 					],
@@ -273,11 +273,11 @@ ruleTester.run("no-console", rule, {
 		//  one option
 		{
 			code: "if (a) console.info(foo)",
-			options: [{ allow: ["warn"] }],
+			options: [{allow: ["warn"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn" },
+					data: {allowed: "warn"},
 					suggestions: null,
 					line: 1,
 					column: 8,
@@ -288,11 +288,11 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "foo(console.warn)",
-			options: [{ allow: ["log"] }],
+			options: [{allow: ["log"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "log" },
+					data: {allowed: "log"},
 					suggestions: null,
 					line: 1,
 					column: 5,
@@ -303,15 +303,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.log(foo)",
-			options: [{ allow: ["error"] }],
+			options: [{allow: ["error"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "error" },
+					data: {allowed: "error"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "",
 						},
 					],
@@ -324,15 +324,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.error(foo)",
-			options: [{ allow: ["warn"] }],
+			options: [{allow: ["warn"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn" },
+					data: {allowed: "warn"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "error" },
+							data: {propertyName: "error"},
 							output: "",
 						},
 					],
@@ -345,15 +345,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.info(foo)",
-			options: [{ allow: ["log"] }],
+			options: [{allow: ["log"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "log" },
+					data: {allowed: "log"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "info" },
+							data: {propertyName: "info"},
 							output: "",
 						},
 					],
@@ -366,15 +366,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.warn(foo)",
-			options: [{ allow: ["error"] }],
+			options: [{allow: ["error"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "error" },
+					data: {allowed: "error"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "warn" },
+							data: {propertyName: "warn"},
 							output: "",
 						},
 					],
@@ -387,15 +387,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "switch (a) { case 1: console.log(foo) }",
-			options: [{ allow: ["error"] }],
+			options: [{allow: ["error"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "error" },
+					data: {allowed: "error"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "switch (a) { case 1:  }",
 						},
 					],
@@ -408,15 +408,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "if (a) { console.info(foo) }",
-			options: [{ allow: ["warn"] }],
+			options: [{allow: ["warn"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn" },
+					data: {allowed: "warn"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "info" },
+							data: {propertyName: "info"},
 							output: "if (a) {  }",
 						},
 					],
@@ -429,16 +429,16 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "class A { static { console.error(foo) } }",
-			options: [{ allow: ["log"] }],
-			languageOptions: { ecmaVersion: "latest" },
+			options: [{allow: ["log"]}],
+			languageOptions: {ecmaVersion: "latest"},
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "log" },
+					data: {allowed: "log"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "error" },
+							data: {propertyName: "error"},
 							output: "class A { static {  } }",
 						},
 					],
@@ -453,11 +453,11 @@ ruleTester.run("no-console", rule, {
 		// multiple options
 		{
 			code: "if (a) console.log(foo)",
-			options: [{ allow: ["warn", "error"] }],
+			options: [{allow: ["warn", "error"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn, error" },
+					data: {allowed: "warn, error"},
 					suggestions: null,
 					line: 1,
 					column: 8,
@@ -468,11 +468,11 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "foo(console.info)",
-			options: [{ allow: ["warn", "error"] }],
+			options: [{allow: ["warn", "error"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn, error" },
+					data: {allowed: "warn, error"},
 					suggestions: null,
 					line: 1,
 					column: 5,
@@ -483,15 +483,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.log(foo)",
-			options: [{ allow: ["warn", "info"] }],
+			options: [{allow: ["warn", "info"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn, info" },
+					data: {allowed: "warn, info"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "",
 						},
 					],
@@ -504,15 +504,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.error(foo)",
-			options: [{ allow: ["warn", "info", "log"] }],
+			options: [{allow: ["warn", "info", "log"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn, info, log" },
+					data: {allowed: "warn, info, log"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "error" },
+							data: {propertyName: "error"},
 							output: "",
 						},
 					],
@@ -525,15 +525,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.info(foo)",
-			options: [{ allow: ["warn", "error", "log"] }],
+			options: [{allow: ["warn", "error", "log"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn, error, log" },
+					data: {allowed: "warn, error, log"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "info" },
+							data: {propertyName: "info"},
 							output: "",
 						},
 					],
@@ -546,15 +546,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "console.warn(foo)",
-			options: [{ allow: ["info", "log"] }],
+			options: [{allow: ["info", "log"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "info, log" },
+					data: {allowed: "info, log"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "warn" },
+							data: {propertyName: "warn"},
 							output: "",
 						},
 					],
@@ -567,15 +567,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "switch (a) { case 1: console.error(foo) }",
-			options: [{ allow: ["info", "log"] }],
+			options: [{allow: ["info", "log"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "info, log" },
+					data: {allowed: "info, log"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "error" },
+							data: {propertyName: "error"},
 							output: "switch (a) { case 1:  }",
 						},
 					],
@@ -588,15 +588,15 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "if (a) { console.log(foo) }",
-			options: [{ allow: ["warn", "error"] }],
+			options: [{allow: ["warn", "error"]}],
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "warn, error" },
+					data: {allowed: "warn, error"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "if (a) {  }",
 						},
 					],
@@ -609,16 +609,16 @@ ruleTester.run("no-console", rule, {
 		},
 		{
 			code: "class A { static { console.info(foo) } }",
-			options: [{ allow: ["log", "error", "warn"] }],
-			languageOptions: { ecmaVersion: "latest" },
+			options: [{allow: ["log", "error", "warn"]}],
+			languageOptions: {ecmaVersion: "latest"},
 			errors: [
 				{
 					messageId: "limited",
-					data: { allowed: "log, error, warn" },
+					data: {allowed: "log, error, warn"},
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "info" },
+							data: {propertyName: "info"},
 							output: "class A { static {  } }",
 						},
 					],
@@ -680,7 +680,7 @@ ruleTester.run("no-console", rule, {
 					suggestions: [
 						{
 							messageId: "removeConsole",
-							data: { propertyName: "log" },
+							data: {propertyName: "log"},
 							output: "",
 						},
 					],

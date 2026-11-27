@@ -28,104 +28,104 @@ ruleTester.run("init-declarations", rule, {
 		"var foo = bar = 2;",
 		"for (var i = 0; i < 1; i++) {}",
 		"for (var foo in []) {}",
-		{ code: "for (var foo of []) {}", languageOptions: { ecmaVersion: 6 } },
+		{code: "for (var foo of []) {}", languageOptions: {ecmaVersion: 6}},
 		{
 			code: "let a = true;",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const a = {};",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "using a = foo();",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "await using a = foo();",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "function foo() { let a = 1, b = false; if (a) { let c = 3, d = null; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { const a = 1, b = true; if (a) { const c = 3, d = null; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a = 1; const b = false; var c = true; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo, bar, baz;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { var foo; var bar; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const a = 1;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "using a = foo();",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "await using a = foo();",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "function foo() { let a, b; if (a) { let c, d; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { const a = 1, b = true; if (a) { const c = 3, d = null; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { let a; const b = false; var c; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for(var i = 0; i < 1; i++){}",
-			options: ["never", { ignoreForLoopInit: true }],
+			options: ["never", {ignoreForLoopInit: true}],
 		},
 		{
 			code: "for (var foo in []) {}",
-			options: ["never", { ignoreForLoopInit: true }],
+			options: ["never", {ignoreForLoopInit: true}],
 		},
 		{
 			code: "for (var foo of []) {}",
-			options: ["never", { ignoreForLoopInit: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: ["never", {ignoreForLoopInit: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 	invalid: [
@@ -135,7 +135,7 @@ ruleTester.run("init-declarations", rule, {
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
@@ -145,162 +145,162 @@ ruleTester.run("init-declarations", rule, {
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
 		{
 			code: "var foo, bar = false, baz;",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 				{
 					messageId: "initialized",
-					data: { idName: "baz" },
+					data: {idName: "baz"},
 				},
 			],
 		},
 		{
 			code: "function foo() { var foo = 0; var bar; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "bar" },
+					data: {idName: "bar"},
 				},
 			],
 		},
 		{
 			code: "function foo() { var foo; var bar = foo; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
 		{
 			code: "let a;",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "a" },
+					data: {idName: "a"},
 				},
 			],
 		},
 		{
 			code: "function foo() { let a = 1, b; if (a) { let c = 3, d = null; } }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "b" },
+					data: {idName: "b"},
 				},
 			],
 		},
 		{
 			code: "function foo() { let a; const b = false; var c; }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "initialized",
-					data: { idName: "a" },
+					data: {idName: "a"},
 				},
 				{
 					messageId: "initialized",
-					data: { idName: "c" },
+					data: {idName: "c"},
 				},
 			],
 		},
 		{
 			code: "var foo = bar = 2;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
 		{
 			code: "var foo = true;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
 		{
 			code: "var foo, bar = 5, baz = 3;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "bar" },
+					data: {idName: "bar"},
 				},
 				{
 					messageId: "notInitialized",
-					data: { idName: "baz" },
+					data: {idName: "baz"},
 				},
 			],
 		},
 		{
 			code: "function foo() { var foo; var bar = foo; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "bar" },
+					data: {idName: "bar"},
 				},
 			],
 		},
 		{
 			code: "let a = 1;",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "a" },
+					data: {idName: "a"},
 				},
 			],
 		},
 		{
 			code: "function foo() { let a = 'foo', b; if (a) { let c, d; } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "a" },
+					data: {idName: "a"},
 				},
 			],
 		},
 		{
 			code: "function foo() { let a; const b = false; var c = 1; }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "c" },
+					data: {idName: "c"},
 				},
 			],
 		},
@@ -310,7 +310,7 @@ ruleTester.run("init-declarations", rule, {
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "i" },
+					data: {idName: "i"},
 				},
 			],
 		},
@@ -320,18 +320,18 @@ ruleTester.run("init-declarations", rule, {
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
 		{
 			code: "for (var foo of []) {}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notInitialized",
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 				},
 			],
 		},
@@ -537,7 +537,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 5,
-					data: { idName: "arr" },
+					data: {idName: "arr"},
 					endColumn: 34,
 					endLine: 1,
 					line: 1,
@@ -551,7 +551,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 5,
-					data: { idName: "arr" },
+					data: {idName: "arr"},
 					endColumn: 33,
 					endLine: 1,
 					line: 1,
@@ -571,7 +571,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 9,
-					data: { idName: "name1" },
+					data: {idName: "name1"},
 					endColumn: 32,
 					endLine: 4,
 					line: 4,
@@ -585,7 +585,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 5,
-					data: { idName: "arr" },
+					data: {idName: "arr"},
 					endColumn: 16,
 					endLine: 1,
 					line: 1,
@@ -603,7 +603,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 7,
-					data: { idName: "numberOfGreetings" },
+					data: {idName: "numberOfGreetings"},
 					endColumn: 32,
 					endLine: 3,
 					line: 3,
@@ -621,7 +621,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 7,
-					data: { idName: "numberOfGreetings" },
+					data: {idName: "numberOfGreetings"},
 					endColumn: 36,
 					endLine: 3,
 					line: 3,
@@ -645,7 +645,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 11,
-					data: { idName: "foo" },
+					data: {idName: "foo"},
 					endColumn: 22,
 					endLine: 3,
 					line: 3,
@@ -653,7 +653,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 				},
 				{
 					column: 10,
-					data: { idName: "bar" },
+					data: {idName: "bar"},
 					endColumn: 21,
 					endLine: 5,
 					line: 5,
@@ -661,7 +661,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 				},
 				{
 					column: 9,
-					data: { idName: "baz" },
+					data: {idName: "baz"},
 					endColumn: 20,
 					endLine: 7,
 					line: 7,
@@ -680,7 +680,7 @@ ruleTesterTypeScript.run("init-declarations", rule, {
 			errors: [
 				{
 					column: 7,
-					data: { idName: "valueOutside" },
+					data: {idName: "valueOutside"},
 					endColumn: 27,
 					endLine: 5,
 					line: 5,

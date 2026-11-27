@@ -29,11 +29,11 @@ ruleTester.run("no-void", rule, {
 		"delete foo;",
 		{
 			code: "void 0",
-			options: [{ allowAsStatement: true }],
+			options: [{allowAsStatement: true}],
 		},
 		{
 			code: "void(0)",
-			options: [{ allowAsStatement: true }],
+			options: [{allowAsStatement: true}],
 		},
 	],
 
@@ -65,7 +65,7 @@ ruleTester.run("no-void", rule, {
 		},
 		{
 			code: "void 0",
-			options: [{ allowAsStatement: false }],
+			options: [{allowAsStatement: false}],
 			errors: [
 				{
 					messageId: "noVoid",
@@ -102,7 +102,7 @@ ruleTester.run("no-void", rule, {
 		},
 		{
 			code: "var foo = void 0",
-			options: [{ allowAsStatement: true }],
+			options: [{allowAsStatement: true}],
 			errors: [
 				{
 					messageId: "noVoid",

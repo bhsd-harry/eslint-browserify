@@ -47,33 +47,33 @@ ruleTester.run("valid-typeof", rule, {
 		"function f(undefined) { typeof x === undefined }",
 		{
 			code: "typeof foo === 'number'",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 		},
 		{
 			code: 'typeof foo === "number"',
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 		},
 		{
 			code: "var baz = typeof foo + 'thing'",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 		},
 		{
 			code: "typeof foo === typeof bar",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 		},
 		{
 			code: "typeof foo === `string`",
-			options: [{ requireStringLiterals: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{requireStringLiterals: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`object` === typeof foo",
-			options: [{ requireStringLiterals: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{requireStringLiterals: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "typeof foo === `str${somethingElse}`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 	],
 
@@ -176,7 +176,7 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "if (typeof bar === `umdefined`) {}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "invalidValue",
@@ -185,7 +185,7 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "typeof foo == 'invalid string'",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 			errors: [
 				{
 					messageId: "invalidValue",
@@ -200,7 +200,7 @@ ruleTester.run("valid-typeof", rule, {
 					suggestions: [
 						{
 							messageId: "suggestString",
-							data: { type: "undefined" },
+							data: {type: "undefined"},
 							output: 'if (typeof bar !== "undefined") {}',
 						},
 					],
@@ -209,7 +209,7 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "typeof foo == Object",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 			errors: [
 				{
 					messageId: "notString",
@@ -218,14 +218,14 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "typeof foo === undefined",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 			errors: [
 				{
 					messageId: "notString",
 					suggestions: [
 						{
 							messageId: "suggestString",
-							data: { type: "undefined" },
+							data: {type: "undefined"},
 							output: 'typeof foo === "undefined"',
 						},
 					],
@@ -234,14 +234,14 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "undefined === typeof foo",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 			errors: [
 				{
 					messageId: "notString",
 					suggestions: [
 						{
 							messageId: "suggestString",
-							data: { type: "undefined" },
+							data: {type: "undefined"},
 							output: '"undefined" === typeof foo',
 						},
 					],
@@ -250,14 +250,14 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "undefined == typeof foo",
-			options: [{ requireStringLiterals: true }],
+			options: [{requireStringLiterals: true}],
 			errors: [
 				{
 					messageId: "notString",
 					suggestions: [
 						{
 							messageId: "suggestString",
-							data: { type: "undefined" },
+							data: {type: "undefined"},
 							output: '"undefined" == typeof foo',
 						},
 					],
@@ -266,8 +266,8 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "typeof foo === `undefined${foo}`",
-			options: [{ requireStringLiterals: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{requireStringLiterals: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notString",
@@ -276,8 +276,8 @@ ruleTester.run("valid-typeof", rule, {
 		},
 		{
 			code: "typeof foo === `${string}`",
-			options: [{ requireStringLiterals: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{requireStringLiterals: true}],
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "notString",

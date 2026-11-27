@@ -2,7 +2,7 @@
  * @author Marton Csordas
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -133,7 +133,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <RouterLink tag="div" to="/">Home</RouterLink>
       </template>
       `,
-      options: [{ components: ['RouterLink'] }],
+      options: [{components: ['RouterLink']}],
       errors: [
         {
           message:
@@ -152,7 +152,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <RouterLink tag="div" to="/">Home</RouterLink>
       </template>
       `,
-      options: [{ components: ['router-link'] }],
+      options: [{components: ['router-link']}],
       errors: [
         {
           message:
@@ -171,7 +171,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <router-link tag="div" to="/">Home</router-link>
       </template>
       `,
-      options: [{ components: ['RouterLink'] }],
+      options: [{components: ['RouterLink']}],
       errors: [
         {
           message:
@@ -226,7 +226,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <RouterLink :tag="someVariable" to="/">Home</RouterLink>
       </template>
       `,
-      options: [{ components: ['RouterLink'] }],
+      options: [{components: ['RouterLink']}],
       errors: [
         {
           message:
@@ -245,7 +245,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <router-link :tag="someVariable" to="/">Home</router-link>
       </template>
       `,
-      options: [{ components: ['RouterLink'] }],
+      options: [{components: ['RouterLink']}],
       errors: [
         {
           message:
@@ -264,7 +264,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <NuxtLink tag="div" to="/">Home</NuxtLink>
       </template>
       `,
-      options: [{ components: ['NuxtLink'] }],
+      options: [{components: ['NuxtLink']}],
       errors: [
         {
           message:
@@ -283,7 +283,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <nuxt-link tag="div" to="/">Home</nuxt-link>
       </template>
       `,
-      options: [{ components: ['NuxtLink'] }],
+      options: [{components: ['NuxtLink']}],
       errors: [
         {
           message:
@@ -302,7 +302,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <NuxtLink :tag="someVariable" to="/">Home</NuxtLink>
       </template>
       `,
-      options: [{ components: ['NuxtLink'] }],
+      options: [{components: ['NuxtLink']}],
       errors: [
         {
           message:
@@ -321,7 +321,7 @@ tester.run('no-deprecated-router-link-tag-prop', rule, {
         <nuxt-link :tag="someVariable" to="/">Home</nuxt-link>
       </template>
       `,
-      options: [{ components: ['NuxtLink'] }],
+      options: [{components: ['NuxtLink']}],
       errors: [
         {
           message:

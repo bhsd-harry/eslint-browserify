@@ -2,7 +2,7 @@
  * @author dev1437
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -40,8 +40,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'consistent', prev: '*', next: '*' },
-          { blankLine: 'never', prev: 'br', next: 'br' },
+          {blankLine: 'consistent', prev: '*', next: '*'},
+          {blankLine: 'never', prev: 'br', next: 'br'},
         ],
       ],
     },
@@ -54,7 +54,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
     },
     {
       filename: 'test.vue',
@@ -67,7 +67,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
     },
     {
       filename: 'test.vue',
@@ -85,7 +85,7 @@ tester.run('padding-line-between-tags', rule, {
         <footer></footer>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
     },
     {
       filename: 'test.vue',
@@ -104,7 +104,7 @@ tester.run('padding-line-between-tags', rule, {
         <footer></footer>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
     },
     {
       filename: 'test.vue',
@@ -141,7 +141,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
     },
     {
       filename: 'test.vue',
@@ -160,9 +160,9 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*', next: '*' },
-          { blankLine: 'never', prev: '*', next: 'br' },
-          { blankLine: 'never', prev: 'br', next: '*' },
+          {blankLine: 'always', prev: '*', next: '*'},
+          {blankLine: 'never', prev: '*', next: 'br'},
+          {blankLine: 'never', prev: 'br', next: '*'},
         ],
       ],
     },
@@ -186,8 +186,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*', next: '*' },
-          { blankLine: 'never', prev: 'br', next: 'div' },
+          {blankLine: 'always', prev: '*', next: '*'},
+          {blankLine: 'never', prev: 'br', next: 'div'},
         ],
       ],
     },
@@ -210,8 +210,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'never', prev: '*', next: '*' },
-          { blankLine: 'always', prev: 'br', next: 'div' },
+          {blankLine: 'never', prev: '*', next: '*'},
+          {blankLine: 'always', prev: 'br', next: 'div'},
         ],
       ],
     },
@@ -232,7 +232,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'always', prev: 'br', next: 'img' }]],
+      options: [[{blankLine: 'always', prev: 'br', next: 'img'}]],
     },
     {
       filename: 'test.vue',
@@ -262,8 +262,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'never', prev: 'br', next: 'img' },
-          { blankLine: 'always', prev: 'br', next: 'img' },
+          {blankLine: 'never', prev: 'br', next: 'img'},
+          {blankLine: 'always', prev: 'br', next: 'img'},
         ],
       ],
     },
@@ -278,7 +278,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
     },
     // Test cases for single-line/multi-line tag support (issue #1974)
     {
@@ -300,8 +300,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'never', prev: '*:single-line', next: '*:single-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:multi-line' },
+          {blankLine: 'never', prev: '*:single-line', next: '*:single-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:multi-line'},
         ],
       ],
     },
@@ -322,8 +322,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*:single-line', next: '*:multi-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:single-line' },
+          {blankLine: 'always', prev: '*:single-line', next: '*:multi-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:single-line'},
         ],
       ],
     },
@@ -346,9 +346,9 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*:multi-line', next: '*:single-line' },
-          { blankLine: 'always', prev: '*:single-line', next: '*:multi-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:multi-line' },
+          {blankLine: 'always', prev: '*:multi-line', next: '*:single-line'},
+          {blankLine: 'always', prev: '*:single-line', next: '*:multi-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:multi-line'},
         ],
       ],
     },
@@ -372,9 +372,9 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*:single-line', next: '*:multi-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:multi-line' },
-          { blankLine: 'never', prev: '*:single-line', next: '*:single-line' },
+          {blankLine: 'always', prev: '*:single-line', next: '*:multi-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:multi-line'},
+          {blankLine: 'never', prev: '*:single-line', next: '*:single-line'},
         ],
       ],
     },
@@ -677,8 +677,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*', next: '*' },
-          { blankLine: 'never', prev: 'br', next: '*' },
+          {blankLine: 'always', prev: '*', next: '*'},
+          {blankLine: 'never', prev: 'br', next: '*'},
         ],
       ],
       errors: [
@@ -722,8 +722,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*', next: '*' },
-          { blankLine: 'never', prev: '*', next: 'br' },
+          {blankLine: 'always', prev: '*', next: '*'},
+          {blankLine: 'never', prev: '*', next: 'br'},
         ],
       ],
       errors: [
@@ -767,7 +767,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -809,7 +809,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -860,8 +860,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'never', prev: '*', next: '*' },
-          { blankLine: 'always', prev: 'br', next: 'div' },
+          {blankLine: 'never', prev: '*', next: '*'},
+          {blankLine: 'always', prev: 'br', next: 'div'},
         ],
       ],
       errors: [
@@ -905,9 +905,9 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*', next: '*' },
-          { blankLine: 'never', prev: 'br', next: 'div' },
-          { blankLine: 'never', prev: 'br', next: 'img' },
+          {blankLine: 'always', prev: '*', next: '*'},
+          {blankLine: 'never', prev: 'br', next: 'div'},
+          {blankLine: 'never', prev: 'br', next: 'img'},
         ],
       ],
       errors: [
@@ -963,8 +963,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: 'br', next: 'div' },
-          { blankLine: 'always', prev: 'div', next: 'br' },
+          {blankLine: 'always', prev: 'br', next: 'div'},
+          {blankLine: 'always', prev: 'div', next: 'br'},
         ],
       ],
       errors: [
@@ -1006,8 +1006,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: 'br', next: 'div' },
-          { blankLine: 'always', prev: 'br', next: 'br' },
+          {blankLine: 'always', prev: 'br', next: 'div'},
+          {blankLine: 'always', prev: 'br', next: 'br'},
         ],
       ],
       errors: [
@@ -1051,8 +1051,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*', next: '*' },
-          { blankLine: 'never', prev: 'br', next: 'br' },
+          {blankLine: 'always', prev: '*', next: '*'},
+          {blankLine: 'never', prev: 'br', next: 'br'},
         ],
       ],
       errors: [
@@ -1108,7 +1108,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: 'br', next: 'br' }]],
+      options: [[{blankLine: 'never', prev: 'br', next: 'br'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -1144,7 +1144,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'always', prev: '*', next: 'br' }]],
+      options: [[{blankLine: 'always', prev: '*', next: 'br'}]],
       errors: [
         {
           message: 'Expected blank line before this tag.',
@@ -1230,7 +1230,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -1262,7 +1262,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -1295,7 +1295,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -1330,7 +1330,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'never', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'never', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -1370,7 +1370,7 @@ tester.run('padding-line-between-tags', rule, {
         <footer></footer>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Expected blank line before this tag.',
@@ -1416,7 +1416,7 @@ tester.run('padding-line-between-tags', rule, {
         <footer></footer>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Expected blank line before this tag.',
@@ -1476,8 +1476,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'consistent', prev: '*', next: '*' },
-          { blankLine: 'never', prev: 'br', next: 'br' },
+          {blankLine: 'consistent', prev: '*', next: '*'},
+          {blankLine: 'never', prev: 'br', next: 'br'},
         ],
       ],
       errors: [
@@ -1525,7 +1525,7 @@ tester.run('padding-line-between-tags', rule, {
         </div>
       </template>
       `,
-      options: [[{ blankLine: 'consistent', prev: '*', next: '*' }]],
+      options: [[{blankLine: 'consistent', prev: '*', next: '*'}]],
       errors: [
         {
           message: 'Unexpected blank line before this tag.',
@@ -1571,8 +1571,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'never', prev: '*:single-line', next: '*:single-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:multi-line' },
+          {blankLine: 'never', prev: '*:single-line', next: '*:single-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:multi-line'},
         ],
       ],
       errors: [
@@ -1620,8 +1620,8 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*:single-line', next: '*:multi-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:single-line' },
+          {blankLine: 'always', prev: '*:single-line', next: '*:multi-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:single-line'},
         ],
       ],
       errors: [
@@ -1673,9 +1673,9 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*:multi-line', next: '*:single-line' },
-          { blankLine: 'always', prev: '*:single-line', next: '*:multi-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:multi-line' },
+          {blankLine: 'always', prev: '*:multi-line', next: '*:single-line'},
+          {blankLine: 'always', prev: '*:single-line', next: '*:multi-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:multi-line'},
         ],
       ],
       errors: [
@@ -1730,9 +1730,9 @@ tester.run('padding-line-between-tags', rule, {
       `,
       options: [
         [
-          { blankLine: 'always', prev: '*:single-line', next: '*:multi-line' },
-          { blankLine: 'always', prev: '*:multi-line', next: '*:multi-line' },
-          { blankLine: 'never', prev: '*:single-line', next: '*:single-line' },
+          {blankLine: 'always', prev: '*:single-line', next: '*:multi-line'},
+          {blankLine: 'always', prev: '*:multi-line', next: '*:multi-line'},
+          {blankLine: 'never', prev: '*:single-line', next: '*:single-line'},
         ],
       ],
       errors: [

@@ -21,7 +21,7 @@ const ruleTester = new RuleTester();
 ruleTester.run("block-spacing", rule, {
 	valid: [
 		// default/always
-		{ code: "{ foo(); }", options: ["always"] },
+		{code: "{ foo(); }", options: ["always"]},
 		"{ foo(); }",
 		"{ foo();\n}",
 		"{\nfoo(); }",
@@ -36,87 +36,87 @@ ruleTester.run("block-spacing", rule, {
 		"for (var a in b) { foo(); }",
 		{
 			code: "for (var a of b) { foo(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"try { foo(); } catch (e) { foo(); }",
 		"function foo() { bar(); }",
 		"(function() { bar(); });",
-		{ code: "(() => { bar(); });", languageOptions: { ecmaVersion: 6 } },
+		{code: "(() => { bar(); });", languageOptions: {ecmaVersion: 6}},
 		"if (a) { /* comment */ foo(); /* comment */ }",
 		"if (a) { //comment\n foo(); }",
 		{
 			code: "class C { static {} }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { /* comment */foo;/* comment */ } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 
 		// never
-		{ code: "{foo();}", options: ["never"] },
-		{ code: "{foo();\n}", options: ["never"] },
-		{ code: "{\nfoo();}", options: ["never"] },
-		{ code: "{\r\nfoo();\r\n}", options: ["never"] },
-		{ code: "if (a) {foo();}", options: ["never"] },
-		{ code: "if (a) {} else {foo();}", options: ["never"] },
-		{ code: "switch (a) {}", options: ["never"] },
-		{ code: "switch (a) {case 0: foo();}", options: ["never"] },
-		{ code: "while (a) {foo();}", options: ["never"] },
-		{ code: "do {foo();} while (a);", options: ["never"] },
-		{ code: "for (;;) {foo();}", options: ["never"] },
-		{ code: "for (var a in b) {foo();}", options: ["never"] },
+		{code: "{foo();}", options: ["never"]},
+		{code: "{foo();\n}", options: ["never"]},
+		{code: "{\nfoo();}", options: ["never"]},
+		{code: "{\r\nfoo();\r\n}", options: ["never"]},
+		{code: "if (a) {foo();}", options: ["never"]},
+		{code: "if (a) {} else {foo();}", options: ["never"]},
+		{code: "switch (a) {}", options: ["never"]},
+		{code: "switch (a) {case 0: foo();}", options: ["never"]},
+		{code: "while (a) {foo();}", options: ["never"]},
+		{code: "do {foo();} while (a);", options: ["never"]},
+		{code: "for (;;) {foo();}", options: ["never"]},
+		{code: "for (var a in b) {foo();}", options: ["never"]},
 		{
 			code: "for (var a of b) {foo();}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: "try {foo();} catch (e) {foo();}", options: ["never"] },
-		{ code: "function foo() {bar();}", options: ["never"] },
-		{ code: "(function() {bar();});", options: ["never"] },
+		{code: "try {foo();} catch (e) {foo();}", options: ["never"]},
+		{code: "function foo() {bar();}", options: ["never"]},
+		{code: "(function() {bar();});", options: ["never"]},
 		{
 			code: "(() => {bar();});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (a) {/* comment */ foo(); /* comment */}",
 			options: ["never"],
 		},
-		{ code: "if (a) { //comment\n foo();}", options: ["never"] },
+		{code: "if (a) { //comment\n foo();}", options: ["never"]},
 		{
 			code: "class C { static { } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static {foo;} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static {/* comment */ foo; /* comment */} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { // line comment is allowed\n foo;\n} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static {\nfoo;\n} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { \n foo; \n } }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 
@@ -131,13 +131,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 1,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 8,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -149,13 +149,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 1,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 8,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -167,7 +167,7 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 9,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -179,7 +179,7 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 1,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 			],
 		},
@@ -191,7 +191,7 @@ ruleTester.run("block-spacing", rule, {
 					line: 2,
 					column: 7,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -203,7 +203,7 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 1,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 			],
 		},
@@ -215,13 +215,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 8,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 15,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -233,13 +233,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 16,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 23,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -251,13 +251,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 12,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 27,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -269,13 +269,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 11,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 18,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -287,13 +287,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 4,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 11,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -305,13 +305,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 10,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 17,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -323,32 +323,32 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 18,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 25,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
 		{
 			code: "for (var a of b) {foo();}",
 			output: "for (var a of b) { foo(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 18,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 25,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -358,7 +358,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -366,7 +366,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -374,7 +374,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -382,7 +382,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 31,
 					endLine: 1,
@@ -390,7 +390,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 41,
 					endLine: 1,
@@ -398,7 +398,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 48,
 					endLine: 1,
@@ -414,13 +414,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 16,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 23,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
@@ -432,58 +432,58 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 13,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 20,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
 		{
 			code: "(() => {bar();});",
 			output: "(() => { bar(); });",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 8,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 15,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
 		{
 			code: "if (a) {/* comment */ foo(); /* comment */}",
 			output: "if (a) { /* comment */ foo(); /* comment */ }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					line: 1,
 					column: 8,
 					messageId: "missing",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 				},
 				{
 					line: 1,
 					column: 43,
 					messageId: "missing",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 				},
 			],
 		},
 		{
 			code: "if (a) {//comment\n foo(); }",
 			output: "if (a) { //comment\n foo(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "missing",
@@ -503,7 +503,7 @@ ruleTester.run("block-spacing", rule, {
 		{
 			code: "class C { static {foo; } }",
 			output: "class C { static { foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missing",
@@ -521,7 +521,7 @@ ruleTester.run("block-spacing", rule, {
 		{
 			code: "class C { static { foo;} }",
 			output: "class C { static { foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missing",
@@ -539,7 +539,7 @@ ruleTester.run("block-spacing", rule, {
 		{
 			code: "class C { static {foo;} }",
 			output: "class C { static { foo; } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missing",
@@ -568,7 +568,7 @@ ruleTester.run("block-spacing", rule, {
 		{
 			code: "class C { static {/* comment */} }",
 			output: "class C { static { /* comment */ } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missing",
@@ -597,7 +597,7 @@ ruleTester.run("block-spacing", rule, {
 		{
 			code: "class C { static {/* comment 1 */ foo; /* comment 2 */} }",
 			output: "class C { static { /* comment 1 */ foo; /* comment 2 */ } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missing",
@@ -626,7 +626,7 @@ ruleTester.run("block-spacing", rule, {
 		{
 			code: "class C {\n static {foo()\nbar()} }",
 			output: "class C {\n static { foo()\nbar() } }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "missing",
@@ -662,7 +662,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 2,
 					endLine: 1,
@@ -670,7 +670,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -757,7 +757,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -765,7 +765,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -780,7 +780,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -788,7 +788,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -803,7 +803,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -811,7 +811,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 28,
 					endLine: 1,
@@ -826,7 +826,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -834,7 +834,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 19,
 					endLine: 1,
@@ -849,7 +849,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 5,
 					endLine: 1,
@@ -857,7 +857,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -872,7 +872,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -880,7 +880,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -895,7 +895,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 19,
 					endLine: 1,
@@ -903,7 +903,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 26,
 					endLine: 1,
@@ -915,11 +915,11 @@ ruleTester.run("block-spacing", rule, {
 			code: "for (var a of b) { foo(); }",
 			output: "for (var a of b) {foo();}",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 19,
 					endLine: 1,
@@ -927,7 +927,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 26,
 					endLine: 1,
@@ -942,7 +942,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 6,
 					endLine: 1,
@@ -950,7 +950,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -958,7 +958,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -968,13 +968,13 @@ ruleTester.run("block-spacing", rule, {
 					line: 1,
 					column: 34,
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					endLine: 1,
 					endColumn: 35,
 				},
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 46,
 					endLine: 1,
@@ -982,7 +982,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 53,
 					endLine: 1,
@@ -997,7 +997,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 17,
 					endLine: 1,
@@ -1005,7 +1005,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 24,
 					endLine: 1,
@@ -1020,7 +1020,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -1028,7 +1028,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 21,
 					endLine: 1,
@@ -1040,11 +1040,11 @@ ruleTester.run("block-spacing", rule, {
 			code: "(() => { bar(); });",
 			output: "(() => {bar();});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1052,7 +1052,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 16,
 					endLine: 1,
@@ -1067,7 +1067,7 @@ ruleTester.run("block-spacing", rule, {
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1075,7 +1075,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -1087,11 +1087,11 @@ ruleTester.run("block-spacing", rule, {
 			code: "(() => {   bar();});",
 			output: "(() => {bar();});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1103,11 +1103,11 @@ ruleTester.run("block-spacing", rule, {
 			code: "(() => {bar();   });",
 			output: "(() => {bar();});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 15,
 					endLine: 1,
@@ -1119,11 +1119,11 @@ ruleTester.run("block-spacing", rule, {
 			code: "(() => {   bar();   });",
 			output: "(() => {bar();});",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "extra",
-					data: { location: "after", token: "{" },
+					data: {location: "after", token: "{"},
 					line: 1,
 					column: 9,
 					endLine: 1,
@@ -1131,7 +1131,7 @@ ruleTester.run("block-spacing", rule, {
 				},
 				{
 					messageId: "extra",
-					data: { location: "before", token: "}" },
+					data: {location: "before", token: "}"},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -1145,7 +1145,7 @@ ruleTester.run("block-spacing", rule, {
 			code: "class C { static { foo;} }",
 			output: "class C { static {foo;} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "extra",
@@ -1164,7 +1164,7 @@ ruleTester.run("block-spacing", rule, {
 			code: "class C { static {foo; } }",
 			output: "class C { static {foo;} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "extra",
@@ -1183,7 +1183,7 @@ ruleTester.run("block-spacing", rule, {
 			code: "class C { static { foo; } }",
 			output: "class C { static {foo;} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "extra",
@@ -1213,7 +1213,7 @@ ruleTester.run("block-spacing", rule, {
 			code: "class C { static { /* comment */ } }",
 			output: "class C { static {/* comment */} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "extra",
@@ -1243,7 +1243,7 @@ ruleTester.run("block-spacing", rule, {
 			code: "class C { static { /* comment 1 */ foo; /* comment 2 */ } }",
 			output: "class C { static {/* comment 1 */ foo; /* comment 2 */} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "extra",
@@ -1273,7 +1273,7 @@ ruleTester.run("block-spacing", rule, {
 			code: "class C { static\n{   foo()\nbar()  } }",
 			output: "class C { static\n{foo()\nbar()} }",
 			options: ["never"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "extra",

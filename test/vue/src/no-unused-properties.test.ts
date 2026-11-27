@@ -2,11 +2,11 @@
  * @fileoverview Disallow unused properties, data and computed properties.
  * @author Learning Equality
  */
-import type { Linter as ESLintLinter } from 'eslint';
-import { RuleTester, Linter } from '../../rule-tester.js';
+import type {Linter as ESLintLinter} from 'eslint';
+import {RuleTester, Linter} from '../../rule-tester.js';
 import assert from 'node:assert';
 const rule = 'eslint-plugin-vue';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
@@ -18,9 +18,9 @@ const tester = new RuleTester({
 });
 
 const allOptions = [
-  { groups: ['props', 'computed', 'data', 'asyncData', 'methods', 'setup'] },
+  {groups: ['props', 'computed', 'data', 'asyncData', 'methods', 'setup']},
 ];
-const deepDataOptions = [{ groups: ['data'], deepData: true }];
+const deepDataOptions = [{groups: ['data'], deepData: true}];
 
 const unreferencedOptions = {
   // Report errors when accessing via unknown property, e.g. this[varName]
@@ -1540,6 +1540,78 @@ tester.run('no-unused-properties', rule, {
         </script>
       `,
     },
+    {
+      filename: 'test.vue',
+      code: `
+        <script>
+          export default {
+            props: ['foo', 'bar', 'baz'],
+            setup (props) {
+              fn(props)
+            }
+          }
+
+          function fn(p) {
+            return fnUnknown(p)
+          }
+        </script>
+      `,
+    },
+    {
+      // https://github.com/vuejs/eslint-plugin-vue/issues/2062
+      filename: 'test.vue',
+      code: `
+        <script>
+          import { defineComponent } from 'vue'
+          import { useVModels } from '@vueuse/core'
+
+          export default defineComponent({
+            props: {
+              msg: {
+                type: String,
+                required: true
+              }
+            },
+            setup(props, { emit }) {
+              const { msg: msgModel } = useVModels(props, emit)
+              return {
+                msgModel
+              }
+            }
+          })
+        </script>
+      `,
+    },
+    {
+      // https://github.com/vuejs/eslint-plugin-vue/issues/2495
+      filename: 'test.vue',
+      code: `
+        <script setup>
+          import { useExample } from '@/utils/example'
+
+          const props = defineProps({ example: Boolean })
+          const { text } = useExample(props)
+        </script>
+        <template>
+          {{ text }}
+        </template>
+      `,
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script>
+          import * as helpers from './helpers'
+
+          export default {
+            props: ['foo', 'bar'],
+            setup (props) {
+              helpers.useExample(props)
+            }
+          }
+        </script>
+      `,
+    },
 
     // render & functional
     {
@@ -1753,7 +1825,7 @@ tester.run('no-unused-properties', rule, {
           }
         }
       </script>`,
-      options: [{ groups: ['props', 'setup'] }],
+      options: [{groups: ['props', 'setup']}],
     },
 
     // sparse array
@@ -1826,7 +1898,7 @@ tester.run('no-unused-properties', rule, {
         };
       </script>
       `,
-      options: [{ groups: ['props', 'methods'] }],
+      options: [{groups: ['props', 'methods']}],
     },
     {
       filename: 'test.vue',
@@ -1850,7 +1922,7 @@ tester.run('no-unused-properties', rule, {
         };
       </script>
       `,
-      options: [{ groups: ['props', 'data'] }],
+      options: [{groups: ['props', 'data']}],
     },
     // contexts
     {
@@ -2207,7 +2279,7 @@ tester.run('no-unused-properties', rule, {
         }
         </script>
       `,
-      options: [{ groups: ['data'], ignorePublicMembers: true }],
+      options: [{groups: ['data'], ignorePublicMembers: true}],
     },
     {
       filename: 'test.vue',
@@ -2223,7 +2295,7 @@ tester.run('no-unused-properties', rule, {
         }
         </script>
       `,
-      options: [{ groups: ['computed'], ignorePublicMembers: true }],
+      options: [{groups: ['computed'], ignorePublicMembers: true}],
     },
     {
       filename: 'test.vue',
@@ -2237,7 +2309,7 @@ tester.run('no-unused-properties', rule, {
         }
         </script>
       `,
-      options: [{ groups: ['methods'], ignorePublicMembers: true }],
+      options: [{groups: ['methods'], ignorePublicMembers: true}],
     },
     {
       filename: 'test.vue',
@@ -2253,7 +2325,7 @@ tester.run('no-unused-properties', rule, {
         }
         </script>
       `,
-      options: [{ groups: ['setup'], ignorePublicMembers: true }],
+      options: [{groups: ['setup'], ignorePublicMembers: true}],
     },
     {
       filename: 'test.vue',
@@ -2570,7 +2642,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
     },
     {
       filename: 'test.vue',
@@ -2586,7 +2658,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
     },
     {
       filename: 'test.vue',
@@ -2600,7 +2672,7 @@ tester.run('no-unused-properties', rule, {
           {{ foo }}
         </template>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
     },
     {
       filename: 'test.vue',
@@ -2621,7 +2693,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
     },
     {
       // inject: not in groups config
@@ -2633,7 +2705,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['props'] }],
+      options: [{groups: ['props']}],
     },
   ],
   invalid: [
@@ -3685,7 +3757,7 @@ tester.run('no-unused-properties', rule, {
           };
         </script>
       `,
-      options: [{ groups: ['props', 'computed', 'data'] }],
+      options: [{groups: ['props', 'computed', 'data']}],
       errors: [
         {
           message: "'count' of data found, but never used.",
@@ -3714,7 +3786,7 @@ tester.run('no-unused-properties', rule, {
           };
         </script>
       `,
-      options: [{ groups: ['props', 'computed', 'data', 'asyncData'] }],
+      options: [{groups: ['props', 'computed', 'data', 'asyncData']}],
       errors: [
         {
           message: "'count' of async data found, but never used.",
@@ -3743,7 +3815,7 @@ tester.run('no-unused-properties', rule, {
           };
         </script>
       `,
-      options: [{ groups: ['props', 'computed', 'data'] }],
+      options: [{groups: ['props', 'computed', 'data']}],
       errors: [
         {
           message: "'count' of computed property found, but never used.",
@@ -4141,49 +4213,6 @@ tester.run('no-unused-properties', rule, {
       filename: 'test.vue',
       code: `
         <script>
-          export default {
-            props: ['foo', 'bar', 'baz'],
-            setup (props) {
-              fn(props)
-            }
-          }
-
-          function fn(p) {
-            return fnUnknown(p)
-          }
-          function fn3(p2) {
-            const {...a} = p2
-          }
-        </script>
-      `,
-      errors: [
-        {
-          message: "'foo' of property found, but never used.",
-          line: 4,
-          column: 21,
-          endLine: 4,
-          endColumn: 26,
-        },
-        {
-          message: "'bar' of property found, but never used.",
-          line: 4,
-          column: 28,
-          endLine: 4,
-          endColumn: 33,
-        },
-        {
-          message: "'baz' of property found, but never used.",
-          line: 4,
-          column: 35,
-          endLine: 4,
-          endColumn: 40,
-        },
-      ],
-    },
-    {
-      filename: 'test.vue',
-      code: `
-        <script>
           const fnVar = (p) => p.baz
           export default {
             props: ['foo', 'bar', 'baz'],
@@ -4335,6 +4364,30 @@ tester.run('no-unused-properties', rule, {
           column: 35,
           endLine: 7,
           endColumn: 40,
+        },
+      ],
+    },
+    {
+      filename: 'test.vue',
+      code: `
+        <script>
+          import { useExample } from './example'
+
+          export default {
+            props: ['foo', 'bar'],
+            setup (props) {
+              useExample(props.foo)
+            }
+          }
+        </script>
+      `,
+      errors: [
+        {
+          message: "'bar' of property found, but never used.",
+          line: 6,
+          column: 28,
+          endLine: 6,
+          endColumn: 33,
         },
       ],
     },
@@ -5541,7 +5594,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
       errors: [
         {
           message: "'unused' of inject found, but never used.",
@@ -5566,7 +5619,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
       errors: [
         {
           message: "'bar' of inject found, but never used.",
@@ -5589,7 +5642,7 @@ tester.run('no-unused-properties', rule, {
           {{ foo }}
         </template>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
       errors: [
         {
           message: "'bar' of inject found, but never used.",
@@ -5622,7 +5675,7 @@ tester.run('no-unused-properties', rule, {
           }
         </script>
       `,
-      options: [{ groups: ['inject'] }],
+      options: [{groups: ['inject']}],
       errors: [
         {
           message: "'unused1' of inject found, but never used.",

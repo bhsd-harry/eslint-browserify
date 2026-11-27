@@ -11,7 +11,7 @@
 
 const rule = __filename;
 const RuleTester = require("../rule-tester");
-const { Reference } = require("eslint-scope");
+const {Reference} = require("eslint-scope");
 
 //------------------------------------------------------------------------------
 // Tests
@@ -167,7 +167,7 @@ ruleTester.run("no-useless-assignment", rule, {
             let foo = 'used';
             console.log(foo);
             foo = 'unused like but exported with directive';`,
-			languageOptions: { sourceType: "script" },
+			languageOptions: {sourceType: "script"},
 		},
 
 		// Mark variables as used via markVariableAsUsed()
@@ -309,7 +309,7 @@ ruleTester.run("no-useless-assignment", rule, {
                 console = bk;
             }`,
 			languageOptions: {
-				globals: { console: false },
+				globals: {console: false},
 			},
 		},
 
@@ -606,7 +606,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -619,7 +619,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -632,7 +632,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -643,7 +643,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -655,7 +655,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -667,7 +667,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -678,7 +678,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -693,7 +693,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -709,7 +709,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -727,7 +727,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -739,7 +739,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -754,7 +754,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			}`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 		},
@@ -767,7 +767,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 3,
 					column: 13,
 				},
@@ -782,7 +782,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
@@ -800,7 +800,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 21,
 				},
@@ -818,7 +818,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 6,
 					column: 21,
 				},
@@ -833,7 +833,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
@@ -848,7 +848,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
@@ -865,7 +865,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 21,
 				},
@@ -883,7 +883,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 2,
 					column: 21,
 				},
@@ -899,13 +899,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 17,
 				},
@@ -924,7 +924,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
@@ -943,7 +943,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 3,
 					column: 13,
 				},
@@ -961,13 +961,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 17,
 				},
@@ -990,7 +990,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 2,
 					column: 21,
 				},
@@ -1014,7 +1014,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 21,
 				},
@@ -1033,13 +1033,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 21,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 21,
 				},
@@ -1056,7 +1056,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 4,
 					column: 17,
 				},
@@ -1071,7 +1071,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 4,
 					column: 17,
 				},
@@ -1089,19 +1089,19 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 4,
 					column: 20,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "b" },
+					data: {name: "b"},
 					line: 4,
 					column: 29,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "d" },
+					data: {name: "d"},
 					line: 4,
 					column: 39,
 				},
@@ -1116,19 +1116,19 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 4,
 					column: 20,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "b" },
+					data: {name: "b"},
 					line: 4,
 					column: 39,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "c" },
+					data: {name: "c"},
 					line: 4,
 					column: 45,
 				},
@@ -1146,7 +1146,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 17,
 				},
@@ -1168,13 +1168,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 6,
 					column: 21,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 9,
 					column: 17,
 				},
@@ -1193,13 +1193,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 21,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 7,
 					column: 21,
 				},
@@ -1216,7 +1216,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
@@ -1233,7 +1233,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 4,
 					column: 17,
 				},
@@ -1261,13 +1261,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 5,
 					column: 21,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 14,
 					column: 21,
 				},
@@ -1288,7 +1288,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 6,
 					column: 25,
 				},
@@ -1308,7 +1308,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "message" },
+					data: {name: "message"},
 					line: 1,
 					column: 5,
 				},
@@ -1324,7 +1324,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "done" },
+					data: {name: "done"},
 					line: 2,
 					column: 21,
 					endLine: 2,
@@ -1345,7 +1345,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "done" },
+					data: {name: "done"},
 					line: 2,
 					column: 21,
 					endLine: 2,
@@ -1363,7 +1363,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "message" },
+					data: {name: "message"},
 					line: 1,
 					column: 5,
 				},
@@ -1380,7 +1380,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "message" },
+					data: {name: "message"},
 					line: 1,
 					column: 5,
 				},
@@ -1402,7 +1402,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "v" },
+					data: {name: "v"},
 					line: 1,
 					column: 5,
 				},
@@ -1425,13 +1425,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "outcome" },
+					data: {name: "outcome"},
 					line: 2,
 					column: 9,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "outcome" },
+					data: {name: "outcome"},
 					line: 8,
 					column: 6,
 				},
@@ -1448,7 +1448,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 3,
 					column: 13,
 				},
@@ -1463,7 +1463,7 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 4,
 					column: 17,
 				},
@@ -1480,13 +1480,13 @@ ruleTester.run("no-useless-assignment", rule, {
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 3,
 					column: 17,
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "a" },
+					data: {name: "a"},
 					line: 4,
 					column: 22,
 				},
@@ -1500,13 +1500,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 2,
 					column: 17,
 					endLine: 2,
@@ -1522,13 +1522,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 2,
 					column: 17,
 					endLine: 2,
@@ -1544,13 +1544,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 2,
 					column: 17,
 					endLine: 2,
@@ -1569,13 +1569,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 6,
 					column: 15,
 					endLine: 6,
@@ -1596,13 +1596,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "A" },
+					data: {name: "A"},
 					line: 3,
 					column: 13,
 					endLine: 3,
@@ -1623,13 +1623,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "message" },
+					data: {name: "message"},
 					line: 2,
 					column: 17,
 					endLine: 2,
@@ -1646,13 +1646,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 3,
 					column: 13,
 					endLine: 3,
@@ -1668,13 +1668,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 2,
 					column: 17,
 					endLine: 2,
@@ -1691,13 +1691,13 @@ ruleTester.run("no-useless-assignment", rule, {
             }`,
 			languageOptions: {
 				parserOptions: {
-					ecmaFeatures: { jsx: true },
+					ecmaFeatures: {jsx: true},
 				},
 			},
 			errors: [
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 2,
 					column: 17,
 					endLine: 2,
@@ -1705,7 +1705,7 @@ ruleTester.run("no-useless-assignment", rule, {
 				},
 				{
 					messageId: "unnecessaryAssignment",
-					data: { name: "x" },
+					data: {name: "x"},
 					line: 3,
 					column: 13,
 					endLine: 3,

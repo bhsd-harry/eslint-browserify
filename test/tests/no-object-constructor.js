@@ -17,7 +17,7 @@ const rule = __filename,
 //------------------------------------------------------------------------------
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: "latest", sourceType: "script" },
+	languageOptions: {ecmaVersion: "latest", sourceType: "script"},
 });
 
 ruleTester.run("no-object-constructor", rule, {
@@ -46,7 +46,7 @@ ruleTester.run("no-object-constructor", rule, {
 						{
 							messageId: "useLiteral",
 							output: "({})",
-							data: { replacement: "({})" },
+							data: {replacement: "({})"},
 						},
 					],
 				},
@@ -61,7 +61,7 @@ ruleTester.run("no-object-constructor", rule, {
 						{
 							messageId: "useLiteral",
 							output: "({})",
-							data: { replacement: "({})" },
+							data: {replacement: "({})"},
 						},
 					],
 				},
@@ -76,7 +76,7 @@ ruleTester.run("no-object-constructor", rule, {
 						{
 							messageId: "useLiteral",
 							output: "const fn = () => ({});",
-							data: { replacement: "({})" },
+							data: {replacement: "({})"},
 						},
 					],
 				},
@@ -91,7 +91,7 @@ ruleTester.run("no-object-constructor", rule, {
 						{
 							messageId: "useLiteral",
 							output: "({}) instanceof Object;",
-							data: { replacement: "({})" },
+							data: {replacement: "({})"},
 						},
 					],
 				},
@@ -106,7 +106,7 @@ ruleTester.run("no-object-constructor", rule, {
 						{
 							messageId: "useLiteral",
 							output: "const obj = {};",
-							data: { replacement: "{}" },
+							data: {replacement: "{}"},
 						},
 					],
 				},
@@ -121,7 +121,7 @@ ruleTester.run("no-object-constructor", rule, {
 						{
 							messageId: "useLiteral",
 							output: "({} instanceof Object);",
-							data: { replacement: "{}" },
+							data: {replacement: "{}"},
 						},
 					],
 				},
@@ -196,7 +196,7 @@ ruleTester.run("no-object-constructor", rule, {
                 Object()
                 `,
 				languageOptions: {
-					parserOptions: { ecmaFeatures: { jsx: true } },
+					parserOptions: {ecmaFeatures: {jsx: true}},
 				},
 			},
 			{
@@ -205,7 +205,7 @@ ruleTester.run("no-object-constructor", rule, {
                 Object()
                 `,
 				languageOptions: {
-					parserOptions: { ecmaFeatures: { jsx: true } },
+					parserOptions: {ecmaFeatures: {jsx: true}},
 				},
 			},
 		].map(props => ({
@@ -220,7 +220,7 @@ ruleTester.run("no-object-constructor", rule, {
 								/(new )?Object\(\)/u,
 								";({})",
 							),
-							data: { replacement: "({})" },
+							data: {replacement: "({})"},
 						},
 					],
 				},
@@ -247,22 +247,22 @@ ruleTester.run("no-object-constructor", rule, {
                 Object()
                 `,
 			},
-			{ code: "foo: Object();" },
-			{ code: "foo();Object();" },
-			{ code: "{ Object(); }" },
-			{ code: "if (a) Object();" },
-			{ code: "if (a); else Object();" },
-			{ code: "while (a) Object();" },
+			{code: "foo: Object();"},
+			{code: "foo();Object();"},
+			{code: "{ Object(); }"},
+			{code: "if (a) Object();"},
+			{code: "if (a); else Object();"},
+			{code: "while (a) Object();"},
 			{
 				code: `
                 do Object();
                 while (a);
                 `,
 			},
-			{ code: "for (let i = 0; i < 10; i++) Object();" },
-			{ code: "for (const prop in obj) Object();" },
-			{ code: "for (const element of iterable) Object();" },
-			{ code: "with (obj) Object();" },
+			{code: "for (let i = 0; i < 10; i++) Object();"},
+			{code: "for (const prop in obj) Object();"},
+			{code: "for (const element of iterable) Object();"},
+			{code: "with (obj) Object();"},
 
 			// No semicolon required before `({})` because ASI still occurs
 			{
@@ -346,28 +346,28 @@ ruleTester.run("no-object-constructor", rule, {
                 export { foo }
                 Object()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 export { foo } from 'bar'
                 Object()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 export * as foo from 'bar'
                 Object()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 import foo from 'bar'
                 Object()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
@@ -404,7 +404,7 @@ ruleTester.run("no-object-constructor", rule, {
 								/(new )?Object\(\)/u,
 								"({})",
 							),
-							data: { replacement: "({})" },
+							data: {replacement: "({})"},
 						},
 					],
 				},

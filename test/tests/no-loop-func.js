@@ -26,7 +26,7 @@ ruleTester.run("no-loop-func", rule, {
 		"for (var x in xs.filter(function(x) { return x != upper; })) { }",
 		{
 			code: "for (var x of xs.filter(function(x) { return x != upper; })) { }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// no refers to variables that declared on upper scope.
@@ -34,77 +34,77 @@ ruleTester.run("no-loop-func", rule, {
 		"for (var i in {}) { (function() {}) }",
 		{
 			code: "for (var i of {}) { (function() {}) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// functions which are using unmodified variables are OK.
 		{
 			code: "for (let i=0; i<l; i++) { (function() { i; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (let i in {}) { i = 7; (function() { i; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (const i of {}) { (function() { i; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (using i of foo) { (function() { i; }) }",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "for (await using i of foo) { (function() { i; }) }",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "for (var i = 0; i < 10; ++i) { using foo = bar(i); (function() { foo; }) }",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "for (var i = 0; i < 10; ++i) { await using foo = bar(i); (function() { foo; }) }",
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: "for (let i = 0; i < 10; ++i) { for (let x in xs.filter(x => x != i)) {  } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a = 0; for (let i=0; i<l; i++) { (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a = 0; for (let i in {}) { (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a = 0; for (let i of {}) { (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a = 0; for (let i=0; i<l; i++) { (function() { (function() { a; }); }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a = 0; for (let i in {}) { function foo() { (function() { a; }); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let a = 0; for (let i of {}) { (() => { (function() { a; }); }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var a = 0; for (let i=0; i<l; i++) { (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var a = 0; for (let i in {}) { (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var a = 0; for (let i of {}) { (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -117,7 +117,7 @@ ruleTester.run("no-loop-func", rule, {
 				"}",
 				"result.__default = 6;",
 			].join("\n"),
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: [
@@ -126,7 +126,7 @@ ruleTester.run("no-loop-func", rule, {
 				"}",
 				"let a;",
 			].join("\n"),
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		/*
@@ -151,27 +151,27 @@ ruleTester.run("no-loop-func", rule, {
 		 */
 		{
 			code: "for (var i=0; i<l; i++) { (function() { undeclared; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (let i=0; i<l; i++) { (function() { undeclared; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (var i in {}) { i = 7; (function() { undeclared; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (let i in {}) { i = 7; (function() { undeclared; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (const i of {}) { (function() { undeclared; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (let i = 0; i < 10; ++i) { for (let x in xs.filter(x => x != undeclared)) {  } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// IIFE
@@ -190,17 +190,17 @@ ruleTester.run("no-loop-func", rule, {
             current = current.upper;
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"for (var i=0; (function() { i; })(), i<l; i++) { }",
 		"for (var i=0; i<l; (function() { i; })(), i++) { }",
 		{
 			code: "for (var i = 0; i < 10; ++i) { (()=>{ i;})() }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "for (var i = 0; i < 10; ++i) { (function a(){i;})() }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: `
@@ -210,7 +210,7 @@ ruleTester.run("no-loop-func", rule, {
                 arr.push((f => f)((() => i)()));
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: `
@@ -222,7 +222,7 @@ ruleTester.run("no-loop-func", rule, {
                 })());
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: `
@@ -234,7 +234,7 @@ ruleTester.run("no-loop-func", rule, {
 
 			foo = baz; // This is a runtime error, but not concern of this rule. For this rule, variable 'foo' is constant.
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: `
@@ -246,7 +246,7 @@ ruleTester.run("no-loop-func", rule, {
 
 			foo = baz; // This is a runtime error, but not concern of this rule. For this rule, variable 'foo' is constant.
             `,
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 		{
 			code: `
@@ -258,7 +258,7 @@ ruleTester.run("no-loop-func", rule, {
 
 			foo = baz; // This is a runtime error, but not concern of this rule. For this rule, variable 'foo' is constant.
             `,
-			languageOptions: { ecmaVersion: 2026 },
+			languageOptions: {ecmaVersion: 2026},
 		},
 	],
 	invalid: [
@@ -267,7 +267,7 @@ ruleTester.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -276,7 +276,7 @@ ruleTester.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i', 'j'" },
+					data: {varNames: "'i', 'j'"},
 				},
 			],
 		},
@@ -285,27 +285,27 @@ ruleTester.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
 		{
 			code: "for (var i of {}) { (function() { i; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
 		{
 			code: "for (var i=0; i < l; i++) { (() => { i; }) }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -314,7 +314,7 @@ ruleTester.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -323,7 +323,7 @@ ruleTester.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -331,141 +331,141 @@ ruleTester.run("no-loop-func", rule, {
 		// Warns functions which are using modified variables.
 		{
 			code: "let a; for (let i=0; i<l; i++) { a = 1; (function() { a; });}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; for (let i in {}) { (function() { a; }); a = 1; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; for (let i of {}) { (function() { a; }); } a = 1; ",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; for (let i=0; i<l; i++) { (function() { (function() { a; }); }); a = 1; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; for (let i in {}) { a = 1; function foo() { (function() { a; }); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; for (let i of {}) { (() => { (function() { a; }); }); } a = 1;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "for (var i = 0; i < 10; ++i) { for (let x in xs.filter(x => x != i)) {  } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
 		{
 			code: "for (let x of xs) { let a; for (let y of ys) { a = 1; (function() { a; }); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "for (var x of xs) { for (let y of ys) { (function() { x; }); } }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'x'" },
+					data: {varNames: "'x'"},
 				},
 			],
 		},
 		{
 			code: "for (var x of xs) { (function() { x; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'x'" },
+					data: {varNames: "'x'"},
 				},
 			],
 		},
 		{
 			code: "var a; for (let x of xs) { a = 1; (function() { a; }); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "var a; for (let x of xs) { (function() { a; }); a = 1; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; function foo() { a = 10; } for (let x of xs) { (function() { a; }); } foo();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
 		{
 			code: "let a; function foo() { a = 10; for (let x of xs) { (function() { a; }); } } foo();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'a'" },
+					data: {varNames: "'a'"},
 				},
 			],
 		},
@@ -473,21 +473,21 @@ ruleTester.run("no-loop-func", rule, {
 		// IIFE
 		{
 			code: "let a; for (var i=0; i<l; i++) { (function* (){i;})() }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
 		{
 			code: "let a; for (var i=0; i<l; i++) { (async function (){i;})() }",
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -504,11 +504,11 @@ ruleTester.run("no-loop-func", rule, {
                 current = current.upper;
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'current'" },
+					data: {varNames: "'current'"},
 				},
 			],
 		},
@@ -523,11 +523,11 @@ ruleTester.run("no-loop-func", rule, {
                 })();
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -545,11 +545,11 @@ ruleTester.run("no-loop-func", rule, {
                 current = current.upper;
             }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'current'" },
+					data: {varNames: "'current'"},
 				},
 			],
 		},
@@ -563,11 +563,11 @@ ruleTester.run("no-loop-func", rule, {
                 ));
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 6,
 				},
 			],
@@ -582,11 +582,11 @@ ruleTester.run("no-loop-func", rule, {
                 })());
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 6,
 				},
 			],
@@ -601,11 +601,11 @@ ruleTester.run("no-loop-func", rule, {
                 })());
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 6,
 				},
 			],
@@ -622,11 +622,11 @@ ruleTester.run("no-loop-func", rule, {
                 })());
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 6,
 				},
 			],
@@ -642,11 +642,11 @@ ruleTester.run("no-loop-func", rule, {
                 })());
             }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 6,
 				},
 			],
@@ -664,11 +664,11 @@ ruleTester.run("no-loop-func", rule, {
                 })();
             }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 6,
 				},
 			],
@@ -689,11 +689,11 @@ ruleTester.run("no-loop-func", rule, {
 
             }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -708,11 +708,11 @@ ruleTester.run("no-loop-func", rule, {
                 })();
             }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'j'" },
+					data: {varNames: "'j'"},
 					line: 7,
 				},
 			],
@@ -730,11 +730,11 @@ ruleTester.run("no-loop-func", rule, {
 
             }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 7,
 				},
 			],
@@ -747,11 +747,11 @@ ruleTester.run("no-loop-func", rule, {
                 })();
             }
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 3,
 				},
 			],
@@ -769,11 +769,11 @@ ruleTester.run("no-loop-func", rule, {
 				};
 			}
             `,
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 					line: 8,
 				},
 			],
@@ -880,7 +880,7 @@ ruleTesterTypeScript.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -895,7 +895,7 @@ ruleTesterTypeScript.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -921,7 +921,7 @@ ruleTesterTypeScript.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -938,7 +938,7 @@ ruleTesterTypeScript.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},
@@ -956,7 +956,7 @@ ruleTesterTypeScript.run("no-loop-func", rule, {
 			errors: [
 				{
 					messageId: "unsafeRefs",
-					data: { varNames: "'i'" },
+					data: {varNames: "'i'"},
 				},
 			],
 		},

@@ -1,7 +1,7 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -129,7 +129,7 @@ tester.run('no-watch-after-await', rule, {
       await doSomething()
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -142,7 +142,7 @@ tester.run('no-watch-after-await', rule, {
       watchEffect(() => { /* ... */ }) // not error
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -155,7 +155,7 @@ tester.run('no-watch-after-await', rule, {
       watchEffect(() => { /* ... */ }) // not error
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
     {
       filename: 'test.vue',
@@ -169,7 +169,7 @@ tester.run('no-watch-after-await', rule, {
       watch(foo, () => { /* ... */ })
       </script>
       `,
-      languageOptions: { ecmaVersion: 2022 },
+      languageOptions: {ecmaVersion: 2022},
     },
   ],
   invalid: [

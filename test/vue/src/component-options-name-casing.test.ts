@@ -2,7 +2,7 @@
  * @author Pig Fang
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 
 const tester = new RuleTester({
@@ -284,7 +284,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              data: {caseType: 'camelCase'},
               output: `
         export default {
           components: {
@@ -322,7 +322,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              data: {caseType: 'camelCase'},
               output: `
         export default {
           components: {
@@ -360,7 +360,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'camelCase' },
+              data: {caseType: 'camelCase'},
               output: `
         export default {
           components: {
@@ -398,7 +398,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              data: {caseType: 'kebab-case'},
               output: `
         export default {
           components: {
@@ -436,7 +436,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              data: {caseType: 'kebab-case'},
               output: `
         export default {
           components: {
@@ -474,7 +474,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              data: {caseType: 'kebab-case'},
               output: `
         export default {
           components: {
@@ -512,7 +512,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              data: {caseType: 'kebab-case'},
               output: `
         export default {
           components: {
@@ -551,7 +551,7 @@ tester.run('component-options-name-casing', rule, {
           suggestions: [
             {
               messageId: 'possibleRenaming',
-              data: { caseType: 'kebab-case' },
+              data: {caseType: 'kebab-case'},
               output: `
         export default {
           components: {

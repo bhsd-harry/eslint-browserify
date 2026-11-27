@@ -103,7 +103,7 @@ ruleTester.run("no-new-func", rule, {
 		},
 		{
 			code: 'var a = (Function?.call)(null, "b", "c", "return b+c");',
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "noFunctionConstructor",

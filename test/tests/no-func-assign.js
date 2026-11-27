@@ -25,13 +25,13 @@ ruleTester.run("no-func-assign", rule, {
 		"function foo() { var foo; foo = bar; }",
 		{
 			code: "var foo = () => {}; foo = bar;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"var foo = function() {}; foo = bar;",
 		"var foo = function() { foo = bar; };",
 		{
 			code: "import bar from 'bar'; function foo() { var foo = bar; }",
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 	],
 	invalid: [
@@ -40,7 +40,7 @@ ruleTester.run("no-func-assign", rule, {
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -49,7 +49,7 @@ ruleTester.run("no-func-assign", rule, {
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -58,47 +58,47 @@ ruleTester.run("no-func-assign", rule, {
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "[foo] = bar; function foo() { };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "({x: foo = 0} = bar); function foo() { };",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "function foo() { [foo] = bar; }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
 		{
 			code: "(function() { ({x: foo = 0} = bar); function foo() { }; })();",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},
@@ -107,7 +107,7 @@ ruleTester.run("no-func-assign", rule, {
 			errors: [
 				{
 					messageId: "isAFunction",
-					data: { name: "foo" },
+					data: {name: "foo"},
 				},
 			],
 		},

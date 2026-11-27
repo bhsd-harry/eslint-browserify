@@ -2,13 +2,13 @@
  * @author Yosuke Ota
  */
 import semver from 'semver';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 const eslintStylisticVersion = undefined;
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2018 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2018},
 });
 
 tester.run('comma-style', rule, {
@@ -25,7 +25,7 @@ tester.run('comma-style', rule, {
           <CustomButton @click="($event,
             data) => fn()" />
         </template>`,
-      options: ['last', { exceptions: { ArrowFunctionExpression: false } }],
+      options: ['last', {exceptions: {ArrowFunctionExpression: false}}],
     },
     {
       code: `
@@ -33,7 +33,7 @@ tester.run('comma-style', rule, {
           <CustomButton @click="($event
             , data) => fn()" />
         </template>`,
-      options: ['first', { exceptions: { ArrowFunctionExpression: false } }],
+      options: ['first', {exceptions: {ArrowFunctionExpression: false}}],
     },
     {
       code: `
@@ -42,7 +42,7 @@ tester.run('comma-style', rule, {
             b
             ,c" />
         </template>`,
-      options: ['first', { exceptions: { FunctionExpression: true } }],
+      options: ['first', {exceptions: {FunctionExpression: true}}],
     },
   ],
   invalid: [
@@ -82,7 +82,7 @@ tester.run('comma-style', rule, {
           <CustomButton @click="($event,
              data) => fn()" />
         </template>`,
-      options: ['last', { exceptions: { ArrowFunctionExpression: false } }],
+      options: ['last', {exceptions: {ArrowFunctionExpression: false}}],
       errors: [
         {
           message: "',' should be placed last.",
@@ -104,7 +104,7 @@ tester.run('comma-style', rule, {
           <CustomButton @click="($event
             ,data) => fn()" />
         </template>`,
-      options: ['first', { exceptions: { ArrowFunctionExpression: false } }],
+      options: ['first', {exceptions: {ArrowFunctionExpression: false}}],
       errors: [
         {
           message: "',' should be placed first.",
@@ -130,7 +130,7 @@ tester.run('comma-style', rule, {
             <div/>
           </CustomButton>
         </template>`,
-      options: ['first', { exceptions: { FunctionExpression: false } }],
+      options: ['first', {exceptions: {FunctionExpression: false}}],
       errors: [
         {
           message: "',' should be placed first.",
@@ -154,7 +154,7 @@ tester.run('comma-style', rule, {
             b,
             c" />
         </template>`,
-      options: ['last', { exceptions: { FunctionExpression: false } }],
+      options: ['last', {exceptions: {FunctionExpression: false}}],
       errors: [
         {
           message: "',' should be placed last.",

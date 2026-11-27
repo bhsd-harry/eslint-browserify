@@ -35,15 +35,15 @@ ruleTester.run("max-statements", rule, {
 		"function foo() { var a; var b; var c; var x; var y; var z; bar(); baz(); qux(); quxx(); }",
 		{
 			code: "(function() { var bar = 1; return function () { return 42; }; })()",
-			options: [1, { ignoreTopLevelFunctions: true }],
+			options: [1, {ignoreTopLevelFunctions: true}],
 		},
 		{
 			code: "function foo() { var bar = 1; var baz = 2; }",
-			options: [1, { ignoreTopLevelFunctions: true }],
+			options: [1, {ignoreTopLevelFunctions: true}],
 		},
 		{
 			code: "define(['foo', 'qux'], function(foo, qux) { var bar = 1; var baz = 2; })",
-			options: [1, { ignoreTopLevelFunctions: true }],
+			options: [1, {ignoreTopLevelFunctions: true}],
 		},
 
 		// object property options
@@ -54,63 +54,63 @@ ruleTester.run("max-statements", rule, {
 		{
 			code: "var foo = { thing() { var bar = 1; var baz = 2; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = { ['thing']() { var bar = 1; var baz = 2; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = { thing: () => { var bar = 1; var baz = 2; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = { thing: function() { var bar = 1; var baz = 2; } }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 		},
 
 		// this rule does not apply to class static blocks, and statements in them should not count as statements in the enclosing function
 		{
 			code: "class C { static { one; two; three; { four; five; six; } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { class C { static { one; two; three; { four; five; six; } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { one; two; three; function foo() { 1; 2; } four; five; six; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { { one; two; three; function foo() { 1; 2; } four; five; six; } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function top_level() { 1; /* 2 */ class C { static { one; two; three; { four; five; six; } } } 3;}",
-			options: [2, { ignoreTopLevelFunctions: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [2, {ignoreTopLevelFunctions: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function top_level() { 1; 2; } class C { static { one; two; three; { four; five; six; } } }",
-			options: [1, { ignoreTopLevelFunctions: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [1, {ignoreTopLevelFunctions: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { one; two; three; { four; five; six; } } } function top_level() { 1; 2; } ",
-			options: [1, { ignoreTopLevelFunctions: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [1, {ignoreTopLevelFunctions: true}],
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { let one; let two = class { static { let three; let four; let five; if (six) { let seven; let eight; let nine; } } }; }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -120,7 +120,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "3", max: 2 },
+					data: {name: "Function 'foo'", count: "3", max: 2},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -131,11 +131,11 @@ ruleTester.run("max-statements", rule, {
 		{
 			code: "var foo = () => { var bar = 1; var baz = 2; var qux = 3; };",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Arrow function", count: "3", max: 2 },
+					data: {name: "Arrow function", count: "3", max: 2},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -149,7 +149,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: "3", max: 2 },
+					data: {name: "Function", count: "3", max: 2},
 					line: 1,
 					column: 11,
 					endLine: 1,
@@ -163,7 +163,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "5", max: 4 },
+					data: {name: "Function 'foo'", count: "5", max: 4},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -177,7 +177,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "5", max: 4 },
+					data: {name: "Function 'foo'", count: "5", max: 4},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -191,7 +191,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "6", max: 5 },
+					data: {name: "Function 'foo'", count: "6", max: 5},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -205,7 +205,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "5", max: 3 },
+					data: {name: "Function 'foo'", count: "5", max: 3},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -219,7 +219,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "5", max: 4 },
+					data: {name: "Function 'foo'", count: "5", max: 4},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -229,11 +229,11 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: ";(function() { var bar = 1; return function () { var z; return 42; }; })()",
-			options: [1, { ignoreTopLevelFunctions: true }],
+			options: [1, {ignoreTopLevelFunctions: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: "2", max: 1 },
+					data: {name: "Function", count: "2", max: 1},
 					line: 1,
 					column: 36,
 					endLine: 1,
@@ -243,11 +243,11 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: ";(function() { var bar = 1; var baz = 2; })(); (function() { var bar = 1; var baz = 2; })()",
-			options: [1, { ignoreTopLevelFunctions: true }],
+			options: [1, {ignoreTopLevelFunctions: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: "2", max: 1 },
+					data: {name: "Function", count: "2", max: 1},
 					line: 1,
 					column: 3,
 					endLine: 1,
@@ -255,7 +255,7 @@ ruleTester.run("max-statements", rule, {
 				},
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: "2", max: 1 },
+					data: {name: "Function", count: "2", max: 1},
 					line: 1,
 					column: 49,
 					endLine: 1,
@@ -265,11 +265,11 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: "define(['foo', 'qux'], function(foo, qux) { var bar = 1; var baz = 2; return function () { var z; return 42; }; })",
-			options: [1, { ignoreTopLevelFunctions: true }],
+			options: [1, {ignoreTopLevelFunctions: true}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function", count: "2", max: 1 },
+					data: {name: "Function", count: "2", max: 1},
 					line: 1,
 					column: 78,
 					endLine: 1,
@@ -282,7 +282,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: "11", max: 10 },
+					data: {name: "Function 'foo'", count: "11", max: 10},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -298,7 +298,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Method 'thing'", count: "3", max: 2 },
+					data: {name: "Method 'thing'", count: "3", max: 2},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -309,11 +309,11 @@ ruleTester.run("max-statements", rule, {
 		{
 			code: "var foo = { thing() { var bar = 1; var baz = 2; var baz2; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Method 'thing'", count: "3", max: 2 },
+					data: {name: "Method 'thing'", count: "3", max: 2},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -335,11 +335,11 @@ ruleTester.run("max-statements", rule, {
 		{
 			code: "var foo = { thing: () => { var bar = 1; var baz = 2; var baz2; } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Method 'thing'", count: "3", max: 2 },
+					data: {name: "Method 'thing'", count: "3", max: 2},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -349,11 +349,11 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: "var foo = { thing: function() { var bar = 1; var baz = 2; var baz2; } }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Method 'thing'", count: "3", max: 2 },
+					data: {name: "Method 'thing'", count: "3", max: 2},
 					line: 1,
 					column: 13,
 					endLine: 1,
@@ -367,7 +367,7 @@ ruleTester.run("max-statements", rule, {
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: 11, max: 10 },
+					data: {name: "Function 'foo'", count: 11, max: 10},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -377,11 +377,11 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: "function foo() { 1; }",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: 1, max: 0 },
+					data: {name: "Function 'foo'", count: 1, max: 0},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -392,11 +392,11 @@ ruleTester.run("max-statements", rule, {
 		{
 			code: "function foo() { foo_1; /* foo_ 2 */ class C { static { one; two; three; four; { five; six; seven; eight; } } } foo_3 }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "exceed",
-					data: { name: "Function 'foo'", count: 3, max: 2 },
+					data: {name: "Function 'foo'", count: 3, max: 2},
 					line: 1,
 					column: 1,
 					endLine: 1,
@@ -406,8 +406,8 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: "class C { static { one; two; three; four; function not_top_level() { 1; 2; 3; } five; six; seven; eight; } }",
-			options: [2, { ignoreTopLevelFunctions: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [2, {ignoreTopLevelFunctions: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "exceed",
@@ -425,8 +425,8 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: "class C { static { { one; two; three; four; function not_top_level() { 1; 2; 3; } five; six; seven; eight; } } }",
-			options: [2, { ignoreTopLevelFunctions: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [2, {ignoreTopLevelFunctions: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "exceed",
@@ -444,8 +444,8 @@ ruleTester.run("max-statements", rule, {
 		},
 		{
 			code: "class C { static { { one; two; three; four; } function not_top_level() { 1; 2; 3; } { five; six; seven; eight; } } }",
-			options: [2, { ignoreTopLevelFunctions: true }],
-			languageOptions: { ecmaVersion: 2022 },
+			options: [2, {ignoreTopLevelFunctions: true}],
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "exceed",

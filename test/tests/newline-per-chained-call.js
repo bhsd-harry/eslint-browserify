@@ -56,7 +56,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".filter" },
+					data: {callee: ".filter"},
 					line: 2,
 					column: 20,
 					endLine: 2,
@@ -64,7 +64,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: ".value" },
+					data: {callee: ".value"},
 					line: 2,
 					column: 32,
 					endLine: 2,
@@ -78,7 +78,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".value" },
+					data: {callee: ".value"},
 					line: 4,
 					column: 13,
 					endLine: 4,
@@ -92,7 +92,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".c" },
+					data: {callee: ".c"},
 					line: 1,
 					column: 8,
 					endLine: 1,
@@ -106,7 +106,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".d" },
+					data: {callee: ".d"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -120,7 +120,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".value" },
+					data: {callee: ".value"},
 					line: 1,
 					column: 19,
 					endLine: 1,
@@ -134,7 +134,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".m4" },
+					data: {callee: ".m4"},
 					line: 2,
 					column: 22,
 					endLine: 2,
@@ -142,7 +142,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: ".m5" },
+					data: {callee: ".m5"},
 					line: 2,
 					column: 27,
 					endLine: 2,
@@ -156,7 +156,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".m5" },
+					data: {callee: ".m5"},
 					line: 3,
 					column: 6,
 					endLine: 3,
@@ -175,7 +175,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".m6" },
+					data: {callee: ".m6"},
 					line: 2,
 					column: 16,
 					endLine: 2,
@@ -183,7 +183,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: ".m7" },
+					data: {callee: ".m7"},
 					line: 2,
 					column: 21,
 					endLine: 2,
@@ -255,7 +255,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".on" },
+					data: {callee: ".on"},
 					line: 16,
 					column: 3,
 					endLine: 16,
@@ -263,7 +263,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: ".end" },
+					data: {callee: ".end"},
 					line: 27,
 					column: 3,
 					endLine: 27,
@@ -287,7 +287,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: "['method' + n]" },
+					data: {callee: "['method' + n]"},
 					line: 1,
 					column: 29,
 					endLine: 1,
@@ -295,7 +295,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: "[aCondition ?" },
+					data: {callee: "[aCondition ?"},
 					line: 1,
 					column: 45,
 					endLine: 3,
@@ -306,11 +306,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "foo.bar()['foo' + \u2029 + 'bar']()",
 			output: "foo.bar()\n['foo' + \u2029 + 'bar']()",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: "['foo' + " },
+					data: {callee: "['foo' + "},
 					line: 1,
 					column: 10,
 					endLine: 2,
@@ -321,11 +321,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "foo.bar()[(biz)]()",
 			output: "foo.bar()\n[(biz)]()",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: "[biz]" },
+					data: {callee: "[biz]"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -336,11 +336,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "(foo).bar().biz()",
 			output: "(foo).bar()\n.biz()",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".biz" },
+					data: {callee: ".biz"},
 					line: 1,
 					column: 12,
 					endLine: 1,
@@ -351,11 +351,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "foo.bar(). /* comment */ biz()",
 			output: "foo.bar()\n. /* comment */ biz()",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".biz" },
+					data: {callee: ".biz"},
 					line: 1,
 					column: 10,
 					endLine: 1,
@@ -366,11 +366,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "foo.bar() /* comment */ .biz()",
 			output: "foo.bar() /* comment */ \n.biz()",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".biz" },
+					data: {callee: ".biz"},
 					line: 1,
 					column: 25,
 					endLine: 1,
@@ -381,11 +381,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "((foo.bar()) . baz()).quux();",
 			output: "((foo.bar()) \n. baz())\n.quux();",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: ".baz" },
+					data: {callee: ".baz"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -393,7 +393,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: ".quux" },
+					data: {callee: ".quux"},
 					line: 1,
 					column: 22,
 					endLine: 1,
@@ -404,11 +404,11 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "((foo.bar()) [a + b] ()) [(c + d)]()",
 			output: "((foo.bar()) \n[a + b] ()) \n[(c + d)]()",
-			options: [{ ignoreChainWithDepth: 1 }],
+			options: [{ignoreChainWithDepth: 1}],
 			errors: [
 				{
 					messageId: "expected",
-					data: { callee: "[a + b]" },
+					data: {callee: "[a + b]"},
 					line: 1,
 					column: 14,
 					endLine: 1,
@@ -416,7 +416,7 @@ ruleTester.run("newline-per-chained-call", rule, {
 				},
 				{
 					messageId: "expected",
-					data: { callee: "[c + d]" },
+					data: {callee: "[c + d]"},
 					line: 1,
 					column: 26,
 					endLine: 1,
@@ -429,61 +429,61 @@ ruleTester.run("newline-per-chained-call", rule, {
 		{
 			code: "obj?.foo1()?.foo2()?.foo3()",
 			output: "obj?.foo1()\n?.foo2()\n?.foo3()",
-			options: [{ ignoreChainWithDepth: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{ignoreChainWithDepth: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "expected", data: { callee: "?.foo2" } },
-				{ messageId: "expected", data: { callee: "?.foo3" } },
+				{messageId: "expected", data: {callee: "?.foo2"}},
+				{messageId: "expected", data: {callee: "?.foo3"}},
 			],
 		},
 		{
 			code: "(obj?.foo1()?.foo2)()?.foo3()",
 			output: "(obj?.foo1()\n?.foo2)()\n?.foo3()",
-			options: [{ ignoreChainWithDepth: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{ignoreChainWithDepth: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "expected", data: { callee: "?.foo2" } },
-				{ messageId: "expected", data: { callee: "?.foo3" } },
+				{messageId: "expected", data: {callee: "?.foo2"}},
+				{messageId: "expected", data: {callee: "?.foo3"}},
 			],
 		},
 		{
 			code: "(obj?.foo1())?.foo2()?.foo3()",
 			output: "(obj?.foo1())\n?.foo2()\n?.foo3()",
-			options: [{ ignoreChainWithDepth: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{ignoreChainWithDepth: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "expected", data: { callee: "?.foo2" } },
-				{ messageId: "expected", data: { callee: "?.foo3" } },
+				{messageId: "expected", data: {callee: "?.foo2"}},
+				{messageId: "expected", data: {callee: "?.foo3"}},
 			],
 		},
 		{
 			code: "obj?.[foo1]()?.[foo2]()?.[foo3]()",
 			output: "obj?.[foo1]()\n?.[foo2]()\n?.[foo3]()",
-			options: [{ ignoreChainWithDepth: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{ignoreChainWithDepth: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "expected", data: { callee: "?.[foo2]" } },
-				{ messageId: "expected", data: { callee: "?.[foo3]" } },
+				{messageId: "expected", data: {callee: "?.[foo2]"}},
+				{messageId: "expected", data: {callee: "?.[foo3]"}},
 			],
 		},
 		{
 			code: "(obj?.[foo1]()?.[foo2])()?.[foo3]()",
 			output: "(obj?.[foo1]()\n?.[foo2])()\n?.[foo3]()",
-			options: [{ ignoreChainWithDepth: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{ignoreChainWithDepth: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "expected", data: { callee: "?.[foo2]" } },
-				{ messageId: "expected", data: { callee: "?.[foo3]" } },
+				{messageId: "expected", data: {callee: "?.[foo2]"}},
+				{messageId: "expected", data: {callee: "?.[foo3]"}},
 			],
 		},
 		{
 			code: "(obj?.[foo1]())?.[foo2]()?.[foo3]()",
 			output: "(obj?.[foo1]())\n?.[foo2]()\n?.[foo3]()",
-			options: [{ ignoreChainWithDepth: 1 }],
-			languageOptions: { ecmaVersion: 2020 },
+			options: [{ignoreChainWithDepth: 1}],
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
-				{ messageId: "expected", data: { callee: "?.[foo2]" } },
-				{ messageId: "expected", data: { callee: "?.[foo3]" } },
+				{messageId: "expected", data: {callee: "?.[foo2]"}},
+				{messageId: "expected", data: {callee: "?.[foo3]"}},
 			],
 		},
 	],

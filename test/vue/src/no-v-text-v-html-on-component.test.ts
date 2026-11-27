@@ -2,7 +2,7 @@
  * @author Yosuke Ota
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -47,7 +47,7 @@ tester.run('no-v-text-v-html-on-component', rule, {
         <router-link v-text="content" />
       </template>
       `,
-      options: [{ allow: ['router-link'] }],
+      options: [{allow: ['router-link']}],
     },
     {
       filename: 'test.vue',
@@ -57,7 +57,7 @@ tester.run('no-v-text-v-html-on-component', rule, {
         <NuxtLink v-html="content" />
       </template>
       `,
-      options: [{ allow: ['RouterLink', 'nuxt-link'] }],
+      options: [{allow: ['RouterLink', 'nuxt-link']}],
     },
     {
       filename: 'test.vue',
@@ -77,7 +77,7 @@ tester.run('no-v-text-v-html-on-component', rule, {
         <mi v-text="content" />
       </template>
       `,
-      options: [{ ignoreElementNamespaces: true }],
+      options: [{ignoreElementNamespaces: true}],
     },
   ],
   invalid: [
@@ -190,7 +190,7 @@ tester.run('no-v-text-v-html-on-component', rule, {
         <router-link v-html="content" />
       </template>
       `,
-      options: [{ allow: ['nuxt-link'] }],
+      options: [{allow: ['nuxt-link']}],
       errors: [
         {
           message: "Using v-html on component may break component's content.",
@@ -209,7 +209,7 @@ tester.run('no-v-text-v-html-on-component', rule, {
         <mi v-text="content" />
       </template>
       `,
-      options: [{ ignoreElementNamespaces: false }],
+      options: [{ignoreElementNamespaces: false}],
       errors: [
         {
           message: "Using v-text on component may break component's content.",

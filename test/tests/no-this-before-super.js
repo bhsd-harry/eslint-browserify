@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("no-this-before-super", rule, {
 	valid: [
@@ -129,7 +129,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -138,7 +138,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -147,7 +147,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "super" },
+					data: {kind: "super"},
 				},
 			],
 		},
@@ -158,7 +158,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -167,7 +167,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -176,7 +176,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "super" },
+					data: {kind: "super"},
 				},
 			],
 		},
@@ -187,7 +187,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -196,7 +196,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -205,7 +205,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "super" },
+					data: {kind: "super"},
 				},
 			],
 		},
@@ -216,7 +216,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 					column: 96,
 				},
 			],
@@ -226,7 +226,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 					column: 73,
 				},
 			],
@@ -238,7 +238,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -247,7 +247,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -256,37 +256,37 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
 		{
 			code: "class A extends B { constructor() { foo &&= super().a; this.c(); } }",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
 		{
 			code: "class A extends B { constructor() { foo ||= super().a; this.c(); } }",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
 		{
 			code: "class A extends B { constructor() { foo ??= super().a; this.c(); } }",
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -304,7 +304,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -322,7 +322,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -340,7 +340,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -357,7 +357,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -374,7 +374,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},
@@ -393,7 +393,7 @@ ruleTester.run("no-this-before-super", rule, {
 			errors: [
 				{
 					messageId: "noBeforeSuper",
-					data: { kind: "this" },
+					data: {kind: "this"},
 				},
 			],
 		},

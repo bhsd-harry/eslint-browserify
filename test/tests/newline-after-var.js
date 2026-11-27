@@ -148,238 +148,238 @@ const ruleTester = new RuleTester();
 ruleTester.run("newline-after-var", rule, {
 	valid: [
 		// should skip rule entirely
-		{ code: NO_VAR, options: ["always"] },
-		{ code: NO_VAR, options: ["never"] },
+		{code: NO_VAR, options: ["always"]},
+		{code: NO_VAR, options: ["never"]},
 
 		// should ignore a `var` with no following token
-		{ code: ONLY_VAR, options: ["always"] },
-		{ code: ONLY_VAR, options: ["never"] },
+		{code: ONLY_VAR, options: ["always"]},
+		{code: ONLY_VAR, options: ["never"]},
 
 		// should allow no line break in "never" mode
-		{ code: NO_BREAK, options: ["never"] },
+		{code: NO_BREAK, options: ["never"]},
 
 		// should allow no blank line in "never" mode
-		{ code: NO_BLANK, options: ["never"] },
+		{code: NO_BLANK, options: ["never"]},
 
 		// should allow one blank line in "always" mode
-		{ code: ONE_BLANK, options: ["always"] },
+		{code: ONE_BLANK, options: ["always"]},
 
 		// should allow two or more blank lines in "always" mode
-		{ code: TWO_BLANKS, options: ["always"] },
-		{ code: THREE_BLANKS, options: ["always"] },
+		{code: TWO_BLANKS, options: ["always"]},
+		{code: THREE_BLANKS, options: ["always"]},
 
 		// should allow trailing whitespace after the `var`
-		{ code: ONE_BLANK_WITH_TRAILING_WS, options: ["always"] },
-		{ code: NO_BLANK_WITH_TRAILING_WS, options: ["never"] },
+		{code: ONE_BLANK_WITH_TRAILING_WS, options: ["always"]},
+		{code: NO_BLANK_WITH_TRAILING_WS, options: ["never"]},
 
 		// should allow inline comments after the `var`
-		{ code: ONE_BLANK_WITH_INLINE_COMMENT, options: ["always"] },
-		{ code: NO_BLANK_WITH_INLINE_COMMENT, options: ["never"] },
+		{code: ONE_BLANK_WITH_INLINE_COMMENT, options: ["always"]},
+		{code: NO_BLANK_WITH_INLINE_COMMENT, options: ["never"]},
 
 		// should allow a comment on the next line in "never" mode
-		{ code: NEXT_LINE_COMMENT, options: ["never"] },
-		{ code: NEXT_LINE_BLOCK_COMMENT, options: ["never"] },
+		{code: NEXT_LINE_COMMENT, options: ["never"]},
+		{code: NEXT_LINE_BLOCK_COMMENT, options: ["never"]},
 
 		// should allow comments on the next line followed by a blank in "always" mode
-		{ code: NEXT_LINE_COMMENT_ONE_BLANK, options: ["always"] },
-		{ code: NEXT_LINE_BLOCK_COMMENT_ONE_BLANK, options: ["always"] },
-		{ code: NEXT_LINE_TWO_COMMENTS_ONE_BLANK, options: ["always"] },
+		{code: NEXT_LINE_COMMENT_ONE_BLANK, options: ["always"]},
+		{code: NEXT_LINE_BLOCK_COMMENT_ONE_BLANK, options: ["always"]},
+		{code: NEXT_LINE_TWO_COMMENTS_ONE_BLANK, options: ["always"]},
 
 		// should allow comments on the next line followed by no blank in "never" mode
-		{ code: NEXT_LINE_TWO_COMMENTS_NO_BLANK, options: ["never"] },
-		{ code: NEXT_LINE_COMMENT_BLOCK_COMMENT_NO_BLANK, options: ["never"] },
+		{code: NEXT_LINE_TWO_COMMENTS_NO_BLANK, options: ["never"]},
+		{code: NEXT_LINE_COMMENT_BLOCK_COMMENT_NO_BLANK, options: ["never"]},
 
 		// should allow another `var` statement to follow without blank line
-		{ code: MULTI_VAR_NO_BREAK, options: ["never"] },
-		{ code: MULTI_VAR_NO_BLANK, options: ["never"] },
-		{ code: MULTI_VAR_ONE_BLANK, options: ["always"] },
+		{code: MULTI_VAR_NO_BREAK, options: ["never"]},
+		{code: MULTI_VAR_NO_BLANK, options: ["never"]},
+		{code: MULTI_VAR_ONE_BLANK, options: ["always"]},
 
 		// should allow a comment directly between `var` statements
-		{ code: MIXED_COMMENT_ONE_BLANK, options: ["always"] },
-		{ code: MIXED_BLOCK_COMMENT_ONE_BLANK, options: ["always"] },
-		{ code: MIXED_COMMENT_NO_BLANK, options: ["never"] },
-		{ code: MIXED_BLOCK_COMMENT_NO_BLANK, options: ["never"] },
+		{code: MIXED_COMMENT_ONE_BLANK, options: ["always"]},
+		{code: MIXED_BLOCK_COMMENT_ONE_BLANK, options: ["always"]},
+		{code: MIXED_COMMENT_NO_BLANK, options: ["never"]},
+		{code: MIXED_BLOCK_COMMENT_NO_BLANK, options: ["never"]},
 
 		// should handle single `var` statement with multiple declarations
-		{ code: MULTI_DEC_NO_BREAK, options: ["never"] },
-		{ code: MULTI_DEC_NO_BLANK, options: ["never"] },
-		{ code: MULTI_DEC_ONE_BLANK, options: ["always"] },
+		{code: MULTI_DEC_NO_BREAK, options: ["never"]},
+		{code: MULTI_DEC_NO_BLANK, options: ["never"]},
+		{code: MULTI_DEC_ONE_BLANK, options: ["always"]},
 
 		// should handle single `var` statement with multi-line declaration
-		{ code: MULTI_LINE_ONE_BLANK, options: ["always"] },
-		{ code: MULTI_LINE_NO_BLANK, options: ["never"] },
-		{ code: MULTI_LINE_ONE_BLANK_WITH_COMMENTS, options: ["always"] },
-		{ code: MULTI_LINE_NO_BLANK_WITH_COMMENTS, options: ["never"] },
-		{ code: MULTI_LINE_NEXT_LINE_COMMENT, options: ["never"] },
-		{ code: MULTI_LINE_NEXT_LINE_BLOCK_COMMENT, options: ["never"] },
+		{code: MULTI_LINE_ONE_BLANK, options: ["always"]},
+		{code: MULTI_LINE_NO_BLANK, options: ["never"]},
+		{code: MULTI_LINE_ONE_BLANK_WITH_COMMENTS, options: ["always"]},
+		{code: MULTI_LINE_NO_BLANK_WITH_COMMENTS, options: ["never"]},
+		{code: MULTI_LINE_NEXT_LINE_COMMENT, options: ["never"]},
+		{code: MULTI_LINE_NEXT_LINE_BLOCK_COMMENT, options: ["never"]},
 
 		// should handle ES6 `let` block binding
 		{
 			code: LET_ONE_BLANK,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: LET_NO_BLANK,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// should handle ES6 `const` block binding
 		{
 			code: CONST_ONE_BLANK,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: CONST_NO_BLANK,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// should handle a mix of `var`, `let`, or `const`
 		{
 			code: MIXED_LET_VAR,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: MIXED_CONST_VAR,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: MIXED_LET_CONST,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// should handle a mix of `var` or `let` inside for variations
 		{
 			code: FOR_LOOP_WITH_LET,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_LOOP_WITH_VAR,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_LOOP_WITH_LET,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_LOOP_WITH_VAR,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_IN_LOOP_WITH_LET,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_IN_LOOP_WITH_VAR,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_IN_LOOP_WITH_LET,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_IN_LOOP_WITH_VAR,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_OF_LOOP_WITH_LET,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_OF_LOOP_WITH_VAR,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_OF_LOOP_WITH_LET,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: FOR_OF_LOOP_WITH_VAR,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 
 		// should handle export specifiers
 		{
 			code: EXPORT_WITH_LET,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: EXPORT_WITH_LET,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: EXPORT_WITH_VAR,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: EXPORT_WITH_VAR,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: EXPORT_WITH_CONST,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 		{
 			code: EXPORT_WITH_CONST,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6, sourceType: "module" },
+			languageOptions: {ecmaVersion: 6, sourceType: "module"},
 		},
 
 		// should allow no blank line at end of block
-		{ code: END_OF_FUNCTION, options: ["always"] },
-		{ code: END_OF_FUNCTION, options: ["never"] },
-		{ code: NOT_END_OF_FUNCTION, options: ["never"] },
-		{ code: END_OF_FUNCTION_EXPRESSION, options: ["always"] },
-		{ code: END_OF_FUNCTION_EXPRESSION, options: ["never"] },
-		{ code: NOT_END_OF_FUNCTION_EXPRESSION, options: ["never"] },
+		{code: END_OF_FUNCTION, options: ["always"]},
+		{code: END_OF_FUNCTION, options: ["never"]},
+		{code: NOT_END_OF_FUNCTION, options: ["never"]},
+		{code: END_OF_FUNCTION_EXPRESSION, options: ["always"]},
+		{code: END_OF_FUNCTION_EXPRESSION, options: ["never"]},
+		{code: NOT_END_OF_FUNCTION_EXPRESSION, options: ["never"]},
 		{
 			code: END_OF_ARROW_FUNCTION,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: END_OF_ARROW_FUNCTION,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: NOT_END_OF_ARROW_FUNCTION,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
-		{ code: END_OF_BLOCK, options: ["always"] },
-		{ code: END_OF_BLOCK, options: ["never"] },
-		{ code: END_OF_IF, options: ["always"] },
-		{ code: END_OF_IF, options: ["never"] },
-		{ code: END_OF_SWITCH, options: ["always"] },
-		{ code: END_OF_SWITCH, options: ["never"] },
+		{code: END_OF_BLOCK, options: ["always"]},
+		{code: END_OF_BLOCK, options: ["never"]},
+		{code: END_OF_IF, options: ["always"]},
+		{code: END_OF_IF, options: ["never"]},
+		{code: END_OF_SWITCH, options: ["always"]},
+		{code: END_OF_SWITCH, options: ["never"]},
 
 		// should handle one/no blank before case.
-		{ code: ONE_BLANK_BEFORE_CASE, options: ["always"] },
-		{ code: NO_BLANK_BEFORE_CASE, options: ["never"] },
+		{code: ONE_BLANK_BEFORE_CASE, options: ["always"]},
+		{code: NO_BLANK_BEFORE_CASE, options: ["never"]},
 
 		// https://github.com/eslint/eslint/issues/6834
 		{
@@ -469,14 +469,14 @@ ruleTester.run("newline-after-var", rule, {
 			code: LET_NO_BLANK,
 			output: LET_ONE_BLANK,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [ALWAYS_ERROR],
 		},
 		{
 			code: CONST_NO_BLANK,
 			output: CONST_ONE_BLANK,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [ALWAYS_ERROR],
 		},
 		{
@@ -495,7 +495,7 @@ ruleTester.run("newline-after-var", rule, {
 			code: NOT_END_OF_ARROW_FUNCTION,
 			output: NOT_END_OF_ARROW_FUNCTION_ONE_BLANK,
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [ALWAYS_ERROR],
 		},
 		{
@@ -564,14 +564,14 @@ ruleTester.run("newline-after-var", rule, {
 			code: LET_ONE_BLANK,
 			output: LET_NO_BLANK,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [NEVER_ERROR],
 		},
 		{
 			code: CONST_ONE_BLANK,
 			output: CONST_NO_BLANK,
 			options: ["never"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [NEVER_ERROR],
 		},
 		{

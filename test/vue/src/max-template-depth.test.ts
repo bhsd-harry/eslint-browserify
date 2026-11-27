@@ -2,7 +2,7 @@
  * @author kevsommer Kevin Sommer
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -27,7 +27,7 @@ tester.run('max-template-depth', rule, {
       </main-container>
       </template>
       `,
-      options: [{ maxDepth: 3 }],
+      options: [{maxDepth: 3}],
     },
     {
       filename: 'test.vue',
@@ -40,7 +40,7 @@ tester.run('max-template-depth', rule, {
       </main-container>
       </template>
       `,
-      options: [{ maxDepth: 4 }],
+      options: [{maxDepth: 4}],
     },
     {
       filename: 'test.vue',
@@ -55,7 +55,7 @@ tester.run('max-template-depth', rule, {
       </main-container>
       </template>
       `,
-      options: [{ maxDepth: 4 }],
+      options: [{maxDepth: 4}],
     },
     {
       filename: 'test.vue',
@@ -72,7 +72,7 @@ tester.run('max-template-depth', rule, {
       </main-container>
       </template>
       `,
-      options: [{ maxDepth: 4 }],
+      options: [{maxDepth: 4}],
     },
   ],
   invalid: [
@@ -89,7 +89,7 @@ tester.run('max-template-depth', rule, {
       </div>
       </template>
       `,
-      options: [{ maxDepth: 3 }],
+      options: [{maxDepth: 3}],
       errors: [
         {
           message:
@@ -117,7 +117,7 @@ tester.run('max-template-depth', rule, {
       </main-container>
       </template>
       `,
-      options: [{ maxDepth: 3 }],
+      options: [{maxDepth: 3}],
       errors: [
         {
           message:
@@ -147,7 +147,7 @@ tester.run('max-template-depth', rule, {
       </main-container>
       </template>
       `,
-      options: [{ maxDepth: 3 }],
+      options: [{maxDepth: 3}],
       errors: [
         {
           message:

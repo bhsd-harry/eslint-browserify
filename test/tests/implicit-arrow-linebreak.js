@@ -10,16 +10,16 @@
 
 const rule = __filename;
 const RuleTester = require("../rule-tester");
-const { unIndent } = require("../utils");
+const {unIndent} = require("../utils");
 
-const EXPECTED_LINEBREAK = { messageId: "expected" };
-const UNEXPECTED_LINEBREAK = { messageId: "unexpected" };
+const EXPECTED_LINEBREAK = {messageId: "expected"};
+const UNEXPECTED_LINEBREAK = {messageId: "unexpected"};
 
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("implicit-arrow-linebreak", rule, {
 	valid: [
@@ -98,14 +98,14 @@ ruleTester.run("implicit-arrow-linebreak", rule, {
 			code: `
             async foo => () => bar;
             `,
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 		{
 			code: `
             // comment
             async foo => 'string'
             `,
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 		},
 
 		// 'below' option
@@ -422,7 +422,7 @@ ruleTester.run("implicit-arrow-linebreak", rule, {
                     'string'
             `,
 			output: null,
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [UNEXPECTED_LINEBREAK],
 		},
 		{
@@ -433,7 +433,7 @@ ruleTester.run("implicit-arrow-linebreak", rule, {
                     bar;
             `,
 			output: null,
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [UNEXPECTED_LINEBREAK],
 		},
 		{
@@ -443,7 +443,7 @@ ruleTester.run("implicit-arrow-linebreak", rule, {
                     'string'
             `,
 			output: null,
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [UNEXPECTED_LINEBREAK],
 		},
 		{

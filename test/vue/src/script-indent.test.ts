@@ -3,12 +3,12 @@
  * @copyright 2016 Toru Nagashima. All rights reserved.
  * See LICENSE file in root directory for full license.
  */
-import type { RuleTester as ESLintRuleTester } from 'eslint';
+import type {RuleTester as ESLintRuleTester} from 'eslint';
 import fs from 'node:fs';
 import path from 'node:path';
 import semver from 'semver';
-import { createRequire } from 'node:module';
-import { RuleTester } from '../../rule-tester.js';
+import {createRequire} from 'node:module';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -66,7 +66,7 @@ function loadPatterns(
           baseObj.languageOptions.parser,
         );
       }
-      return Object.assign(baseObj, { code, filename });
+      return Object.assign(baseObj, {code, filename});
     });
 
   const invalid: ESLintRuleTester.InvalidTestCase[] = valid.flatMap(
@@ -93,11 +93,10 @@ function loadPatterns(
               column: 1,
               endLine: line.number + 1,
               endColumn: 1,
-            },
-      );
+            });
 
       return errors.length > 0
-        ? [Object.assign({}, pattern, { code, output, errors })]
+        ? [Object.assign({}, pattern, {code, output, errors})]
         : [];
     },
   );

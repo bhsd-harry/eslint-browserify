@@ -15,7 +15,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("arrow-body-style", rule, {
 	valid: [
@@ -30,45 +30,45 @@ ruleTester.run("arrow-body-style", rule, {
 		"var foo = () => { bar(); };",
 		"var foo = () => { b = a };",
 		"var foo = () => { bar: 1 };",
-		{ code: "var foo = () => { return 0; };", options: ["always"] },
-		{ code: "var foo = () => { return bar(); };", options: ["always"] },
-		{ code: "var foo = () => 0;", options: ["never"] },
-		{ code: "var foo = () => ({ foo: 0 });", options: ["never"] },
+		{code: "var foo = () => { return 0; };", options: ["always"]},
+		{code: "var foo = () => { return bar(); };", options: ["always"]},
+		{code: "var foo = () => 0;", options: ["never"]},
+		{code: "var foo = () => ({ foo: 0 });", options: ["never"]},
 		{
 			code: "var foo = () => {};",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = () => 0;",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var addToB = (a) => { b =  b + a };",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = () => { /* do nothing */ };",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = () => {\n /* do nothing */ \n};",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = (retv, name) => {\nretv[name] = true;\nreturn retv;\n};",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = () => bar();",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = () => { bar(); };",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 		{
 			code: "var foo = () => { return { bar: 0 }; };",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 		},
 	],
 	invalid: [
@@ -485,7 +485,7 @@ ruleTester.run("arrow-body-style", rule, {
 		{
 			code: "var foo = () => { return };",
 			output: null, // not fixed
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 			errors: [
 				{
 					line: 1,
@@ -497,7 +497,7 @@ ruleTester.run("arrow-body-style", rule, {
 		{
 			code: "var foo = () => { return; };",
 			output: null, // not fixed
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 			errors: [
 				{
 					line: 1,
@@ -569,7 +569,7 @@ ruleTester.run("arrow-body-style", rule, {
 		{
 			code: "var foo = () => { return 0; };",
 			output: "var foo = () => 0;",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 			errors: [
 				{
 					line: 1,
@@ -581,7 +581,7 @@ ruleTester.run("arrow-body-style", rule, {
 		{
 			code: "var foo = () => { return bar(); };",
 			output: "var foo = () => bar();",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 			errors: [
 				{
 					line: 1,
@@ -593,7 +593,7 @@ ruleTester.run("arrow-body-style", rule, {
 		{
 			code: "var foo = () => ({});",
 			output: "var foo = () => {return {}};",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 			errors: [
 				{
 					line: 1,
@@ -605,7 +605,7 @@ ruleTester.run("arrow-body-style", rule, {
 		{
 			code: "var foo = () => ({ bar: 0 });",
 			output: "var foo = () => {return { bar: 0 }};",
-			options: ["as-needed", { requireReturnForObjectLiteral: true }],
+			options: ["as-needed", {requireReturnForObjectLiteral: true}],
 			errors: [
 				{
 					line: 1,
@@ -776,19 +776,19 @@ ruleTester.run("arrow-body-style", rule, {
 			code: "var foo = () => ({foo: 1}).foo();",
 			output: "var foo = () => {return {foo: 1}.foo()};",
 			options: ["always"],
-			errors: [{ messageId: "expectedBlock" }],
+			errors: [{messageId: "expectedBlock"}],
 		},
 		{
 			code: "var foo = () => ({foo: 1}.foo());",
 			output: "var foo = () => {return {foo: 1}.foo()};",
 			options: ["always"],
-			errors: [{ messageId: "expectedBlock" }],
+			errors: [{messageId: "expectedBlock"}],
 		},
 		{
 			code: "var foo = () => ( {foo: 1} ).foo();",
 			output: "var foo = () => {return  {foo: 1} .foo()};",
 			options: ["always"],
-			errors: [{ messageId: "expectedBlock" }],
+			errors: [{messageId: "expectedBlock"}],
 		},
 		{
 			code: `
@@ -804,7 +804,7 @@ ruleTester.run("arrow-body-style", rule, {
                 }};
             `,
 			options: ["always"],
-			errors: [{ messageId: "expectedBlock" }],
+			errors: [{messageId: "expectedBlock"}],
 		},
 		{
 			code: `
@@ -824,7 +824,7 @@ ruleTester.run("arrow-body-style", rule, {
               });
             `,
 			options: ["always"],
-			errors: [{ messageId: "expectedBlock" }],
+			errors: [{messageId: "expectedBlock"}],
 		},
 
 		// https://github.com/eslint/eslint/issues/14633
@@ -832,7 +832,7 @@ ruleTester.run("arrow-body-style", rule, {
 			code: "const createMarker = (color) => ({ latitude, longitude }, index) => {};",
 			output: "const createMarker = (color) => {return ({ latitude, longitude }, index) => {}};",
 			options: ["always"],
-			errors: [{ messageId: "expectedBlock" }],
+			errors: [{messageId: "expectedBlock"}],
 		},
 	],
 });

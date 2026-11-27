@@ -16,7 +16,7 @@ const RuleTester = require("../rule-tester");
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2015 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2015}});
 
 ruleTester.run("no-promise-executor-return", rule, {
 	valid: [
@@ -67,7 +67,7 @@ ruleTester.run("no-promise-executor-return", rule, {
 		{
 			code: "new Promise((resolve, reject) => { return 1; });",
 			languageOptions: {
-				globals: { Promise: "off" },
+				globals: {Promise: "off"},
 			},
 		},
 
@@ -106,26 +106,26 @@ ruleTester.run("no-promise-executor-return", rule, {
 		// does not report global return
 		{
 			code: "return 1;",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 		},
 		{
 			code: "return 1;",
 			languageOptions: {
 				sourceType: "script",
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "return 1; function foo(){ return 1; } return 1;",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 		},
 		{
 			code: "function foo(){} return 1; var bar = function*(){ return 1; }; return 1; var baz = () => {}; return 1;",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 		},
 		{
 			code: "new Promise(function (resolve, reject) {}); return 1;",
-			languageOptions: { sourceType: "commonjs" },
+			languageOptions: {sourceType: "commonjs"},
 		},
 
 		/*
@@ -964,7 +964,7 @@ ruleTester.run("no-promise-executor-return", rule, {
 		},
 		{
 			code: "() => new Promise(() => async () => 1);",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 
 			// for async
 			errors: [

@@ -2,7 +2,7 @@
  * @author ItMaga <https://github.com/ItMaga>
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -31,7 +31,7 @@ tester.run('no-console', rule, {
         <button>{{ console.warn('warn') }}</button>
       </template>
       `,
-      options: [{ allow: ['warn'] }],
+      options: [{allow: ['warn']}],
     },
     {
       filename: 'test.vue',
@@ -40,7 +40,7 @@ tester.run('no-console', rule, {
         <button :foo="console.error">button</button>
       </template>
       `,
-      options: [{ allow: ['error'] }],
+      options: [{allow: ['error']}],
     },
     {
       filename: 'test.vue',
@@ -51,7 +51,7 @@ tester.run('no-console', rule, {
         {{ console.info('test') }}
       </template>
       `,
-      options: [{ allow: ['log', 'warn', 'info'] }],
+      options: [{allow: ['log', 'warn', 'info']}],
     },
     {
       filename: 'test.vue',
@@ -130,7 +130,7 @@ tester.run('no-console', rule, {
         {{ console.error('test') }}
       </template>
       `,
-      options: [{ allow: ['error'] }],
+      options: [{allow: ['error']}],
       errors: [
         {
           message: 'Unexpected console statement.',

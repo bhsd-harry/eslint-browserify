@@ -2,13 +2,13 @@
  * @author Yosuke Ota
  */
 import semver from 'semver';
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 const eslintStylisticVersion = undefined;
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2020 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2020},
 });
 
 function getErrorPosition(

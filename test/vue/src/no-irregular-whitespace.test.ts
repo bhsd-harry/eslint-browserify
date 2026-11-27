@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2018 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2018},
 });
 
 const IRREGULAR_WHITESPACES = [
@@ -39,8 +39,7 @@ const ALL_IRREGULAR_WHITESPACES = [
   ...IRREGULAR_LINE_TERMINATORS,
 ];
 const ALL_IRREGULAR_WHITESPACE_CODES = ALL_IRREGULAR_WHITESPACES.map(s =>
-  `000${s.codePointAt(0)!.toString(16)}`.slice(-4),
-);
+  `000${s.codePointAt(0)!.toString(16)}`.slice(-4));
 
 tester.run('no-irregular-whitespace', rule, {
   valid: [
@@ -59,47 +58,47 @@ tester.run('no-irregular-whitespace', rule, {
     // comments
     ...IRREGULAR_WHITESPACES.map(s => ({
       code: `//${s}`,
-      options: [{ skipComments: true }],
+      options: [{skipComments: true}],
     })),
     ...ALL_IRREGULAR_WHITESPACES.map(s => ({
       code: `/*${s}*/`,
-      options: [{ skipComments: true }],
+      options: [{skipComments: true}],
     })),
     ...IRREGULAR_WHITESPACES.map(s => ({
       code: `<template><div>{{ i//${s}\n }}</div></template>`,
-      options: [{ skipComments: true }],
+      options: [{skipComments: true}],
     })),
     ...ALL_IRREGULAR_WHITESPACES.map(s => ({
       code: `<template><div>{{ i/*${s}*/ }}</div></template>`,
-      options: [{ skipComments: true }],
+      options: [{skipComments: true}],
     })),
     // regexps
     ...IRREGULAR_WHITESPACES.map(s => ({
       code: `/${s}/`,
-      options: [{ skipRegExps: true }],
+      options: [{skipRegExps: true}],
     })),
     ...IRREGULAR_WHITESPACES.map(s => ({
       code: `<template><div>{{ /${s}/ }}</div></template>`,
-      options: [{ skipRegExps: true }],
+      options: [{skipRegExps: true}],
     })),
     // templates
     ...ALL_IRREGULAR_WHITESPACES.map(s => ({
       code: `\`${s}\``,
-      options: [{ skipTemplates: true }],
+      options: [{skipTemplates: true}],
     })),
     ...ALL_IRREGULAR_WHITESPACES.map(s => ({
       code: `<template><div>{{ \`${s}\` }}</div></template>`,
-      options: [{ skipTemplates: true }],
+      options: [{skipTemplates: true}],
     })),
     // attribute values
     ...ALL_IRREGULAR_WHITESPACES.map(s => ({
       code: `<template><div attr="${s}" /></template>`,
-      options: [{ skipHTMLAttributeValues: true }],
+      options: [{skipHTMLAttributeValues: true}],
     })),
     // text contents
     ...ALL_IRREGULAR_WHITESPACES.map(s => ({
       code: `<template><div>${s}</div></template>`,
-      options: [{ skipHTMLTextContents: true }],
+      options: [{skipHTMLTextContents: true}],
     })),
     // outside
     `\u{3000}<template></template>\u{3000}<script></script>\u{3000}<block>\u{3000}</block>\u{3000}<style \u{3000}>\u{3000}</style>\u{3000}`,
@@ -210,7 +209,7 @@ tester.run('no-irregular-whitespace', rule, {
     // strings
     ...IRREGULAR_WHITESPACES.map(s => ({
       code: `'${s}'`,
-      options: [{ skipStrings: false }],
+      options: [{skipStrings: false}],
       errors: [
         {
           message: 'Irregular whitespace not allowed.',
@@ -223,7 +222,7 @@ tester.run('no-irregular-whitespace', rule, {
     })),
     ...IRREGULAR_LINE_TERMINATORS.map(s => ({
       code: `'\\${s}'`,
-      options: [{ skipStrings: false }],
+      options: [{skipStrings: false}],
       errors: [
         {
           message: 'Irregular whitespace not allowed.',
@@ -236,7 +235,7 @@ tester.run('no-irregular-whitespace', rule, {
     })),
     ...IRREGULAR_WHITESPACES.map(s => ({
       code: `<template>{{ '${s}' }}</template>`,
-      options: [{ skipStrings: false }],
+      options: [{skipStrings: false}],
       errors: [
         {
           message: 'Irregular whitespace not allowed.',

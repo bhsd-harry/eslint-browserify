@@ -16,8 +16,8 @@ const rule = __filename,
 // Helpers
 //------------------------------------------------------------------------------
 
-const ES6_SCRIPT = { ecmaVersion: 6 };
-const ES6_MODULE = { ecmaVersion: 6, sourceType: "module" };
+const ES6_SCRIPT = {ecmaVersion: 6};
+const ES6_MODULE = {ecmaVersion: 6, sourceType: "module"};
 
 //------------------------------------------------------------------------------
 // Tests
@@ -29,7 +29,7 @@ const errors = [
 	},
 ];
 
-const ruleTester = new RuleTester({ languageOptions: ES6_SCRIPT });
+const ruleTester = new RuleTester({languageOptions: ES6_SCRIPT});
 
 ruleTester.run("no-undefined", rule, {
 	valid: [
@@ -68,35 +68,35 @@ ruleTester.run("no-undefined", rule, {
 		},
 	],
 	invalid: [
-		{ code: "undefined", errors },
-		{ code: "undefined.a", errors },
-		{ code: "a[undefined]", errors },
-		{ code: "undefined[0]", errors },
-		{ code: "f(undefined)", errors },
-		{ code: "function f(undefined) {}", errors },
-		{ code: "function f() { var undefined; }", errors },
-		{ code: "function f() { undefined = true; }", errors },
-		{ code: "var undefined;", errors },
-		{ code: "try {} catch(undefined) {}", errors },
-		{ code: "function undefined() {}", errors },
-		{ code: "(function undefined(){}())", errors },
-		{ code: "var foo = function undefined() {}", errors },
-		{ code: "foo = function undefined() {}", errors },
-		{ code: "undefined = true", errors },
-		{ code: "var undefined = true", errors },
-		{ code: "({ undefined })", errors },
-		{ code: "({ [undefined]: foo })", errors },
-		{ code: "({ bar: undefined })", errors },
-		{ code: "({ bar: undefined } = foo)", errors },
-		{ code: "var { undefined } = foo", errors },
-		{ code: "var { bar: undefined } = foo", errors },
+		{code: "undefined", errors},
+		{code: "undefined.a", errors},
+		{code: "a[undefined]", errors},
+		{code: "undefined[0]", errors},
+		{code: "f(undefined)", errors},
+		{code: "function f(undefined) {}", errors},
+		{code: "function f() { var undefined; }", errors},
+		{code: "function f() { undefined = true; }", errors},
+		{code: "var undefined;", errors},
+		{code: "try {} catch(undefined) {}", errors},
+		{code: "function undefined() {}", errors},
+		{code: "(function undefined(){}())", errors},
+		{code: "var foo = function undefined() {}", errors},
+		{code: "foo = function undefined() {}", errors},
+		{code: "undefined = true", errors},
+		{code: "var undefined = true", errors},
+		{code: "({ undefined })", errors},
+		{code: "({ [undefined]: foo })", errors},
+		{code: "({ bar: undefined })", errors},
+		{code: "({ bar: undefined } = foo)", errors},
+		{code: "var { undefined } = foo", errors},
+		{code: "var { bar: undefined } = foo", errors},
 		{
 			code: "({ undefined: function undefined() {} })",
-			errors: [Object.assign({}, errors[0], { column: 24 })],
+			errors: [Object.assign({}, errors[0], {column: 24})],
 		},
-		{ code: "({ foo: function undefined() {} })", errors },
-		{ code: "class Foo { [undefined]() {} }", errors },
-		{ code: "(class { [undefined]() {} })", errors },
+		{code: "({ foo: function undefined() {} })", errors},
+		{code: "class Foo { [undefined]() {} }", errors},
+		{code: "(class { [undefined]() {} })", errors},
 		{
 			code: "var undefined = true; undefined = false;",
 			errors: [
@@ -139,8 +139,8 @@ ruleTester.run("no-undefined", rule, {
 		 *     errors
 		 * },
 		 */
-		{ code: "let a = [b, ...undefined]", errors },
-		{ code: "[a, ...undefined] = b", errors },
-		{ code: "[a = undefined] = b", errors },
+		{code: "let a = [b, ...undefined]", errors},
+		{code: "[a, ...undefined] = b", errors},
+		{code: "[a = undefined] = b", errors},
 	],
 });

@@ -21,7 +21,7 @@ const error = {
 };
 
 const ruleTester = new RuleTester({
-	languageOptions: { ecmaVersion: 2018, sourceType: "script" },
+	languageOptions: {ecmaVersion: 2018, sourceType: "script"},
 });
 
 ruleTester.run("no-await-in-loop", rule, {

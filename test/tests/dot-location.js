@@ -74,7 +74,7 @@ ruleTester.run("dot-location", rule, {
 		{
 			code: "`\n`.prop",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "obj[prop]",
@@ -147,74 +147,74 @@ ruleTester.run("dot-location", rule, {
 		{
 			code: "obj?.prop",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.[key]",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.\nprop",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj\n?.[key]",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.\n[key]",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.[\nkey]",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.prop",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.[key]",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj\n?.prop",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj\n?.[key]",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.\n[key]",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "obj?.[\nkey]",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// Private properties
 		{
 			code: "class C { #a; foo() { this.\n#a; } }",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { #a; foo() { this\n.#a; } }",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -322,7 +322,7 @@ ruleTester.run("dot-location", rule, {
 			code: "5_000\n.toExponential()",
 			output: "5_000 .\ntoExponential()",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "expectedDotAfterObject",
@@ -335,7 +335,7 @@ ruleTester.run("dot-location", rule, {
 			code: "5_000_00\n.toExponential()",
 			output: "5_000_00 .\ntoExponential()",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "expectedDotAfterObject",
@@ -348,7 +348,7 @@ ruleTester.run("dot-location", rule, {
 			code: "5.000_000\n.toExponential()",
 			output: "5.000_000.\ntoExponential()",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "expectedDotAfterObject",
@@ -361,7 +361,7 @@ ruleTester.run("dot-location", rule, {
 			code: "0b1010_1010\n.toExponential()",
 			output: "0b1010_1010.\ntoExponential()",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2021 },
+			languageOptions: {ecmaVersion: 2021},
 			errors: [
 				{
 					messageId: "expectedDotAfterObject",
@@ -410,7 +410,7 @@ ruleTester.run("dot-location", rule, {
 			code: "`\n`\n.prop",
 			output: "`\n`.\nprop",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "expectedDotAfterObject",
@@ -547,22 +547,22 @@ ruleTester.run("dot-location", rule, {
 			code: "obj\n?.prop",
 			output: "obj?.\nprop",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expectedDotAfterObject" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expectedDotAfterObject"}],
 		},
 		{
 			code: "10\n?.prop",
 			output: "10?.\nprop",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expectedDotAfterObject" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expectedDotAfterObject"}],
 		},
 		{
 			code: "obj?.\nprop",
 			output: "obj\n?.prop",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2020 },
-			errors: [{ messageId: "expectedDotBeforeProperty" }],
+			languageOptions: {ecmaVersion: 2020},
+			errors: [{messageId: "expectedDotBeforeProperty"}],
 		},
 
 		// Private properties
@@ -570,15 +570,15 @@ ruleTester.run("dot-location", rule, {
 			code: "class C { #a; foo() { this\n.#a; } }",
 			output: "class C { #a; foo() { this.\n#a; } }",
 			options: ["object"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "expectedDotAfterObject" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "expectedDotAfterObject"}],
 		},
 		{
 			code: "class C { #a; foo() { this.\n#a; } }",
 			output: "class C { #a; foo() { this\n.#a; } }",
 			options: ["property"],
-			languageOptions: { ecmaVersion: 2022 },
-			errors: [{ messageId: "expectedDotBeforeProperty" }],
+			languageOptions: {ecmaVersion: 2022},
+			errors: [{messageId: "expectedDotBeforeProperty"}],
 		},
 	],
 });

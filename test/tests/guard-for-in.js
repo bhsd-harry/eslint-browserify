@@ -39,9 +39,9 @@ ruleTester.run("guard-for-in", rule, {
 			code: "for (var x in o) { if (x) { continue; f(); } g(); }",
 			errors: [error],
 		},
-		{ code: "for (var x in o) { if (x) { f(); } g(); }", errors: [error] },
-		{ code: "for (var x in o) { if (x) f(); g(); }", errors: [error] },
-		{ code: "for (var x in o) { foo() }", errors: [error] },
-		{ code: "for (var x in o) foo();", errors: [error] },
+		{code: "for (var x in o) { if (x) { f(); } g(); }", errors: [error]},
+		{code: "for (var x in o) { if (x) f(); g(); }", errors: [error]},
+		{code: "for (var x in o) { foo() }", errors: [error]},
+		{code: "for (var x in o) foo();", errors: [error]},
 	],
 });

@@ -22,7 +22,7 @@ const ruleTester = new RuleTester({
 		sourceType: "script",
 	},
 });
-const error = { messageId: "expected" };
+const error = {messageId: "expected"};
 
 ruleTester.run("newline-before-return", rule, {
 	valid: [
@@ -66,19 +66,19 @@ ruleTester.run("newline-before-return", rule, {
 		"function a() {\nfor (b in c) {\nd();\n\nreturn;\n}\n}",
 		{
 			code: "function a() {\nfor (b of c) return;\n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function a() {\nfor (b of c)\nreturn;\n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function a() {\nfor (b of c) {\nreturn;\n}\n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function a() {\nfor (b of c) {\nd();\n\nreturn;\n}\n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function a() {\nswitch (b) {\ncase 'b': return;\n}\n}",
 		"function a() {\nswitch (b) {\ncase 'b':\nreturn;\n}\n}",
@@ -97,31 +97,31 @@ ruleTester.run("newline-before-return", rule, {
 		{
 			code: "return;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "var a;\n\nreturn;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "// comment\nreturn;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "/* comment */\nreturn;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "/* multi-line\ncomment */\nreturn;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 	],
@@ -170,7 +170,7 @@ ruleTester.run("newline-before-return", rule, {
 		{
 			code: "function a() {\nfor (b of c) {\nd();\nreturn;\n}\n}",
 			output: "function a() {\nfor (b of c) {\nd();\n\nreturn;\n}\n}",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [error],
 		},
 		{
@@ -207,7 +207,7 @@ ruleTester.run("newline-before-return", rule, {
 			code: "var a;\nreturn;",
 			output: "var a;\n\nreturn;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [error],
 		},
@@ -215,7 +215,7 @@ ruleTester.run("newline-before-return", rule, {
 			code: "var a; return;",
 			output: "var a; \n\nreturn;",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 			errors: [error],
 		},

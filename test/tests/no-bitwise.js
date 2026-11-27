@@ -25,13 +25,13 @@ ruleTester.run("no-bitwise", rule, {
 		"a && b",
 		"a || b",
 		"a += b",
-		{ code: "a &&= b", languageOptions: { ecmaVersion: 2021 } },
-		{ code: "a ||= b", languageOptions: { ecmaVersion: 2021 } },
-		{ code: "a ??= b", languageOptions: { ecmaVersion: 2021 } },
-		{ code: "~[1, 2, 3].indexOf(1)", options: [{ allow: ["~"] }] },
-		{ code: "~1<<2 === -8", options: [{ allow: ["~", "<<"] }] },
-		{ code: "a|0", options: [{ int32Hint: true }] },
-		{ code: "a|0", options: [{ allow: ["|"], int32Hint: false }] },
+		{code: "a &&= b", languageOptions: {ecmaVersion: 2021}},
+		{code: "a ||= b", languageOptions: {ecmaVersion: 2021}},
+		{code: "a ??= b", languageOptions: {ecmaVersion: 2021}},
+		{code: "~[1, 2, 3].indexOf(1)", options: [{allow: ["~"]}]},
+		{code: "~1<<2 === -8", options: [{allow: ["~", "<<"]}]},
+		{code: "a|0", options: [{int32Hint: true}]},
+		{code: "a|0", options: [{allow: ["|"], int32Hint: false}]},
 	],
 	invalid: [
 		{
@@ -39,7 +39,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "^" },
+					data: {operator: "^"},
 				},
 			],
 		},
@@ -48,7 +48,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "|" },
+					data: {operator: "|"},
 				},
 			],
 		},
@@ -57,7 +57,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "&" },
+					data: {operator: "&"},
 				},
 			],
 		},
@@ -66,7 +66,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<<" },
+					data: {operator: "<<"},
 				},
 			],
 		},
@@ -75,7 +75,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">>" },
+					data: {operator: ">>"},
 				},
 			],
 		},
@@ -84,7 +84,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">>>" },
+					data: {operator: ">>>"},
 				},
 			],
 		},
@@ -93,7 +93,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "|" },
+					data: {operator: "|"},
 				},
 			],
 		},
@@ -102,7 +102,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "~" },
+					data: {operator: "~"},
 				},
 			],
 		},
@@ -111,7 +111,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "^=" },
+					data: {operator: "^="},
 				},
 			],
 		},
@@ -120,7 +120,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "|=" },
+					data: {operator: "|="},
 				},
 			],
 		},
@@ -129,7 +129,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "&=" },
+					data: {operator: "&="},
 				},
 			],
 		},
@@ -138,7 +138,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: "<<=" },
+					data: {operator: "<<="},
 				},
 			],
 		},
@@ -147,7 +147,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">>=" },
+					data: {operator: ">>="},
 				},
 			],
 		},
@@ -156,7 +156,7 @@ ruleTester.run("no-bitwise", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { operator: ">>>=" },
+					data: {operator: ">>>="},
 				},
 			],
 		},

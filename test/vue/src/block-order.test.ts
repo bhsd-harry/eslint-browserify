@@ -4,7 +4,7 @@
 import assert from 'node:assert';
 import parserVue from 'vue-eslint-parser';
 const rule = 'eslint-plugin-vue';
-import { ESLint, RuleTester } from '../../rule-tester.js';
+import {ESLint, RuleTester} from '../../rule-tester.js';
 
 const tester = new RuleTester({
   languageOptions: {
@@ -50,39 +50,39 @@ tester.run('block-order', rule, {
     // order
     {
       code: '<script></script><template></template><style></style>',
-      options: [{ order: ['script', 'template', 'style'] }],
+      options: [{order: ['script', 'template', 'style']}],
     },
     {
       code: '<template></template><script></script><style></style>',
-      options: [{ order: ['template', 'script', 'style'] }],
+      options: [{order: ['template', 'script', 'style']}],
     },
     {
       code: '<style></style><template></template><script></script>',
-      options: [{ order: ['style', 'template', 'script'] }],
+      options: [{order: ['style', 'template', 'script']}],
     },
     {
       code: '<template></template><script></script><style></style>',
-      options: [{ order: ['template', 'docs', 'script', 'style'] }],
+      options: [{order: ['template', 'docs', 'script', 'style']}],
     },
     {
       code: '<template></template><docs></docs><script></script><style></style>',
-      options: [{ order: ['template', 'script', 'style'] }],
+      options: [{order: ['template', 'script', 'style']}],
     },
     {
       code: '<docs><div id="id">text <!--comment--> </div><br></docs><script></script><template></template><style></style>',
-      options: [{ order: ['docs', 'script', 'template', 'style'] }],
+      options: [{order: ['docs', 'script', 'template', 'style']}],
     },
     {
       code: '<script></script><script setup></script><template></template><style></style>',
-      options: [{ order: ['script', 'template', 'style'] }],
+      options: [{order: ['script', 'template', 'style']}],
     },
     {
       code: '<template></template><script></script><script setup></script><style></style>',
-      options: [{ order: [['script', 'template'], 'style'] }],
+      options: [{order: [['script', 'template'], 'style']}],
     },
     {
       code: '<template></template><docs></docs><script></script><style></style>',
-      options: [{ order: [['docs', 'script', 'template'], 'style'] }],
+      options: [{order: [['docs', 'script', 'template'], 'style']}],
     },
 
     `<script></script><style></style>`,
@@ -115,7 +115,7 @@ tester.run('block-order', rule, {
     {
       code: '<template></template><script></script><style></style>',
       output: '<script></script><template></template><style></style>',
-      options: [{ order: ['script', 'template', 'style'] }],
+      options: [{order: ['script', 'template', 'style']}],
       errors: [
         {
           message: "'<script>' should be above '<template>' on line 1.",
@@ -161,7 +161,7 @@ tester.run('block-order', rule, {
         <template></template>
         <style></style>
       `,
-      options: [{ order: ['script', 'template', 'style'] }],
+      options: [{order: ['script', 'template', 'style']}],
       errors: [
         {
           message: "'<script>' should be above '<template>' on line 2.",
@@ -183,7 +183,7 @@ tester.run('block-order', rule, {
         <script></script>
         <style></style>
       `,
-      options: [{ order: ['template', 'script', 'style'] }],
+      options: [{order: ['template', 'script', 'style']}],
       errors: [
         {
           message: "'<template>' should be above '<script>' on line 2.",
@@ -207,7 +207,7 @@ tester.run('block-order', rule, {
         <script></script>
         <style></style>
       `,
-      options: [{ order: ['docs', 'template', 'script', 'style'] }],
+      options: [{order: ['docs', 'template', 'script', 'style']}],
       errors: [
         {
           message: "'<docs>' should be above '<template>' on line 2.",
@@ -231,7 +231,7 @@ tester.run('block-order', rule, {
         <docs></docs>
         <style></style>
       `,
-      options: [{ order: ['script', 'template', 'style'] }],
+      options: [{order: ['script', 'template', 'style']}],
       errors: [
         {
           message: "'<script>' should be above '<template>' on line 2.",
@@ -257,7 +257,7 @@ tester.run('block-order', rule, {
         </docs>
         <style></style>
       `,
-      options: [{ order: ['script', 'template', 'style'] }],
+      options: [{order: ['script', 'template', 'style']}],
       errors: [
         {
           message: "'<script>' should be above '<template>' on line 2.",
@@ -275,7 +275,7 @@ tester.run('block-order', rule, {
       `,
       output:
         '\n        <template></template>\n        <script></script>\n      ',
-      options: [{ order: ['template', 'script'] }],
+      options: [{order: ['template', 'script']}],
       errors: [
         {
           message: "'<template>' should be above '<script>' on line 2.",

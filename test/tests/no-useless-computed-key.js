@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2022 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2022}});
 
 ruleTester.run("no-useless-computed-key", rule, {
 	valid: [
@@ -31,39 +31,39 @@ ruleTester.run("no-useless-computed-key", rule, {
 		"var { a: b } = obj;",
 		{
 			code: "class Foo { a() {} }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { 'a'() {} }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { [x]() {} }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { ['constructor']() {} }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { static ['prototype']() {} }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "(class { 'a'() {} })",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "(class { [x]() {} })",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "(class { ['constructor']() {} })",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "(class { static ['prototype']() {} })",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		"class Foo { 'x'() {} }",
 		"(class { [x]() {} })",
@@ -71,35 +71,35 @@ ruleTester.run("no-useless-computed-key", rule, {
 		"class Foo { prototype() {} }",
 		{
 			code: "class Foo { ['x']() {} }",
-			options: [{ enforceForClassMembers: false }],
+			options: [{enforceForClassMembers: false}],
 		},
 		{
 			code: "(class { ['x']() {} })",
-			options: [{ enforceForClassMembers: false }],
+			options: [{enforceForClassMembers: false}],
 		},
 		{
 			code: "class Foo { static ['constructor']() {} }",
-			options: [{ enforceForClassMembers: false }],
+			options: [{enforceForClassMembers: false}],
 		},
 		{
 			code: "class Foo { ['prototype']() {} }",
-			options: [{ enforceForClassMembers: false }],
+			options: [{enforceForClassMembers: false}],
 		},
 		{
 			code: "class Foo { a }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { ['constructor'] }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { static ['constructor'] }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 		{
 			code: "class Foo { static ['prototype'] }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 		},
 
 		/*
@@ -108,7 +108,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 		 */
 		{
 			code: "({ [99999999999999999n]: 0 })",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 	],
 	invalid: [
@@ -118,7 +118,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0'" },
+					data: {property: "'0'"},
 				},
 			],
 		},
@@ -128,7 +128,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0'" },
+					data: {property: "'0'"},
 				},
 			],
 		},
@@ -138,7 +138,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0+1,234'" },
+					data: {property: "'0+1,234'"},
 				},
 			],
 		},
@@ -148,7 +148,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "0" },
+					data: {property: "0"},
 				},
 			],
 		},
@@ -158,7 +158,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "0" },
+					data: {property: "0"},
 				},
 			],
 		},
@@ -168,7 +168,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -178,7 +178,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -188,7 +188,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'__proto__'" },
+					data: {property: "'__proto__'"},
 				},
 			],
 		},
@@ -198,7 +198,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -208,7 +208,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -218,7 +218,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -228,7 +228,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -238,7 +238,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -248,18 +248,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
 		{
 			code: "({ async ['x']() {} })",
 			output: "({ async 'x'() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -269,7 +269,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: ".2" },
+					data: {property: ".2"},
 				},
 			],
 		},
@@ -279,18 +279,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: ".2" },
+					data: {property: ".2"},
 				},
 			],
 		},
 		{
 			code: "({ async[.2]() {} })",
 			output: "({ async.2() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: ".2" },
+					data: {property: ".2"},
 				},
 			],
 		},
@@ -300,7 +300,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -310,7 +310,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -320,18 +320,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
 		{
 			code: "({ async [2]() {} })",
 			output: "({ async 2() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -341,7 +341,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -351,18 +351,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
 		{
 			code: "({ async[2]() {} })",
 			output: "({ async 2() {} })",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -372,7 +372,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'foo'" },
+					data: {property: "'foo'"},
 				},
 			],
 		},
@@ -382,7 +382,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -392,7 +392,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -402,7 +402,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'constructor'" },
+					data: {property: "'constructor'"},
 				},
 			],
 		},
@@ -412,18 +412,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'prototype'" },
+					data: {property: "'prototype'"},
 				},
 			],
 		},
 		{
 			code: "class Foo { ['0']() {} }",
 			output: "class Foo { '0'() {} }",
-			options: [{ enforceForClassMembers: true }],
+			options: [{enforceForClassMembers: true}],
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0'" },
+					data: {property: "'0'"},
 				},
 			],
 		},
@@ -434,18 +434,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0+1,234'" },
+					data: {property: "'0+1,234'"},
 				},
 			],
 		},
 		{
 			code: "class Foo { ['x']() {} }",
 			output: "class Foo { 'x'() {} }",
-			options: [{ enforceForClassMembers: void 0 }],
+			options: [{enforceForClassMembers: void 0}],
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -455,7 +455,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -465,7 +465,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -475,7 +475,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -485,18 +485,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
 		{
 			code: "class Foo { async ['x']() {} }",
 			output: "class Foo { async 'x'() {} }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -506,7 +506,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: ".2" },
+					data: {property: ".2"},
 				},
 			],
 		},
@@ -516,18 +516,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: ".2" },
+					data: {property: ".2"},
 				},
 			],
 		},
 		{
 			code: "class Foo { async[.2]() {} }",
 			output: "class Foo { async.2() {} }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: ".2" },
+					data: {property: ".2"},
 				},
 			],
 		},
@@ -537,7 +537,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -547,7 +547,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -557,18 +557,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
 		{
 			code: "class Foo { async [2]() {} }",
 			output: "class Foo { async 2() {} }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -578,7 +578,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -588,18 +588,18 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
 		{
 			code: "class Foo { async[2]() {} }",
 			output: "class Foo { async 2() {} }",
-			languageOptions: { ecmaVersion: 8 },
+			languageOptions: {ecmaVersion: 8},
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -609,7 +609,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'foo'" },
+					data: {property: "'foo'"},
 				},
 			],
 		},
@@ -619,7 +619,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -629,7 +629,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "2" },
+					data: {property: "2"},
 				},
 			],
 		},
@@ -639,7 +639,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'constructor'" },
+					data: {property: "'constructor'"},
 				},
 			],
 		},
@@ -649,7 +649,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'prototype'" },
+					data: {property: "'prototype'"},
 				},
 			],
 		},
@@ -659,7 +659,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'x'" },
+					data: {property: "'x'"},
 				},
 			],
 		},
@@ -669,7 +669,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'__proto__'" },
+					data: {property: "'__proto__'"},
 				},
 			],
 		},
@@ -679,7 +679,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'__proto__'" },
+					data: {property: "'__proto__'"},
 				},
 			],
 		},
@@ -689,7 +689,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'constructor'" },
+					data: {property: "'constructor'"},
 				},
 			],
 		},
@@ -699,7 +699,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'prototype'" },
+					data: {property: "'prototype'"},
 				},
 			],
 		},
@@ -709,7 +709,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0'" },
+					data: {property: "'0'"},
 				},
 			],
 		},
@@ -719,7 +719,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'0'" },
+					data: {property: "'0'"},
 				},
 			],
 		},
@@ -729,7 +729,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "0" },
+					data: {property: "0"},
 				},
 			],
 		},
@@ -739,7 +739,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'#foo'" },
+					data: {property: "'#foo'"},
 				},
 			],
 		},
@@ -749,7 +749,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'__proto__'" },
+					data: {property: "'__proto__'"},
 				},
 			],
 		},
@@ -759,7 +759,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'__proto__'" },
+					data: {property: "'__proto__'"},
 				},
 			],
 		},
@@ -769,7 +769,7 @@ ruleTester.run("no-useless-computed-key", rule, {
 			errors: [
 				{
 					messageId: "unnecessarilyComputedProperty",
-					data: { property: "'prototype'" },
+					data: {property: "'prototype'"},
 				},
 			],
 		},

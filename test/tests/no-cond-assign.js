@@ -21,7 +21,7 @@ const ruleTester = new RuleTester();
 ruleTester.run("no-cond-assign", rule, {
 	valid: [
 		"var x = 0; if (x == 0) { var b = 1; }",
-		{ code: "var x = 0; if (x == 0) { var b = 1; }", options: ["always"] },
+		{code: "var x = 0; if (x == 0) { var b = 1; }", options: ["always"]},
 		"var x = 5; while (x < 5) { x = x + 1; }",
 		"if ((someNode = someNode.parentNode) !== null) { }",
 		{
@@ -48,12 +48,12 @@ ruleTester.run("no-cond-assign", rule, {
 		{
 			code: "if ((node => node = parentNode)(someNode)) { }",
 			options: ["except-parens"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if ((node => node = parentNode)(someNode)) { }",
 			options: ["always"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (function(node) { return node = parentNode; }) { }",
@@ -63,13 +63,13 @@ ruleTester.run("no-cond-assign", rule, {
 			code: "if (function(node) { return node = parentNode; }) { }",
 			options: ["always"],
 		},
-		{ code: "x = 0;", options: ["always"] },
+		{code: "x = 0;", options: ["always"]},
 		"var x; var b = (x === 0) ? 1 : 0;",
 		{
 			code: "switch (foo) { case a = b: bar(); }",
 			options: ["except-parens"],
 		},
-		{ code: "switch (foo) { case a = b: bar(); }", options: ["always"] },
+		{code: "switch (foo) { case a = b: bar(); }", options: ["always"]},
 		{
 			code: "switch (foo) { case baz + (a = b): bar(); }",
 			options: ["always"],
@@ -126,7 +126,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "an 'if' statement" },
+					data: {type: "an 'if' statement"},
 					column: 18,
 					endColumn: 39,
 				},
@@ -138,7 +138,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'while' statement" },
+					data: {type: "a 'while' statement"},
 				},
 			],
 		},
@@ -148,7 +148,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'do...while' statement" },
+					data: {type: "a 'do...while' statement"},
 				},
 			],
 		},
@@ -158,7 +158,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'for' statement" },
+					data: {type: "a 'for' statement"},
 				},
 			],
 		},
@@ -168,7 +168,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "an 'if' statement" },
+					data: {type: "an 'if' statement"},
 				},
 			],
 		},
@@ -178,7 +178,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'while' statement" },
+					data: {type: "a 'while' statement"},
 				},
 			],
 		},
@@ -188,7 +188,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'do...while' statement" },
+					data: {type: "a 'do...while' statement"},
 				},
 			],
 		},
@@ -198,7 +198,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'for' statement" },
+					data: {type: "a 'for' statement"},
 				},
 			],
 		},
@@ -208,7 +208,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "an 'if' statement" },
+					data: {type: "an 'if' statement"},
 				},
 			],
 		},
@@ -218,7 +218,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'while' statement" },
+					data: {type: "a 'while' statement"},
 				},
 			],
 		},
@@ -228,7 +228,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'do...while' statement" },
+					data: {type: "a 'do...while' statement"},
 				},
 			],
 		},
@@ -238,7 +238,7 @@ ruleTester.run("no-cond-assign", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { type: "a 'for' statement" },
+					data: {type: "a 'for' statement"},
 				},
 			],
 		},

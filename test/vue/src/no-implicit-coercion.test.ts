@@ -2,7 +2,7 @@
  * @author lozinsky <https://github.com/lozinsky>
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester, ESLint } from '../../rule-tester.js';
+import {RuleTester, ESLint} from '../../rule-tester.js';
 import semver from 'semver';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
@@ -148,7 +148,7 @@ tester.run('no-implicit-coercion', rule, {
             ? [
                 {
                   messageId: 'useRecommendation',
-                  data: { recommendation: 'Number(foo)' },
+                  data: {recommendation: 'Number(foo)'},
                   output: '<template><div :data-foo="Number(foo)" /></template>',
                 },
               ]
@@ -173,7 +173,7 @@ tester.run('no-implicit-coercion', rule, {
             ? [
                 {
                   messageId: 'useRecommendation',
-                  data: { recommendation: 'Number(foo)' },
+                  data: {recommendation: 'Number(foo)'},
                   output: '<template><div :data-foo="Number(foo)" /></template>',
                 },
               ]
@@ -198,7 +198,7 @@ tester.run('no-implicit-coercion', rule, {
             ? [
                 {
                   messageId: 'useRecommendation',
-                  data: { recommendation: 'String(foo)' },
+                  data: {recommendation: 'String(foo)'},
                   output: '<template><div :data-foo="String(foo)" /></template>',
                 },
               ]
@@ -223,7 +223,7 @@ tester.run('no-implicit-coercion', rule, {
             ? [
                 {
                   messageId: 'useRecommendation',
-                  data: { recommendation: 'String(foo)' },
+                  data: {recommendation: 'String(foo)'},
                   output: '<template><div :data-foo="String(foo)" /></template>',
                 },
               ]
@@ -253,7 +253,7 @@ tester.run('no-implicit-coercion', rule, {
             ? [
                 {
                   messageId: 'useRecommendation',
-                  data: { recommendation: 'String(foo)' },
+                  data: {recommendation: 'String(foo)'},
                   output: '<template><div :data-foo="String(foo)" /></template>',
                 },
               ]

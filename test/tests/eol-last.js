@@ -30,24 +30,24 @@ ruleTester.run("eol-last", rule, {
 		"var a = 123;\r\n\r\n",
 		"var a = 123;\r\n   \r\n",
 
-		{ code: "var a = 123;", options: ["never"] },
-		{ code: "var a = 123;\nvar b = 456;", options: ["never"] },
-		{ code: "var a = 123;\r\nvar b = 456;", options: ["never"] },
+		{code: "var a = 123;", options: ["never"]},
+		{code: "var a = 123;\nvar b = 456;", options: ["never"]},
+		{code: "var a = 123;\r\nvar b = 456;", options: ["never"]},
 
 		// Deprecated: `"unix"` parameter
-		{ code: "", options: ["unix"] },
-		{ code: "\n", options: ["unix"] },
-		{ code: "var a = 123;\n", options: ["unix"] },
-		{ code: "var a = 123;\n\n", options: ["unix"] },
-		{ code: "var a = 123;\n   \n", options: ["unix"] },
+		{code: "", options: ["unix"]},
+		{code: "\n", options: ["unix"]},
+		{code: "var a = 123;\n", options: ["unix"]},
+		{code: "var a = 123;\n\n", options: ["unix"]},
+		{code: "var a = 123;\n   \n", options: ["unix"]},
 
 		// Deprecated: `"windows"` parameter
-		{ code: "", options: ["windows"] },
-		{ code: "\n", options: ["windows"] },
-		{ code: "\r\n", options: ["windows"] },
-		{ code: "var a = 123;\r\n", options: ["windows"] },
-		{ code: "var a = 123;\r\n\r\n", options: ["windows"] },
-		{ code: "var a = 123;\r\n   \r\n", options: ["windows"] },
+		{code: "", options: ["windows"]},
+		{code: "\n", options: ["windows"]},
+		{code: "\r\n", options: ["windows"]},
+		{code: "var a = 123;\r\n", options: ["windows"]},
+		{code: "var a = 123;\r\n\r\n", options: ["windows"]},
+		{code: "var a = 123;\r\n   \r\n", options: ["windows"]},
 	],
 
 	invalid: [

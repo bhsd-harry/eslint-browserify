@@ -27,7 +27,7 @@ const rule = __filename,
 function error(decimalEscape, column, refactorOutput, escapeBackslashOutput) {
 	return {
 		messageId: "decimalEscape",
-		data: { decimalEscape },
+		data: {decimalEscape},
 		line: 1,
 		column,
 		endLine: 1,

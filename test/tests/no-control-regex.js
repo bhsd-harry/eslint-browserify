@@ -31,10 +31,10 @@ ruleTester.run("no-control-regex", rule, {
 		String.raw`let RegExp; RegExp("\x1f");`,
 		{
 			code: String.raw`RegExp("\x1f")`,
-			languageOptions: { globals: { RegExp: "off" } },
+			languageOptions: {globals: {RegExp: "off"}},
 		},
 		"new (function foo(){})('\\x1f')",
-		{ code: String.raw`/\u{20}/u`, languageOptions: { ecmaVersion: 2015 } },
+		{code: String.raw`/\u{20}/u`, languageOptions: {ecmaVersion: 2015}},
 		String.raw`/\u{1F}/`,
 		String.raw`/\u{1F}/g`,
 		String.raw`new RegExp("\\u{20}", "u")`,
@@ -44,7 +44,7 @@ ruleTester.run("no-control-regex", rule, {
 		String.raw`new RegExp("[\\q{\\u{20}}]", "v")`,
 		{
 			code: String.raw`/[\u{20}--B]/v`,
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 		String.raw`var regex = /\c1/`,
 		String.raw`var regex = /\c$/`,
@@ -52,10 +52,10 @@ ruleTester.run("no-control-regex", rule, {
 		String.raw`var regex = /\cA/`,
 		String.raw`var regex = /\cz/`,
 		String.raw`var regex = new RegExp('\\cA')`,
-		{ code: String.raw`/\cA/u`, languageOptions: { ecmaVersion: 2015 } },
+		{code: String.raw`/\cA/u`, languageOptions: {ecmaVersion: 2015}},
 		{
 			code: String.raw`/\cA/v`,
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 		},
 	],
 	invalid: [
@@ -64,7 +64,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -73,7 +73,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -82,7 +82,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -91,7 +91,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -100,7 +100,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f, \\x1e" },
+					data: {controlChars: "\\x1f, \\x1e"},
 				},
 			],
 		},
@@ -109,7 +109,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f, \\x00" },
+					data: {controlChars: "\\x1f, \\x00"},
 				},
 			],
 		},
@@ -118,7 +118,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f, \\x1f" },
+					data: {controlChars: "\\x1f, \\x1f"},
 				},
 			],
 		},
@@ -127,27 +127,27 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: "var regex = /(?<a>\\x1f)/",
-			languageOptions: { ecmaVersion: 2018 },
+			languageOptions: {ecmaVersion: 2018},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`var regex = /(?<\u{1d49c}>.)\x1f/`,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -156,47 +156,47 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`/\u{1111}*\x1F/u`,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`new RegExp("\\u{1111}*\\x1F", "u")`,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`/\u{1F}/u`,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`/\u{1F}/gui`,
-			languageOptions: { ecmaVersion: 2015 },
+			languageOptions: {ecmaVersion: 2015},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -205,7 +205,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -214,7 +214,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
@@ -223,27 +223,27 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`/[\u{1F}--B]/v`,
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},
 		{
 			code: String.raw`/\x11/; RegExp("foo", "uv");`,
-			languageOptions: { ecmaVersion: 2024 },
+			languageOptions: {ecmaVersion: 2024},
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x11" },
+					data: {controlChars: "\\x11"},
 					column: 1,
 				},
 			],
@@ -253,7 +253,7 @@ ruleTester.run("no-control-regex", rule, {
 			errors: [
 				{
 					messageId: "unexpected",
-					data: { controlChars: "\\x1f" },
+					data: {controlChars: "\\x1f"},
 				},
 			],
 		},

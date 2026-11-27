@@ -2,7 +2,7 @@
  * @author Marton Csordas
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
@@ -171,7 +171,7 @@ tester.run('multi-word-component-names', rule, {
       }
       </script>
       `,
-      options: [{ ignores: ['Todo'] }],
+      options: [{ignores: ['Todo']}],
     },
     {
       filename: 'test.js',
@@ -341,7 +341,7 @@ tester.run('multi-word-component-names', rule, {
       }
       </script>
       `,
-      options: [{ ignores: ['Todo'] }],
+      options: [{ignores: ['Todo']}],
       errors: [
         {
           message: 'Component name "Item" should always be multi-word.',

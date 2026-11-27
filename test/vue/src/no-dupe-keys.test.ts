@@ -3,8 +3,8 @@
  * @author Armano
  */
 const rule = 'eslint-plugin-vue';
-import { RuleTester } from '../../rule-tester.js';
-import { getTypeScriptFixtureTestOptions } from '../../typescript.js';
+import {RuleTester} from '../../rule-tester.js';
+import {getTypeScriptFixtureTestOptions} from '../../typescript.js';
 import vueEslintParser from 'vue-eslint-parser';
 
 const ruleTester = new RuleTester({
@@ -401,7 +401,7 @@ ruleTester.run('no-dupe-keys', rule, {
         const bar = 0
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -427,7 +427,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const { foo, bar } = props
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -438,7 +438,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const bar = props.bar
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -449,7 +449,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const { foo, bar } = toRefs(props)
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -461,7 +461,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const bar = toRef(props, 'bar')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -471,7 +471,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const foo = props['foo']
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -482,7 +482,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const { foo: renamedFoo, bar: renamedBar } = toRefs(props)
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -493,7 +493,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const foo = toRef(props, 'foo')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       // the aliased prop cannot be resolved, so the declaration is left alone
@@ -506,7 +506,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const foo = toRef(props, key)
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -517,7 +517,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const foo = computed(() => props.foo || 'default')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -526,7 +526,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const {foo,bar} = defineProps(['foo', 'bar'])
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -535,7 +535,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const {foo=42,bar='abc'} = defineProps(['foo', 'bar'])
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -566,7 +566,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const bar = 'hello'
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       code: `
@@ -593,7 +593,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const bar = defineModel('baz')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -604,7 +604,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const open = computed(() => model.value)
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
     {
       filename: 'test.vue',
@@ -615,7 +615,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const { modelValue, ...rest } = props
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
     },
   ],
 
@@ -631,7 +631,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const dateValue = defineModel()
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -707,7 +707,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const checked = defineModel('checked')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -733,7 +733,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const value = ref('')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1014,7 +1014,7 @@ ruleTester.run('no-dupe-keys', rule, {
           },
         })
       `,
-      options: [{ groups: ['foo'] }],
+      options: [{groups: ['foo']}],
       errors: [
         {
           message:
@@ -1194,7 +1194,7 @@ ruleTester.run('no-dupe-keys', rule, {
           },
         })
       `,
-      options: [{ groups: ['foo'] }],
+      options: [{groups: ['foo']}],
       errors: [
         {
           message:
@@ -1218,7 +1218,7 @@ ruleTester.run('no-dupe-keys', rule, {
           },
         })
       `,
-      options: [{ groups: ['foo'] }],
+      options: [{groups: ['foo']}],
       errors: [
         {
           message:
@@ -1363,7 +1363,7 @@ ruleTester.run('no-dupe-keys', rule, {
         const foo = 0
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1394,7 +1394,7 @@ ruleTester.run('no-dupe-keys', rule, {
         const bar = () => 'bar';
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1467,7 +1467,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const bar = 42
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1488,7 +1488,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const bar = 'bar'
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1533,7 +1533,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const foo = toRef(props, 'bar')
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1553,7 +1553,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const foo = props.bar
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1574,7 +1574,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const { bar: foo } = toRefs(props)
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1594,7 +1594,7 @@ ruleTester.run('no-dupe-keys', rule, {
       const { bar: foo } = props
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:
@@ -1620,7 +1620,7 @@ ruleTester.run('no-dupe-keys', rule, {
       }
       </script>
       `,
-      languageOptions: { parser: vueEslintParser },
+      languageOptions: {parser: vueEslintParser},
       errors: [
         {
           message:

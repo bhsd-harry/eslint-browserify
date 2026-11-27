@@ -2,12 +2,12 @@
  * @author Toru Nagashima
  * See LICENSE file in root directory for full license.
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2015 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2015},
 });
 
 tester.run('valid-v-slot', rule, {
@@ -106,7 +106,7 @@ tester.run('valid-v-slot', rule, {
           </MyComponent>
         </template>
       `,
-      options: [{ allowModifiers: true }],
+      options: [{allowModifiers: true}],
     },
     {
       code: `
@@ -119,7 +119,7 @@ tester.run('valid-v-slot', rule, {
           </MyComponent>
         </template>
       `,
-      options: [{ allowModifiers: true }],
+      options: [{allowModifiers: true}],
     },
     // svg
     `
@@ -148,7 +148,7 @@ tester.run('valid-v-slot', rule, {
       errors: [
         {
           messageId: 'ownerMustBeCustomElement',
-          data: { name: 'div' },
+          data: {name: 'div'},
           line: 3,
           column: 16,
           endLine: 3,
@@ -165,7 +165,7 @@ tester.run('valid-v-slot', rule, {
       errors: [
         {
           messageId: 'ownerMustBeCustomElement',
-          data: { name: 'template' },
+          data: {name: 'template'},
           line: 3,
           column: 21,
           endLine: 3,
@@ -182,7 +182,7 @@ tester.run('valid-v-slot', rule, {
       errors: [
         {
           messageId: 'ownerMustBeCustomElement',
-          data: { name: 'div' },
+          data: {name: 'div'},
           line: 3,
           column: 16,
           endLine: 3,
@@ -206,7 +206,7 @@ tester.run('valid-v-slot', rule, {
       errors: [
         {
           messageId: 'ownerMustBeCustomElement',
-          data: { name: 'div' },
+          data: {name: 'div'},
           line: 3,
           column: 26,
           endLine: 3,
@@ -523,7 +523,7 @@ tester.run('valid-v-slot', rule, {
           </MyComponent>
         </template>
       `,
-      options: [{ allowModifiers: true }],
+      options: [{allowModifiers: true}],
       errors: [
         {
           messageId: 'disallowDuplicateSlotsOnChildren',
@@ -616,7 +616,7 @@ tester.run('valid-v-slot', rule, {
           </MyComponent>
         </template>
       `,
-      options: [{ allowModifiers: true }],
+      options: [{allowModifiers: true}],
       errors: [
         {
           messageId: 'disallowAnyModifier',
@@ -635,7 +635,7 @@ tester.run('valid-v-slot', rule, {
           </MyComponent>
         </template>
       `,
-      options: [{ allowModifiers: false }],
+      options: [{allowModifiers: false}],
       errors: [
         {
           messageId: 'disallowAnyModifier',
@@ -657,7 +657,7 @@ tester.run('valid-v-slot', rule, {
           </MyComponent>
         </template>
       `,
-      options: [{ allowModifiers: false }],
+      options: [{allowModifiers: false}],
       errors: [
         {
           messageId: 'disallowAnyModifier',

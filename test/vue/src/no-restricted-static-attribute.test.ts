@@ -1,12 +1,12 @@
 /**
  * @author Yosuke Ota
  */
-import { RuleTester } from '../../rule-tester.js';
+import {RuleTester} from '../../rule-tester.js';
 const rule = 'eslint-plugin-vue';
 import vueEslintParser from 'vue-eslint-parser';
 
 const tester = new RuleTester({
-  languageOptions: { parser: vueEslintParser, ecmaVersion: 2020 },
+  languageOptions: {parser: vueEslintParser, ecmaVersion: 2020},
 });
 
 tester.run('no-restricted-static-attribute', rule as RuleModule, {
@@ -41,12 +41,12 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div foo="foo"></div></template>',
-      options: [{ key: 'foo', value: 'bar' }],
+      options: [{key: 'foo', value: 'bar'}],
     },
     {
       filename: 'test.vue',
       code: '<template><div foo="foo"></div><input bar></template>',
-      options: [{ key: 'foo', element: 'input' }],
+      options: [{key: 'foo', element: 'input'}],
     },
   ],
   invalid: [
@@ -116,7 +116,7 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div foo="bar" bar></div></template>',
-      options: [{ key: '/^(foo|bar)$/' }],
+      options: [{key: '/^(foo|bar)$/'}],
       errors: [
         {
           message: 'Using `foo` is not allowed.',
@@ -137,7 +137,7 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
     {
       filename: 'test.vue',
       code: '<template><div foo="foo" /><div foo="bar" /></template>',
-      options: [{ key: 'foo', value: 'bar' }],
+      options: [{key: 'foo', value: 'bar'}],
       errors: [
         {
           message: 'Using `foo="bar"` is not allowed.',
@@ -153,8 +153,8 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
       code: '<template><div foo v bar /><div foo="foo" vv="foo" bar="vfoo" /><div vvv="foo" bar="vv" /></template>',
       options: [
         '/^vv/',
-        { key: 'foo', value: true },
-        { key: 'bar', value: '/^vv/' },
+        {key: 'foo', value: true},
+        {key: 'bar', value: '/^vv/'},
       ],
       errors: [
         {
@@ -201,7 +201,7 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
         <div foo />
         <MyButton foo bar />
       </template>`,
-      options: [{ key: 'foo', element: `/^My/` }],
+      options: [{key: 'foo', element: `/^My/`}],
       errors: [
         {
           message: 'Using `foo` on `<MyButton>` is not allowed.',
@@ -218,7 +218,7 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
       <template>
         <div foo="x" />
       </template>`,
-      options: ['/^f/', { key: 'foo' }],
+      options: ['/^f/', {key: 'foo'}],
       errors: [
         {
           message: 'Using `foo` is not allowed.',
@@ -235,7 +235,7 @@ tester.run('no-restricted-static-attribute', rule as RuleModule, {
       <template>
         <div foo="x" />
       </template>`,
-      options: [{ key: 'foo', message: 'foo' }],
+      options: [{key: 'foo', message: 'foo'}],
       errors: [
         {
           message: 'foo',

@@ -16,7 +16,7 @@ const rule = __filename,
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 2018 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 2018}});
 
 ruleTester.run("prefer-named-capture-group", rule, {
 	valid: [
@@ -37,30 +37,30 @@ ruleTester.run("prefer-named-capture-group", rule, {
 		"new globalThis.RegExp('([0-9]{4})')",
 		{
 			code: "new globalThis.RegExp('([0-9]{4})')",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "new globalThis.RegExp('([0-9]{4})')",
-			languageOptions: { ecmaVersion: 2017 },
+			languageOptions: {ecmaVersion: 2017},
 		},
 		{
 			code: "new globalThis.RegExp()",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "new globalThis.RegExp(foo)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: "globalThis.RegExp(foo)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: `
                 var globalThis = bar;
                 globalThis.RegExp(foo);
                 `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 		{
 			code: `
@@ -69,7 +69,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
                     new globalThis.RegExp(baz);
                 }
                 `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 		},
 
 		// ES2024
@@ -85,12 +85,12 @@ ruleTester.run("prefer-named-capture-group", rule, {
 		// ES2025
 		{
 			code: "/(?i:foo)bar/",
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		"new RegExp('(?i:foo)bar')",
 		{
 			code: "/(?-i:foo)bar/",
-			languageOptions: { ecmaVersion: 2025 },
+			languageOptions: {ecmaVersion: 2025},
 		},
 		"new RegExp('(?-i:foo)bar')",
 	],
@@ -101,7 +101,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 13,
@@ -123,7 +123,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 25,
@@ -145,7 +145,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 21,
@@ -167,7 +167,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(bc)" },
+					data: {group: "(bc)"},
 					suggestions: [
 						{
 							messageId: "addGroupName",
@@ -186,7 +186,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(b)" },
+					data: {group: "(b)"},
 					suggestions: [
 						{
 							messageId: "addGroupName",
@@ -205,7 +205,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(b)" },
+					data: {group: "(b)"},
 					suggestions: null,
 				},
 			],
@@ -215,7 +215,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 21,
@@ -232,7 +232,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 				},
 				{
 					messageId: "required",
-					data: { group: "(\\w{5})" },
+					data: {group: "(\\w{5})"},
 					line: 1,
 					column: 1,
 					endColumn: 21,
@@ -254,7 +254,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 17,
@@ -271,7 +271,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 				},
 				{
 					messageId: "required",
-					data: { group: "(5)" },
+					data: {group: "(5)"},
 					line: 1,
 					column: 1,
 					endColumn: 17,
@@ -293,7 +293,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					line: 1,
 					column: 1,
 					endColumn: 16,
@@ -315,7 +315,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					line: 1,
 					column: 1,
 					endColumn: 27,
@@ -337,7 +337,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(\\w{5})" },
+					data: {group: "(\\w{5})"},
 					line: 1,
 					column: 1,
 					endColumn: 29,
@@ -359,7 +359,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(5)" },
+					data: {group: "(5)"},
 					line: 1,
 					column: 1,
 					endColumn: 25,
@@ -381,7 +381,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					line: 1,
 					column: 1,
 					endColumn: 39,
@@ -403,7 +403,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					suggestions: null,
 				},
 			],
@@ -413,7 +413,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(bc)" },
+					data: {group: "(bc)"},
 					suggestions: null,
 				},
 			],
@@ -423,12 +423,12 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					suggestions: null,
 				},
 				{
 					messageId: "required",
-					data: { group: "(b)" },
+					data: {group: "(b)"},
 					suggestions: null,
 				},
 			],
@@ -438,7 +438,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(b)" },
+					data: {group: "(b)"},
 					suggestions: null,
 				},
 			],
@@ -448,7 +448,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					suggestions: null,
 				},
 			],
@@ -458,7 +458,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(ab)" },
+					data: {group: "(ab)"},
 					suggestions: null,
 				},
 			],
@@ -468,7 +468,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(ab)" },
+					data: {group: "(ab)"},
 					suggestions: null,
 				},
 			],
@@ -478,7 +478,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					line: 1,
 					column: 1,
 					endLine: 2,
@@ -501,7 +501,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(b\nc)" },
+					data: {group: "(b\nc)"},
 					suggestions: [
 						{
 							messageId: "addGroupName",
@@ -520,7 +520,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(b)" },
+					data: {group: "(b)"},
 					suggestions: null,
 				},
 			],
@@ -530,7 +530,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(a)" },
+					data: {group: "(a)"},
 					suggestions: null,
 				},
 			],
@@ -540,18 +540,18 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "(b)" },
+					data: {group: "(b)"},
 					suggestions: null,
 				},
 			],
 		},
 		{
 			code: "new globalThis.RegExp('([0-9]{4})')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 36,
@@ -570,11 +570,11 @@ ruleTester.run("prefer-named-capture-group", rule, {
 		},
 		{
 			code: "globalThis.RegExp('([0-9]{4})')",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 1,
 					column: 1,
 					endColumn: 32,
@@ -596,11 +596,11 @@ ruleTester.run("prefer-named-capture-group", rule, {
                 function foo() { var globalThis = bar; }
                 new globalThis.RegExp('([0-9]{4})');
             `,
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([0-9]{4})" },
+					data: {group: "([0-9]{4})"},
 					line: 3,
 					column: 17,
 					endColumn: 52,
@@ -630,7 +630,7 @@ ruleTester.run("prefer-named-capture-group", rule, {
 			errors: [
 				{
 					messageId: "required",
-					data: { group: "([[A--B]])" },
+					data: {group: "([[A--B]])"},
 					line: 1,
 					column: 1,
 					suggestions: [

@@ -90,121 +90,121 @@ ruleTester.run("no-import-assign", rule, {
 		{
 			code: "import mod1 from 'mod'; mod1 = 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod1" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod1"}, column: 25},
 			],
 		},
 		{
 			code: "import mod2 from 'mod'; mod2 += 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod2" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod2"}, column: 25},
 			],
 		},
 		{
 			code: "import mod3 from 'mod'; mod3++",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod3" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod3"}, column: 25},
 			],
 		},
 		{
 			code: "import mod4 from 'mod'; for (mod4 in foo);",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod4" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod4"}, column: 25},
 			],
 		},
 		{
 			code: "import mod5 from 'mod'; for (mod5 of foo);",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod5" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod5"}, column: 25},
 			],
 		},
 		{
 			code: "import mod6 from 'mod'; [mod6] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod6" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod6"}, column: 25},
 			],
 		},
 		{
 			code: "import mod7 from 'mod'; [mod7 = 0] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod7" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod7"}, column: 25},
 			],
 		},
 		{
 			code: "import mod8 from 'mod'; [...mod8] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod8" }, column: 25 },
+				{messageId: "readonly", data: {name: "mod8"}, column: 25},
 			],
 		},
 		{
 			code: "import mod9 from 'mod'; ({ bar: mod9 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod9" }, column: 26 },
+				{messageId: "readonly", data: {name: "mod9"}, column: 26},
 			],
 		},
 		{
 			code: "import mod10 from 'mod'; ({ bar: mod10 = 0 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod10" }, column: 27 },
+				{messageId: "readonly", data: {name: "mod10"}, column: 27},
 			],
 		},
 		{
 			code: "import mod11 from 'mod'; ({ ...mod11 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod11" }, column: 27 },
+				{messageId: "readonly", data: {name: "mod11"}, column: 27},
 			],
 		},
 		{
 			code: "import {named1} from 'mod'; named1 = 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "named1" }, column: 29 },
+				{messageId: "readonly", data: {name: "named1"}, column: 29},
 			],
 		},
 		{
 			code: "import {named2} from 'mod'; named2 += 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "named2" }, column: 29 },
+				{messageId: "readonly", data: {name: "named2"}, column: 29},
 			],
 		},
 		{
 			code: "import {named3} from 'mod'; named3++",
 			errors: [
-				{ messageId: "readonly", data: { name: "named3" }, column: 29 },
+				{messageId: "readonly", data: {name: "named3"}, column: 29},
 			],
 		},
 		{
 			code: "import {named4} from 'mod'; for (named4 in foo);",
 			errors: [
-				{ messageId: "readonly", data: { name: "named4" }, column: 29 },
+				{messageId: "readonly", data: {name: "named4"}, column: 29},
 			],
 		},
 		{
 			code: "import {named5} from 'mod'; for (named5 of foo);",
 			errors: [
-				{ messageId: "readonly", data: { name: "named5" }, column: 29 },
+				{messageId: "readonly", data: {name: "named5"}, column: 29},
 			],
 		},
 		{
 			code: "import {named6} from 'mod'; [named6] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "named6" }, column: 29 },
+				{messageId: "readonly", data: {name: "named6"}, column: 29},
 			],
 		},
 		{
 			code: "import {named7} from 'mod'; [named7 = 0] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "named7" }, column: 29 },
+				{messageId: "readonly", data: {name: "named7"}, column: 29},
 			],
 		},
 		{
 			code: "import {named8} from 'mod'; [...named8] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "named8" }, column: 29 },
+				{messageId: "readonly", data: {name: "named8"}, column: 29},
 			],
 		},
 		{
 			code: "import {named9} from 'mod'; ({ bar: named9 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "named9" }, column: 30 },
+				{messageId: "readonly", data: {name: "named9"}, column: 30},
 			],
 		},
 		{
@@ -212,7 +212,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonly",
-					data: { name: "named10" },
+					data: {name: "named10"},
 					column: 31,
 				},
 			],
@@ -222,7 +222,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonly",
-					data: { name: "named11" },
+					data: {name: "named11"},
 					column: 31,
 				},
 			],
@@ -230,73 +230,73 @@ ruleTester.run("no-import-assign", rule, {
 		{
 			code: "import {named12 as foo} from 'mod'; foo = 0; named12 = 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "foo" }, column: 37 },
+				{messageId: "readonly", data: {name: "foo"}, column: 37},
 			],
 		},
 		{
 			code: "import * as mod1 from 'mod'; mod1 = 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod1" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod1"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod2 from 'mod'; mod2 += 0",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod2" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod2"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod3 from 'mod'; mod3++",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod3" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod3"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod4 from 'mod'; for (mod4 in foo);",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod4" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod4"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod5 from 'mod'; for (mod5 of foo);",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod5" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod5"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod6 from 'mod'; [mod6] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod6" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod6"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod7 from 'mod'; [mod7 = 0] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod7" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod7"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod8 from 'mod'; [...mod8] = foo",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod8" }, column: 30 },
+				{messageId: "readonly", data: {name: "mod8"}, column: 30},
 			],
 		},
 		{
 			code: "import * as mod9 from 'mod'; ({ bar: mod9 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod9" }, column: 31 },
+				{messageId: "readonly", data: {name: "mod9"}, column: 31},
 			],
 		},
 		{
 			code: "import * as mod10 from 'mod'; ({ bar: mod10 = 0 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod10" }, column: 32 },
+				{messageId: "readonly", data: {name: "mod10"}, column: 32},
 			],
 		},
 		{
 			code: "import * as mod11 from 'mod'; ({ ...mod11 } = foo)",
 			errors: [
-				{ messageId: "readonly", data: { name: "mod11" }, column: 32 },
+				{messageId: "readonly", data: {name: "mod11"}, column: 32},
 			],
 		},
 		{
@@ -304,7 +304,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod1" },
+					data: {name: "mod1"},
 					column: 30,
 				},
 			],
@@ -314,7 +314,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod2" },
+					data: {name: "mod2"},
 					column: 30,
 				},
 			],
@@ -324,7 +324,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod3" },
+					data: {name: "mod3"},
 					column: 30,
 				},
 			],
@@ -334,7 +334,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod4" },
+					data: {name: "mod4"},
 					column: 30,
 				},
 			],
@@ -344,7 +344,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod5" },
+					data: {name: "mod5"},
 					column: 30,
 				},
 			],
@@ -354,7 +354,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod6" },
+					data: {name: "mod6"},
 					column: 30,
 				},
 			],
@@ -364,7 +364,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod7" },
+					data: {name: "mod7"},
 					column: 30,
 				},
 			],
@@ -374,7 +374,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod8" },
+					data: {name: "mod8"},
 					column: 30,
 				},
 			],
@@ -384,7 +384,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod9" },
+					data: {name: "mod9"},
 					column: 31,
 				},
 			],
@@ -394,7 +394,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod10" },
+					data: {name: "mod10"},
 					column: 32,
 				},
 			],
@@ -404,7 +404,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod11" },
+					data: {name: "mod11"},
 					column: 32,
 				},
 			],
@@ -414,7 +414,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod12" },
+					data: {name: "mod12"},
 					column: 31,
 				},
 			],
@@ -424,7 +424,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -434,7 +434,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -444,7 +444,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -454,7 +454,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -464,7 +464,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -474,7 +474,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -484,7 +484,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -494,7 +494,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -504,7 +504,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
@@ -514,7 +514,7 @@ ruleTester.run("no-import-assign", rule, {
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod_ns" },
+					data: {name: "mod_ns"},
 					column: 51,
 				},
 			],
@@ -523,33 +523,33 @@ ruleTester.run("no-import-assign", rule, {
 		// Optional chaining
 		{
 			code: "import * as mod from 'mod'; Object?.defineProperty(mod, key, d)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
 		},
 		{
 			code: "import * as mod from 'mod'; (Object?.defineProperty)(mod, key, d)",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],
 		},
 		{
 			code: "import * as mod from 'mod'; delete mod?.prop",
-			languageOptions: { ecmaVersion: 2020 },
+			languageOptions: {ecmaVersion: 2020},
 			errors: [
 				{
 					messageId: "readonlyMember",
-					data: { name: "mod" },
+					data: {name: "mod"},
 					column: 29,
 				},
 			],

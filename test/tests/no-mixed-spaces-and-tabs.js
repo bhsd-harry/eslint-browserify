@@ -43,43 +43,43 @@ ruleTester.run("no-mixed-spaces-and-tabs", rule, {
 		},
 		{
 			code: "/*\n\t */`\n\t   `;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "/*\n\t */var a = `\n\t   `, b = `\n\t   `/*\t \n\t \n*/;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "/*\t `template inside comment` */",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "var foo = `\t /* comment inside template\t */`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`\n\t   `;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`\n\t   \n`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`\t   `;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "const foo = `${console}\n\t foo`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`\t   `;`   \t`",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "`foo${ 5 }\t    `;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"' \t\\\n\t multiline string';",
 		"'\t \\\n \tmultiline string';",
@@ -266,7 +266,7 @@ ruleTester.run("no-mixed-spaces-and-tabs", rule, {
 		{
 			code: "`foo${\n \t  5 }bar`;",
 			options: ["smart-tabs"],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "mixedSpacesAndTabs",
@@ -279,7 +279,7 @@ ruleTester.run("no-mixed-spaces-and-tabs", rule, {
 		},
 		{
 			code: "`foo${\n\t  5 }bar`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "mixedSpacesAndTabs",

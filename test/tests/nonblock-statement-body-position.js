@@ -11,14 +11,14 @@
 const rule = __filename;
 const RuleTester = require("../rule-tester");
 
-const EXPECTED_LINEBREAK = { messageId: "expectLinebreak" };
-const UNEXPECTED_LINEBREAK = { messageId: "expectNoLinebreak" };
+const EXPECTED_LINEBREAK = {messageId: "expectLinebreak"};
+const UNEXPECTED_LINEBREAK = {messageId: "expectNoLinebreak"};
 
 //------------------------------------------------------------------------------
 // Tests
 //------------------------------------------------------------------------------
 
-const ruleTester = new RuleTester({ languageOptions: { ecmaVersion: 6 } });
+const ruleTester = new RuleTester({languageOptions: {ecmaVersion: 6}});
 
 ruleTester.run("nonblock-statement-body-position", rule, {
 	valid: [
@@ -122,29 +122,29 @@ ruleTester.run("nonblock-statement-body-position", rule, {
 		// 'overrides' option
 		{
 			code: "if (foo) bar();",
-			options: ["beside", { overrides: { while: "below" } }],
+			options: ["beside", {overrides: {while: "below"}}],
 		},
 		{
 			code: `
                 while (foo)
                     bar();
             `,
-			options: ["beside", { overrides: { while: "below" } }],
+			options: ["beside", {overrides: {while: "below"}}],
 		},
 		{
 			code: `
                 while (foo)
                     bar();
             `,
-			options: ["beside", { overrides: { while: "any" } }],
+			options: ["beside", {overrides: {while: "any"}}],
 		},
 		{
 			code: "while (foo) bar();",
-			options: ["beside", { overrides: { while: "any" } }],
+			options: ["beside", {overrides: {while: "any"}}],
 		},
 		{
 			code: "while (foo) bar();",
-			options: ["any", { overrides: { while: "beside" } }],
+			options: ["any", {overrides: {while: "beside"}}],
 		},
 		{
 			code: " ",
@@ -325,7 +325,7 @@ ruleTester.run("nonblock-statement-body-position", rule, {
 		{
 			code: "if (foo) bar();",
 			output: "if (foo) \nbar();",
-			options: ["below", { overrides: { while: "beside" } }],
+			options: ["below", {overrides: {while: "beside"}}],
 			errors: [EXPECTED_LINEBREAK],
 		},
 		{
@@ -336,13 +336,13 @@ ruleTester.run("nonblock-statement-body-position", rule, {
 			output: `
                 while (foo) bar();
             `,
-			options: ["below", { overrides: { while: "beside" } }],
+			options: ["below", {overrides: {while: "beside"}}],
 			errors: [UNEXPECTED_LINEBREAK],
 		},
 		{
 			code: "do bar(); while (foo)",
 			output: "do \nbar(); while (foo)",
-			options: ["any", { overrides: { do: "below" } }],
+			options: ["any", {overrides: {do: "below"}}],
 			errors: [EXPECTED_LINEBREAK],
 		},
 	],

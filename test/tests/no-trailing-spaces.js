@@ -31,48 +31,48 @@ ruleTester.run("no-trailing-spaces", rule, {
 		"var a = 5,\n    b = 3;",
 		{
 			code: "var a = 5,\n    b = 3;",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: ' '.repeat(5),
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: "\t",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: "     \n    var c = 1;",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: "\t\n\tvar c = 2;",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: "\n   var c = 3;",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: "\n\tvar c = 4;",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 		},
 		{
 			code: "let str = `${a}\n   \n${b}`;",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "let str = `${a}\n   \n${b}`;\n   \n   ",
-			options: [{ skipBlankLines: true }],
-			languageOptions: { ecmaVersion: 6 },
+			options: [{skipBlankLines: true}],
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "// Trailing comment test. ",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 		},
 		{
 			code: "// Trailing comment test.",
-			options: [{ ignoreComments: false }],
+			options: [{ignoreComments: false}],
 		},
 		{
 			code: "// Trailing comment test.",
@@ -80,19 +80,19 @@ ruleTester.run("no-trailing-spaces", rule, {
 		},
 		{
 			code: "/* \nTrailing comments test. \n*/",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 		},
 		{
 			code: "#!/usr/bin/env node ",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 		},
 		{
 			code: "/* \n */ // ",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 		},
 		{
 			code: "/* \n */ /* \n */",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 		},
 	],
 
@@ -175,7 +175,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 				"  short,\n" +
 				"  short2\n" +
 				"}\n",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -385,7 +385,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "let str = `${a}\n  \n${b}`;  \n",
 			output: "let str = `${a}\n  \n${b}`;\n",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -399,7 +399,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "let str = `\n${a}\n  \n${b}`;  \n\t",
 			output: "let str = `\n${a}\n  \n${b}`;\n",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -420,7 +420,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "let str = `  \n  ${a}\n  \n${b}`;  \n",
 			output: "let str = `  \n  ${a}\n  \n${b}`;\n",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -439,7 +439,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 					skipBlankLines: true,
 				},
 			],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -455,7 +455,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "    \nabcdefg ",
 			output: "    \nabcdefg",
-			options: [{ skipBlankLines: true }],
+			options: [{skipBlankLines: true}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -491,7 +491,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "var foo = 'bar'; ",
 			output: "var foo = 'bar';",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -505,7 +505,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "/* */ ",
 			output: "/* */",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -517,7 +517,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "/* */foo ",
 			output: "/* */foo",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -529,7 +529,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "/* \n */ ",
 			output: "/* \n */",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -541,7 +541,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "/* \n */ foo ",
 			output: "/* \n */ foo",
-			options: [{ ignoreComments: true }],
+			options: [{ignoreComments: true}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -553,7 +553,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "// Trailing comment test. ",
 			output: "// Trailing comment test.",
-			options: [{ ignoreComments: false }],
+			options: [{ignoreComments: false}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -567,7 +567,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "/* \nTrailing comments test. \n*/",
 			output: "/*\nTrailing comments test.\n*/",
-			options: [{ ignoreComments: false }],
+			options: [{ignoreComments: false}],
 			errors: [
 				{
 					messageId: "trailingSpace",
@@ -588,7 +588,7 @@ ruleTester.run("no-trailing-spaces", rule, {
 		{
 			code: "#!/usr/bin/env node ",
 			output: "#!/usr/bin/env node",
-			options: [{ ignoreComments: false }],
+			options: [{ignoreComments: false}],
 			errors: [
 				{
 					messageId: "trailingSpace",

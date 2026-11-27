@@ -131,24 +131,24 @@ ruleTester.run("no-useless-return", rule, {
                 for (var foo of bar) return;
               }
             `,
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "() => { if (foo) return; bar(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "() => 5",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "() => { return; doSomething(); }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "if (foo) { return; } doSomething();",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 
@@ -246,14 +246,14 @@ ruleTester.run("no-useless-return", rule, {
 			code: "foo(); return;",
 			output: "foo(); ",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
 			code: "if (foo) { bar(); return; } else { baz(); }",
 			output: "if (foo) { bar();  } else { baz(); }",
 			languageOptions: {
-				parserOptions: { ecmaFeatures: { globalReturn: true } },
+				parserOptions: {ecmaFeatures: {globalReturn: true}},
 			},
 		},
 		{
@@ -587,7 +587,7 @@ ruleTester.run("no-useless-return", rule, {
 		{
 			code: "() => { return; }",
 			output: "() => {  }",
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		{
 			code: "function foo() { return; return; }",
@@ -609,6 +609,5 @@ ruleTester.run("no-useless-return", rule, {
 				],
 			},
 			invalidCase,
-		),
-	),
+		)),
 });

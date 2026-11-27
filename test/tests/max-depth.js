@@ -31,45 +31,45 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "var foo = () => { if (true) { if (false) { if (true) { } } } }",
 			options: [3],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 		},
 		"function foo() { if (true) { if (false) { if (true) { } } } }",
 
 		// object property options
 		{
 			code: "function foo() { if (true) { if (false) { if (true) { } } } }",
-			options: [{ max: 3 }],
+			options: [{max: 3}],
 		},
 
 		{
 			code: "class C { static { if (1) { if (2) {} } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { if (1) { if (2) {} } if (1) { if (2) {} } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "class C { static { if (1) { if (2) {} } } static { if (1) { if (2) {} } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "if (1) { class C { static { if (1) { if (2) {} } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { if (1) { class C { static { if (1) { if (2) {} } } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 		{
 			code: "function foo() { if (1) { if (2) { class C { static { if (1) { if (2) {} } if (1) { if (2) {} } } } } } if (1) { if (2) {} } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 		},
 	],
 	invalid: [
@@ -79,7 +79,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 43,
 					endLine: 1,
@@ -90,11 +90,11 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "var foo = () => { if (true) { if (false) { if (true) { } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 44,
 					endLine: 1,
@@ -108,7 +108,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 38,
 					endLine: 1,
@@ -122,7 +122,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 52,
 					endLine: 1,
@@ -136,7 +136,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 8,
 					endLine: 1,
@@ -150,7 +150,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 33,
 					endLine: 1,
@@ -164,7 +164,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 27,
 					endLine: 1,
@@ -175,11 +175,11 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "function foo() { for (let x of foo) { if (true) {} } }",
 			options: [1],
-			languageOptions: { ecmaVersion: 6 },
+			languageOptions: {ecmaVersion: 6},
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 39,
 					endLine: 1,
@@ -193,7 +193,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 2, maxDepth: 1 },
+					data: {depth: 2, maxDepth: 1},
 					line: 1,
 					column: 33,
 					endLine: 1,
@@ -201,7 +201,7 @@ ruleTester.run("max-depth", rule, {
 				},
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 1 },
+					data: {depth: 3, maxDepth: 1},
 					line: 1,
 					column: 45,
 					endLine: 1,
@@ -214,7 +214,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 5, maxDepth: 4 },
+					data: {depth: 5, maxDepth: 4},
 					line: 1,
 					column: 68,
 					endLine: 1,
@@ -226,11 +226,11 @@ ruleTester.run("max-depth", rule, {
 		// object property options
 		{
 			code: "function foo() { if (true) { if (false) { if (true) { } } } }",
-			options: [{ max: 2 }],
+			options: [{max: 2}],
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 43,
 					endLine: 1,
@@ -245,7 +245,7 @@ ruleTester.run("max-depth", rule, {
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 5, maxDepth: 4 },
+					data: {depth: 5, maxDepth: 4},
 					line: 1,
 					column: 54,
 					endLine: 1,
@@ -255,11 +255,11 @@ ruleTester.run("max-depth", rule, {
 		},
 		{
 			code: "function foo() { if (true) {} }",
-			options: [{ max: 0 }],
+			options: [{max: 0}],
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 1, maxDepth: 0 },
+					data: {depth: 1, maxDepth: 0},
 					line: 1,
 					column: 18,
 					endLine: 1,
@@ -271,11 +271,11 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "class C { static { if (1) { if (2) { if (3) {} } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 38,
 					endLine: 1,
@@ -286,11 +286,11 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "if (1) { class C { static { if (1) { if (2) { if (3) {} } } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 47,
 					endLine: 1,
@@ -301,11 +301,11 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "function foo() { if (1) { class C { static { if (1) { if (2) { if (3) {} } } } } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 64,
 					endLine: 1,
@@ -316,11 +316,11 @@ ruleTester.run("max-depth", rule, {
 		{
 			code: "function foo() { if (1) { class C { static { if (1) { if (2) {} } } } if (2) { if (3) {} } } }",
 			options: [2],
-			languageOptions: { ecmaVersion: 2022 },
+			languageOptions: {ecmaVersion: 2022},
 			errors: [
 				{
 					messageId: "tooDeeply",
-					data: { depth: 3, maxDepth: 2 },
+					data: {depth: 3, maxDepth: 2},
 					line: 1,
 					column: 80,
 					endLine: 1,

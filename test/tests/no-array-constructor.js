@@ -277,7 +277,7 @@ ruleTester.run("no-array-constructor", rule, {
                 Array()
                 `,
 				languageOptions: {
-					parserOptions: { ecmaFeatures: { jsx: true } },
+					parserOptions: {ecmaFeatures: {jsx: true}},
 				},
 			},
 			{
@@ -286,7 +286,7 @@ ruleTester.run("no-array-constructor", rule, {
                 Array()
                 `,
 				languageOptions: {
-					parserOptions: { ecmaFeatures: { jsx: true } },
+					parserOptions: {ecmaFeatures: {jsx: true}},
 				},
 			},
 		].map(props => ({
@@ -304,7 +304,7 @@ ruleTester.run("no-array-constructor", rule, {
 
 		...[
 			// No semicolon required before array literal because ASI does not occur
-			{ code: "Array()" },
+			{code: "Array()"},
 			{
 				code: `
                 {}
@@ -323,24 +323,24 @@ ruleTester.run("no-array-constructor", rule, {
                 Array()
                 `,
 			},
-			{ code: "foo: Array();" },
-			{ code: "foo();Array();" },
-			{ code: "{ Array(); }" },
-			{ code: "if (a) Array();" },
-			{ code: "if (a); else Array();" },
-			{ code: "while (a) Array();" },
+			{code: "foo: Array();"},
+			{code: "foo();Array();"},
+			{code: "{ Array(); }"},
+			{code: "if (a) Array();"},
+			{code: "if (a); else Array();"},
+			{code: "while (a) Array();"},
 			{
 				code: `
                 do Array();
                 while (a);
                 `,
 			},
-			{ code: "for (let i = 0; i < 10; i++) Array();" },
-			{ code: "for (const prop in obj) Array();" },
-			{ code: "for (const element of iterable) Array();" },
+			{code: "for (let i = 0; i < 10; i++) Array();"},
+			{code: "for (const prop in obj) Array();"},
+			{code: "for (const element of iterable) Array();"},
 			{
 				code: "with (obj) Array();",
-				languageOptions: { sourceType: "script" },
+				languageOptions: {sourceType: "script"},
 			},
 
 			// No semicolon required before array literal because ASI still occurs
@@ -425,49 +425,49 @@ ruleTester.run("no-array-constructor", rule, {
                 export { foo }
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 export { foo } from 'bar'
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 export { foo } from 'bar' with { type: "json" }
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 export * as foo from 'bar'
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 export * as foo from 'bar' with { type: "json" }
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 import foo from 'bar'
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
                 import foo from 'bar' with { type: "json" }
                 Array()
                 `,
-				languageOptions: { sourceType: "module" },
+				languageOptions: {sourceType: "module"},
 			},
 			{
 				code: `
@@ -967,7 +967,7 @@ ruleTesterTypeScript.run("no-array-constructor", rule, {
 		].map(code => ({
 			code: `${code}\nArray(0, 1)`,
 			output: `${code}\n[0, 1]`,
-			errors: [{ messageId: "preferLiteral" }],
+			errors: [{messageId: "preferLiteral"}],
 		})),
 		{
 			code: `
@@ -985,8 +985,8 @@ ruleTesterTypeScript.run("no-array-constructor", rule, {
 			[] // ";" not required
 			`,
 			errors: [
-				{ messageId: "preferLiteral" },
-				{ messageId: "preferLiteral" },
+				{messageId: "preferLiteral"},
+				{messageId: "preferLiteral"},
 			],
 		},
 		{
@@ -1009,8 +1009,8 @@ ruleTesterTypeScript.run("no-array-constructor", rule, {
 			[] // ";" not required
 			`,
 			errors: [
-				{ messageId: "preferLiteral" },
-				{ messageId: "preferLiteral" },
+				{messageId: "preferLiteral"},
+				{messageId: "preferLiteral"},
 			],
 		},
 	],
