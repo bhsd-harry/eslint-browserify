@@ -48,7 +48,7 @@ const linter = new eslint.Linter(),
 				Object.entries(config.plugins).map(([key, value]) => [key, value?.meta?.name]),
 			),
 		};
-		return [{...config, files: ['*']}, JSON.stringify(printConfig, null, 2)];
+		return [config, JSON.stringify(printConfig, null, 2)];
 	};
 
 class RuleTester {

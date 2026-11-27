@@ -172,6 +172,10 @@ const /** @type {esbuild.Plugin} */ plugin = {
 								') { return false; }',
 								3,
 							)
+							.replace(
+								/(?<=^function pathMatchesFiles\().+?^\}$/msu,
+								') { return true; }',
+							)
 							.replaceAll(
 								/^([ \t]+)(?:(?:(?:async normalize|is(?:File)?Ignored|getConfigStatus|get (?:files|ignores))\(|if \((?:universalFiles\.length|[ \t\n]+shouldIgnorePath\([\s\S]+?^\1)\) \{$)[\s\S]+?^\1\}|\w+\.validate\(.+;|dataCache\.set\([\s\S]+?^\1\}\);|validate\(\w+\) \{$[\s\S]+?^\1\},)$|^const (?:FILES_AND_IGNORES_SCHEMA = .+|filesAndIgnoresSchema = [\s\S]+?^\}\));$/gmu,
 								'',

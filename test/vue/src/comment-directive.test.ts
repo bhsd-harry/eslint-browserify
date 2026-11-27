@@ -22,7 +22,7 @@ class ESLint {
 
   constructor(options) {
     this.config = options.overrideConfig;
-    this.config.files = ['*'];
+    delete this.config.files;
   }
 
   lintText(code, {filePath}) {
