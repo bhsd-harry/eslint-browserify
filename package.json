@@ -1,6 +1,6 @@
 {
 	"name": "@bhsd/eslint-browserify",
-	"version": "10.15.0",
+	"version": "10.16.0",
 	"description": "ESLint in browser",
 	"keywords": [
 		"eslint",
@@ -51,7 +51,7 @@
 		"@oxlint/migrate": "^1.94.0",
 		"esbuild": "^0.28.2",
 		"escape-string-regexp": "^4.0.0",
-		"eslint": "^10.15.0",
+		"eslint": "^10.16.0",
 		"eslint-plugin-vue": "^10.12.1",
 		"esprima": "^4.0.1",
 		"globals": "^17.14.0",
