@@ -75,7 +75,6 @@ const /** @type {esbuild.Plugin} */ plugin = {
 						'estraverse',
 						'flat-config-array',
 						'flat-config-schema',
-						'index-universal',
 						'keyword',
 						'lazy-loading-rule-map',
 						'linter',

@@ -6,7 +6,7 @@
 		"types": [
 			"node"
 		],
-		"target": "es2019",
+		"target": "es2024",
 		"module": "nodenext",
 		"declaration": true,
 		"emitDeclarationOnly": true,

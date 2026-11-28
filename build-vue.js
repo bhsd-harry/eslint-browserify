@@ -140,20 +140,11 @@ const /** @type {esbuild.Plugin} */ plugin = {
 							],
 							rulesRe = rules.join('|'),
 							{length} = rules;
-						contents
-							.replaceAll(
-								new RegExp(String.raw`^[ \t]*"(?:${rulesRe})": .+`, 'gmu'),
-								'',
-								length,
-							)
-							.replaceAll(
-								new RegExp(
-									String.raw`(?<=^const .+ = )require\("\.\/rules\/(?:${rulesRe})\.js"\);$`,
-									'gmu',
-								),
-								'{};',
-								length,
-							);
+						contents.replaceAll(
+							new RegExp(String.raw`^[ \t]*"(?:${rulesRe})": .+`, 'gmu'),
+							'',
+							length,
+						);
 						break;
 					}
 					case 'utils':

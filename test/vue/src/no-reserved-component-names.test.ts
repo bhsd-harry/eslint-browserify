@@ -8,7 +8,7 @@ import {RuleTester} from '../../rule-tester.js';
 import htmlElementsExport from 'eslint-plugin-vue/dist/utils/html-elements.json.js';
 import vueEslintParser from 'vue-eslint-parser';
 
-const htmlElements = htmlElementsExport.default;
+const htmlElements = htmlElementsExport;
 const RESERVED_NAMES_IN_HTML = new Set([
   ...htmlElements,
   ...htmlElements.map(word => word[0].toUpperCase() + word.slice(1)),
