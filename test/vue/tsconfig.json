@@ -5,8 +5,7 @@
 	],
 	"compilerOptions": {
 		"types": [
-			"node",
-			"mocha"
+			"node"
 		],
 		"target": "es2024",
 		"module": "esnext",

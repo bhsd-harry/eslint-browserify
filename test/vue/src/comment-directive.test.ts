@@ -4,12 +4,16 @@
  */
 
 import assert from 'node:assert';
+import type {suite, test, before as b} from 'node:test';
 import type {Linter, ESLint as ESL} from 'eslint';
 
 declare const eslint: {
   Linter: typeof Linter;
   plugins: Record<string, ESL.Plugin>;
 };
+declare const describe: typeof suite;
+declare const it: typeof test;
+declare const before: typeof b;
 
 let pluginVue: ESL.Plugin;
 let parserVue: Linter.Parser;
