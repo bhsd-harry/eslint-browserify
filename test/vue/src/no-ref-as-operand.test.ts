@@ -458,21 +458,24 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 8,
           column: 13,
           endLine: 8,
           endColumn: 18,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 9,
           column: 25,
           endLine: 9,
           endColumn: 30,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 10,
           column: 29,
           endLine: 10,
@@ -517,21 +520,24 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 8,
           column: 13,
           endLine: 8,
           endColumn: 18,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 9,
           column: 25,
           endLine: 9,
           endColumn: 30,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 10,
           column: 29,
           endLine: 10,
@@ -556,7 +562,8 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 11,
           endLine: 4,
@@ -581,7 +588,8 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 15,
           endLine: 4,
@@ -608,28 +616,32 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 16,
           endLine: 4,
           endColumn: 19,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 5,
           column: 16,
           endLine: 5,
           endColumn: 19,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 6,
           column: 16,
           endLine: 6,
           endColumn: 19,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 7,
           column: 16,
           endLine: 7,
@@ -656,28 +668,32 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 7,
           endLine: 4,
           endColumn: 10,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 5,
           column: 7,
           endLine: 5,
           endColumn: 10,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 6,
           column: 14,
           endLine: 6,
           endColumn: 17,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 7,
           column: 14,
           endLine: 7,
@@ -700,14 +716,16 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 15,
           endLine: 4,
           endColumn: 18,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 5,
           column: 15,
           endLine: 5,
@@ -740,49 +758,56 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 20,
           endLine: 4,
           endColumn: 23,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 5,
           column: 22,
           endLine: 5,
           endColumn: 25,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 6,
           column: 26,
           endLine: 6,
           endColumn: 29,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 7,
           column: 24,
           endLine: 7,
           endColumn: 27,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 8,
           column: 24,
           endLine: 8,
           endColumn: 27,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 9,
           column: 25,
           endLine: 9,
           endColumn: 28,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 10,
           column: 27,
           endLine: 10,
@@ -803,7 +828,8 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 4,
           column: 15,
           endLine: 4,
@@ -846,21 +872,24 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 7,
           column: 13,
           endLine: 7,
           endColumn: 18,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 8,
           column: 25,
           endLine: 8,
           endColumn: 30,
         },
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 9,
           column: 29,
           endLine: 9,
@@ -1009,7 +1038,8 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `shallowRef()`.',
           line: 5,
           column: 9,
           endLine: 5,
@@ -1074,7 +1104,8 @@ tester.run('no-ref-as-operand', rule, {
       `,
       errors: [
         {
-          messageId: 'requireDotValue',
+          message:
+            'Must use `.value` to read or write the value wrapped by `ref()`.',
           line: 5,
           column: 21,
           endLine: 5,

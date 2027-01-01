@@ -1024,7 +1024,7 @@ content
         },
       ],
     },
-{
+    {
       code: `
         <template>
           <div> <!-- comment --> content
@@ -1048,7 +1048,7 @@ content
         },
       ],
     },
-{
+    {
       code: `
         <template>
           <!-- comment on its own line before the element -->
@@ -1076,7 +1076,7 @@ content
         },
       ],
     },
-{
+    {
       code: `
         <template>
           <div>
@@ -1100,7 +1100,7 @@ content
         },
       ],
     },
-{
+    {
       code: `
         <template>
           <div

@@ -47,7 +47,13 @@ const config = getOxlintConfig(extend(
 			'require-unicode-regexp': 0,
 			'@stylistic/array-bracket-newline': 0,
 			'@stylistic/function-paren-newline': 0,
-			'@stylistic/indent': 0,
+			'@stylistic/indent': [
+				2,
+				'tab',
+				{
+					offsetTernaryExpressions: true,
+				},
+			],
 			'@stylistic/indent-binary-ops': 0,
 			'@stylistic/lines-around-comment': 0,
 			'@stylistic/max-len': 0,
@@ -61,6 +67,7 @@ const config = getOxlintConfig(extend(
 			'n/no-mixed-requires': 0,
 			'unicorn/consistent-conditional-object-spread': 0,
 			'unicorn/consistent-function-scoping': 0,
+			'unicorn/escape-case': 0,
 			'unicorn/explicit-length-check': 0,
 			'unicorn/new-for-builtins': 0,
 			'unicorn/no-array-callback-reference': 0,
@@ -91,6 +98,13 @@ const config = getOxlintConfig(extend(
 	{
 		files: ['test/vue/src/*.ts'],
 		rules: {
+			'@stylistic/indent': [
+				2,
+				2,
+				{
+					offsetTernaryExpressions: true,
+				},
+			],
 			'n/no-extraneous-import': [
 				2,
 				{

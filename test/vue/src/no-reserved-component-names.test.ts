@@ -605,10 +605,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       languageOptions,
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 3,
           column: 19,
           endLine: 3,
@@ -622,10 +621,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       languageOptions,
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 1,
           column: 15,
           endLine: 1,
@@ -639,10 +637,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       languageOptions,
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 1,
           column: 15,
           endLine: 1,
@@ -656,10 +653,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       languageOptions,
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 1,
           column: 15,
           endLine: 1,
@@ -673,10 +669,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       languageOptions,
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 1,
           column: 15,
           endLine: 1,
@@ -694,10 +689,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       languageOptions,
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 3,
           column: 13,
           endLine: 3,
@@ -714,10 +708,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       },
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 1,
           column: 37,
           endLine: 1,
@@ -735,10 +728,9 @@ ruleTester.run('no-reserved-component-names', rule, {
       options: [{htmlElementCaseSensitive: true}],
       errors: [
         {
-          messageId: RESERVED_NAMES_IN_HTML.has(name)
-            ? 'reservedInHtml'
-            : 'reserved',
-          data: {name},
+          message: RESERVED_NAMES_IN_HTML.has(name)
+            ? `Name "${name}" is reserved in HTML.`
+            : `Name "${name}" is reserved.`,
           line: 1,
           column: 37,
           endLine: 1,
@@ -757,8 +749,7 @@ ruleTester.run('no-reserved-component-names', rule, {
       options: [{disallowVueBuiltInComponents: true}],
       errors: [
         {
-          messageId: 'reservedInVue',
-          data: {name},
+          message: `Name "${name}" is reserved in Vue.js.`,
           line: 3,
           column: 19,
           endLine: 3,
@@ -777,8 +768,7 @@ ruleTester.run('no-reserved-component-names', rule, {
       options: [{disallowVue3BuiltInComponents: true}],
       errors: [
         {
-          messageId: 'reservedInVue',
-          data: {name},
+          message: `Name "${name}" is reserved in Vue.js.`,
           line: 3,
           column: 19,
           endLine: 3,
@@ -797,8 +787,7 @@ ruleTester.run('no-reserved-component-names', rule, {
       options: [{disallowVue3BuiltInComponents: true}],
       errors: [
         {
-          messageId: 'reservedInVue3',
-          data: {name},
+          message: `Name "${name}" is reserved in Vue.js 3.x.`,
           line: 3,
           column: 19,
           endLine: 3,

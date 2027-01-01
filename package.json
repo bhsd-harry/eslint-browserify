@@ -53,7 +53,7 @@
 		"esbuild": "^0.28.2",
 		"escape-string-regexp": "^4.0.0",
 		"eslint": "^10.17.0",
-		"eslint-plugin-vue": "^10.13.0",
+		"eslint-plugin-vue": "^10.14.0",
 		"esprima": "^4.0.1",
 		"globals": "^17.15.0",
 		"sinon": "^22.1.0",

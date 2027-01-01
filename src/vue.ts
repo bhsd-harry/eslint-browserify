@@ -1,4 +1,4 @@
-import * as vue from 'eslint-plugin-vue';
+import vue from 'eslint-plugin-vue';
 import type {ESLint, Linter} from 'eslint';
 
 declare type Category = `vue${'3' | '2'}-${'essential' | `${'strongly-' | ''}recommended`}` | 'base';
